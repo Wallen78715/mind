@@ -1,0 +1,21 @@
+{
+  "program": "CAPTAIN MIND",
+  "sprint": "CM-01A",
+  "status": "COMPLETE",
+  "source_commit": "2a05acf",
+  "trust_domain": "CAPTAIN_MIND",
+  "battery": {"tests": 51, "runs_clean_consecutive": 3, "runner": "python3 -m unittest (stdlib; no pytest/network in build env)"},
+  "mutation_harness": {"mutants": 8, "killed": 8, "survivors": 0},
+  "defects": {"found": 4, "fixed": 4, "open": 0, "ids": ["D1 test file handles", "D2 future-dated command accepted", "D3 issued_at type unvalidated", "D4 fingerprint untested independently"]},
+  "capability_truth": {
+    "planning": "LOCAL REAL", "audit": "LOCAL REAL", "identity_persistence": "LOCAL REAL",
+    "hollywood_zero.production": "NOT CONNECTED", "captain_voice": "NOT CONNECTED",
+    "captain_body_3d": "NOT CONNECTED", "captain_vault": "NOT CONNECTED",
+    "video_generation": "NOT BUILT", "memory_learning": "NOT BUILT",
+    "self_improvement": "NOT BUILT", "external_network": "BLOCKED EXTERNAL"
+  },
+  "hollywood_zero": {"status": "NOT CONNECTED", "frozen_reference": {"source": "648e632", "checkpoint": "eba9b11", "tag": "hz-zero-x-sprint-01"}, "modified": false},
+  "layers": {"BODY": "NOT CONNECTED", "VOICE": "NOT CONNECTED", "MIND": "LOCAL REAL", "POWERS": "ADAPTER READY", "VAULT": "NOT CONNECTED"},
+  "final_program_tag_created": false,
+  "next_packet": "CM-01B — awaiting Ebrahim packet"
+}
