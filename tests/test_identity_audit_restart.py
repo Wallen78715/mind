@@ -88,7 +88,8 @@ class TestAudit(unittest.TestCase):
         e = json.loads(lines[0])
         e["event"] = "FORGED"
         lines[0] = json.dumps(e, sort_keys=True)
-        open(self.path, "w").write("\n".join(lines) + "\n")
+        with open(self.path, "w") as f:
+            f.write("\n".join(lines) + "\n")
         with self.assertRaises(AuditIntegrityError):
             AuditLedger(self.path).verify_chain()
 
@@ -97,7 +98,8 @@ class TestAudit(unittest.TestCase):
             self.ledger.append({"event": "E", "i": i})
         with open(self.path) as f:
             lines = f.read().splitlines()
-        open(self.path, "w").write("\n".join(lines[:1] + lines[2:]) + "\n")
+        with open(self.path, "w") as f:
+            f.write("\n".join(lines[:1] + lines[2:]) + "\n")
         with self.assertRaises(AuditIntegrityError):
             AuditLedger(self.path).verify_chain()
 

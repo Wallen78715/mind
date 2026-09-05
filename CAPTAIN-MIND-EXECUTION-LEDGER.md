@@ -60,3 +60,41 @@ identity integrity ✓ persistence ✓ restart continuity ✓ founder authority 
 
 ## NEXT PACKET
 CM-01B candidate scope (await Ebrahim's packet — do not start): memory interfaces behind CAPTAIN VAULT boundary, or first real reasoning-provider adapter behind BrainRouter, or the controlled HZ adapter contract negotiation. Final Captain Mind program tag NOT created (per spec).
+
+---
+
+# SPRINT CM-01B — MEMORY CORE
+
+Baseline: CM-01A source 2a05acf / checkpoint 5b47884 (verified green before start).
+
+## BUILT
+`captain_mind/memory.py` (MemoryCore) + `captain_mind/memory_commands.py` (founder command flow) + kernel wiring + capability `memory_core` = LOCAL REAL with evidence.
+
+- **Memory object**: all 20 spec fields incl. supersedes/superseded_by, per-record SHA-256 hash, content_hash, stable ids.
+- **Types (10)** with structural truth rules: FACT cannot be created from founder speech (FOUNDER_STATEMENT instead; FACT needs a verification source or explicit `promote_to_fact` by Ebrahim); INFERENCE must be CAPTAIN_DERIVED with cited supporting memories; correction NEVER retypes.
+- **Domains (10)**, retrieval filtered per domain/type/scope/subject — no unrestricted cross-domain query path exists.
+- **Write authority (4)**: EBRAHIM_EXPLICIT / CAPTAIN_DERIVED / SYSTEM_OBSERVED / TOOL_RESULT; derived memories cite supports; Captain cannot rewrite founder statements (refused + audited).
+- **Remember flow**: deterministic conservative classifier (type/domain/scope/subject), founder-only, returns exactly the stored record, flags conservative classifications. Stored PREFERENCEs are also logged in the authority model as EBRAHIM_PREFERENCE — which structurally cannot set approval.
+- **Correction**: supersession chain, old version reconstructable, current resolves deterministically; stale/out-of-order/replayed corrections refused.
+- **Forget**: founder-only; tombstones the whole chain; content AND subject purged from disk; minimum evidence kept (ids, content_hash, timestamps, links); replayed forget refused; audit never carries memory content, so forgetting cannot leak via the ledger.
+- **Temporary context**: expiry mandatory, future-bounded; expired context excluded live and swept+audited at boot.
+- **Conflicts/scope**: 6 scope levels; deterministic resolution = exact scope beats GLOBAL fallback, then recency (memory_id tiebreak); resolution audited with considered set + winner. HealthKidz preference provably does not overwrite Captain World preference.
+- **Confidence semantics (bounded, no fake precision)**: founder = SOURCE_CERTAIN 1.0 ("certain Ebrahim said it, not a claim of external truth"); derived = ESTIMATED in (0, 0.95]; tool/system = SOURCE_REPORTED.
+- **Integrity**: load-time validation of store ownership, per-record captain_id, record hashes, timestamps, versions, supersession links; corrupt/truncated store fails closed with MEMORY_INTEGRITY_FAILURE audit; foreign captain_id refused even when the attacker fixes the record hash.
+- **Restart**: exact effective state reconstructs; identity fingerprint unaffected by memory ops.
+
+## TEFLON RECORD (CM-01B)
+### DEFECT
+- **D5** (recurrence of D1 class): bare `open().read/write` chains reappeared (one survivor of the D1 sed fix + reintroduced in new tests + one in the mutation harness). ROOT CAUSE: D1 was fixed point-wise, not systemically, and `-W error::ResourceWarning` proved unreliable (GC-time warnings are unraisable, battery stayed green). SYSTEMIC FIX: all occurrences converted to context managers AND `scripts/battery.sh` now greps the tree for the pattern and fails the battery if found — the guard immediately caught the harness occurrence, proving it works. REATTACK: guard green, battery green.
+
+### TEST THE TESTS
+Mutation harness extended to 17 mutants (8 CM-01A + 9 CM-01B: scope enforcement, forget filtering, supersession resolution, captain_id isolation, integrity hash, timestamp validation, preference→approval conversion, correction silent retype→FACT, FACT-promotion gate). **17/17 killed.**
+
+### FINAL BATTERY (exact candidate)
+104/104 × 3 consecutive clean runs; SHA-256 digest of all source/test/script bytes identical before and after the runs (exact-candidate rule satisfied).
+
+## DOCUMENTED LIMITATIONS (truthful)
+- Audit MEMORY_CREATE entries retain the subject *slug* as metadata; sensitive material belongs in `content`, which is purged on forget and never audited. Sensitivity levels are stored metadata; enforcement policies per sensitivity arrive with retrieval policy work in later packets.
+- Classifier is a conservative keyword rule set, flagged when conservative — not language understanding. Deterministic retrieval only; no vector store (none needed at this scale, per spec).
+
+## CM-01B STATUS: COMPLETE. Next: CM-01C (Creator Intelligence) — awaiting packet.

@@ -94,9 +94,11 @@ class TestCommandContract(KernelCase):
     def test_identity_tamper_refuses_commands(self):
         import json
         p = self.k.store.path("identity.json")
-        data = json.load(open(p))
+        with open(p) as f:
+            data = json.load(f)
         data["core"]["captain_id"] = "captain-forged"
-        json.dump(data, open(p, "w"))
+        with open(p, "w") as f:
+            json.dump(data, f)
         r = self.k.pipeline.execute(cmd("plan something"))
         self.assertEqual(r["status"], "REFUSED")
         self.assertIn("IdentityIntegrityError", r["reason"])

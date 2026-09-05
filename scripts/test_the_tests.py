@@ -39,6 +39,33 @@ MUTATIONS = [
     ("stale_check_disabled", "captain_mind/contract.py",
      "if age > MAX_COMMAND_AGE_SECONDS:",
      "if False:"),
+    ("memory_scope_enforcement_disabled", "captain_mind/memory.py",
+     'scoped = [m for m in cands if m["scope"] == scope]',
+     "scoped = list(cands)"),
+    ("memory_forget_filter_disabled", "captain_mind/memory.py",
+     'if rec["status"] == STATUS_TOMBSTONED:',
+     "if False:"),
+    ("memory_supersession_filter_disabled", "captain_mind/memory.py",
+     'if rec["status"] == STATUS_SUPERSEDED:',
+     "if False:"),
+    ("memory_captain_isolation_disabled", "captain_mind/memory.py",
+     'if rec.get("captain_id") != self.identity.captain_id:',
+     "if False:"),
+    ("memory_integrity_hash_disabled", "captain_mind/memory.py",
+     'if _record_hash(body) != rec.get("record_hash"):',
+     "if False:"),
+    ("memory_timestamp_validation_disabled", "captain_mind/memory.py",
+     "    return (isinstance(value, (int, float)) and not isinstance(value, bool)\n            and 0 < value <= time.time() + MAX_TS_SKEW)",
+     "    return True"),
+    ("preference_becomes_approval", "captain_mind/authority.py",
+     "if t == StatementType.EBRAHIM_APPROVAL.value:",
+     "if t in (StatementType.EBRAHIM_APPROVAL.value, StatementType.EBRAHIM_PREFERENCE.value):"),
+    ("correction_silently_retypes_to_fact", "captain_mind/memory.py",
+     'new_type = old["memory_type"]',
+     'new_type = MemoryType.FACT.value'),
+    ("fact_promotion_gate_disabled", "captain_mind/memory.py",
+     'if actor != "EBRAHIM":\n            self.audit.append({"event": "MEMORY_AUTHORITY_BLOCKED",\n                               "operation": "promote_to_fact",',
+     'if False:\n            self.audit.append({"event": "MEMORY_AUTHORITY_BLOCKED",\n                               "operation": "promote_to_fact",'),
 ]
 
 
@@ -56,7 +83,8 @@ def main():
             shutil.copytree(REPO, dst, ignore=shutil.ignore_patterns(
                 ".git", "__pycache__", "var", "*.pyc"))
             target = os.path.join(dst, rel)
-            src = open(target, encoding="utf-8").read()
+            with open(target, encoding="utf-8") as f:
+                src = f.read()
             if old not in src:
                 print(f"MUTATION ERROR: pattern not found for {name}")
                 survived.append(name)
