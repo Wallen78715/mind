@@ -1,31 +1,23 @@
 {
   "program": "CAPTAIN MIND",
-  "sprint": "CM-01B",
+  "sprint": "CM-01C",
   "status": "COMPLETE",
-  "source_commit": "6f7ebbc",
+  "source_commit": "9b5249b",
   "trust_domain": "CAPTAIN_MIND",
   "battery": {
-    "tests": 104,
-    "runs_clean_consecutive": 3,
-    "exact_candidate": "sha256 digest identical across final runs",
-    "runner": "python3 -m unittest via scripts/battery.sh (hygiene guard enforced)"
+    "tests": 129,
+    "runs_clean_consecutive": 2,
+    "exact_candidate": true
   },
   "mutation_harness": {
-    "mutants": 17,
-    "killed": 17,
+    "mutants": 22,
+    "killed": 22,
     "survivors": 0
   },
   "defects": {
-    "found": 5,
-    "fixed": 5,
-    "open": 0,
-    "ids": [
-      "D1 test file handles",
-      "D2 future-dated command accepted",
-      "D3 issued_at type unvalidated",
-      "D4 fingerprint untested independently",
-      "D5 D1-class recurrence; fixed with structural battery guard"
-    ]
+    "found": 6,
+    "fixed": 6,
+    "open": 0
   },
   "capability_truth": {
     "planning": "LOCAL REAL",
@@ -39,7 +31,8 @@
     "memory_learning": "NOT BUILT",
     "self_improvement": "NOT BUILT",
     "external_network": "BLOCKED EXTERNAL",
-    "memory_core": "LOCAL REAL"
+    "memory_core": "LOCAL REAL",
+    "creator_model": "LOCAL REAL"
   },
   "hollywood_zero": {
     "status": "NOT CONNECTED",
@@ -58,7 +51,7 @@
     "VAULT": "NOT CONNECTED"
   },
   "final_program_tag_created": false,
-  "next_packet": "CM-01C \u2014 Creator Intelligence \u2014 awaiting Ebrahim packet",
+  "next_packet": "CM-01D",
   "baseline": {
     "cm01a_source": "2a05acf",
     "cm01a_checkpoint": "5b47884"
