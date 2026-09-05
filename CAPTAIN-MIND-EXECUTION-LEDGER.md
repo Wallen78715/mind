@@ -1,0 +1,62 @@
+# CAPTAIN MIND — EXECUTION LEDGER
+## Sprint CM-01A — MIND KERNEL
+
+REPOSITORY IS MEMORY. CHAT IS NOT MEMORY.
+
+Trust domain: CAPTAIN_MIND (separate repo, separate runtime, separate state).
+Hollywood Zero untouched: source 648e632 / checkpoint eba9b11 / tag hz-zero-x-sprint-01 (frozen, read-only reference only — never opened, never modified).
+
+---
+
+## SCOPE DISCIPLINE
+Built: Mind Kernel only.
+Explicitly NOT built (registry states enforce truth): memory learning (NOT BUILT), autonomous self-improvement (NOT BUILT), Captain body/3D (NOT CONNECTED), voice (NOT CONNECTED), vault (NOT CONNECTED), Hollywood Zero features (NOT CONNECTED), product integrations (absent), external network (BLOCKED EXTERNAL — build env has no egress).
+
+Build-environment truth: no internet, no pip, no pytest available. Battery runs on Python 3.12 stdlib `unittest`. Everything delivered is LOCAL REAL; nothing external is claimed.
+
+## MODULES (captain_mind/)
+- `identity.py` — Identity Kernel: captain_id, mind_version, session_id, boot_id, boot_count, created_at, provenance (creator Ebrahim, owner Lion Brand Studios), SHA-256 fingerprint over the immutable core, restart continuity, integrity checks. Captain = ONE Master Lion above 8 Commander HQ Lions + 8 Hollywood Zero Lions (recorded in core).
+- `authority.py` — 8 statement types. Founder-only types blockable to EBRAHIM actor only. Preference/recommendation can NEVER become approval (structurally: approval_state reads only APPROVAL/REJECTION/REVOCATION). Captain self-approval raises AuthorityViolation and is audited.
+- `capability.py` — registry with all 12 spec states. Executable = LOCAL REAL / PROVEN / PROVEN WITH LIMITATION only, and those require evidence at registration. Unknown capability cannot be claimed (UnknownCapability).
+- `brain.py` — model-neutral BrainRouter over 6 model kinds (reasoning/coding/vision/voice/video/3d). Only LocalDeterministicPlanner registered (LOCAL REAL, not an LLM, never pretends). Provider swap audited; identity lives outside providers.
+- `layers.py` — BODY / VOICE / MIND / POWERS / VAULT logically separated. BODY, VOICE, VAULT = NOT CONNECTED; connect() fails closed with audit in CM-01A.
+- `hz_boundary.py` — HollywoodZeroContract: status() = NOT CONNECTED. All 8 forbidden operations (edit_source, write_database, read_secrets, bypass_rights/qa/canon/founder_approval, disable_kill_switch) exist only as always-refusing, always-audited methods. Future capability contract grants nothing now; activation requires proven adapter + explicit Ebrahim approval.
+- `contract.py` — command pipeline: identity verify → malformed check → privilege check (only EBRAHIM commands) → replay nonce (persisted, survives restart) → stale + future-dated clock check → interpretation → authority record → capability truth check → plan → controlled execution (blocked steps reported truthfully, never faked) → audit. Outer fail-closed net: any internal exception → truthful REFUSED.
+- `audit.py` — append-only JSONL ledger, SHA-256 hash chain, prev-links + sequence, tamper/delete/spoof detection, verify_chain(). No update/delete API.
+- `persistence.py` — atomic JSON store; no identity/authority-critical state RAM-only.
+- `kernel.py` — assembly + default capability registrations. `demo.py` — spec demo.
+
+## TEFLON RECORD
+
+IMPLEMENT → TEST: first battery 45/45 green.
+ATTACK: forged-timestamp probes + 8-mutant mutation harness (scripts/test_the_tests.py — sabotage applied to disposable repo copies only, battery required to fail per mutant).
+
+### DEFECTS FOUND / FIXED (4/4)
+- **D1** (test hygiene): unclosed file handles in audit tamper tests → ResourceWarnings. Fixed with context managers; battery now clean under `-W error::ResourceWarning`.
+- **D2** (security, real): future-dated commands (forged clock, issued_at far ahead) were ACCEPTED — staleness check only looked backward. Fixed: MAX_CLOCK_SKEW_SECONDS=60; beyond that → truthful refusal. Regression tests added (incl. tolerated 5s skew).
+- **D3** (input validation): non-numeric issued_at was only caught by the generic fail-closed net (refused, but as "internal failure"). Fixed: explicit malformed-input refusal; boolean timestamps also rejected.
+- **D4** (test weakness, found by mutation harness): mutant `identity_fingerprint_constant` SURVIVED — the fingerprint was never proven independently; identity tamper was only caught via the in-memory drift check. Fixed: fresh-boot tamper tests on provenance and mind_version fields. Mutant now killed.
+
+### TEST THE TESTS
+Mutation harness: 8/8 mutants killed (authority founder-only disabled, audit chain verification disabled, capability gate disabled, HZ boundary silent pass, replay check disabled, identity fingerprint constant, privilege check disabled, stale check disabled).
+No rerun-until-green. No weakened assertions. No fake evidence.
+
+### FINAL BATTERY
+51/51 × 3 consecutive clean runs (spec requires 2). ResourceWarning-strict run also clean.
+
+## FIRST DEMO (synthetic/local, executed)
+Command: "Prepare a plan to create a 20-second Captain Commander trailer."
+Result: STATUS `PLAN_READY_EXECUTION_BLOCKED` · goal `cinematic_production` · 5-step plan produced · executed: 3 planning steps (LOCAL REAL) · blocked: hollywood_zero.production steps reported `NOT CONNECTED / BLOCKED_TRUTHFULLY` · zero faked execution · full audit chain valid. Proves Mind Kernel behavior, not filmmaking.
+
+## SPEC TEST MATRIX (section 12) — all covered
+identity integrity ✓ persistence ✓ restart continuity ✓ founder authority ✓ recommendation vs approval ✓ revocation ✓ capability truth ✓ unsupported capability ✓ model swap without identity drift ✓ audit integrity ✓ malformed input ✓ replay (incl. across restart) ✓ stale command ✓ privilege escalation ✓ direct Hollywood Zero bypass (all 8 ops) ✓ Captain self-approval ✓ cross-domain access ✓ failure injection (fail closed) ✓
+
+## OPEN GAPS (truthful)
+- All external/embodiment capabilities remain NOT CONNECTED / NOT BUILT / BLOCKED EXTERNAL by design.
+- LocalDeterministicPlanner is a keyword heuristic, not intelligence — it exists to prove the contract path. Real reasoning providers arrive via the BrainRouter in a later packet without identity change.
+- Audit ledger is append-only by API + chain-verified, not OS-level immutable (no WORM storage in this env).
+- Nonce set grows unbounded (fine at CM-01A scale; compaction is a later packet concern).
+- 0 unexplained locally-fixable defects.
+
+## NEXT PACKET
+CM-01B candidate scope (await Ebrahim's packet — do not start): memory interfaces behind CAPTAIN VAULT boundary, or first real reasoning-provider adapter behind BrainRouter, or the controlled HZ adapter contract negotiation. Final Captain Mind program tag NOT created (per spec).

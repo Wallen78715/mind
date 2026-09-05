@@ -1,0 +1,77 @@
+"""Captain Mind kernel assembly.
+
+CaptainMind(root_dir) boots the whole Mind Kernel from persistent state.
+Constructing a second instance on the same root_dir simulates a process
+restart: same captain_id, new boot_id/session_id, boot_count increments.
+"""
+import os
+
+from .persistence import Store
+from .audit import AuditLedger
+from .identity import IdentityKernel
+from .authority import AuthorityModel
+from .capability import CapabilityRegistry, CapabilityState
+from .brain import BrainRouter, LocalDeterministicPlanner
+from .layers import LayerRegistry
+from .hz_boundary import HollywoodZeroContract
+from .contract import CommandPipeline
+
+
+class CaptainMind:
+    def __init__(self, root_dir: str):
+        self.root_dir = root_dir
+        self.store = Store(os.path.join(root_dir, "var"))
+        self.audit = AuditLedger(os.path.join(root_dir, "var", "audit.jsonl"))
+        self.identity = IdentityKernel(self.store)
+        self.audit.append({
+            "event": "CAPTAIN_BOOT",
+            "captain_id": self.identity.captain_id,
+            "boot_id": self.identity.boot_id,
+            "session_id": self.identity.session_id,
+            "boot_count": self.identity.boot_count,
+            "mind_version": self.identity.mind_version,
+        })
+        self.authority = AuthorityModel(self.store, self.audit)
+        self.capabilities = CapabilityRegistry(self.store, self.audit)
+        self.layers = LayerRegistry(self.store, self.audit)
+        self.hollywood_zero = HollywoodZeroContract(self.audit)
+        self.brain = BrainRouter(self.audit)
+        self.brain.register(LocalDeterministicPlanner())
+        self._register_default_capabilities()
+        self.pipeline = CommandPipeline(self)
+
+    def _register_default_capabilities(self):
+        c = self.capabilities
+        c.register_if_absent(
+            "planning", CapabilityState.LOCAL_REAL,
+            evidence="local deterministic planner executes offline; exercised by test battery")
+        c.register_if_absent(
+            "audit", CapabilityState.LOCAL_REAL,
+            evidence="hash-chained append-only ledger verified by test battery")
+        c.register_if_absent(
+            "identity_persistence", CapabilityState.LOCAL_REAL,
+            evidence="identity survives restart; exercised by test battery")
+        c.register_if_absent("hollywood_zero.production", CapabilityState.NOT_CONNECTED,
+                             note="controlled future contract only; see hz_boundary")
+        c.register_if_absent("video_generation", CapabilityState.NOT_BUILT)
+        c.register_if_absent("captain_voice", CapabilityState.NOT_CONNECTED,
+                             note="approved voice identity not connected in CM-01A")
+        c.register_if_absent("captain_body_3d", CapabilityState.NOT_CONNECTED,
+                             note="approved body/rig not connected in CM-01A")
+        c.register_if_absent("captain_vault", CapabilityState.NOT_CONNECTED)
+        c.register_if_absent("external_network", CapabilityState.BLOCKED_EXTERNAL,
+                             note="build environment has no egress")
+        c.register_if_absent("memory_learning", CapabilityState.NOT_BUILT,
+                             note="explicitly out of scope for CM-01A")
+        c.register_if_absent("self_improvement", CapabilityState.NOT_BUILT,
+                             note="explicitly out of scope for CM-01A")
+
+    def status(self) -> dict:
+        return {
+            "identity": self.identity.summary(),
+            "layers": self.layers.all_status(),
+            "capabilities": self.capabilities.all_truth(),
+            "hollywood_zero": self.hollywood_zero.status(),
+            "brain": self.brain.registered(),
+            "audit_entries": self.audit.verify_chain(),
+        }
