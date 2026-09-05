@@ -21,6 +21,7 @@ from .creator import CreatorModel
 from .executive import ExecutiveBrain
 from .models import ModelBrain
 from .skills import SkillEngine
+from .evaluation import SelfEvaluation
 
 
 class CaptainMind:
@@ -51,6 +52,7 @@ class CaptainMind:
         self.exec_brain = ExecutiveBrain(self)
         self.model_brain = ModelBrain(self)
         self.skills = SkillEngine(self)
+        self.evaluation = SelfEvaluation(self)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):
@@ -79,6 +81,9 @@ class CaptainMind:
         c.register_if_absent(
             "skill_engine", CapabilityState.LOCAL_REAL,
             evidence="bounded versioned skill engine; exercised by CM-01F battery")
+        c.register_if_absent(
+            "self_evaluation", CapabilityState.LOCAL_REAL,
+            evidence="append-only evaluation/lesson/proposal engine; exercised by CM-01G battery")
         c.register_if_absent("hollywood_zero.production", CapabilityState.NOT_CONNECTED,
                              note="controlled future contract only; see hz_boundary")
         c.register_if_absent("video_generation", CapabilityState.NOT_BUILT)

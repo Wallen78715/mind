@@ -129,6 +129,21 @@ MUTATIONS = [
     ("skill_replay_guard_disabled", "captain_mind/skills.py",
      "if invocation_id in self._invocations:",
      "if False:"),
+    ("selfeval_self_approval_gate_disabled", "captain_mind/evaluation.py",
+     "if not self.k.authority.is_approved(subject):",
+     "if False:"),
+    ("selfeval_evidence_hash_disabled", "captain_mind/evaluation.py",
+     'if _record_hash(body) != rec.get("record_hash"):',
+     "if False:"),
+    ("selfeval_coverage_disabled", "captain_mind/evaluation.py",
+     "missing = sorted(executed - evaluated)",
+     "missing = []"),
+    ("selfeval_lesson_canon_wall_disabled", "captain_mind/evaluation.py",
+     "if any(term in low for term in PROTECTED_LESSON_TERMS):",
+     "if False:"),
+    ("selfeval_outcome_enum_disabled", "captain_mind/evaluation.py",
+     "if outcome not in OUTCOMES or founder_outcome not in OUTCOMES:",
+     "if False:"),
 ]
 
 
