@@ -1,22 +1,22 @@
 {
   "program": "CAPTAIN MIND",
-  "sprint": "CM-01G",
-  "status": "COMPLETE",
-  "source_commit": "211ed8e",
+  "sprint": "CM-01H \u2014 SPRINT 01 COMPLETE",
+  "status": "FROZEN",
+  "source_commit": "f802054",
   "trust_domain": "CAPTAIN_MIND",
   "battery": {
-    "tests": 202,
-    "runs_clean_consecutive": 2,
-    "exact_candidate": true
+    "tests": 214,
+    "runs_clean_consecutive": 3,
+    "exact_candidate": "sha256 digest identical across all three final runs"
   },
   "mutation_harness": {
-    "mutants": 43,
-    "killed": 43,
+    "mutants": 45,
+    "killed": 45,
     "survivors": 0
   },
   "defects": {
-    "found": 9,
-    "fixed": 9,
+    "found": 12,
+    "fixed": 12,
     "open": 0
   },
   "capability_truth": {
@@ -55,7 +55,7 @@
     "VAULT": "NOT CONNECTED"
   },
   "final_program_tag_created": false,
-  "next_packet": "CM-01H",
+  "next_packet": "Sprint 01 complete \u2014 next program awaits Ebrahim",
   "baseline": {
     "cm01a_source": "2a05acf",
     "cm01a_checkpoint": "5b47884"
@@ -73,5 +73,17 @@
     "identity_isolated": true,
     "audited": true,
     "confidence_semantics": "SOURCE_CERTAIN / ESTIMATED(0,0.95] / SOURCE_REPORTED \u2014 no fake precision"
-  }
+  },
+  "packets": {
+    "CM-01A": "2a05acf/5b47884",
+    "CM-01B": "6f7ebbc/5972464",
+    "CM-01C": "9b5249b/8dd76b2",
+    "CM-01D": "9f2f95a/0c5cb82",
+    "CM-01E": "edbf14b/edf2dce",
+    "CM-01F": "21af239/d199d88",
+    "CM-01G": "211ed8e/d87bce6",
+    "CM-01H": "f802054"
+  },
+  "child_system_boundary": "HARD WALL PROVEN \u2014 no child capability registered; fabrication and routing refused",
+  "tag": "captain-mind-sprint-01 (to be created on checkpoint commit)"
 }
