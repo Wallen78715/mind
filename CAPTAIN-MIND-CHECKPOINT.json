@@ -1,22 +1,22 @@
 {
   "program": "CAPTAIN MIND",
-  "sprint": "CM-01C",
+  "sprint": "CM-01D",
   "status": "COMPLETE",
-  "source_commit": "9b5249b",
+  "source_commit": "9f2f95a",
   "trust_domain": "CAPTAIN_MIND",
   "battery": {
-    "tests": 129,
+    "tests": 145,
     "runs_clean_consecutive": 2,
     "exact_candidate": true
   },
   "mutation_harness": {
-    "mutants": 22,
-    "killed": 22,
+    "mutants": 27,
+    "killed": 27,
     "survivors": 0
   },
   "defects": {
-    "found": 6,
-    "fixed": 6,
+    "found": 7,
+    "fixed": 7,
     "open": 0
   },
   "capability_truth": {
@@ -32,7 +32,8 @@
     "self_improvement": "NOT BUILT",
     "external_network": "BLOCKED EXTERNAL",
     "memory_core": "LOCAL REAL",
-    "creator_model": "LOCAL REAL"
+    "creator_model": "LOCAL REAL",
+    "executive_planning": "LOCAL REAL"
   },
   "hollywood_zero": {
     "status": "NOT CONNECTED",
@@ -51,7 +52,7 @@
     "VAULT": "NOT CONNECTED"
   },
   "final_program_tag_created": false,
-  "next_packet": "CM-01D",
+  "next_packet": "CM-01E",
   "baseline": {
     "cm01a_source": "2a05acf",
     "cm01a_checkpoint": "5b47884"
