@@ -96,6 +96,21 @@ MUTATIONS = [
     ("exec_plan_hash_check_disabled", "captain_mind/executive.py",
      'if _record_hash(body) != plan.get("record_hash"):',
      "if False:"),
+    ("model_forbidden_use_disabled", "captain_mind/models.py",
+     'elif task_use in m["forbidden_uses"]:',
+     "elif False:"),
+    ("model_benchmark_hash_disabled", "captain_mind/models.py",
+     'if _record_hash(body) != rec.get("record_hash"):',
+     "if False:"),
+    ("model_material_gate_disabled", "captain_mind/models.py",
+     "if material and not self.k.authority.is_approved(subject):",
+     "if False:"),
+    ("model_cost_constraint_disabled", "captain_mind/models.py",
+     'elif max_cost is not None and (m["cost_per_call"] is None or',
+     "elif False and (True or"),
+    ("model_router_status_gate_disabled", "captain_mind/models.py",
+     "if CapabilityState(m[\"status\"]) not in EXECUTABLE_STATES:",
+     "if False:"),
 ]
 
 

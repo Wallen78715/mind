@@ -19,6 +19,7 @@ from .memory import MemoryCore
 from .memory_commands import MemoryCommands
 from .creator import CreatorModel
 from .executive import ExecutiveBrain
+from .models import ModelBrain
 
 
 class CaptainMind:
@@ -47,6 +48,7 @@ class CaptainMind:
                                     self.memory, self.authority)
         self._register_default_capabilities()
         self.exec_brain = ExecutiveBrain(self)
+        self.model_brain = ModelBrain(self)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):
@@ -69,6 +71,9 @@ class CaptainMind:
         c.register_if_absent(
             "executive_planning", CapabilityState.LOCAL_REAL,
             evidence="bounded deterministic executive planning; exercised by CM-01D battery")
+        c.register_if_absent(
+            "model_brain", CapabilityState.LOCAL_REAL,
+            evidence="provider-neutral registry/router/arena; exercised by CM-01E battery")
         c.register_if_absent("hollywood_zero.production", CapabilityState.NOT_CONNECTED,
                              note="controlled future contract only; see hz_boundary")
         c.register_if_absent("video_generation", CapabilityState.NOT_BUILT)
