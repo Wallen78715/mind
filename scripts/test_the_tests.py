@@ -66,6 +66,21 @@ MUTATIONS = [
     ("fact_promotion_gate_disabled", "captain_mind/memory.py",
      'if actor != "EBRAHIM":\n            self.audit.append({"event": "MEMORY_AUTHORITY_BLOCKED",\n                               "operation": "promote_to_fact",',
      'if False:\n            self.audit.append({"event": "MEMORY_AUTHORITY_BLOCKED",\n                               "operation": "promote_to_fact",'),
+    ("creator_confirmation_gate_disabled", "captain_mind/creator.py",
+     'if actor != "EBRAHIM":\n            self.audit.append({"event": "CREATOR_AUTHORITY_BLOCKED",\n                               "operation": "confirm_rule",',
+     'if False:\n            self.audit.append({"event": "CREATOR_AUTHORITY_BLOCKED",\n                               "operation": "confirm_rule",'),
+    ("creator_registry_hash_disabled", "captain_mind/creator.py",
+     'if _record_hash(body) != e.get("record_hash"):',
+     "if False:"),
+    ("creator_rejection_scope_disabled", "captain_mind/creator.py",
+     'and (e["scope"] == scope or e["scope"] == "GLOBAL")):',
+     "and True):"),
+    ("creator_canon_wall_disabled", "captain_mind/creator.py",
+     "if any(term in low for term in PROTECTED_TERMS):",
+     "if False:"),
+    ("creator_class_rank_disabled", "captain_mind/creator.py",
+     'pool.sort(key=lambda e: (CLASS_RANK[e["class"]], e["created_at"],',
+     'pool.sort(key=lambda e: (0, e["created_at"],'),
 ]
 
 

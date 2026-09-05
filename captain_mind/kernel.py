@@ -17,6 +17,7 @@ from .hz_boundary import HollywoodZeroContract
 from .contract import CommandPipeline
 from .memory import MemoryCore
 from .memory_commands import MemoryCommands
+from .creator import CreatorModel
 
 
 class CaptainMind:
@@ -41,6 +42,8 @@ class CaptainMind:
         self.brain.register(LocalDeterministicPlanner())
         self.memory = MemoryCore(self.store, self.audit, self.identity)
         self.memory_commands = MemoryCommands(self)
+        self.creator = CreatorModel(self.store, self.audit, self.identity,
+                                    self.memory, self.authority)
         self._register_default_capabilities()
         self.pipeline = CommandPipeline(self)
 
@@ -58,6 +61,9 @@ class CaptainMind:
         c.register_if_absent(
             "memory_core", CapabilityState.LOCAL_REAL,
             evidence="typed/scoped/versioned persistent memory; exercised by CM-01B battery")
+        c.register_if_absent(
+            "creator_model", CapabilityState.LOCAL_REAL,
+            evidence="scoped explainable creator model; exercised by CM-01C battery")
         c.register_if_absent("hollywood_zero.production", CapabilityState.NOT_CONNECTED,
                              note="controlled future contract only; see hz_boundary")
         c.register_if_absent("video_generation", CapabilityState.NOT_BUILT)
