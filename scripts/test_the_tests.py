@@ -81,6 +81,21 @@ MUTATIONS = [
     ("creator_class_rank_disabled", "captain_mind/creator.py",
      'pool.sort(key=lambda e: (CLASS_RANK[e["class"]], e["created_at"],',
      'pool.sort(key=lambda e: (0, e["created_at"],'),
+    ("exec_approval_check_disabled", "captain_mind/executive.py",
+     'if state != "APPROVED":',
+     "if False:"),
+    ("exec_dependency_check_disabled", "captain_mind/executive.py",
+     'if dep["status"] != TASK_DONE:',
+     "if False:"),
+    ("exec_duplicate_guard_disabled", "captain_mind/executive.py",
+     "if task_id in self._executed:",
+     "if False:"),
+    ("exec_plan_status_check_disabled", "captain_mind/executive.py",
+     'if plan["status"] != PLAN_ACTIVE:',
+     "if False:"),
+    ("exec_plan_hash_check_disabled", "captain_mind/executive.py",
+     'if _record_hash(body) != plan.get("record_hash"):',
+     "if False:"),
 ]
 
 
