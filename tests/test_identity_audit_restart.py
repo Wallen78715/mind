@@ -107,6 +107,15 @@ class TestAudit(unittest.TestCase):
         with self.assertRaises(AuditIntegrityError):
             self.ledger.append({"event": "X", "hash": "spoof"})
 
+    def test_concurrent_writers_resync_chain(self):
+        """D10 regression: a second ledger instance appending to the same
+        file must link onto the real disk tail, not its stale cache."""
+        l2 = AuditLedger(self.path)
+        self.ledger.append({"event": "A"})
+        l2.append({"event": "B"})
+        self.ledger.append({"event": "C"})
+        self.assertEqual(AuditLedger(self.path).verify_chain(), 3)
+
     def test_reload_continues_chain(self):
         self.ledger.append({"event": "A"})
         l2 = AuditLedger(self.path)

@@ -27,12 +27,24 @@ class AuditLedger:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         self._last = GENESIS
         self._count = 0
+        self._size = 0
         if os.path.exists(path):
-            for entry in self.entries():
-                self._last = entry["hash"]
-                self._count += 1
+            self._resync()
+
+    def _resync(self):
+        """Re-read chain tail from disk. Needed when another kernel
+        instance on the same store has appended since our last write
+        (D10): the disk, not our cache, is the source of truth."""
+        self._last = GENESIS
+        self._count = 0
+        for entry in self.entries():
+            self._last = entry["hash"]
+            self._count += 1
+        self._size = os.path.getsize(self.path) if os.path.exists(self.path) else 0
 
     def append(self, record: dict) -> dict:
+        if os.path.exists(self.path) and os.path.getsize(self.path) != self._size:
+            self._resync()
         if "hash" in record or "prev" in record or "seq" in record:
             raise AuditIntegrityError("reserved audit fields supplied by caller")
         entry = dict(record)
@@ -44,6 +56,7 @@ class AuditLedger:
             f.write(json.dumps(entry, sort_keys=True) + "\n")
         self._last = entry["hash"]
         self._count += 1
+        self._size = os.path.getsize(self.path)
         return entry
 
     def entries(self):

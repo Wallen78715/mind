@@ -250,6 +250,10 @@ class MemoryCore:
             for sid in supporting:
                 if sid not in self._records:
                     raise MemoryValidationError(f"supporting memory '{sid}' unknown")
+                if self._records[sid]["status"] != STATUS_ACTIVE:
+                    raise MemoryValidationError(
+                        f"supporting memory '{sid}' is not ACTIVE — "
+                        "forgotten/superseded/expired evidence refused")
 
         # bounded confidence semantics — no fake precision
         if authority is WriteAuthority.EBRAHIM_EXPLICIT:

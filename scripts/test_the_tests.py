@@ -144,6 +144,12 @@ MUTATIONS = [
     ("selfeval_outcome_enum_disabled", "captain_mind/evaluation.py",
      "if outcome not in OUTCOMES or founder_outcome not in OUTCOMES:",
      "if False:"),
+    ("memory_supporting_active_check_disabled", "captain_mind/memory.py",
+     'if self._records[sid]["status"] != STATUS_ACTIVE:',
+     "if False:"),
+    ("audit_resync_disabled", "captain_mind/audit.py",
+     "if os.path.exists(self.path) and os.path.getsize(self.path) != self._size:",
+     "if False:"),
 ]
 
 

@@ -95,6 +95,22 @@ class TestTypeTruthRules(MemCase):
                     confidence=0.6, supporting=[base["memory_id"]])
         self.assertEqual(r["provenance"]["supporting"], [base["memory_id"]])
 
+    def test_derived_memory_cannot_cite_inactive_evidence(self):
+        """D12 regression: forgotten/superseded evidence never seeds
+        new derived memories."""
+        base = self.mk(subject="ev", content="observed once")
+        self.mc.forget(base["memory_id"])
+        with self.assertRaises(MemoryValidationError):
+            self.mk(subject="i", content="guess", mtype="INFERENCE",
+                    authority=WriteAuthority.CAPTAIN_DERIVED,
+                    confidence=0.4, supporting=[base["memory_id"]])
+        b2 = self.mk(subject="ev2", content="v1")
+        self.mc.correct(b2["memory_id"], "v2")
+        with self.assertRaises(MemoryValidationError):
+            self.mk(subject="i2", content="guess", mtype="INFERENCE",
+                    authority=WriteAuthority.CAPTAIN_DERIVED,
+                    confidence=0.4, supporting=[b2["memory_id"]])
+
     def test_derived_confidence_bounded_no_fake_precision(self):
         base = self.mk()
         for bad in (None, 0.0, 1.0, 1.5, -0.2, True):
