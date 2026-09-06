@@ -29,6 +29,10 @@ from .executive_intel import (IntentCompiler, FounderDecisionModel,
 from .research import ResearchEngine
 from .strategy import StrategyEngine
 from .exec_loop import CapabilityIntelligence, ExecutiveLoop
+from .discovery import DiscoveryEngine
+from .experiment import HypothesisLab, ExperimentLab
+from .measurement import MeasurementLab, CausalLab, ReplicationLab
+from .invention import InventionLab, ResearchPortfolio
 
 
 class CaptainMind:
@@ -73,6 +77,20 @@ class CaptainMind:
         self.strategy = StrategyEngine(self)
         self.capability_intel = CapabilityIntelligence(self)
         self.exec_loop = ExecutiveLoop(self)
+        # CM-02D — Captain Discovery Engine (additive)
+        self.discovery = DiscoveryEngine(self)
+        self.hypothesis_lab = HypothesisLab(self, self.discovery)
+        self.experiment_lab = ExperimentLab(self, self.discovery,
+                                            self.hypothesis_lab)
+        self.measurement_lab = MeasurementLab(self, self.experiment_lab)
+        self.causal_lab = CausalLab(self)
+        self.replication_lab = ReplicationLab(self, self.experiment_lab)
+        self.invention_lab = InventionLab(self, self.discovery,
+                                          self.experiment_lab,
+                                          self.measurement_lab,
+                                          self.replication_lab)
+        self.research_portfolio = ResearchPortfolio(self, self.discovery,
+                                                    self.invention_lab)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):

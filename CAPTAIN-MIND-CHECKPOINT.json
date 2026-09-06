@@ -130,6 +130,21 @@
       ],
       "tag": null,
       "tag_note": "packet truncated before tag name"
+    },
+    {
+      "packet": "CM-02D",
+      "source": "PENDING",
+      "battery": "341/341 x3 exact-candidate",
+      "mutation": "98/98",
+      "defects": "D20,D21,D22 found+fixed; cumulative D1-D22 fixed, 0 open",
+      "modules": [
+        "discovery",
+        "experiment",
+        "measurement",
+        "invention"
+      ],
+      "tag": null,
+      "tag_note": "packet truncated before tag name"
     }
   ]
 }
