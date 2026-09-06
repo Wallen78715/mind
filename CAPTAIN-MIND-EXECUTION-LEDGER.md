@@ -196,3 +196,54 @@ Frozen guards: sprint-01→6ecc4c0, executive-02b→faa45cf, strategic-02c→633
   re-attacked, regressions added. Cumulative D1-D27, open 0.
 - Sweeps: TODO/secret/false-green all clean. Protected tags, bridge d4f24c3,
   HZ absence verified.
+
+## CM-02F — EXECUTIVE INTEGRATION, FOUNDER COMMAND SURFACE & AUTONOMOUS MISSION OPERATIONS (2026-09-06)
+- Directive: FULLY RECEIVED with end marker §386 (highest section 386).
+- Baseline verified exact: SOURCE 7713f2d / CHECKPOINT 1ce246d / tag
+  captain-mind-capability-02e -> 1ce246d, digest match, tree clean.
+- New modules (additive): executive_command.py (FounderCommandCompiler — 21
+  command classes, semantic constraints incl zero-spend/HZ-untouchable/
+  interruption policy, PREPARE!=SEND / RESEARCH!=CONTACT / HANDLE-IT scope,
+  supersession w/ constraint removal, partial revocation, clarification
+  threshold, non-founder text INERT; kill switch on canonical authority log
+  w/ stale-statement refusal; execution vs plan receipts; authorization audit
+  never fabricates; approval binding w/ transfer/version/scope refusals),
+  executive_state.py (reconstructed EXECUTIVE_STATE view, versioned
+  snapshots, change!=importance, importance!=authority, situation model,
+  attention engine w/ flood + manipulation firewalls, NEEDS_EBRAHIM objects
+  w/ do-nothing option + decision batching + founder-statement-only closure,
+  brief engine 9 modes, morning brief w/ honest overnight truth,
+  truth-preserving compression), executive_ops.py (portfolio over canonical
+  MissionBrain, percentage firewall, activity!=progress, executive blockers
+  w/ challenge + laundering refusal, commitments w/ evidence + deadline
+  uncertainty, opportunities SPECULATIVE-labeled, decision memory w/
+  hindsight labels, autonomy classes 0-4 only w/ expiry/revocation/
+  degradation downgrade, retry/backoff/dead-letter, delegation w/ 16-Lion
+  hard lock + worker cap + false-completion refusal, company boundaries
+  (Lion Brand Studios parent; opcos separate; IP action NEEDS_EBRAHIM
+  word-boundary), project connection truth (HZ NOT_CONNECTED -> BLOCK/GAP),
+  priority engine + drift, daily/weekly cycles, FiveYearExecutiveLab 1825
+  SYNTHETIC days).
+- HZ role naming: directive §106 names (Director/Canon/Story/Character/
+  Performance/Cinematic/Render/QA) recorded as ALIASES of the canonical
+  frozen HZ_LIONS per §105 (no conflicting role registries).
+- Battery: 448/448 x3 byte-identical candidate.
+- FULL EXACT-CANDIDATE DIGEST (sha256 of sha256sum captain_mind/*.py
+  tests/*.py scripts/*):
+  f49c09e9420c03979950663ec77da12da471dfb1ba6ca03a9814852e70cf1d43
+- Mutation: 131 inherited + 35 CM-02F = 166/166 KILLED (sliced, every
+  verdict recorded).
+- North-star §311-325: commands 1-8, restart kill persistence, injection
+  inert, false completion -> PREPARATION_ONLY, attention flood survived,
+  HZ blocker honest. Five-year lab seed 2026: 1825 days, honest counts.
+- Defects: D28 kill-switch false engagement on replayed statement (state
+  check added), D29 decision laundering via non-founder statements
+  (EBRAHIM_* actor+type required), D30 'ip' substring false NEEDS_EBRAHIM
+  (word-boundary), D31 3 masked mutants (bare-PREPARE withholding;
+  superseded non-overwritten constraint removal; kill statement existence
+  under APPROVED state), D32 2 masked mutants (bogus commitment evidence;
+  autonomy class 5 with statement). All fixed w/ killer regressions +
+  re-attacks blocked. Cumulative D1-D32, open 0.
+- Sweeps: TODO/secret 0; false-green grep hits verified legitimate
+  (connection-state vocabulary; Captain Mind truthfully CONNECTED as this
+  repository). Protected tags, bridge d4f24c3, HZ absence verified.

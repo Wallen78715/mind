@@ -187,6 +187,53 @@
     "HOLLYWOOD_ZERO": "NOT CONNECTED",
     "CAPTAIN_BODY": "AWAITING APPROVED PRODUCTION ASSET"
    }
+  },
+  {
+   "packet": "CM-02F",
+   "repo": "/home/claude/captain-mind",
+   "name": "Executive Integration, Founder Command Surface & Autonomous Mission Operations",
+   "source": "e93440b",
+   "checkpoint": "self \u2014 this checkpoint commit; carried by tag captain-mind-executive-integration-02f",
+   "tag": "captain-mind-executive-integration-02f",
+   "battery": "448/448 x3 exact-candidate",
+   "exact_candidate_digest_full": "f49c09e9420c03979950663ec77da12da471dfb1ba6ca03a9814852e70cf1d43",
+   "mutation": "166/166 killed (131 inherited + 35 CM-02F)",
+   "defects": "D28-D32 found+fixed; cumulative D1-D32; open 0",
+   "five_year_lab": {
+    "seed": 2026,
+    "days": 1825,
+    "label": "SYNTHETIC"
+   },
+   "truth": {
+    "EXECUTIVE_STATE": "PROVEN LOCAL",
+    "SITUATION_MODEL": "PROVEN LOCAL",
+    "FOUNDER_COMMAND_COMPILER": "PROVEN LOCAL",
+    "COMMAND_SUPERSESSION_REVOCATION": "PROVEN LOCAL",
+    "MISSION_PORTFOLIO": "PROVEN LOCAL",
+    "BLOCKER_DECISION_RISK_OPPORTUNITY": "PROVEN LOCAL",
+    "ATTENTION_ENGINE": "PROVEN LOCAL",
+    "DECISION_BATCHING": "PROVEN LOCAL",
+    "EXECUTIVE_BRIEF": "PROVEN LOCAL",
+    "MORNING_BRIEF": "PROVEN LOCAL AGAINST RECORDED/SYNTHETIC STATE",
+    "SAFE_AUTONOMY": "PROVEN LOCAL GOVERNANCE",
+    "DELEGATION": "PROVEN LOCAL AGAINST LOCAL/SIMULATED SPECIALISTS",
+    "SIXTEEN_LION_MODEL": "PROVEN LOCAL MODEL",
+    "COMPANY_PROJECT_BOUNDARIES": "PROVEN LOCAL",
+    "CAPABILITY_INTEGRATION": "PROVEN LOCAL",
+    "RESEARCH_INTEGRATION": "PROVEN LOCAL",
+    "KILL_SWITCH": "PROVEN LOCAL",
+    "RESTART": "PROVEN LOCAL",
+    "FIVE_YEAR_EXECUTIVE_LAB": "PROVEN SYNTHETIC",
+    "REAL_EMAIL": "NOT CONNECTED",
+    "REAL_CALENDAR": "NOT CONNECTED",
+    "REAL_BANKING": "NOT CONNECTED",
+    "REAL_COMPANY_SYSTEMS": "NOT CONNECTED",
+    "HOLLYWOOD_ZERO": "NOT CONNECTED",
+    "COMMANDER_VAULT_3D": "NOT BUILT",
+    "CAPTAIN_BODY": "AWAITING APPROVED PRODUCTION ASSET",
+    "REAL_AUTONOMOUS_EXTERNAL_EXECUTION": "NOT CLAIMED",
+    "AGI": "NOT CLAIMED"
+   }
   }
  ]
 }
