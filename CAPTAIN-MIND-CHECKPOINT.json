@@ -234,6 +234,26 @@
     "REAL_AUTONOMOUS_EXTERNAL_EXECUTION": "NOT CLAIMED",
     "AGI": "NOT CLAIMED"
    }
+  },
+  {
+   "packet": "CM-02FV",
+   "repo": "/home/claude/captain-mind",
+   "name": "Commander Vault Read Surfaces (self-directed interim; CM-02G held)",
+   "source": "3996542",
+   "checkpoint": "self \u2014 this checkpoint commit; carried by tag captain-mind-vault-surfaces-02fv",
+   "tag": "captain-mind-vault-surfaces-02fv",
+   "battery": "463/463 x3 exact-candidate",
+   "exact_candidate_digest_full": "5222d6889ff43a55ea6fda118ecc779798e96fa9533820c8984fa12c1ba5f46d",
+   "mutation": "176/176 killed (166 inherited + 10 CM-02FV)",
+   "defects": "none new; cumulative D1-D32; open 0",
+   "cm02g_hold": "received \u00a7000-\u00a7066 + \u00a7067-\u00a7132; awaiting \u00a7133-\u00a7180, part 3, part 4 end marker",
+   "truth": {
+    "VAULT_DATA_SURFACES": "PROVEN LOCAL, STRICTLY READ-ONLY",
+    "COMMANDER_VAULT_3D": "NOT BUILT",
+    "VAULT_AUTHORITY": "NONE \u2014 VAULT != AUTHORITY (\u00a7203)",
+    "HOLLYWOOD_ZERO": "NOT CONNECTED (doorway LOCKED)",
+    "CAPTAIN_BODY": "AWAITING APPROVED PRODUCTION ASSET"
+   }
   }
  ]
 }

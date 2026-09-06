@@ -247,3 +247,30 @@ Frozen guards: sprint-01→6ecc4c0, executive-02b→faa45cf, strategic-02c→633
 - Sweeps: TODO/secret 0; false-green grep hits verified legitimate
   (connection-state vocabulary; Captain Mind truthfully CONNECTED as this
   repository). Protected tags, bridge d4f24c3, HZ absence verified.
+
+## CM-02FV — COMMANDER VAULT READ SURFACES (self-directed interim packet, 2026-09-06)
+- Origin: founder instruction "do next work you think is good" while CM-02G
+  remains HELD awaiting retransmission. CM-02G scope (§000) explicitly
+  excludes Commander Vault; CM-02F §201-202 requested Vault data surfaces
+  (data model only, no UI, no 3D) — non-colliding choice.
+- CM-02G HOLD STATE (repository memory): parts received and retained
+  §000-§066 and §067-§132; part 2 truncated mid-§133; awaiting §133-§180,
+  part 3, part 4 with §420 end marker "END OF CM-02G FINAL MASTER
+  DIRECTIVE". NOTHING of CM-02G implemented.
+- New module (additive): vault_surfaces.py — VaultSurfaces (k.vault),
+  STRICTLY READ-ONLY: 13 surfaces (Command Room, Mission Wall, Decision
+  Desk, Research Lab, Capability Lab, 16 Lions, Companies, Projects, Risk
+  Board, Opportunity Board, Morning Brief data, Canon doorway, HZ doorway).
+  No mutators exist; store-fingerprint test proves zero writes; every
+  surface carries "VAULT != AUTHORITY" (§203); truth never upgraded in
+  presentation (percentage firewall, DEGRADED never hidden, open blockers/
+  needs always shown, HZ doorway LOCKED/NOT_CONNECTED, body AWAITING
+  APPROVED PRODUCTION ASSET, honest overnight truth without recording a
+  brief). Hostile-consumer aliasing attack blocked (copies only) with
+  regression.
+- Battery: 463/463 x3 byte-identical candidate.
+- FULL EXACT-CANDIDATE DIGEST:
+  5222d6889ff43a55ea6fda118ecc779798e96fa9533820c8984fa12c1ba5f46d
+- Mutation: 166 inherited + 10 CM-02FV = 176/176 KILLED, zero masked.
+- Defects: none found this packet. Cumulative D1-D32, open 0.
+- Sweeps clean. Protected tags, bridge d4f24c3, HZ absence verified.
