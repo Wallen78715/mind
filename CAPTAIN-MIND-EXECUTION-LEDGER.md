@@ -339,3 +339,53 @@ Frozen guards: sprint-01→6ecc4c0, executive-02b→faa45cf, strategic-02c→633
   load unchanged (legacy compatibility = additive).
 - Sweeps clean (brain.py NotImplementedError = Sprint 01 frozen ABC
   pattern, pre-existing in all accepted candidates).
+
+## CM-02H — THE COMMANDER VAULT (2026-09-06)
+- Directive authorship (truthfully distinguished): §000-§069 FOUNDER
+  TRANSMISSION; §070-§175 CAPTAIN-AUTHORED under explicit founder
+  delegated-completion order; canonical record
+  specs/CM-02H-DIRECTIVE.md ends with the exact marker; nothing
+  authored is claimed as founder text. Completeness audit passed
+  before implementation (continuity §000->marker, baseline 5e171f1).
+- New modules (additive; frozen CM-02FV surfaces untouched):
+  vault_command.py — VaultSessions (founder sessions require a real
+  EBRAHIM statement; SESSION = CONTEXT NOT AUTHORITY §127; expiry
+  blocks founder intents) + VaultWriteIntents (durable intents +
+  receipts RECEIVED/VALIDATING/REJECTED/WAITING_AUTHORITY/
+  WAITING_EBRAHIM/ACCEPTED_AS_COMMAND/SCHEDULED/BLOCKED/DUPLICATE;
+  actor-spoof INERT+quarantined §128; scope-bound idempotency +
+  payload-hash §129-§133; stale-version REJECT/REVALIDATE §067/§132;
+  replay of resolved decisions rejected §131; scope-bleed blocked
+  §100; visible quarantine §134; governed routing ONLY into existing
+  paths: CM-02F compiler, real kill switch via authority statements
+  (no parallel kill §048), decisions via EBRAHIM statements, CM-02G
+  runtime with revalidation, research work, capability requests ->
+  NEEDS_EBRAHIM (promotion unskippable §086, forbidden genes REJECTED
+  §087), PREPARE != SEND with unchanged send bar §070-§071).
+  vault_rooms.py — 14-room registry (DATA MODEL ONLY §135; ROOM !=
+  SCOPE §137; navigation writes nothing §138), runtime room (no ALL
+  SYSTEMS GREEN §123; UNKNOWN_EXECUTION always visible §124), memory
+  room (citations or NOT IN RECORD §116-§117), mission detail §053,
+  honest arrival (preview never mutates brief history §120),
+  full_vault_extended (15 surfaces, read-only §149), Presentation
+  Adapter (read-only §139; body channel INERT §024/§141; voice ->
+  same pipeline, identity claims prove nothing §142-§143;
+  INTERPRETATION != EXECUTION §146).
+- Battery: 550/550 x3 byte-identical (516 inherited + 34 CM-02H).
+- FULL EXACT-CANDIDATE DIGEST:
+  c46516817e677aa7a5bd8cff3444bb2c787dfb0990379afbb28553f27a8ab472
+- Mutation: 224/224 KILLED on the exact final candidate (208
+  inherited fully re-run + 16 CM-02H), zero masked.
+- Defects: D36 — kill-engagement bypass masked because CM-02F kill
+  state derives from approval_state, so the killer asserting only
+  derived state missed a skipped engage(); fix: killer asserts the
+  canonical KILL_SWITCH_ENGAGED audit record. Cumulative D1-D36,
+  open 0.
+- Sweeps clean: TODO/FIXME/skip 0; secrets 0; §031 backdoor
+  writes 0.
+- Truth ceiling (§170): Vault data model + write-intent governance
+  PROVEN LOCAL; rooms DATA MODEL ONLY; 3D/voice/body ARCHITECTURE
+  ONLY; external send governance semantics only, NOT CONNECTED;
+  HZ NOT CONNECTED; canon body AWAITING APPROVED PRODUCTION ASSET.
+- Child walls untouched; CyberKidz product systems separate and
+  NOT CONNECTED.

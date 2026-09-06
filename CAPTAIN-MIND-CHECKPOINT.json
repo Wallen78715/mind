@@ -276,6 +276,28 @@
     "HOLLYWOOD_ZERO": "NOT CONNECTED",
     "TIME/SCHEDULE/RETRY/PERSISTENCE_AUTHORITY": "NONE \u2014 \u00a7009"
    }
+  },
+  {
+   "packet": "CM-02H",
+   "repo": "/home/claude/captain-mind",
+   "name": "The Commander Vault \u2014 write-intent governance, rooms, presentation boundary",
+   "directive": "\u00a7000-\u00a7069 founder transmission; \u00a7070-\u00a7175 Captain-authored (FOUNDER_DELEGATED_DIRECTIVE_COMPLETION); marker present",
+   "source": "43333bd",
+   "checkpoint": "self \u2014 this checkpoint commit; carried by tag captain-mind-commander-vault-02h",
+   "tag": "captain-mind-commander-vault-02h",
+   "battery": "550/550 x3 exact-candidate",
+   "exact_candidate_digest_full": "c46516817e677aa7a5bd8cff3444bb2c787dfb0990379afbb28553f27a8ab472",
+   "mutation": "224/224 killed on exact final candidate (208 inherited + 16 CM-02H)",
+   "defects": "D36 found/fixed; cumulative D1-D36; open 0",
+   "truth": {
+    "VAULT_WRITE_INTENT_GOVERNANCE": "PROVEN LOCAL",
+    "ROOMS": "DATA MODEL ONLY",
+    "3D_VOICE_BODY": "ARCHITECTURE ONLY, NOT CLAIMED",
+    "EXTERNAL_SEND": "GOVERNANCE SEMANTICS ONLY, NOT CONNECTED",
+    "HOLLYWOOD_ZERO": "NOT CONNECTED",
+    "CANON_BODY": "AWAITING APPROVED PRODUCTION ASSET",
+    "VAULT_AUTHORITY": "NONE \u2014 VAULT != AUTHORITY (\u00a7013)"
+   }
   }
  ]
 }
