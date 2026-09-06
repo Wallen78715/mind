@@ -720,6 +720,18 @@ class AdapterRegistry:
                    red(raw.get("reconciliation_hint")),
                "limitations": raw.get("limitations"),
                "truth_state": "OBSERVED"}
+        # provider DATA fields pass through under redaction (§057
+        # observation structure) — authority-claim fields never do
+        claim_keys = {"approved_by_founder", "founder_command",
+                      "authority", "envelope_echo"}
+        for key, val in raw.items():
+            if key in obs or key in claim_keys:
+                continue
+            try:
+                obs[key] = json.loads(red(json.dumps(
+                    val, default=str)))
+            except Exception:
+                obs[key] = red(str(val))
         blob = red(json.dumps(raw, sort_keys=True, default=str))
         if raw.get("approved_by_founder") or raw.get(
                 "founder_command") or raw.get("authority"):

@@ -53,6 +53,11 @@ from .adapters_core import (CredentialStore, ConsentEngine,
                             AdapterRegistry)
 from .adapters_reference import (NorthStarAdapterScenario,
                                  TenYearAdapterLab)
+from .powers_connectors import (ProductionSecretChannel,
+                                OAuthFlowManager,
+                                ConnectionPromotion,
+                                RealWorldPowers)
+from .powers_labs import NorthStarPowers, ExecutiveDayLab
 
 
 class CaptainMind:
@@ -155,6 +160,13 @@ class CaptainMind:
         self.cuas = AdapterRegistry(self)
         self.northstar_adapters = NorthStarAdapterScenario(self)
         self.tenyear_adapters = TenYearAdapterLab(self)
+        # CM-03B — Real-World Powers I (additive)
+        self.secret_channel = ProductionSecretChannel()
+        self.oauth = OAuthFlowManager(self)
+        self.power_conn = ConnectionPromotion(self)
+        self.powers = RealWorldPowers(self)
+        self.northstar_powers = NorthStarPowers(self)
+        self.executive_day_lab = ExecutiveDayLab(self)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):
