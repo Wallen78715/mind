@@ -47,6 +47,8 @@ from .runtime_core import Clock, OperationalRuntime
 from .temporal_engine import (TemporalEngine, ConditionEngine,
                               EventFabric)
 from .runtime_labs import RuntimeMonitor, ContinuousOpsLab
+from .vault_command import VaultSessions, VaultWriteIntents
+from .vault_rooms import VaultRooms, PresentationAdapter
 
 
 class CaptainMind:
@@ -137,6 +139,12 @@ class CaptainMind:
             self, self.runtime, self.temporal, self.conditions,
             self.events)
         self.ops_lab = ContinuousOpsLab(self)
+        # CM-02H — Commander Vault (additive)
+        self.vault_sessions = VaultSessions(self)
+        self.vault_intents = VaultWriteIntents(self)
+        self.vault_rooms = VaultRooms(self)
+        self.presentation = PresentationAdapter(self,
+                                                self.vault_rooms)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):
