@@ -344,6 +344,42 @@
     "UNRESTRICTED_AUTONOMY": "FORBIDDEN",
     "AGI": "NOT CLAIMED"
    }
+  },
+  {
+   "packet": "CM-03B",
+   "repo": "/home/claude/captain-mind",
+   "name": "Real-World Powers I \u2014 email/calendar/contacts/research/files families",
+   "directive": "\u00a7000-\u00a7089 founder transmission complete with end marker",
+   "source": "6c01b3e",
+   "checkpoint": "self \u2014 this checkpoint commit; carried by tag captain-mind-real-world-powers-03b",
+   "tag": "captain-mind-real-world-powers-03b",
+   "battery": "625/625 x3 exact-candidate",
+   "exact_candidate_digest_full": "243be55feb9597eb0ee1b2ca0eb744db931294e5f21d88c7b77c73acac17747d",
+   "mutation": "262/262 killed on exact final candidate (244 inherited + 18 CM-03B)",
+   "defects": "D39-D40 found/fixed; cumulative D1-D40; open 0",
+   "labs": {
+    "north_star_local": "all 10 metrics = 1 or 3/3 sources",
+    "north_star_real": "NOT_AVAILABLE (honest)",
+    "executive_day_365": {
+     "reads": 365,
+     "sends": 36,
+     "dups_suppressed": 36,
+     "unknown": 3,
+     "reconciled": 3,
+     "injections_flagged": 73,
+     "company_wall_blocks": 52
+    }
+   },
+   "truth": {
+    "FAMILY_ADAPTERS": "PROVEN LOCAL vs SIMULATED hostile doubles",
+    "REAL_PROVIDERS": "NOT CONNECTED (egress disabled, verified)",
+    "REAL_EVIDENCE_CLASS": "EMPTY \u2014 never fabricated/merged",
+    "OAUTH": "PROVEN LOCAL architecture",
+    "SECRET_CHANNEL": "NOT_AVAILABLE (env empty)",
+    "DESTRUCTIVE_FILE_POWERS": "ARCHITECTURE ONLY, DORMANT",
+    "HOLLYWOOD_ZERO": "NOT CONNECTED",
+    "CHILD_WALLS": "UNTOUCHED"
+   }
   }
  ]
 }

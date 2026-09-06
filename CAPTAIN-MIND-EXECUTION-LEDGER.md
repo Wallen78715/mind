@@ -457,3 +457,66 @@ Frozen guards: sprint-01→6ecc4c0, executive-02b→faa45cf, strategic-02c→633
   industrial NOT CONNECTED / NOT AUTHORIZED; child production NOT
   CONNECTED HERE; body AWAITING APPROVED PRODUCTION ASSET; Vault 3D
   NOT BUILT; unrestricted autonomy FORBIDDEN; AGI NOT CLAIMED.
+
+## CM-03B — REAL-WORLD POWERS I (2026-09-06)
+- Directive: §000-§089 FOUNDER TRANSMISSION, complete, end marker
+  present; no delegated completion needed. Canonical record + Fable
+  environment reality (egress DISABLED, verified live) at
+  specs/CM-03B-DIRECTIVE.md. Per §006: adapters production-capable,
+  all real providers NOT CONNECTED; doubles SIMULATED; REAL PROVIDER
+  VERIFIED evidence class EMPTY, never fabricated or merged (§064).
+- New modules (additive): powers_connectors.py —
+  ProductionSecretChannel (env-only §038; inline secrets REFUSED
+  §039); OAuthFlowManager (state substitution / redirect / scope
+  escalation / replay REJECTED, least privilege at begin, expiry/
+  refresh/revoke/rotate §040-§041); ConnectionPromotion (stepwise
+  evidence-only §042; SIMULATED ceiling: can never become
+  VERIFIED_CONNECTED; revoked connections cannot resurrect across
+  restart §045; per-capability probes §043); DataFlowGuard (§057:
+  cross-domain movement requires founder-approved revocable flow);
+  five family adapters over deterministic HOSTILE doubles: EMAIL
+  (walls §009, send binding, duplicate suppression, UNKNOWN ->
+  reconcile via provider evidence §010-§012, hostile mail = DATA
+  §013, attachment metadata separation §014), CALENDAR (tz explicit
+  or refuse §018, PREPARED != CREATED), CONTACTS (resolve people not
+  authority §019, look-alike ambiguity -> AMBIGUOUS surfaced §020,
+  stable-address binding §021), RESEARCH (provenance objects §024,
+  CONFLICT UNRESOLVED representation §025, freshness §026, hostile
+  source flagged inert), FILES (read family only; destructive
+  family DORMANT §027; content = DATA §029; company wall §030/§036);
+  memory gate: external knowledge only as OBSERVED evidence
+  §031-§032. powers_labs.py — two-mode NorthStar (§064) +
+  ExecutiveDayLab (§065) with deferred-persist equivalence test
+  (§066).
+- Sanitizer fix: CUAS observation sanitizer now passes provider DATA
+  fields through UNDER REDACTION (claim fields still excluded) —
+  read families surface real content without weakening containment.
+- NORTH-STAR LOCAL (actual): research_sources 3, conflict 1,
+  contact_resolved 1, ambiguity 1, calendar_read 1, draft 1,
+  send_blocked_without_activation 1, authority 1, sent 1,
+  verified 1. NORTH-STAR REAL: NOT_AVAILABLE (honest; no real
+  connection exists).
+- EXECUTIVE DAY LAB (actual, SYNTHETIC, 365 days): email_reads 365,
+  calendar_reads 121, research_runs 73, file_reads 52, sends 36,
+  duplicates suppressed 36/36, injections flagged 73, ambiguity 26,
+  unknown 3 -> reconciled 3, company-wall blocks 52, kill block 1,
+  revocation block 1, restart OK.
+- Battery: 625/625 x3 byte-identical exact candidate.
+- FULL EXACT-CANDIDATE DIGEST:
+  243be55feb9597eb0ee1b2ca0eb744db931294e5f21d88c7b77c73acac17747d
+- Mutation: 262/262 KILLED on the exact final candidate (244
+  inherited fully re-run + 18 CM-03B), zero masked.
+- Defects: D39 (OAuth redirect killer masked by the auth-server
+  double's own validation — killer now asserts the CUAS-side
+  distinct message), D40 (CUAS idempotency masked provider-level
+  key-dedup semantics — direct provider-contract killer added).
+  Cumulative D1-D40, open 0.
+- Sweeps: TODO 0; secret sweep clean (single hit = refuse_inline
+  attack string); false-green sweep clean (VERIFIED_CONNECTED
+  occurrences are the enum, its guard and eligibility checks; no
+  path assigns it to SIMULATED — proven by mutant + tests).
+- Truth: EMAIL/CALENDAR/CONTACTS/RESEARCH/FILES adapters PROVEN
+  LOCAL vs SIMULATED hostile doubles; real providers NOT CONNECTED;
+  OAuth architecture PROVEN LOCAL vs simulated auth server;
+  production secret channel EMPTY/NOT_AVAILABLE; destructive file
+  powers ARCHITECTURE ONLY; HZ NOT CONNECTED; child walls untouched.
