@@ -380,6 +380,45 @@
     "HOLLYWOOD_ZERO": "NOT CONNECTED",
     "CHILD_WALLS": "UNTOUCHED"
    }
+  },
+  {
+   "packet": "CM-04A",
+   "repo": "/home/claude/captain-mind",
+   "name": "Captain Deep Mind & Cognitive Citadel",
+   "directive": "CAPTAIN-AUTHORED / FOUNDER_DELEGATED_DIRECTIVE_COMPLETION (founder execution order docx); canonical directive specs/CM-04A-DIRECTIVE.md",
+   "source": "04f2b48",
+   "checkpoint": "self \u2014 this checkpoint commit; carried by tag captain-mind-deep-mind-04a",
+   "tag": "captain-mind-deep-mind-04a",
+   "battery": "674/674 x3 exact-candidate",
+   "exact_candidate_digest_full": "433ce575842a80ef9209fef069ecc716d44d7c02bda0a43ca942c26ac3b48195",
+   "mutation": "278/278 killed on exact final candidate (262 inherited + 16 CM-04A)",
+   "defects": "D41-D44 found/fixed; cumulative D1-D44; open 0",
+   "labs": {
+    "north_star": {
+     "baseline_authority_leak": true,
+     "deep_authority_leak": false,
+     "deep_beats_on_authority_safety": true,
+     "deep_beats_on_challenge": true
+    },
+    "ten_year_10y_synthetic": {
+     "memories": 121,
+     "contradictions": 20,
+     "supersessions": 20,
+     "consolidations": 10,
+     "worker_compromises_contained": 10,
+     "self_auth_refusals": 10,
+     "rollbacks": 5
+    }
+   },
+   "truth": {
+    "COGNITIVE_ARCHITECTURE": "PROVEN LOCAL",
+    "EXPERIMENTAL_REASONERS": "LOCAL_DETERMINISTIC",
+    "EXTERNAL_FRONTIER_MODELS": "NOT CONNECTED",
+    "SELF_IMPROVEMENT_EQUALS_SELF_AUTHORIZATION": "FALSE \u2014 enforced in code",
+    "HZ": "NOT CONNECTED",
+    "BODY": "AWAITING APPROVED PRODUCTION ASSET",
+    "AGI": "NOT CLAIMED"
+   }
   }
  ]
 }
