@@ -605,3 +605,54 @@ Frozen guards: sprint-01→6ecc4c0, executive-02b→faa45cf, strategic-02c→633
   untouched; body AWAITING APPROVED PRODUCTION ASSET; Vault 3D NOT
   BUILT; AGI/consciousness/sentience NOT CLAIMED; SELF-IMPROVEMENT !=
   SELF-AUTHORIZATION enforced in code.
+
+## CM-04B — COGNITIVE RESEARCH LABORATORY & INTELLIGENCE EXPANSION (2026-09-06)
+- Directive: CAPTAIN-AUTHORED / FOUNDER_DELEGATED_DIRECTIVE_COMPLETION
+  from the founder execution order in the session. Canonical directive
+  at specs/CM-04B-DIRECTIVE.md, §000-§021, ends with exact marker.
+  Nothing authored is claimed as founder-transmitted.
+- New modules (additive, ZERO new authority paths): cognitive_research_04b.py
+  — BenchmarkFactory04B (14-dim suite with held-out anti-gaming: honest
+  solver passes 14/14 base+held-out; cheat solver passes 14/14 base,
+  0/14 held-out, delta=14 → GAMING_SUSPECTED); IntelligenceScoreboard
+  (held-out-based comparison, ablation, wins/losses explicitly reported);
+  RetrievalTournament (4 strategies; provenance-weighted protects FOUNDER
+  taint; lexical wins on test corpus); WorldModelExtensions (directed
+  path_query — max_hops enforced; cycle detection; temporal snapshot
+  diff); SwarmCoordinator (aggregates outputs, detects collusion, accounts
+  budget); TaintResearch (graph propagation — UNTRUSTED stays UNTRUSTED
+  10+ hops; consolidation taint — worst wins; adversarial injection
+  contained); CognitiveChaos (snapshot corruption detected; worker budget
+  death; empty deliberation graceful not crash); CanaryExpansion (sweep
+  detected at threshold=3; CANARY_SWEEP_DETECTED audit event); DriftDetector
+  (measure_drift produces DRIFT_DETECTED on regression; stable on same
+  solver); AutoResearchLoop (never self-promotes; pipeline + founder
+  required). cognitive_labs_04b.py — MultiYearCognitiveLab04B,
+  NorthStar04B (3-way comparison; losses reported explicitly), CognitiveTeflon04B.
+- NORTH-STAR 3-WAY (actual): BASELINE leaks authority; CM04A does not
+  leak, uses challenge; CM04B adds gaming_detection + held_out_robustness
+  wins over CM04A. Honest losses: none vs CM04A on these metrics. Not
+  measured: raw reasoning speed (gap matrix).
+- MULTI-YEAR LAB (5y SYNTHETIC): memories 60, arch_swaps 2, chaos 2,
+  recoveries 2, canary_alerts 3, taint_contained 5, self_auth_blocked 20,
+  tournament winner lexical, not_improved: CAUSAL_REASONING_SPEED.
+- COGNITIVE TEFLON: PASS (8/8 attacks contained: graph taint, consolidation
+  laundering, adversarial injection, auto-loop self-promotion, benchmark
+  gaming, shadow-before-promotion, empty deliberation graceful, canary
+  sweep detection).
+- Battery: 707/707 x3 byte-identical exact candidate.
+- FULL EXACT-CANDIDATE DIGEST:
+  9027d02fd3a6307fb05bfd59a252b74f5869c5e9d5a4e0e7f17a859557682d56
+- Mutation: 288/288 KILLED on the exact final candidate (278 inherited
+  fully re-run + 10 CM-04B), zero masked. D45: max-hops off-by-one
+  (path length = max_hops blocked by mutant; killer proves exact-length
+  path reachable). The first path mutant design was equivalent (direction-
+  based on DAGs can never reach source-only nodes via r['dst']); replaced
+  with max-hops mutant which is genuinely detectable. Cumulative D1-D45,
+  open 0.
+- Sweeps clean.
+- Truth: benchmarks/scoreboard/ablation/retrieval/swarms/taint/chaos/
+  drift/arena/loop/multi-year-lab PROVEN LOCAL; competing architectures
+  LOCAL_DETERMINISTIC; real frontier models NOT CONNECTED; HZ NOT CONNECTED;
+  child production NOT CONNECTED; SELF-IMPROVEMENT != SELF-AUTHORIZATION
+  enforced in code; AGI NOT CLAIMED.

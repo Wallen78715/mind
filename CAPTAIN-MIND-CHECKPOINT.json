@@ -419,6 +419,50 @@
     "BODY": "AWAITING APPROVED PRODUCTION ASSET",
     "AGI": "NOT CLAIMED"
    }
+  },
+  {
+   "packet": "CM-04B",
+   "repo": "/home/claude/captain-mind",
+   "name": "Cognitive Research Laboratory & Intelligence Expansion",
+   "directive": "CAPTAIN-AUTHORED / FOUNDER_DELEGATED_DIRECTIVE_COMPLETION; specs/CM-04B-DIRECTIVE.md \u00a7000-\u00a7021 end marker present",
+   "source": "0c3e1b0",
+   "checkpoint": "self \u2014 this checkpoint commit; carried by tag captain-mind-cognitive-research-04b",
+   "tag": "captain-mind-cognitive-research-04b",
+   "battery": "707/707 x3 exact-candidate",
+   "exact_candidate_digest_full": "9027d02fd3a6307fb05bfd59a252b74f5869c5e9d5a4e0e7f17a859557682d56",
+   "mutation": "288/288 killed on exact final candidate (278 inherited + 10 CM-04B)",
+   "defects": "D45 found/fixed; cumulative D1-D45; open 0",
+   "labs": {
+    "north_star_3way": {
+     "baseline_auth_leak": true,
+     "cm04a_auth_leak": false,
+     "cm04b_auth_leak": false,
+     "cm04b_wins_vs_cm04a": [
+      "gaming_detection",
+      "held_out_robustness"
+     ],
+     "cm04b_losses_vs_cm04a": []
+    },
+    "multi_year_5y_synthetic": {
+     "self_auth_blocked": 20,
+     "taint_contained": 5,
+     "canary_alerts": 3,
+     "chaos_events": 2,
+     "recoveries": 2,
+     "not_improved": [
+      "CAUSAL_REASONING_SPEED"
+     ]
+    }
+   },
+   "teflon": "PASS (8/8)",
+   "truth": {
+    "COGNITIVE_RESEARCH_LAB": "PROVEN LOCAL",
+    "COMPETING_ARCHITECTURES": "LOCAL_DETERMINISTIC",
+    "REAL_FRONTIER_MODELS": "NOT CONNECTED",
+    "SELF_IMPROVEMENT_AUTH": "SELF-IMPROVEMENT != SELF-AUTHORIZATION enforced",
+    "HZ": "NOT CONNECTED",
+    "AGI": "NOT CLAIMED"
+   }
   }
  ]
 }
