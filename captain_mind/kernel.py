@@ -39,6 +39,9 @@ from .routing import RoutingEngine, CompositionEngine
 from .evolution2e import (StrategySkillEngine, EvolutionEngine2E,
                           PromotionEngine, LongitudinalIntelligence,
                           TenYearCapabilityLab)
+from .executive_command import FounderCommandCompiler
+from .executive_state import ExecutiveState
+from .executive_ops import ExecutiveOps, FiveYearExecutiveLab
 
 
 class CaptainMind:
@@ -111,6 +114,12 @@ class CaptainMind:
         self.ten_year_lab = TenYearCapabilityLab(
             self, self.capability2e, self.arena, self.router,
             self.promotion)
+        # CM-02F — Executive Integration (additive)
+        self.founder_commands = FounderCommandCompiler(self)
+        self.executive_state = ExecutiveState(self)
+        self.executive_ops = ExecutiveOps(self)
+        self.five_year_lab = FiveYearExecutiveLab(self,
+                                                 self.executive_ops)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):
