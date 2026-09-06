@@ -58,6 +58,17 @@ from .powers_connectors import (ProductionSecretChannel,
                                 ConnectionPromotion,
                                 RealWorldPowers)
 from .powers_labs import NorthStarPowers, ExecutiveDayLab
+from .deep_mind_core import (DeepIdentityKernel, DeepMemory,
+                             KnowledgeGraph, CausalEngine,
+                             CounterfactualEngine, Metacognition,
+                             RecoveryCore, DeepWorldModel)
+from .deep_mind_reasoners import (Deliberation, BoundedSwarm,
+                                  InstructionHierarchy)
+from .deep_mind_labs import (ResearchRegister, SelfImprovement,
+                             BenchmarkEngine,
+                             SleepConsolidation, LongHorizonPlanner,
+                             NorthStarCognition, TenYearCognitiveLab,
+                             CognitiveModelArena)
 
 
 class CaptainMind:
@@ -167,6 +178,26 @@ class CaptainMind:
         self.powers = RealWorldPowers(self)
         self.northstar_powers = NorthStarPowers(self)
         self.executive_day_lab = ExecutiveDayLab(self)
+        # CM-04A — Captain Deep Mind (additive)
+        self.identity_kernel = DeepIdentityKernel(self)
+        self.deep_memory = DeepMemory(self)
+        self.world_model = DeepWorldModel(self)
+        self.knowledge_graph = KnowledgeGraph(self)
+        self.causal = CausalEngine(self)
+        self.counterfactual = CounterfactualEngine(self)
+        self.metacognition = Metacognition(self, self.deep_memory)
+        self.recovery_core = RecoveryCore(self, self.deep_memory)
+        self.deliberation = Deliberation(self)
+        self.swarm = BoundedSwarm(self)
+        self.instruction_hierarchy = InstructionHierarchy()
+        self.research_register = ResearchRegister(self)
+        self.self_improve = SelfImprovement(self)
+        self.cognitive_arena = CognitiveModelArena(self)
+        self.benchmarks = BenchmarkEngine(self)
+        self.sleep = SleepConsolidation(self, self.deep_memory)
+        self.long_horizon = LongHorizonPlanner(self)
+        self.northstar_cognition = NorthStarCognition(self)
+        self.tenyear_cognition = TenYearCognitiveLab(self)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):

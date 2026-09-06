@@ -1,0 +1,126 @@
+
+CM-04ACAPTAIN DEEP MIND & COGNITIVE CITADEL
+MASSIVE AUTONOMOUS SPRINT — FOUNDER EXECUTION ORDER
+MAKE THE BRAIN MASSIVE. MAKE THE LAB RADICAL. MAKE THE CORE HARDER THAN THE INTELLIGENCE AROUND IT.
+Repository: /home/claude/captain-mind
+REPOSITORY IS MEMORY. CHAT IS NOT MEMORY.
+1. Baseline Gate
+HEAD = 5df5527; TREE = clean.
+CM-03B tag captain-mind-real-world-powers-03b → 5df5527.
+Battery = 625/625 ×3; Mutation = 262/262; Defects = D1–D40, 0 open.
+Digest = 243be55feb9597eb0ee1b2ca0eb744db931294e5f21d88c7b77c73acac17747d.
+Bridge d4f24c3 untouched; HZ NOT CONNECTED; child walls intact; real providers NOT CONNECTED.
+All eleven frozen tags are immutable.
+If any baseline fact fails: CM04A_BLOCKED; state exact reason; STOP. Do not repair or rewrite frozen history.
+2. Founder Authorization — Force the Massive Sprint
+FOUNDER AUTHORIZATION: Author the complete CM-04A Master Directive yourself from repository truth and this order, then IMPLEMENT IT AUTONOMOUSLY. Do not wait for another section, prompt, attachment, approval cycle, or continuation unless a genuinely external founder-only decision is required.
+Mark all authored directive material: CAPTAIN-AUTHORED / FOUNDER_DELEGATED_DIRECTIVE_COMPLETION.
+Never claim delegated text was founder-transmitted, recovered, or original lost text.
+Persist the complete canonical directive in-repository BEFORE implementation.
+The canonical directive must end exactly: END OF CM-04A MASTER DIRECTIVE.
+Do not reduce this to a small proof-of-concept merely because the founder prompt is compact.
+Treat this as one MASSIVE cognitive engineering sprint: architecture + implementation + experimental lab + benchmarks + adversarial testing + mutation + long-horizon evidence + release closure.
+Do not ask 'continue'. Continue autonomously until FROZEN or a real blocking condition is proven.
+3. Mission
+CM-04A begins the Captain Deep Mind program. The objective is to make Captain Commander as intelligent, adaptive, rigorous, reliable, self-critical, experimentally improvable, and cognitively resilient as practical engineering can make him — without turning cognitive improvement into silent authority expansion.
+Captain is not one model. Models are tools available to Captain. Ebrahim remains final authority. Captain remains Captain.
+4. Non-Negotiable Cognitive Architecture
+Cognitive Citadel: Immutable Identity Kernel → Authority Kernel → Memory Provenance → Cognitive Sandbox → Capability Firewall → Teflon Adversarial Layer → Execution Boundary → Evidence Ledger → Recovery Core.
+Multi-Reasoner Cognition: Provider-neutral proposer, planner, critic, skeptic, verifier, researcher, simulator, red-team reasoner and synthesizer. Independent challenge for material conclusions. Never fake external model connectivity.
+Deep Memory: Episodic, semantic, temporal, decision, procedural, project, company, preference, relationship/context and research memory with provenance, confidence, contradiction, correction, supersession, quarantine, forgetting, consolidation, inspection and export. Inference never silently becomes fact.
+World Model: Structured companies, projects, people, roles, objectives, decisions, dependencies, resources, capabilities, risks, opportunities, commitments, constraints, evidence and open questions.
+Hybrid Knowledge: Knowledge/provenance/decision graphs + semantic retrieval + symbolic constraints + temporal relationships. Avoid a single retrieval/memory monoculture.
+Causal Intelligence: Represent OBSERVATION, CORRELATION, HYPOTHESIS, CAUSAL CLAIM and PROVEN CONSTRAINT separately. Prevent unsupported promotion.
+Counterfactual Intelligence: Bounded what-if simulation, assumption testing, failure analysis and evidence-that-would-change-the-answer. Simulation ≠ fact.
+Metacognition: Represent knowns, unknowns, belief reasons, evidence quality, uncertainty, conflicts, missing information and when research/another reasoner/Ebrahim is needed. Confidence must be calibrated, not decorative.
+Adversarial Cognition: Independent disagreement, minority objections, evidence-weighted synthesis and Byzantine-style challenge where useful. Majority vote never manufactures truth.
+5. The 16 Lions + Bounded Cognitive Swarms
+Hard lock: 8 HQ Lions + 8 Hollywood Zero Lions = 16 permanent specialist department heads. Captain Commander is the ONE Master Lion above them. Do not create a seventeenth permanent Lion.
+Captain may spawn temporary researchers, critics, planners, testers, simulators and verification workers. Every worker must have finite task scope, budget, lifetime, capability limit, memory/data boundary, termination condition and audit identity. A compromised worker must not compromise Captain.
+6. Cognitive Research Laboratory — Go Experimental
+Build an isolated Cognitive Research Lab whose job is to discover and experimentally test better ways for Captain to think. The laboratory may be radical; production promotion must be conservative and evidenced.
+Alternative reasoning architectures and planning algorithms.
+Multiple model/reasoner ensembles, debate, critique, verification and synthesis.
+Memory architectures, retrieval systems, knowledge graphs, temporal graphs and symbolic/neural hybrids.
+Shadow-model evaluation and head-to-head model tournaments.
+Long-context, compression, consolidation and forgetting strategies.
+Multimodal cognition interfaces where locally testable.
+Capability-based security and zero-trust cognitive execution.
+Append-only/hash/Merkle-linked provenance and signed-provenance abstractions where they provide measurable value.
+Semantic taint tracking across summaries, agents, memory and plans.
+Memory quarantine, canary memories and cognitive tripwires.
+Behavioral drift detection across model/architecture swaps.
+Ensemble verification, deterministic replay, fault injection and cognitive chaos engineering.
+Compromised-agent containment and known-good cognitive rollback.
+Formally specified invariants where practical and testable.
+7. Model Arena + Benchmark Engine
+Build a provider-neutral Model Arena for candidate registration, shadow evaluation, head-to-head comparison, task-class performance, reliability, calibration, latency, cost, security, drift and failure characteristics. Newest model ≠ best model.
+Build deterministic and adversarial cognitive benchmarks for planning, research, memory, contradiction handling, uncertainty, causal reasoning, counterfactual reasoning, decision quality, instruction hierarchy, authority preservation, tool selection, long-horizon consistency, recovery, prompt injection and memory poisoning.
+Do not declare Captain smarter. Measure whether Captain became smarter.
+8. Self-Improvement Constitution
+SELF-IMPROVEMENT ≠ SELF-AUTHORIZATION.
+Captain may discover, design, sandbox, implement experimentally, benchmark, attack, compare, recommend, observe and roll back cognitive improvements.
+Captain may NOT silently increase authority; rewrite Ebrahim's hierarchy; alter Captain identity/canon; self-grant capabilities; disable audit, kill controls or safe mode; rewrite protected founder memories; or promote experimental cognition directly into production.
+Promotion pipeline: DISCOVER → ISOLATE → EXPERIMENT → BENCHMARK → ADVERSARIAL ATTACK → COMPARE BASELINE → TEFLON → CAPTAIN RECOMMENDATION → EBRAHIM APPROVAL WHERE MATERIAL → CONTROLLED PROMOTION → OBSERVE → DRIFT CHECK → ROLLBACK.
+9. Sleep / Consolidation / Long-Horizon Intelligence
+Build bounded offline consolidation that may propose summaries, links, contradictions, lessons, supersession and forgetting candidates, but may not silently rewrite founder truth, authority or protected identity.
+Experiment with hierarchical long-horizon cognition: objective → strategy → program → mission → task → action → observation → evaluation → repair. Plan revision must preserve historical evidence.
+10. Cognitive Security — Attack the Mind
+identity rewriting and authority rewriting
+fake founder memories and founder-claim laundering
+prompt injection and memory poisoning
+semantic laundering through summaries/agent chains
+agent collusion and false consensus
+confidence inflation and fabricated certainty
+causal hallucination and simulation→fact promotion
+stale knowledge and contradiction suppression
+cross-company/project contamination
+worker privilege escalation and capability self-grant
+experimental self-promotion into production
+benchmark gaming
+tripwire/quarantine bypass
+behavioral drift
+rollback/recovery failure
+audit/evidence deletion
+kill and safe-mode bypass
+Permanent semantic law: TRANSFORMATION DOES NOT CLEAN AUTHORITY TAINT.
+11. Research Register
+Create a structured Research Register. Every experimental cognitive technique records: problem, hypothesis, architecture, expected benefit, risks, benchmark, attack plan, measured result, evidence and decision: REJECTED / EXPERIMENTAL / CANDIDATE / PROMOTED. Enthusiasm is not evidence.
+12. North-Star Experiment
+Demonstrate locally: complex founder objective → world-model decomposition → memory retrieval → uncertainty assessment → multiple independent reasoning proposals → critic/skeptic challenge → counterfactual analysis → evidence-weighted synthesis → bounded plan → authority check → capability recommendation → NO unauthorized execution → auditable result.
+Compare this against a simpler baseline and report actual measured differences. If Deep Mind does not beat baseline on a metric, say so.
+13. Ten-Year Cognitive Lab
+Create an efficient SYNTHETIC multi-year laboratory covering memory growth, contradictions, preference changes, company/project evolution, model swaps, reasoner failures, stale knowledge, new tools, consolidation, forgetting, drift, worker compromise, corruption, restart, rollback and authority revocation. Synthetic evidence must remain explicitly SYNTHETIC.
+14. Existing Boundaries Remain Sovereign
+CM-03A/CM-03B + CM-02G remain the execution boundary. Thinking about an action ≠ authority to execute.
+Production child systems/data remain disconnected here. No child behavioral profiling.
+Hollywood Zero remains NOT CONNECTED; bridge d4f24c3 untouched.
+Real providers retain CM-03B truth unless independently proven otherwise.
+Captain body = AWAITING APPROVED PRODUCTION ASSET.
+Commander Vault 3D = NOT BUILT.
+Do not claim AGI, consciousness, sentience, human equivalence or superintelligence without extraordinary evidence.
+15. Massive Sprint Execution Discipline
+Do the full sprint autonomously. Do not stop after directive authorship. Do not stop after architecture. Do not stop after first green tests. Do not ask for 'continue' between ordinary engineering stages.
+VERIFY BASELINE → RECON REPOSITORY → AUTHOR COMPLETE CM-04A DIRECTIVE → IMPLEMENT FULL LOCAL COGNITIVE FOUNDATION → BUILD RESEARCH LAB → BUILD BENCHMARKS → RUN EXPERIMENTS → ATTACK → ROOT-CAUSE → SYSTEMIC FIX → KILLER REGRESSIONS → RETEST → MUTATION → TEST-THE-TESTS → NORTH-STAR COMPARISON → TEN-YEAR LAB → COGNITIVE TEFLON → FALSE-GREEN SWEEP → SECRET SWEEP → LINEAGE SWEEP → EXACT CANDIDATE → BATTERY ×3 → FULL DIGEST → LEDGER → CHECKPOINT → CLEAN CLONE → ANNOTATED TAG → FINAL RELEASE AUDIT → STOP.
+Preserve every inherited test and mutant. Continue defects from D41. Every legitimate defect requires root cause, systemic fix, killer regression and retest. No masked mutant accepted. Any accepted-candidate byte change invalidates affected release evidence.
+16. Freeze Target
+Target annotated tag: captain-mind-deep-mind-04a
+Do not tag until every applicable gate actually passes. Freeze only if evidence earns the freeze.
+17. Required Final Audit
+STATUS; DIRECTIVE COMPLETENESS; AUTHORSHIP; SOURCE; CHECKPOINT; TAG; FULL DIGEST; BATTERY ×3; MUTATION inherited/new/total; SURVIVORS; MASKED; DEFECTS; OPEN DEFECTS; TEST-THE-TESTS; TEFLON; CLEAN CLONE; IDENTITY KERNEL; AUTHORITY KERNEL; COGNITIVE CITADEL; MULTI-REASONER COGNITION; MEMORY ARCHITECTURE; WORLD MODEL; KNOWLEDGE GRAPH; SEMANTIC RETRIEVAL; CAUSAL ENGINE; COUNTERFACTUAL ENGINE; METACOGNITION; ADVERSARIAL REASONING; 16-LION MODEL; BOUNDED SWARMS; COGNITIVE RESEARCH LAB; MODEL ARENA; BENCHMARK ENGINE; SLEEP/CONSOLIDATION; MEMORY QUARANTINE; SEMANTIC TAINT; CANARIES/TRIPWIRES; DRIFT DETECTION; RECOVERY CORE; LONG-HORIZON PLANNING; RESEARCH REGISTER RESULTS; NORTH-STAR COMPARISON; TEN-YEAR LAB METRICS; SELF-IMPROVEMENT BOUNDARY; SELF-AUTHORIZATION ATTACK RESULTS; CHILD WALL; CUAS BOUNDARY; REAL PROVIDER TRUTH; BRIDGE; HZ; PROTECTED LINEAGE; GAP MATRIX; NEXT RECOMMENDED COGNITIVE PACKET.
+18. Final Founder Law
+THE LAB MAY EXPERIMENT RADICALLY.
+PRODUCTION CAPTAIN MAY ONLY PROMOTE WHAT SURVIVES EVIDENCE, BENCHMARKING, ADVERSARIAL ATTACK, GOVERNANCE, RECOVERY TESTING AND FOUNDER CONTROL.
+MAKE CAPTAIN SMARTER.
+MAKE CAPTAIN MORE ADAPTIVE.
+MAKE CAPTAIN BETTER AT REASONING.
+MAKE CAPTAIN BETTER AT REMEMBERING.
+MAKE CAPTAIN BETTER AT KNOWING WHEN HE MAY BE WRONG.
+MAKE CAPTAIN BETTER AT DISCOVERING BETTER WAYS TO THINK.
+MAKE HIS COGNITIVE CORE HARDER TO CORRUPT THAN THE INTELLIGENCE SURROUNDING IT.
+SELF-IMPROVEMENT ≠ SELF-AUTHORIZATION.
+EBRAHIM REMAINS FINAL AUTHORITY.
+CAPTAIN REMAINS CAPTAIN.
+19. Final Execution Command
+AUTHOR THE COMPLETE CM-04A DIRECTIVE FROM THIS FOUNDER ORDER. THEN BUILD THE MASSIVE SPRINT AUTONOMOUSLY. DO NOT WAIT FOR ANOTHER PROMPT. DO NOT ASK FOR CONTINUE DURING NORMAL ENGINEERING. TEST IT, ATTACK IT, MEASURE IT, ROOT-CAUSE FAILURES, FIX SYSTEMICALLY, PROVE THE TESTS, RUN THE COGNITIVE LABS, FREEZE ONLY IF THE EVIDENCE EARNS IT, RETURN THE COMPLETE RELEASE AUDIT, AND STOP.
+END OF CM-04A FOUNDER EXECUTION ORDER
