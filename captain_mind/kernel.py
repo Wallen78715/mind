@@ -43,6 +43,10 @@ from .executive_command import FounderCommandCompiler
 from .executive_state import ExecutiveState
 from .executive_ops import ExecutiveOps, FiveYearExecutiveLab
 from .vault_surfaces import VaultSurfaces
+from .runtime_core import Clock, OperationalRuntime
+from .temporal_engine import (TemporalEngine, ConditionEngine,
+                              EventFabric)
+from .runtime_labs import RuntimeMonitor, ContinuousOpsLab
 
 
 class CaptainMind:
@@ -123,6 +127,16 @@ class CaptainMind:
                                                  self.executive_ops)
         # CM-02FV — Commander Vault read surfaces (additive, read-only)
         self.vault = VaultSurfaces(self)
+        # CM-02G — Operational Runtime (additive)
+        self.clock = Clock()
+        self.runtime = OperationalRuntime(self)
+        self.temporal = TemporalEngine(self, self.runtime)
+        self.conditions = ConditionEngine(self)
+        self.events = EventFabric(self)
+        self.runtime_monitor = RuntimeMonitor(
+            self, self.runtime, self.temporal, self.conditions,
+            self.events)
+        self.ops_lab = ContinuousOpsLab(self)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):
