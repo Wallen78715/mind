@@ -33,6 +33,12 @@ from .discovery import DiscoveryEngine
 from .experiment import HypothesisLab, ExperimentLab
 from .measurement import MeasurementLab, CausalLab, ReplicationLab
 from .invention import InventionLab, ResearchPortfolio
+from .capability_engine import ImmutableCore, CapabilityRegistry2E
+from .arena import ModelArena
+from .routing import RoutingEngine, CompositionEngine
+from .evolution2e import (StrategySkillEngine, EvolutionEngine2E,
+                          PromotionEngine, LongitudinalIntelligence,
+                          TenYearCapabilityLab)
 
 
 class CaptainMind:
@@ -91,6 +97,20 @@ class CaptainMind:
                                           self.replication_lab)
         self.research_portfolio = ResearchPortfolio(self, self.discovery,
                                                     self.invention_lab)
+        # CM-02E — Capability Evolution Engine (additive)
+        self.immutable_core = ImmutableCore()
+        self.capability2e = CapabilityRegistry2E(self)
+        self.arena = ModelArena(self, self.capability2e)
+        self.router = RoutingEngine(self, self.capability2e, self.arena)
+        self.composer = CompositionEngine(self, self.capability2e)
+        self.strategy_skill = StrategySkillEngine(self)
+        self.evolution2e = EvolutionEngine2E(self)
+        self.promotion = PromotionEngine(self, self.capability2e,
+                                         self.arena)
+        self.longitudinal = LongitudinalIntelligence(self, self.router)
+        self.ten_year_lab = TenYearCapabilityLab(
+            self, self.capability2e, self.arena, self.router,
+            self.promotion)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):
