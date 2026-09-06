@@ -102,6 +102,20 @@
         "HOLLYWOOD_ZERO": "NOT CONNECTED",
         "COUNTERPART": "HZ_CONTRACT_TEST_DOUBLE (SIMULATED)"
       }
+    },
+    {
+      "packet": "CM-02B",
+      "source": "PENDING",
+      "battery": "256/256 x3 exact-candidate",
+      "mutation": "63/63",
+      "defects": "D15,D16 found+fixed; cumulative D1-D16 fixed, 0 open",
+      "modules": [
+        "world",
+        "mission",
+        "executive_intel"
+      ],
+      "tag": null,
+      "tag_note": "packet truncated before tag name"
     }
   ]
 }

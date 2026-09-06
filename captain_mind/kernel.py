@@ -22,6 +22,10 @@ from .executive import ExecutiveBrain
 from .models import ModelBrain
 from .skills import SkillEngine
 from .evaluation import SelfEvaluation
+from .world import WorldModel
+from .mission import MissionBrain
+from .executive_intel import (IntentCompiler, FounderDecisionModel,
+                              ReadinessEngine, LessonEngine)
 
 
 class CaptainMind:
@@ -53,6 +57,14 @@ class CaptainMind:
         self.model_brain = ModelBrain(self)
         self.skills = SkillEngine(self)
         self.evaluation = SelfEvaluation(self)
+        # CM-02B — Captain Executive Operating Intelligence (additive)
+        self.world = WorldModel(self.store, self.audit)
+        self.missions = MissionBrain(self)
+        self.intent = IntentCompiler(self)
+        self.founder_model = FounderDecisionModel(self)
+        self.readiness = ReadinessEngine(self, self.missions)
+        self.missions.readiness_provider = self.readiness  # D15 wiring
+        self.lessons = LessonEngine(self)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):
