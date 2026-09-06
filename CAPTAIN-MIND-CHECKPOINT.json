@@ -133,7 +133,7 @@
     },
     {
       "packet": "CM-02D",
-      "source": "PENDING",
+      "source": "d35fccd",
       "battery": "341/341 x3 exact-candidate",
       "mutation": "98/98",
       "defects": "D20,D21,D22 found+fixed; cumulative D1-D22 fixed, 0 open",
