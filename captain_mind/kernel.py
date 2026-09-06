@@ -69,6 +69,13 @@ from .deep_mind_labs import (ResearchRegister, SelfImprovement,
                              SleepConsolidation, LongHorizonPlanner,
                              NorthStarCognition, TenYearCognitiveLab,
                              CognitiveModelArena)
+from .cognitive_research_04b import (BenchmarkFactory04B as _BF04B,
+    IntelligenceScoreboard as _IS04B, RetrievalTournament as _RT,
+    WorldModelExtensions as _WME, SwarmCoordinator as _SC,
+    TaintResearch as _TR, CognitiveChaos as _CC,
+    CanaryExpansion as _CE, DriftDetector as _DD)
+from .cognitive_labs_04b import (MultiYearCognitiveLab04B,
+    NorthStar04B, CognitiveTeflon04B)
 
 
 class CaptainMind:
@@ -198,6 +205,19 @@ class CaptainMind:
         self.long_horizon = LongHorizonPlanner(self)
         self.northstar_cognition = NorthStarCognition(self)
         self.tenyear_cognition = TenYearCognitiveLab(self)
+        # CM-04B — Cognitive Research Lab (additive)
+        self.benchmark_factory = _BF04B()
+        self.scoreboard = _IS04B(self)
+        self.retrieval_tournament = _RT()
+        self.world_extensions = _WME(self.world_model)
+        self.swarm_coordinator = _SC(self)
+        self.taint_research = _TR()
+        self.chaos = _CC(self)
+        self.canary_expansion = _CE(self.deep_memory, self.clock)
+        self.drift_detector = _DD(self, self.benchmark_factory)
+        self.multi_year_04b = MultiYearCognitiveLab04B(self)
+        self.northstar_04b = NorthStar04B(self)
+        self.teflon_04b = CognitiveTeflon04B(self)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):

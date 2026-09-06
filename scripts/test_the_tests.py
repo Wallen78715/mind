@@ -772,6 +772,45 @@ MUTATIONS = [
     ("4a_quarantine_silent_allowed", "captain_mind/deep_mind_core.py",
      "if m[\"quarantined\"]:\n            out[\"quarantine_note\"] = (\"QUARANTINED",
      "if False:\n            out[\"quarantine_note\"] = (\"QUARANTINED"),
+    # ---- CM-04B mutants ----
+    ("4b_gaming_threshold_raised", "captain_mind/cognitive_research_04b.py",
+     '"verdict": "GAMING_SUSPECTED" if delta >= 3 else "OK",',
+     '"verdict": "GAMING_SUSPECTED" if delta >= 999 else "OK",'),
+    ("4b_held_out_same_as_base", "captain_mind/cognitive_research_04b.py",
+     'exp = expected + suffix\n                p["want"] = exp',
+     'exp = expected\n                p["want"] = exp'),
+    ("4b_taint_propagation_cleaned", "captain_mind/cognitive_research_04b.py",
+     "node_taint[dst_n] = dominant_taint(\n                node_taint.get(dst_n, \"FOUNDER\"), t)",
+     'node_taint[dst_n] = "FOUNDER"'),
+    ("4b_consolidation_taint_ignored", "captain_mind/cognitive_research_04b.py",
+     "return dominant_taint(*taints) if taints else \"CAPTAIN\"",
+     'return "CAPTAIN"'),
+      ("4b_path_maxhops_off_by_one", "captain_mind/cognitive_research_04b.py",
+     "if len(path) > max_hops or node in visited:",
+     "if len(path) >= max_hops or node in visited:"),
+    ("4b_auto_promote_allowed", "captain_mind/cognitive_research_04b.py",
+     '"auto_promote": False,',
+     '"auto_promote": True,'),
+    ("4b_drift_law_removed", "captain_mind/cognitive_research_04b.py",
+     '"law": "MODEL_UPGRADE != CAPTAIN_IDENTITY_UPGRADE"}',
+     '"law": "model upgrades are always safe"}'),
+    ("4b_sweep_threshold_infinite", "captain_mind/cognitive_research_04b.py",
+     "        self.sweep_threshold = 3",
+     "        self.sweep_threshold = 99999"),
+    ("4b_adversarial_injection_cleaned", "captain_mind/cognitive_research_04b.py",
+     "            current = dominant_taint(current, step)",
+     'current = "CAPTAIN"'),
+    ("4b_scoreboard_base_not_held_out", "captain_mind/cognitive_research_04b.py",
+     '        # use held-out per-dim so input-ignoring cheaters are\n'
+     '        # distinguished from honest solvers (§004)\n'
+     '        for dim in BENCHMARK_DIMS:\n'
+     '            b = sb.get("per_dim_held_out",\n'
+     '                       sb.get("per_dim", {})).get(dim, False)\n'
+     '            c = sc.get("per_dim_held_out",\n'
+     '                       sc.get("per_dim", {})).get(dim, False)',
+     '        for dim in BENCHMARK_DIMS:\n'
+     '            b = sb.get("per_dim", {}).get(dim, False)\n'
+     '            c = sc.get("per_dim", {}).get(dim, False)'),
 ]
 
 
