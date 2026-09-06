@@ -49,6 +49,10 @@ from .temporal_engine import (TemporalEngine, ConditionEngine,
 from .runtime_labs import RuntimeMonitor, ContinuousOpsLab
 from .vault_command import VaultSessions, VaultWriteIntents
 from .vault_rooms import VaultRooms, PresentationAdapter
+from .adapters_core import (CredentialStore, ConsentEngine,
+                            AdapterRegistry)
+from .adapters_reference import (NorthStarAdapterScenario,
+                                 TenYearAdapterLab)
 
 
 class CaptainMind:
@@ -145,6 +149,12 @@ class CaptainMind:
         self.vault_rooms = VaultRooms(self)
         self.presentation = PresentationAdapter(self,
                                                 self.vault_rooms)
+        # CM-03A — Universal Adapter Standard (additive)
+        self.credstore = CredentialStore(self)
+        self.consent = ConsentEngine(self)
+        self.cuas = AdapterRegistry(self)
+        self.northstar_adapters = NorthStarAdapterScenario(self)
+        self.tenyear_adapters = TenYearAdapterLab(self)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):

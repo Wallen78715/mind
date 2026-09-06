@@ -75,9 +75,21 @@ class OperationalRuntime:
             {"work": {}, "leases": {}, "attempts": {},
              "idempotency": {}, "dead_letter": [], "workers": {},
              "reconciliations": [], "seen_events": []})
+        self._defer_persist = False
         self._recover_on_load()
 
+    def begin_defer_persist(self):
+        """Additive CM-03A lab aid: batch persistence for long
+        deterministic loops. Semantics unchanged when off."""
+        self._defer_persist = True
+
+    def end_defer_persist(self):
+        self._defer_persist = False
+        self.store.write_json("runtime.json", self._d)
+
     def _persist(self):
+        if self._defer_persist:
+            return
         self.store.write_json("runtime.json", self._d)
 
     # ---------------- durability & recovery (§025, §291-§293) --------
