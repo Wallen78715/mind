@@ -154,3 +154,45 @@ Modules: discovery.py (research programs w/ 12-state lifecycle, CAPTAIN_MIND-onl
 Packet doc truncated at §55 header (REPLICATION PROVENANCE, no body); labs 07-16 detail sections never received; §1-§4 + research constitution governed the tail. NO tag (name never received).
 Battery 341/341 ×3 exact-candidate | Mutation 98/98 (80 prior + 18 CM-02D; runs split into resumable foreground slices after background harness deaths at 42; every mutant verdict recorded) | Defects: D20 (protocol versioning could launder post-observation hypotheses into "pre-registered" predictions — HARKing check now walks full supersession lineage for earliest observation), D21 (SIMULATED twin evidence climbed the causal ladder to INTERVENTION_EVIDENCE — simulation-limited evidence now refused at intervention/controlled levels), D22 (2 masked mutants: half-disabled two-line tuple in harness pattern strengthened; confounder gate shadowed by controls check → isolating killer test). Cumulative D1–D22 fixed, 0 open.
 Frozen guards: sprint-01→6ecc4c0, executive-02b→faa45cf, strategic-02c→6334913 untouched; bridge clean d4f24c3; HZ absent/untouched.
+
+## CM-02E — CAPTAIN CAPABILITY EVOLUTION ENGINE (2026-09-06)
+- Directive: FULLY RECEIVED with end marker §351 (highest section 351); an
+  earlier transmission truncated at §58 was refused per §00. Verbatim spec not
+  retyped into repo (house convention: receipt recorded here; chat retyping
+  risks an unfaithful copy).
+- Baseline verified: SOURCE d35fccd / CHECKPOINT b356005 / tag
+  captain-mind-discovery-02d -> b356005, tree clean.
+- New modules (additive): capability_engine.py (IMMUTABLE_CAPTAIN_CORE +
+  self-modification firewall, capability registry over Sprint-01 truth,
+  model-of-models, tool intelligence, 16 Lion specialists modeled
+  [HZ side NOT CONNECTED], delegation w/o escalation, capability gaps ->
+  CM-02D research), arena.py (versioned sealed suites, leakage firewall,
+  held-out gaming detection, calibration, staleness on provider update,
+  no-universal-best, team lab w/ consensus firewall, judge bias,
+  verifier/critic value), routing.py (eligibility-first evidence router,
+  static founder rules, FAIL CLOSED, no silent downgrade, router != authority,
+  composition w/o trust merge, complexity tax), evolution2e.py
+  (strategy/skill versioning+lineage+rollback, bounded genome evolution w/
+  forbidden genes, Pareto, anti-Goodhart battery, 17-state promotion pipeline
+  w/ founder gate + diffs + bounded pilots + rollback/revocation/degradation,
+  longitudinal intelligence, deterministic ten-year lab 3650 days).
+- Battery: 401/401 x3 byte-identical candidate.
+- FULL EXACT-CANDIDATE DIGEST (sha256 of sha256sum captain_mind/*.py
+  tests/*.py scripts/*):
+  7c1a5fe30abb4eaca96321690e2d7040026fe589cfffce950da846259e4dca83
+- Mutation: 98 inherited + 33 CM-02E = 131/131 KILLED (sliced runs, every
+  verdict recorded).
+- Ten-year lab: seed 2026, 3650 synthetic days, honest counts; final routes
+  extract->A, reason->C; labeled SYNTHETIC throughout.
+- North-star §267-276: complete incl identity/authority/audit/child/false-
+  approval/false-proof/self-promotion attacks blocked, rollback, restart
+  reconstruction.
+- Defects: D23 answer-key leakage into candidate payload (redacted solve
+  view; killer test), D24 forbidden-field smuggling via population candidates
+  (validate_candidate at intake/mutation/crossover), D25 self-granted
+  eligibility via req["grant"] (backdoor removed), D26 masked forbidden-gene
+  mutant (diagnostic pinned), D27 unpinned negative paths in promotion/
+  evolution (diffs=None, bogus revocation stmt, bounds-vs-budget). All fixed,
+  re-attacked, regressions added. Cumulative D1-D27, open 0.
+- Sweeps: TODO/secret/false-green all clean. Protected tags, bridge d4f24c3,
+  HZ absence verified.

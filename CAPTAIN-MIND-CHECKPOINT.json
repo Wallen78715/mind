@@ -1,150 +1,192 @@
 {
-  "program": "CAPTAIN MIND",
-  "sprint": "CM-01H \u2014 SPRINT 01 COMPLETE",
-  "status": "FROZEN",
-  "source_commit": "f802054",
-  "trust_domain": "CAPTAIN_MIND",
-  "battery": {
-    "tests": 214,
-    "runs_clean_consecutive": 3,
-    "exact_candidate": "sha256 digest identical across all three final runs"
+ "program": "CAPTAIN MIND",
+ "sprint": "CM-01H \u2014 SPRINT 01 COMPLETE",
+ "status": "FROZEN",
+ "source_commit": "f802054",
+ "trust_domain": "CAPTAIN_MIND",
+ "battery": {
+  "tests": 214,
+  "runs_clean_consecutive": 3,
+  "exact_candidate": "sha256 digest identical across all three final runs"
+ },
+ "mutation_harness": {
+  "mutants": 45,
+  "killed": 45,
+  "survivors": 0
+ },
+ "defects": {
+  "found": 12,
+  "fixed": 12,
+  "open": 0
+ },
+ "capability_truth": {
+  "planning": "LOCAL REAL",
+  "audit": "LOCAL REAL",
+  "identity_persistence": "LOCAL REAL",
+  "hollywood_zero.production": "NOT CONNECTED",
+  "captain_voice": "NOT CONNECTED",
+  "captain_body_3d": "NOT CONNECTED",
+  "captain_vault": "NOT CONNECTED",
+  "video_generation": "NOT BUILT",
+  "memory_learning": "NOT BUILT",
+  "self_improvement": "NOT BUILT",
+  "external_network": "BLOCKED EXTERNAL",
+  "memory_core": "LOCAL REAL",
+  "creator_model": "LOCAL REAL",
+  "executive_planning": "LOCAL REAL",
+  "model_brain": "LOCAL REAL",
+  "skill_engine": "LOCAL REAL",
+  "self_evaluation": "LOCAL REAL"
+ },
+ "hollywood_zero": {
+  "status": "NOT CONNECTED",
+  "frozen_reference": {
+   "source": "648e632",
+   "checkpoint": "eba9b11",
+   "tag": "hz-zero-x-sprint-01"
   },
-  "mutation_harness": {
-    "mutants": 45,
-    "killed": 45,
-    "survivors": 0
+  "modified": false
+ },
+ "layers": {
+  "BODY": "NOT CONNECTED",
+  "VOICE": "NOT CONNECTED",
+  "MIND": "LOCAL REAL",
+  "POWERS": "ADAPTER READY",
+  "VAULT": "NOT CONNECTED"
+ },
+ "final_program_tag_created": false,
+ "next_packet": "Sprint 01 complete \u2014 next program awaits Ebrahim",
+ "baseline": {
+  "cm01a_source": "2a05acf",
+  "cm01a_checkpoint": "5b47884"
+ },
+ "memory_core": {
+  "state": "LOCAL REAL",
+  "persistent": true,
+  "typed": 10,
+  "domains": 10,
+  "scopes": 6,
+  "versioned": true,
+  "correctable": true,
+  "forgettable": "tombstone + content purge, replay-refused",
+  "restart_safe": true,
+  "identity_isolated": true,
+  "audited": true,
+  "confidence_semantics": "SOURCE_CERTAIN / ESTIMATED(0,0.95] / SOURCE_REPORTED \u2014 no fake precision"
+ },
+ "packets": {
+  "CM-01A": "2a05acf/5b47884",
+  "CM-01B": "6f7ebbc/5972464",
+  "CM-01C": "9b5249b/8dd76b2",
+  "CM-01D": "9f2f95a/0c5cb82",
+  "CM-01E": "edbf14b/edf2dce",
+  "CM-01F": "21af239/d199d88",
+  "CM-01G": "211ed8e/d87bce6",
+  "CM-01H": "f802054"
+ },
+ "child_system_boundary": "HARD WALL PROVEN \u2014 no child capability registered; fabrication and routing refused",
+ "tag": "captain-mind-sprint-01 (to be created on checkpoint commit)",
+ "lineage": [
+  {
+   "packet": "CM-02A",
+   "repo": "/home/claude/captain-command-bridge",
+   "source": "e165349",
+   "checkpoint": "d4f24c3",
+   "tag": null,
+   "battery": "57/57 x3 exact-candidate",
+   "mutation": "24/24",
+   "defects": "D13-D14 found+fixed; program cumulative D1-D14 fixed, 0 open",
+   "truth": {
+    "CAPTAIN_HZ_CLIENT": "ADAPTER READY",
+    "BRIDGE_CONTRACT": "PROVEN LOCAL (CCB/1)",
+    "HOLLYWOOD_ZERO": "NOT CONNECTED",
+    "COUNTERPART": "HZ_CONTRACT_TEST_DOUBLE (SIMULATED)"
+   }
   },
-  "defects": {
-    "found": 12,
-    "fixed": 12,
-    "open": 0
+  {
+   "packet": "CM-02B",
+   "source": "1148adb",
+   "battery": "256/256 x3 exact-candidate",
+   "mutation": "63/63",
+   "defects": "D15,D16 found+fixed; cumulative D1-D16 fixed, 0 open",
+   "modules": [
+    "world",
+    "mission",
+    "executive_intel"
+   ],
+   "tag": null,
+   "tag_note": "packet truncated before tag name"
   },
-  "capability_truth": {
-    "planning": "LOCAL REAL",
-    "audit": "LOCAL REAL",
-    "identity_persistence": "LOCAL REAL",
-    "hollywood_zero.production": "NOT CONNECTED",
-    "captain_voice": "NOT CONNECTED",
-    "captain_body_3d": "NOT CONNECTED",
-    "captain_vault": "NOT CONNECTED",
-    "video_generation": "NOT BUILT",
-    "memory_learning": "NOT BUILT",
-    "self_improvement": "NOT BUILT",
-    "external_network": "BLOCKED EXTERNAL",
-    "memory_core": "LOCAL REAL",
-    "creator_model": "LOCAL REAL",
-    "executive_planning": "LOCAL REAL",
-    "model_brain": "LOCAL REAL",
-    "skill_engine": "LOCAL REAL",
-    "self_evaluation": "LOCAL REAL"
+  {
+   "packet": "CM-02C",
+   "source": "97b7804",
+   "battery": "300/300 x3 exact-candidate",
+   "mutation": "80/80",
+   "defects": "D17,D18,D19 found+fixed; cumulative D1-D19 fixed, 0 open",
+   "modules": [
+    "research",
+    "strategy",
+    "exec_loop(CapabilityIntelligence,ExecutiveLoop)"
+   ],
+   "tag": null,
+   "tag_note": "packet truncated before tag name"
   },
-  "hollywood_zero": {
-    "status": "NOT CONNECTED",
-    "frozen_reference": {
-      "source": "648e632",
-      "checkpoint": "eba9b11",
-      "tag": "hz-zero-x-sprint-01"
-    },
-    "modified": false
+  {
+   "packet": "CM-02D",
+   "source": "d35fccd",
+   "battery": "341/341 x3 exact-candidate",
+   "mutation": "98/98",
+   "defects": "D20,D21,D22 found+fixed; cumulative D1-D22 fixed, 0 open",
+   "modules": [
+    "discovery",
+    "experiment",
+    "measurement",
+    "invention"
+   ],
+   "tag": null,
+   "tag_note": "packet truncated before tag name"
   },
-  "layers": {
-    "BODY": "NOT CONNECTED",
-    "VOICE": "NOT CONNECTED",
-    "MIND": "LOCAL REAL",
-    "POWERS": "ADAPTER READY",
-    "VAULT": "NOT CONNECTED"
-  },
-  "final_program_tag_created": false,
-  "next_packet": "Sprint 01 complete \u2014 next program awaits Ebrahim",
-  "baseline": {
-    "cm01a_source": "2a05acf",
-    "cm01a_checkpoint": "5b47884"
-  },
-  "memory_core": {
-    "state": "LOCAL REAL",
-    "persistent": true,
-    "typed": 10,
-    "domains": 10,
-    "scopes": 6,
-    "versioned": true,
-    "correctable": true,
-    "forgettable": "tombstone + content purge, replay-refused",
-    "restart_safe": true,
-    "identity_isolated": true,
-    "audited": true,
-    "confidence_semantics": "SOURCE_CERTAIN / ESTIMATED(0,0.95] / SOURCE_REPORTED \u2014 no fake precision"
-  },
-  "packets": {
-    "CM-01A": "2a05acf/5b47884",
-    "CM-01B": "6f7ebbc/5972464",
-    "CM-01C": "9b5249b/8dd76b2",
-    "CM-01D": "9f2f95a/0c5cb82",
-    "CM-01E": "edbf14b/edf2dce",
-    "CM-01F": "21af239/d199d88",
-    "CM-01G": "211ed8e/d87bce6",
-    "CM-01H": "f802054"
-  },
-  "child_system_boundary": "HARD WALL PROVEN \u2014 no child capability registered; fabrication and routing refused",
-  "tag": "captain-mind-sprint-01 (to be created on checkpoint commit)",
-  "lineage": [
-    {
-      "packet": "CM-02A",
-      "repo": "/home/claude/captain-command-bridge",
-      "source": "e165349",
-      "checkpoint": "d4f24c3",
-      "tag": null,
-      "battery": "57/57 x3 exact-candidate",
-      "mutation": "24/24",
-      "defects": "D13-D14 found+fixed; program cumulative D1-D14 fixed, 0 open",
-      "truth": {
-        "CAPTAIN_HZ_CLIENT": "ADAPTER READY",
-        "BRIDGE_CONTRACT": "PROVEN LOCAL (CCB/1)",
-        "HOLLYWOOD_ZERO": "NOT CONNECTED",
-        "COUNTERPART": "HZ_CONTRACT_TEST_DOUBLE (SIMULATED)"
-      }
-    },
-    {
-      "packet": "CM-02B",
-      "source": "1148adb",
-      "battery": "256/256 x3 exact-candidate",
-      "mutation": "63/63",
-      "defects": "D15,D16 found+fixed; cumulative D1-D16 fixed, 0 open",
-      "modules": [
-        "world",
-        "mission",
-        "executive_intel"
-      ],
-      "tag": null,
-      "tag_note": "packet truncated before tag name"
-    },
-    {
-      "packet": "CM-02C",
-      "source": "97b7804",
-      "battery": "300/300 x3 exact-candidate",
-      "mutation": "80/80",
-      "defects": "D17,D18,D19 found+fixed; cumulative D1-D19 fixed, 0 open",
-      "modules": [
-        "research",
-        "strategy",
-        "exec_loop(CapabilityIntelligence,ExecutiveLoop)"
-      ],
-      "tag": null,
-      "tag_note": "packet truncated before tag name"
-    },
-    {
-      "packet": "CM-02D",
-      "source": "d35fccd",
-      "battery": "341/341 x3 exact-candidate",
-      "mutation": "98/98",
-      "defects": "D20,D21,D22 found+fixed; cumulative D1-D22 fixed, 0 open",
-      "modules": [
-        "discovery",
-        "experiment",
-        "measurement",
-        "invention"
-      ],
-      "tag": null,
-      "tag_note": "packet truncated before tag name"
-    }
-  ]
+  {
+   "packet": "CM-02E",
+   "repo": "/home/claude/captain-mind",
+   "name": "Captain Capability Evolution Engine",
+   "source": "7713f2d",
+   "checkpoint": "self \u2014 this checkpoint commit; carried by tag captain-mind-capability-02e",
+   "tag": "captain-mind-capability-02e (after acceptance)",
+   "battery": "401/401 x3 exact-candidate",
+   "exact_candidate_digest_full": "7c1a5fe30abb4eaca96321690e2d7040026fe589cfffce950da846259e4dca83",
+   "mutation": "131/131 killed (98 inherited + 33 CM-02E)",
+   "defects": "D23-D27 found+fixed; cumulative D1-D27; open 0",
+   "ten_year_lab": {
+    "seed": 2026,
+    "days": 3650,
+    "label": "SYNTHETIC"
+   },
+   "truth": {
+    "IMMUTABLE_CAPTAIN_CORE": "PROVEN LOCAL (machine-enforced)",
+    "CAPABILITY_REGISTRY": "PROVEN LOCAL",
+    "MODEL_OF_MODELS": "PROVEN LOCAL AGAINST LOCAL/SIMULATED PROVIDERS",
+    "MODEL_ARENA": "PROVEN LOCAL AGAINST LOCAL/SIMULATED PROVIDERS",
+    "TOOL_INTELLIGENCE": "PROVEN LOCAL FRAMEWORK",
+    "SPECIALIST_INTELLIGENCE": "PROVEN LOCAL FRAMEWORK",
+    "AGENT_TEAM_LAB": "PROVEN LOCAL AGAINST SIMULATED WORKERS",
+    "ROUTING": "PROVEN LOCAL",
+    "COMPOSITION": "PROVEN LOCAL",
+    "STRATEGY_EVOLUTION": "PROVEN LOCAL",
+    "SKILL_ENGINE": "PROVEN LOCAL",
+    "CAPABILITY_EVOLUTION": "PROVEN LOCAL AGAINST BOUNDED SYNTHETIC CANDIDATES",
+    "PROMOTION": "PROVEN LOCAL GOVERNANCE",
+    "ROLLBACK": "PROVEN LOCAL",
+    "DEGRADATION": "PROVEN LOCAL",
+    "LONGITUDINAL_INTELLIGENCE": "PROVEN LOCAL AGAINST SYNTHETIC HISTORY",
+    "REAL_EXTERNAL_MODEL_SUPERIORITY": "NOT CLAIMED",
+    "REAL_PROVIDER_BENCHMARK": "NOT CLAIMED",
+    "REAL_PRODUCTION_SELF_IMPROVEMENT": "NOT CLAIMED",
+    "UNRESTRICTED_SELF_MODIFICATION": "NOT BUILT / FORBIDDEN",
+    "AGI": "NOT CLAIMED",
+    "HOLLYWOOD_ZERO": "NOT CONNECTED",
+    "CAPTAIN_BODY": "AWAITING APPROVED PRODUCTION ASSET"
+   }
+  }
+ ]
 }
