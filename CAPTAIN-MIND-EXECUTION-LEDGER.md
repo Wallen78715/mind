@@ -389,3 +389,71 @@ Frozen guards: sprint-01→6ecc4c0, executive-02b→faa45cf, strategic-02c→633
   HZ NOT CONNECTED; canon body AWAITING APPROVED PRODUCTION ASSET.
 - Child walls untouched; CyberKidz product systems separate and
   NOT CONNECTED.
+
+## CM-03A — UNIVERSAL ADAPTER GOVERNANCE / CUAS (2026-09-06)
+- Directive authorship: §000-§066 FOUNDER TRANSMISSION; §067-§140
+  CAPTAIN-AUTHORED (FOUNDER_DELEGATED_DIRECTIVE_COMPLETION);
+  canonical record specs/CM-03A-DIRECTIVE.md with exact end marker.
+- New modules (additive): adapters_core.py — CUAS: capability
+  contracts (§022) with 9 side-effect classes, unknown class fails
+  closed (§024); adapter/connection/capability registries with
+  SEPARATE truth (§018-§019: adapter PROVEN LOCAL + provider
+  NOT_CONNECTED is valid; only SIMULATED connections exist here);
+  CLAIMED->probe->classify->ACTIVATE pipeline (§025-§026), material
+  activation requires a real EBRAHIM_APPROVAL (preference refused);
+  activation binds op x account x company x versions (§083); read
+  never implies write (§021, §034); version upgrade forces
+  REQUIRES_REVALIDATION, no silent authorization inheritance
+  (§030-§032, §082); escalation rejected; credential-reference
+  boundary = LOCAL TEST CREDENTIAL ABSTRACTION (§044), zero
+  plaintext secrets in registry/room/evidence, redaction proven
+  against hostile leaks (§045, §075), rotation tolerated, revocation
+  disables with no silent fallback (§046-§047); account/company
+  binding with cross-company credential attack blocked (§048-§051);
+  consent engine separate from authn/authz with absence/revocation/
+  expiry blocking at the boundary (§035-§039); full boundary
+  eligibility + revalidation incl. kill/constraints (§040-§042,
+  §088); immutable execution envelopes with payload-swap and
+  echo-hash guards (§055-§056, §067); ALL execution through CM-02G
+  work/lease/attempt; transport-fail-after-effect ->
+  UNKNOWN_EXECUTION, never laundered (§060-§061), provider-assisted
+  reconciliation (§062-§064); observation sanitizer: provider
+  founder-claims INERT (§029), prompt-injection content flagged +
+  quarantined as data (§076), truth capped at OBSERVED (§059, §077);
+  rate limits / circuit breaker CLOSED-OPEN-HALF_OPEN / bulkheads
+  (§069-§071); FORBIDDEN CONNECTIONS enforced: real banking, HZ,
+  HeartAid live, Watercubz industrial, child production (§085);
+  CHILD_RELATED can never activate here (§086); registry corruption
+  FAILS CLOSED with CRITICAL attention (§089; D37); read-only
+  connector room projection, Vault never source of truth (§087).
+  adapters_reference.py — reference adapter + deterministic
+  SIMULATED provider (failure modes: timeout-after-effect,
+  rate-limit, malformed), malicious adapter double, plug-and-play
+  adapter B (zero core changes), NorthStar scenario, TenYear lab
+  (additive deferred-persist mode on runtime/CUAS for long loops;
+  semantics unchanged when off).
+- NORTH-STAR (actual): registered 1, claimed 3, proven 3, activated
+  2, reads 1, sends 1, verified 1, kill_blocks 1, consent_blocks 1.
+- TEN-YEAR LAB (actual, SYNTHETIC, 3650 days): reads 3650, writes
+  513, rotations 40, outages 10, breaker trips 9 / recoveries 9,
+  consent expiries 8, malicious contained 5, upgrade revalidations
+  3, restart recovery 1.
+- Battery: 591/591 x3 byte-identical exact candidate.
+- FULL EXACT-CANDIDATE DIGEST:
+  deaf9240cbe741059dc7e47ba506a18056471f4d983adac7fe97eeafd1aa2496
+- Mutation: 244/244 KILLED on the exact final candidate (224
+  inherited fully re-run + 20 CM-03A), zero masked.
+- Defects: D37 (shared store silently reinitializes corrupted JSON —
+  CUAS now validates raw bytes and fails closed with attention);
+  D38 (OR-chained claim clauses masked a knocked-out
+  approved_by_founder clause — killer isolates each claim clause).
+  Note: a corrupted mutant-list append this packet was caught by
+  duplicate-name validation and recovered via git restore before any
+  mutant run was trusted. Cumulative D1-D38, open 0.
+- Sweeps clean. Truth ceiling: CUAS/contracts/registries/execution/
+  reference adapter/containment/plug-and-play PROVEN LOCAL;
+  provider SIMULATED; real email/calendar/cloud/banking/publishing
+  NOT CONNECTED; HZ NOT CONNECTED; HeartAid live and Watercubz
+  industrial NOT CONNECTED / NOT AUTHORIZED; child production NOT
+  CONNECTED HERE; body AWAITING APPROVED PRODUCTION ASSET; Vault 3D
+  NOT BUILT; unrestricted autonomy FORBIDDEN; AGI NOT CLAIMED.

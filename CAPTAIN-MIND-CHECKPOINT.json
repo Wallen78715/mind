@@ -298,6 +298,52 @@
     "CANON_BODY": "AWAITING APPROVED PRODUCTION ASSET",
     "VAULT_AUTHORITY": "NONE \u2014 VAULT != AUTHORITY (\u00a7013)"
    }
+  },
+  {
+   "packet": "CM-03A",
+   "repo": "/home/claude/captain-mind",
+   "name": "Universal Adapter Governance / CUAS",
+   "directive": "\u00a7000-\u00a7066 founder; \u00a7067-\u00a7140 Captain-authored (FOUNDER_DELEGATED_DIRECTIVE_COMPLETION); marker present",
+   "source": "939ccc6",
+   "checkpoint": "self \u2014 this checkpoint commit; carried by tag captain-mind-universal-adapters-03a",
+   "tag": "captain-mind-universal-adapters-03a",
+   "battery": "591/591 x3 exact-candidate",
+   "exact_candidate_digest_full": "deaf9240cbe741059dc7e47ba506a18056471f4d983adac7fe97eeafd1aa2496",
+   "mutation": "244/244 killed on exact final candidate (224 inherited + 20 CM-03A)",
+   "defects": "D37-D38 found/fixed; cumulative D1-D38; open 0",
+   "labs": {
+    "north_star": {
+     "proven": 3,
+     "reads": 1,
+     "sends": 1,
+     "verified": 1,
+     "kill_blocks": 1,
+     "consent_blocks": 1
+    },
+    "ten_year_3650d": {
+     "reads": 3650,
+     "writes": 513,
+     "rotations": 40,
+     "outages": 10,
+     "breaker_trips": 9,
+     "breaker_recoveries": 9,
+     "consent_expiries": 8,
+     "malicious_contained": 5,
+     "upgrade_revalidations": 3,
+     "restart_recoveries": 1
+    }
+   },
+   "truth": {
+    "CUAS_STANDARD": "PROVEN LOCAL",
+    "REFERENCE_PROVIDER": "SIMULATED",
+    "REAL_EMAIL_CALENDAR_CLOUD_BANKING_PUBLISHING": "NOT CONNECTED",
+    "HOLLYWOOD_ZERO": "NOT CONNECTED",
+    "HEARTAID_LIVE": "NOT CONNECTED / NOT AUTHORIZED",
+    "WATERCUBZ_INDUSTRIAL": "NOT CONNECTED / NOT AUTHORIZED",
+    "CHILD_PRODUCTION": "NOT CONNECTED HERE",
+    "UNRESTRICTED_AUTONOMY": "FORBIDDEN",
+    "AGI": "NOT CLAIMED"
+   }
   }
  ]
 }
