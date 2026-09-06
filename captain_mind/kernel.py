@@ -42,6 +42,7 @@ from .evolution2e import (StrategySkillEngine, EvolutionEngine2E,
 from .executive_command import FounderCommandCompiler
 from .executive_state import ExecutiveState
 from .executive_ops import ExecutiveOps, FiveYearExecutiveLab
+from .vault_surfaces import VaultSurfaces
 
 
 class CaptainMind:
@@ -120,6 +121,8 @@ class CaptainMind:
         self.executive_ops = ExecutiveOps(self)
         self.five_year_lab = FiveYearExecutiveLab(self,
                                                  self.executive_ops)
+        # CM-02FV — Commander Vault read surfaces (additive, read-only)
+        self.vault = VaultSurfaces(self)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):
