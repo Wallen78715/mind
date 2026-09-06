@@ -105,7 +105,7 @@
     },
     {
       "packet": "CM-02B",
-      "source": "PENDING",
+      "source": "1148adb",
       "battery": "256/256 x3 exact-candidate",
       "mutation": "63/63",
       "defects": "D15,D16 found+fixed; cumulative D1-D16 fixed, 0 open",
