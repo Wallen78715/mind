@@ -130,3 +130,9 @@ FINAL ACCEPTANCE: 214/214 × 3 consecutive clean full runs against byte-identica
 
 # SPRINT 01 TOTALS
 Packets: 01A–01H complete in sequence. Defects: 12 found / 12 fixed / 0 open (D1 file-handle hygiene; D2 forged-clock command; D3 issued_at type; D4 fingerprint independence; D5 D1-recurrence→structural guard; D6 global-rejection scope; D7 test exception class; D8 router status-gate masking; D9 vacuous tamper test; D10 concurrent audit chain fork; D11 no-op assertion; D12 tombstoned-evidence resurrection vector). Battery growth 51→104→129→145→163→185→202→214. Mutants 8→17→22→27→32→38→43→45, all killed at every stage.
+
+## CM-02A — CAPTAIN COMMAND BRIDGE (client half) — post-tag additive lineage
+Repo: /home/claude/captain-command-bridge | SOURCE e165349 | CHECKPOINT d4f24c3 | TAG none (packet truncated before tag name; freeze awaits it)
+Battery 57/57 ×3 exact-candidate | Mutation 24/24 | Defects: D13 (transport errors stranded REQUEST_SENT → all transport failures now DELIVERY_UNKNOWN/REMOTE_EXECUTION_STATE_UNKNOWN, audited), D14 (3 surviving mutants → killer tests: client-gate capability deny, unmasked future-timestamp check, CCB ledger tamper detection) — both fixed; program D1–D14 all fixed, 0 open.
+Truth: CAPTAIN HZ CLIENT = ADAPTER READY | BRIDGE CONTRACT = PROVEN LOCAL (CCB/1) | HOLLYWOOD ZERO = NOT CONNECTED | counterpart = HZ_CONTRACT_TEST_DOUBLE (SIMULATED_COUNTERPART) | PRODUCTION SERVICE AUTH = NOT CONNECTED (LOCAL TEST IDENTITY) | idempotency = at-least-once + idempotent intake + duplicate-safe client, PROVEN LOCAL; exactly-once NOT claimed.
+Frozen baselines: captain-mind-sprint-01 = 6ecc4c0 re-verified, 214/214, untouched. HZ (648e632/eba9b11): regression NOT RUN — repository not present in this workspace.

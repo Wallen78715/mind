@@ -85,5 +85,23 @@
     "CM-01H": "f802054"
   },
   "child_system_boundary": "HARD WALL PROVEN \u2014 no child capability registered; fabrication and routing refused",
-  "tag": "captain-mind-sprint-01 (to be created on checkpoint commit)"
+  "tag": "captain-mind-sprint-01 (to be created on checkpoint commit)",
+  "lineage": [
+    {
+      "packet": "CM-02A",
+      "repo": "/home/claude/captain-command-bridge",
+      "source": "e165349",
+      "checkpoint": "d4f24c3",
+      "tag": null,
+      "battery": "57/57 x3 exact-candidate",
+      "mutation": "24/24",
+      "defects": "D13-D14 found+fixed; program cumulative D1-D14 fixed, 0 open",
+      "truth": {
+        "CAPTAIN_HZ_CLIENT": "ADAPTER READY",
+        "BRIDGE_CONTRACT": "PROVEN LOCAL (CCB/1)",
+        "HOLLYWOOD_ZERO": "NOT CONNECTED",
+        "COUNTERPART": "HZ_CONTRACT_TEST_DOUBLE (SIMULATED)"
+      }
+    }
+  ]
 }
