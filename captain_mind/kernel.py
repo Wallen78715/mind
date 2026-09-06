@@ -26,6 +26,9 @@ from .world import WorldModel
 from .mission import MissionBrain
 from .executive_intel import (IntentCompiler, FounderDecisionModel,
                               ReadinessEngine, LessonEngine)
+from .research import ResearchEngine
+from .strategy import StrategyEngine
+from .exec_loop import CapabilityIntelligence, ExecutiveLoop
 
 
 class CaptainMind:
@@ -65,6 +68,11 @@ class CaptainMind:
         self.readiness = ReadinessEngine(self, self.missions)
         self.missions.readiness_provider = self.readiness  # D15 wiring
         self.lessons = LessonEngine(self)
+        # CM-02C — Strategic Research & Executive Loop (additive)
+        self.research = ResearchEngine(self)
+        self.strategy = StrategyEngine(self)
+        self.capability_intel = CapabilityIntelligence(self)
+        self.exec_loop = ExecutiveLoop(self)
         self.pipeline = CommandPipeline(self)
 
     def _register_default_capabilities(self):

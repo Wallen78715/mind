@@ -125,10 +125,12 @@ class WorldModel:
         claim = {
             "claim_id": cid, "subject": subject, "predicate": predicate,
             "value": value, "claim_type": claim_type,
-            "authority_class": ("FOUNDER" if claim_type in FOUNDER_TYPES
-                                else "CAPTAIN" if claim_type.startswith(
-                                    "CAPTAIN_") or claim_type ==
-                                    "DERIVED_INFERENCE" else "SYSTEM"),
+            "authority_class": (
+                "FOUNDER" if claim_type in FOUNDER_TYPES
+                else "EXTERNAL" if claim_type in ("EXTERNAL_CLAIM",
+                                                  "UNKNOWN")
+                else "CAPTAIN" if claim_type.startswith("CAPTAIN_")
+                or claim_type == "DERIVED_INFERENCE" else "SYSTEM"),
             "source_type": source_type,
             "source_reference": source_reference,
             "authority_statement_id": authority_statement_id,
@@ -289,7 +291,11 @@ class WorldModel:
             out.append(dict(v))
         return out
 
-    _AUTH_RANK = {"FOUNDER": 3, "SYSTEM": 2, "CAPTAIN": 1}
+    _AUTH_RANK = {"FOUNDER": 3, "SYSTEM": 2, "CAPTAIN": 1, "EXTERNAL": 0}
+    # D17: external/tool/web claims rank BELOW Captain — a compromised
+    # tool output can never defeat Captain's own knowledge, and nothing
+    # below founder rank defeats founder claims, without an explicit
+    # founder statement.
 
     def resolve_contradiction(self, xid, winner_claim_id, reason,
                               authority_statement_id=None):
