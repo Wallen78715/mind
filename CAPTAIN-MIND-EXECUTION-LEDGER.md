@@ -274,3 +274,68 @@ Frozen guards: sprint-01→6ecc4c0, executive-02b→faa45cf, strategic-02c→633
 - Mutation: 166 inherited + 10 CM-02FV = 176/176 KILLED, zero masked.
 - Defects: none found this packet. Cumulative D1-D32, open 0.
 - Sweeps clean. Protected tags, bridge d4f24c3, HZ absence verified.
+
+## CM-02G — CAPTAIN OPERATIONAL RUNTIME (2026-09-06)
+- Directive: §000-§132 received in two transmissions (canonical,
+  retained). Original §133+ lost, not retransmittable. Founder
+  explicitly authorized reconstruction. Reconstructed remainder at
+  specs/CM-02G-RECONSTRUCTED-REMAINDER.md, marked
+  CM02G_RECONSTRUCTED_REMAINDER / AUTHORITY=FOUNDER_APPROVED_REPLACEMENT
+  / START_SECTION=133 / SOURCE=REPOSITORY_TRUTH_PLUS_CM02G_000_132 /
+  ORIGINAL_LOST_TEXT=NOT_CLAIMED. §420 end marker preserved.
+- New modules (additive): runtime_core.py (injectable Clock; durable
+  work objects §019/§020; NO ORPHAN ACTION §015; READY gate §021 with
+  kill GLOBAL+mission scope, authority approval_state, command
+  currency, constraints, capability HARD requirements, dependencies,
+  time, conditions; exclusive leases + heartbeat + expiry
+  classification §034-§039; immutable attempts + ladder §026-§033;
+  pre-execution TOCTOU revalidation §121-§128; scoped idempotency +
+  payload-hash guard §044-§047; retry/backoff, AUTHORITY-never-
+  retries, dead letter RETRY != SUCCESS; reconciliation §040-§043;
+  compensation; workers §102-§110 with spoof guards + inert claims;
+  restart recovery §025). temporal_engine.py (schedules §050-§065
+  with zoneinfo timezones, real DST test, version staleness §062,
+  missed-run policies + catch-up bound §058-§059, backward-clock
+  guard §056, SCHEDULE != PERMISSION §063 + execution revalidation
+  §064; condition engine §066-§083: edge/level, debounce, freshness,
+  composite + cycle rejection, bounded revocable watchers, TRUE
+  condition != authority §070-§071, simulated-only external §068;
+  event fabric §084-§100: producer authority INERT/REJECTED
+  §092-§096, schema quarantine §087, idempotency §088, per-stream
+  ordering + late-event guard §089-§090, replay without side effects
+  §091, fanout bound §097, storm intake preserving critical §098).
+  runtime_labs.py (RuntimeMonitor per-system truth, no ALL SYSTEMS
+  GREEN; material problems -> CM-02F attention with evidence;
+  ContinuousOpsLab deterministic SYNTHETIC).
+- Battery: 516/516 x3 byte-identical exact candidate (specs included
+  in digest).
+- FULL EXACT-CANDIDATE DIGEST:
+  b4acdd4053e38f72562d4237a5c969ab2e24000a3ca150f9cc79a97e3bd63be6
+- Mutation: 208/208 KILLED on the exact final candidate (176
+  inherited fully re-run + 32 CM-02G), zero masked.
+- Defects: D33 edge-condition consumed at queue caused permanent
+  false-block at execution revalidation (fix: condition_consumed_at
+  on work; boundary recheck applies freshness only §126). D34
+  idempotency keys globally scoped violating §046 (fix: key composed
+  with company/mission/work_type scope). D35 six masked mutants from
+  test-design (secondary guards / same-exception-type assertions
+  masked primary invariants; fix: killers assert distinct invariant
+  messages at the primary guard). Cumulative D1-D35, open 0.
+- Truth ceiling: runtime/temporal/conditions/events PROVEN LOCAL;
+  ops lab PROVEN SYNTHETIC; exactly-once external execution NOT
+  CLAIMED (at-least-once + idempotent effect + reconciliation §048);
+  external connectors NOT CONNECTED; Hollywood Zero NOT CONNECTED —
+  dispatch capability does not imply a destination (§006).
+- CyberKidz note: CyberKidz product systems (app, GameStop, DDL,
+  parent controls etc.) live in a separate product codebase, NOT
+  CONNECTED here; captain-mind preserves the child firewall and
+  company boundaries those systems rely on (§012 identity firewall
+  intact).
+- No feature flags introduced: governance gates (authority, kill,
+  constraints) are the runtime's activation controls; prior frozen
+  behavior unchanged with runtime unused (additive modules).
+- No migrations required: additive JSON stores (runtime.json,
+  temporal.json, conditions.json, events.json); pre-CM-02G stores
+  load unchanged (legacy compatibility = additive).
+- Sweeps clean (brain.py NotImplementedError = Sprint 01 frozen ABC
+  pattern, pre-existing in all accepted candidates).

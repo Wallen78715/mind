@@ -254,6 +254,28 @@
     "HOLLYWOOD_ZERO": "NOT CONNECTED (doorway LOCKED)",
     "CAPTAIN_BODY": "AWAITING APPROVED PRODUCTION ASSET"
    }
+  },
+  {
+   "packet": "CM-02G",
+   "repo": "/home/claude/captain-mind",
+   "name": "Captain Operational Runtime / Persistent Mission Engine",
+   "directive": "\u00a7000-\u00a7132 canonical retained; \u00a7133+ founder-authorized reconstruction (ORIGINAL_LOST_TEXT=NOT_CLAIMED)",
+   "source": "ffc7326",
+   "checkpoint": "self \u2014 this checkpoint commit; carried by tag captain-mind-operational-runtime-02g",
+   "tag": "captain-mind-operational-runtime-02g",
+   "battery": "516/516 x3 exact-candidate",
+   "exact_candidate_digest_full": "b4acdd4053e38f72562d4237a5c969ab2e24000a3ca150f9cc79a97e3bd63be6",
+   "mutation": "208/208 killed on exact final candidate (176 inherited + 32 CM-02G)",
+   "defects": "D33-D35 found/fixed this packet; cumulative D1-D35; open 0",
+   "truth": {
+    "OPERATIONAL_RUNTIME": "PROVEN LOCAL",
+    "TEMPORAL/CONDITIONS/EVENTS": "PROVEN LOCAL",
+    "CONTINUOUS_OPS_LAB": "PROVEN SYNTHETIC",
+    "EXACTLY_ONCE_EXTERNAL": "NOT CLAIMED (\u00a7048)",
+    "EXTERNAL_CONNECTORS": "NOT CONNECTED",
+    "HOLLYWOOD_ZERO": "NOT CONNECTED",
+    "TIME/SCHEDULE/RETRY/PERSISTENCE_AUTHORITY": "NONE \u2014 \u00a7009"
+   }
   }
  ]
 }
