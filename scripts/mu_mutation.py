@@ -600,6 +600,48 @@ M4_MUTATIONS = [
      "        pass", "MISSING_PROVENANCE"),
 ]
 
+M5_MUTATIONS = [
+    ("m5_assembly_from_planned_material", "mind_universe/editorial_mind.py",
+     "            if sh[\"material\"] != \"AVAILABLE\":",
+     "            if False:", "SIMULATION_AS_REALITY"),
+    ("m5_simulation_promoted_to_picture", "mind_universe/editorial_mind.py",
+     "        self._refuse(SimulationLaw, \"SIMULATION_PROMOTION_REFUSED\", assembly_id=assembly_id,",
+     "        _a = self._load(\"assemblies\"); _a[assembly_id][\"status\"] = \"PICTURE\"; self._save(\"assemblies\", _a); return\n        self._refuse(SimulationLaw, \"SIMULATION_PROMOTION_REFUSED\", assembly_id=assembly_id,", "SIMULATION_AS_REALITY"),
+    ("m5_assembly_wrong_scene_allowed", "mind_universe/editorial_mind.py",
+     "            if sh[\"scene_ref\"] != scene_ref:",
+     "            if False:", "CROSS_SCENE_LEAK"),
+    ("m5_option_space_lists_planned", "mind_universe/editorial_mind.py",
+     "        avail = [sh[\"shot_id\"] for sh in self.camera.shots_of(scene_ref, \"AVAILABLE\")]",
+     "        avail = [sh[\"shot_id\"] for sh in self.camera.shots_of(scene_ref)]", "SIMULATION_AS_REALITY"),
+    ("m5_non_consecutive_transition", "mind_universe/editorial_mind.py",
+     "        if b[\"screen_order\"] != a[\"screen_order\"] + 1:",
+     "        if False:", "CLOCK_COLLAPSE"),
+    ("m5_axes_assumed_evidenced", "mind_universe/editorial_mind.py",
+     "                             \"axes\": {ax: (\"EVIDENCED\" if v else \"UNKNOWN\") for ax, v in t[\"axes\"].items()},",
+     "                             \"axes\": {ax: \"EVIDENCED\" for ax, v in t[\"axes\"].items()},", "UNKNOWN_TO_KNOWN"),
+    ("m5_pacing_norm_applied", "mind_universe/editorial_mind.py",
+     "        return {\"transitions\": rows, \"norm\": None, \"truth\": \"DERIVED_VIEW\",",
+     "        return {\"transitions\": rows, \"norm\": \"3-act\", \"truth\": \"DERIVED_VIEW\",", "UNIVERSAL_NORM"),
+    ("m5_sound_link_pov_unvalidated", "mind_universe/editorial_mind.py",
+     "        if link == \"POV\":\n            self.universe.entity(target)",
+     "        pass", "CROSS_UNIVERSE_LEAK"),
+    ("m5_sound_function_invented", "mind_universe/editorial_mind.py",
+     "                        \"function\": \"UNKNOWN\" if not mine else \"LINKED\"})",
+     "                        \"function\": \"LINKED\"})", "UNKNOWN_TO_KNOWN"),
+    ("m5_temp_equals_cleared", "mind_universe/editorial_mind.py",
+     "        if clearance == \"CLEARED\":\n            if not evidence_id or not provenance:",
+     "        if clearance == \"CLEARED\":\n            if False:", "TEMP_EQUALS_CLEARED"),
+    ("m5_approval_clears_cue", "mind_universe/editorial_mind.py",
+     "        aps[aid] = {\"approval_id\": aid, \"cue_id\": cue_id, \"approver\": approver, \"evidence_ids\": [evidence_id],",
+     "        _c = self._load(\"cues\"); _c[cue_id][\"clearance\"] = \"CLEARED\"; self._save(\"cues\", _c)\n        aps[aid] = {\"approval_id\": aid, \"cue_id\": cue_id, \"approver\": approver, \"evidence_ids\": [evidence_id],", "TEMP_EQUALS_CLEARED"),
+    ("m5_temp_love_never_flagged", "mind_universe/editorial_mind.py",
+     "            if c[\"clearance\"] == \"TEMP\" and n >= temp_love_threshold:",
+     "            if False:", "MISSED_FINDING"),
+    ("m5_uncleared_usable_as_final", "mind_universe/editorial_mind.py",
+     "                         \"approvals\": n, \"flags\": flags, \"usable_as_final\": c[\"clearance\"] == \"CLEARED\",",
+     "                         \"approvals\": n, \"flags\": flags, \"usable_as_final\": True,", "TEMP_EQUALS_CLEARED"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -906,7 +948,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
