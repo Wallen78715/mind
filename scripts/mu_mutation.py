@@ -257,6 +257,61 @@ U1_MUTATIONS = [
      "        pass", "SILENT_OVERWRITE"),
 ]
 
+U2_MUTATIONS = [
+    ("u2_system_knowledge_leaks_to_character", "mind_universe/knowledge.py",
+     "        if not mine:\n            return {\"character\": character_id, \"state\": \"DOES_NOT_KNOW\", \"at\": at, \"basis\": None,",
+     "        if not mine and any(self._pkey(i[\"proposition\"]) == key for i in self._load(\"system\").values()):\n            return {\"character\": character_id, \"state\": \"KNOWS\", \"at\": at, \"basis\": None, \"truth\": \"OBSERVATION\"}\n        if not mine:\n            return {\"character\": character_id, \"state\": \"DOES_NOT_KNOW\", \"at\": at, \"basis\": None,",
+     "SYSTEM_TO_CHARACTER"),
+    ("u2_audience_knowledge_leaks_to_character", "mind_universe/knowledge.py",
+     "        if not mine:\n            return {\"character\": character_id, \"state\": \"DOES_NOT_KNOW\", \"at\": at, \"basis\": None,",
+     "        if not mine and self.audience_knows(proposition, at, branch)[\"state\"] == \"KNOWS\":\n            return {\"character\": character_id, \"state\": \"KNOWS\", \"at\": at, \"basis\": None, \"truth\": \"OBSERVATION\"}\n        if not mine:\n            return {\"character\": character_id, \"state\": \"DOES_NOT_KNOW\", \"at\": at, \"basis\": None,",
+     "AUDIENCE_TO_CHARACTER"),
+    ("u2_world_truth_leaks_to_character", "mind_universe/knowledge.py",
+     "        if not mine:\n            return {\"character\": character_id, \"state\": \"DOES_NOT_KNOW\", \"at\": at, \"basis\": None,",
+     "        if not mine and self.world_truth(proposition, at, branch).get(\"agrees\"):\n            return {\"character\": character_id, \"state\": \"KNOWS\", \"at\": at, \"basis\": None, \"truth\": \"OBSERVATION\"}\n        if not mine:\n            return {\"character\": character_id, \"state\": \"DOES_NOT_KNOW\", \"at\": at, \"basis\": None,",
+     "WORLD_TO_CHARACTER"),
+    ("u2_false_belief_reported_as_knowledge", "mind_universe/knowledge.py",
+     "            state = \"FALSE_BELIEF\"\n        elif",
+     "            state = \"KNOWS\"\n        elif", "FALSE_BELIEF_TO_FACT"),
+    ("u2_knows_without_world_support", "mind_universe/knowledge.py",
+     "            state = \"BELIEVES\"  # cannot \"know\" what the world does not (yet/anymore) hold",
+     "            state = \"KNOWS\"", "BELIEF_TO_WORLD_TRUTH"),
+    ("u2_provenance_optional", "mind_universe/knowledge.py",
+     "        if not provenance:\n            self._refuse(PathwayRequired, \"KNOWLEDGE_PROVENANCE_REQUIRED\"",
+     "        if False:\n            self._refuse(PathwayRequired, \"KNOWLEDGE_PROVENANCE_REQUIRED\"", "MISSING_PROVENANCE"),
+    ("u2_future_knowledge_leaks_backward", "mind_universe/knowledge.py",
+     "                       and a[\"branch\"] == branch and a[\"at\"] <= at), key=lambda a: (a[\"at\"], a[\"recorded_at\"]))",
+     "                       and a[\"branch\"] == branch), key=lambda a: (a[\"at\"], a[\"recorded_at\"]))", "TEMPORAL_LEAK"),
+    ("u2_source_need_not_hold", "mind_universe/knowledge.py",
+     "            if src_state not in HOLDING:",
+     "            if False:", "TELEPATHY"),
+    ("u2_pathway_unchecked", "mind_universe/knowledge.py",
+     "        if pathway not in PATHWAYS:",
+     "        if False:", "TELEPATHY"),
+    ("u2_knowledge_before_fact_allowed", "mind_universe/knowledge.py",
+     "            if wt[\"status\"] == \"NOT_YET\":",
+     "            if False:", "TEMPORAL_LEAK"),
+    ("u2_cross_character_leak", "mind_universe/knowledge.py",
+     "                       if a[\"character\"] == character_id and self._pkey(a[\"proposition\"]) == key",
+     "                       if self._pkey(a[\"proposition\"]) == key", "CROSS_CHARACTER_LEAK"),
+    ("u2_cross_universe_character_accepted", "mind_universe/knowledge.py",
+     "        e = self.universe.entity(cid)          # raises UnknownEntity across universes",
+     "        e = {\"kind\": \"CHARACTER\"}", "CROSS_UNIVERSE_LEAK"),
+    ("u2_forget_ignored", "mind_universe/knowledge.py",
+     "                       and a[\"branch\"] == branch and a[\"at\"] <= at), key=lambda a: (a[\"at\"], a[\"recorded_at\"]))",
+     "                       and a[\"branch\"] == branch and a[\"at\"] <= at and a[\"state\"] != \"DOES_NOT_KNOW\"), key=lambda a: (a[\"at\"], a[\"recorded_at\"]))",
+     "STALE_MEMORY_ACCEPTED"),
+    ("u2_irony_without_established_domains", "mind_universe/knowledge.py",
+     "        established = wt[\"status\"] == \"KNOWN\" and aud == \"KNOWS\"",
+     "        established = True", "IRONY_MANUFACTURED"),
+    ("u2_everyone_is_a_knower", "mind_universe/knowledge.py",
+     "            if st == \"KNOWS\":\n                out[\"knowers\"].append(c)",
+     "            if st in (\"KNOWS\", \"DOES_NOT_KNOW\"):\n                out[\"knowers\"].append(c)", "SECRET_LEAK"),
+    ("u2_self_conversation_allowed", "mind_universe/knowledge.py",
+     "            if from_character == character_id:",
+     "            if False:", "TELEPATHY"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -530,12 +585,15 @@ def main(argv=None):
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--evidence", default=None)
     ap.add_argument("--resume", default=None, help="JSONL of per-mutant verdicts; skips done mutants")
+    ap.add_argument("--prefix", default=None, help="only mutants whose name starts with this")
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
+    if a.prefix:
+        mutants = [m for m in mutants if m[0].startswith(a.prefix)]
     if a.sample:
         random.seed(a.seed)
         mutants = random.sample(mutants, min(a.sample, len(mutants)))
