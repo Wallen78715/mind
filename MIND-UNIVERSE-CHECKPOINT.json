@@ -1,0 +1,95 @@
+{
+ "base": "captain-mind @ 3018537",
+ "bootstrap_baseline": "750d82f",
+ "branch": "forge/mind-universe-01",
+ "candidate": "7ceb1162058012ee963b40dc9168f916fbcae645",
+ "candidate_tree": "9166693454732fa7ce935ed9550fd7d28add52e1",
+ "defects": {
+  "found": [
+   "MU-D1 identity tests not mutant-copy-safe",
+   "MU-D2 import crash misclassified as unreachable",
+   "MU-D3 self-matching pkill (process)",
+   "MU-D4 gate counted its own pipeline as a writer"
+  ],
+  "open": 0
+ },
+ "gate": {
+  "battery": {
+   "all_ok": true,
+   "digest": "a514410f4873f32f935e6bc3bc6b8c2e5b8751be7dec6656d076f1331b096c33",
+   "digests_identical": true,
+   "runs": 3,
+   "tests": 762
+  },
+  "forge_clean": true,
+  "identity_ok": true,
+  "no_other_writer": true,
+  "protected_refs_unchanged": true,
+  "refs_count": 13,
+  "source_worktree_unchanged": true,
+  "wrong_tree_controls": {
+   "claim_without_git": "REFUSED",
+   "correct_candidate": "accepted",
+   "correct_root_wrong_head": "REFUSED",
+   "missing_marker": "REFUSED",
+   "wrong_head": "REFUSED",
+   "wrong_root": "REFUSED"
+  }
+ },
+ "generated_at": 1789319158.9165044,
+ "limitations": [
+  "sandbox: 1 CPU, no network, detached processes die at turn end (campaigns resumable)",
+  "inherited 288 not yet fully re-run on this candidate",
+  "battery digest is a sorted-result-line hash (in-repo, reproducible); it is not a hash of the tree"
+ ],
+ "mutation": {
+  "harness_self_test": "PASS",
+  "inherited_288": "IN PROGRESS on frozen worktree of 7ceb116 \u2014 4/288 recorded (resumable JSONL); result to be recorded at next checkpoint",
+  "mu_mutants": {
+   "HARNESS_ERROR": 0,
+   "INFRA_ERROR": 0,
+   "KILLED": 29,
+   "MALFORMED_MUTANT": 0,
+   "NOT_APPLIED": 0,
+   "SURVIVED": 0,
+   "TIMEOUT": 0
+  },
+  "mu_restoration": {
+   "head_unchanged": true,
+   "index_clean": true,
+   "index_restored": true,
+   "tags_unchanged": true,
+   "worktree_clean": true,
+   "worktree_restored": true
+  },
+  "mu_total": 29,
+  "taxonomy": [
+   "KILLED",
+   "SURVIVED",
+   "MALFORMED_MUTANT",
+   "HARNESS_ERROR",
+   "INFRA_ERROR",
+   "TIMEOUT",
+   "NOT_APPLIED"
+  ]
+ },
+ "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
+ "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
+ "program": "FORGE-MU",
+ "status": "CHECKPOINT (not release, not audited)",
+ "truth": {
+  "AGI": "NOT CLAIMED",
+  "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
+  "EPISTEMIC_LABELS": "NOT BUILT at this candidate (U1 in progress)",
+  "HOLLYWOOD_ZERO": "NOT CONNECTED",
+  "INDEPENDENT_AUDIT": "NOT CLAIMED",
+  "MUTATION_TAXONOMY": "LOCAL REAL",
+  "OWNERSHIP_FIREWALL": "LOCAL REAL",
+  "PRODUCTION_READY": "NOT CLAIMED",
+  "READ_ONLY_ADAPTERS": "LOCAL REAL",
+  "ROUTES": "NONE EXIST \u2014 no guard credit",
+  "TARGET_IDENTITY": "LOCAL REAL",
+  "UNIVERSE_CANON": "NOT BUILT (U1 in progress)",
+  "WRITER_FORENSICS": "LOCAL REAL (session-aware)"
+ }
+}

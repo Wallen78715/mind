@@ -1,0 +1,142 @@
+{
+ "battery": {
+  "all_ok": true,
+  "digests_identical": true,
+  "runs": [
+   {
+    "digest": "a514410f4873f32f935e6bc3bc6b8c2e5b8751be7dec6656d076f1331b096c33",
+    "ok": true,
+    "ran": 762,
+    "result_lines": 741
+   },
+   {
+    "digest": "a514410f4873f32f935e6bc3bc6b8c2e5b8751be7dec6656d076f1331b096c33",
+    "ok": true,
+    "ran": 762,
+    "result_lines": 741
+   },
+   {
+    "digest": "a514410f4873f32f935e6bc3bc6b8c2e5b8751be7dec6656d076f1331b096c33",
+    "ok": true,
+    "ran": 762,
+    "result_lines": 741
+   }
+  ],
+  "tests": 762
+ },
+ "duration_s": 37.9,
+ "forge": {
+  "head": "7ceb1162058012ee963b40dc9168f916fbcae645",
+  "index_clean": true,
+  "worktree_clean": true
+ },
+ "gate": "MU-M0",
+ "identity": {
+  "branch": "forge/mind-universe-01",
+  "candidate_match": "NOT_PROVIDED",
+  "dirty_paths": 0,
+  "expected_head": null,
+  "expected_root": null,
+  "git": "AVAILABLE",
+  "head": "7ceb1162058012ee963b40dc9168f916fbcae645",
+  "package_under_root": true,
+  "python": "3.12.3",
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "toplevel_matches_root": true,
+  "tree": "9166693454732fa7ce935ed9550fd7d28add52e1"
+ },
+ "identity_ok": true,
+ "pass": true,
+ "refs": {
+  "after": "52a76efc8804ed95",
+  "before": "52a76efc8804ed95",
+  "count": 13,
+  "unchanged": true
+ },
+ "repo": "/home/claude/work/forge-mind-universe-01",
+ "source": {
+  "after": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "before": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "clean": true,
+  "root": "/home/claude/work/captain-mind",
+  "unchanged": true
+ },
+ "started_at": 1789318640.5115962,
+ "writers": {
+  "excluded": [
+   175,
+   177
+  ],
+  "holders": [],
+  "no_other_writer": true,
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "same_session": [
+   {
+    "cmd": "/bin/sh -c cd /home/claude/work/forge-mind-universe-01 && python3 - <<'EOF'\n# add resumable JSONL evidence to the harness so detached campaigns survive turn boundaries\np=\"scripts/mu_mutation.py\"\ns=open(p,encoding=\"utf-8\").read()\nold='''def campaign(mutants, timeout, evidence_path=None, label=\"MU\"):\n    before = tree_state()\n    results = []\n    for m in mutants:\n        r = run_mutant(m, timeout=timeout)\n        results.append(r)\n        print(\"%-17s %-52s %s\" % (r[\"verdict\"], r[\"name\"], r[\"reason\"]))'''\nnew='''def _load_resume(path):\n    done = {}\n    if path and os.path.exists(path):\n        with open(path, \"r\", encoding=\"utf-8\") as f:\n            for line in f:\n                line = line.strip()\n                if line:\n                    rec = json.loads(line)\n                    done[rec[\"name\"]] = rec\n    return done\n\n\ndef campaign(mutants, timeout, evidence_path=None, label=\"MU\", resume_path=None):\n    before = tree_state()\n    done = _load_resume(resume_path)\n    results = [done[m[0]] for m in mutants if m[0] in done]\n    if results:\n        print(\"resumed %d previously recorded verdicts from %s\" % (len(results), resume_path))\n    for m in mutants:\n        if m[0] in done:\n            continue\n        r = run_mutant(m, timeout=timeout)\n        results.append(r)\n        if resume_path:\n            with open(resume_path, \"a\", encoding=\"utf-8\") as f:\n                f.write(json.dumps(r, sort_keys=True) + \"\\\\n\")\n        print(\"%-17s %-52s %s\" % (r[\"verdict\"], r[\"name\"], r[\"reason\"]), flush=True)'''\nassert old in s; s=s.replace(old,new)\nold='''    ap.add_argument(\"--evidence\", default=None)\n    a = ap.parse_args(argv)'''\nnew='''    ap.add_argument(\"--evidence\", default=None)\n    ap.add_argument(\"--resume\", default=None, help=\"JSONL of per-mutant verdicts; skips done mutants\")\n    a = ap.parse_args(argv)'''\nassert old in s; s=s.replace(old,new)\nold='''    ev = campaign(mutants, a.timeout, a.evidence)'''\nnew='''    ev = campaign(mutants, a.timeout, a.evidence, resume_path=a.resume)'''\nassert old in s; s=s.replace(old,new)\nopen(p,\"w\",encoding=\"utf-8\").write(s)\nEOF\nsh scripts/battery.sh 2>&1 | tail -3 | head -1 && git add -A mind_universe tests scripts && git -c user.name=\"claude-forge-mu\" -c user.email=\"forge@local\" commit -q -m \"MU-M0: MU-D4 session-aware writer forensics (probe pipeline = self, foreign sessions = holders); resumable JSONL mutation evidence\" && B=$(git rev-parse HEAD) && echo \"M0 CANDIDATE: $B\" && git status --porcelain | wc -l && timeout 280 python3 scripts/mu_gate.py --runs 3 --source-root /home/claude/work/captain-mind --evidence /tmp/mu-m0-gate.json 2>&1 | tail -6",
+    "how": "cwd",
+    "pid": 93
+   },
+   {
+    "cmd": "tail -6",
+    "how": "cwd",
+    "pid": 176
+   }
+  ],
+  "session": 0,
+  "unknown": [
+   {
+    "cmd": "/process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --listen-vsock-port 2024 --log-vsock-port 5002",
+    "pid": 1
+   }
+  ]
+ },
+ "wrong_tree": {
+  "claim_without_git": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED an expected candidate was supplied but git is unavailable at the root; the claim cannot be proven and is refused (UNKNOWN \u2260 KNOWN)"
+   ]
+  },
+  "correct_candidate": {
+   "rc": 0,
+   "refused": false,
+   "stderr_tail": []
+  },
+  "correct_root_wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=/tmp/mu-wrongtree-sm4l8e_a/copy_with_git, actual head=7ceb1162058012ee963b40dc9168f916fbcae645 root=/tmp/mu-wrongtree-sm4l8e_a/copy_with_git"
+   ]
+  },
+  "missing_marker": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED package is not under the resolved root; refusing to trust battery results from a stray copy: /tmp/mu-wrongtree-sm4l8e_a/copy_no_marker"
+   ]
+  },
+  "pass": true,
+  "wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=None, actual head=7ceb1162058012ee963b40dc9168f916fbcae645 root=/tmp/mu-wrongtree-sm4l8e_a/copy_with_git"
+   ]
+  },
+  "wrong_root": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=None root=/home/claude/work/forge-mind-universe-01, actual head=7ceb1162058012ee963b40dc9168f916fbcae645 root=/tmp/mu-wrongtree-sm4l8e_a/copy_with_git"
+   ]
+  }
+ }
+}
