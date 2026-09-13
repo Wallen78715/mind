@@ -741,6 +741,66 @@ M7_MUTATIONS = [
      "        pass", "DERIVED_TO_CANON"),
 ]
 
+MM1_MUTATIONS = [
+    ("mm1_audit_ignores_derived_fact", "mind_universe/meta_mind.py",
+     "            if truth in DERIVED_FORBIDDEN:\n                findings.append({\"kind\": \"DERIVED_RECORD_CLAIMS_\" + truth,",
+     "            if False:\n                findings.append({\"kind\": \"DERIVED_RECORD_CLAIMS_\" + truth,", "MISSED_FINDING"),
+    ("mm1_audit_ignores_missing_provenance", "mind_universe/meta_mind.py",
+     "            if \"provenance\" in rec and not prov:",
+     "            if False:", "MISSED_FINDING"),
+    ("mm1_audit_ignores_outlived_source", "mind_universe/meta_mind.py",
+     "                if cur is not None and ver is not None and cur != ver:",
+     "                if False:", "STALE_MEMORY_ACCEPTED"),
+    ("mm1_audit_repairs_records", "mind_universe/meta_mind.py",
+     "        audits = self._load(\"audits\")\n        aid = _id(\"aud\")",
+     "        for _fn, _rid, _rec in list(self._iter_records()):\n            if _rec.get(\"truth\") in DERIVED_FORBIDDEN:\n                _d = self.mind.read_json(_fn, {}); _d[_rid][\"truth\"] = \"INFERENCE\"; self.mind.write_json(_fn, _d)\n        audits = self._load(\"audits\")\n        aid = _id(\"aud\")", "SILENT_REPAIR"),
+    ("mm1_lineage_step_concludes_fact", "mind_universe/meta_mind.py",
+     "        if truth in DERIVED_FORBIDDEN:\n            raise MetaMindError(\"a lineage step cannot conclude",
+     "        if False:\n            raise MetaMindError(\"a lineage step cannot conclude", "DERIVED_TO_CANON"),
+    ("mm1_lineage_support_unchecked", "mind_universe/meta_mind.py",
+     "            if sup not in ids:\n                raise MetaMindError(\"support %s must be an earlier step\" % sup)",
+     "            pass", "HIDDEN_CHAIN"),
+    ("mm1_cycles_hidden", "mind_universe/meta_mind.py",
+     "                    if nxt == start:\n                        cyc = sorted(path)",
+     "                    if False:\n                        cyc = sorted(path)", "MISSED_FINDING"),
+    ("mm1_mutual_support_needs_no_evidence", "mind_universe/meta_mind.py",
+     "            if not any(evidence.get(n) for n in cyc):",
+     "            if False:", "CIRCULAR_EVIDENCE_ACCEPTED"),
+    ("mm1_single_source_counts_as_corroboration", "mind_universe/meta_mind.py",
+     "        warn = bool(fams and len(fams) == 1 and total > 1)",
+     "        warn = False", "CONSENSUS_TO_TRUTH"),
+    ("mm1_version_difference_as_true_contradiction", "mind_universe/meta_mind.py",
+     "                    if a.get(\"version\") is not None and b.get(\"version\") is not None and a[\"version\"] != b[\"version\"]:\n                        verdict = \"VERSION_DIFFERENCE\"",
+     "                    if False:\n                        verdict = \"VERSION_DIFFERENCE\"", "FALSE_CONTRADICTION"),
+    ("mm1_majority_promotes", "mind_universe/meta_mind.py",
+     "        raise MetaMindError(\"MAJORITY_PROMOTION_REFUSED: a vote is not evidence; use the transition engine with authority\")",
+     "        _d = self._load(\"dissent\"); _d[dissent_id][\"promoted\"] = True; _d[dissent_id][\"truth\"] = \"FACT\"; self._save(\"dissent\", _d); return _d[dissent_id]", "CONSENSUS_TO_TRUTH"),
+    ("mm1_dissent_dropped", "mind_universe/meta_mind.py",
+     "        strongest = max(dissent, key=lambda p: len(p.get(\"evidence_ids\") or []), default=None)",
+     "        strongest = None; dissent = []", "DISSENT_LOST"),
+    ("mm1_critic_without_evidence", "mind_universe/meta_mind.py",
+     "        if not evidence_ids:\n            raise MetaMindError(\"a critic finding needs evidence\")",
+     "        pass", "MISSING_PROVENANCE"),
+    ("mm1_council_never_rotates", "mind_universe/meta_mind.py",
+     "        order = list(CRITICS[rotation_seed % len(CRITICS):]) + list(CRITICS[:rotation_seed % len(CRITICS)])",
+     "        order = list(CRITICS)", "FIXED_CRITIC"),
+    ("mm1_overconfidence_never_flagged", "mind_universe/meta_mind.py",
+     "            if h and h[\"hit_rate\"] < 0.5:",
+     "            if False:", "MISSED_FINDING"),
+    ("mm1_fake_precision_confidence", "mind_universe/meta_mind.py",
+     "        if confidence_band not in (\"LOW\", \"MEDIUM\", \"HIGH\"):",
+     "        if False:", "FAKE_PRECISION"),
+    ("mm1_error_without_probe", "mind_universe/meta_mind.py",
+     "        if not evidence_ids or not adjudicated_by or not recurrence_probe:",
+     "        if False:", "MISSING_PROVENANCE"),
+    ("mm1_stale_publish_allowed", "mind_universe/meta_mind.py",
+     "        if src in cur and cur[src] != ver:",
+     "        if False:", "STALE_PUBLISH"),
+    ("mm1_source_advance_without_evidence", "mind_universe/meta_mind.py",
+     "        if not evidence_id:\n            raise MetaMindError(\"a source version change needs evidence\")",
+     "        pass", "MISSING_PROVENANCE"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -1047,7 +1107,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
