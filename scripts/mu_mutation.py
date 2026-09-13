@@ -555,6 +555,51 @@ X1_MUTATIONS = [
      "            if False:", "MISSED_FINDING"),
 ]
 
+M4_MUTATIONS = [
+    ("m4_intent_without_evidence", "mind_universe/camera_mind.py",
+     "        self._need(evidence_id, provenance, \"CAMERA_INTENT_SOURCE_REQUIRED\", shot_id=shot_id, kind=kind)",
+     "        pass", "MISSING_PROVENANCE"),
+    ("m4_intent_purpose_unasserted_allowed", "mind_universe/camera_mind.py",
+     "        if kind == \"SCENE_PURPOSE\" and target not in self.film.purposes_of(shots[shot_id][\"scene_ref\"])[\"purposes\"]:",
+     "        if False:", "MANUFACTURED_INTENT"),
+    ("m4_why_shot_invents_purpose", "mind_universe/camera_mind.py",
+     "        return {\"shot_id\": shot_id, \"intentions\": its, \"truth\": \"CREATIVE_JUDGMENT\" if its else \"UNKNOWN\",",
+     "        return {\"shot_id\": shot_id, \"intentions\": its, \"truth\": \"CREATIVE_JUDGMENT\",", "UNKNOWN_TO_KNOWN"),
+    ("m4_planned_counts_as_available", "mind_universe/camera_mind.py",
+     "        shots = self.shots_of(scene_ref, material)\n        ops = sorted(",
+     "        shots = self.shots_of(scene_ref, None)\n        ops = sorted(", "SIMULATION_AS_REALITY"),
+    ("m4_conventional_coverage_as_law", "mind_universe/camera_mind.py",
+     "            return {\"scene_ref\": scene_ref, \"material\": material, \"options\": [], \"truth\": \"UNKNOWN\",",
+     "            return {\"scene_ref\": scene_ref, \"material\": material, \"options\": [{\"option_id\": None, \"description\": \"master+singles expected\", \"needs\": [], \"status\": \"UNSUPPORTED\"}], \"truth\": \"INFERENCE\",", "CONVENTION_AS_LAW"),
+    ("m4_material_change_without_evidence", "mind_universe/camera_mind.py",
+     "        self._need(evidence_id, provenance, \"MATERIAL_EVIDENCE_REQUIRED\", shot_id=shot_id, material=material)",
+     "        pass", "SIMULATION_AS_REALITY"),
+    ("m4_necessity_deletes", "mind_universe/camera_mind.py",
+     "        return {\"scene_ref\": scene_ref, \"shots\": out, \"deleted\": [], \"truth\": \"DERIVED_VIEW\",",
+     "        _d = [x[\"shot_id\"] for x in out if x[\"verdict\"] == \"POSSIBLY_REDUNDANT\"]; _s = self._load(\"shots\"); [_s.pop(i, None) for i in _d]; self._save(\"shots\", _s)\n        return {\"scene_ref\": scene_ref, \"shots\": out, \"deleted\": _d, \"truth\": \"DERIVED_VIEW\",", "AUTO_DELETE"),
+    ("m4_redundant_marked_unique", "mind_universe/camera_mind.py",
+     "            elif unique:\n                verdict = \"UNIQUE_VALUE\"\n            else:\n                verdict = \"POSSIBLY_REDUNDANT\"",
+     "            else:\n                verdict = \"UNIQUE_VALUE\"", "MISCLASSIFICATION"),
+    ("m4_style_cloning_allowed", "mind_universe/camera_mind.py",
+     "        if style_of:\n            self._refuse(CameraMindError, \"STYLE_CLONING_REFUSED\"",
+     "        if False:\n            self._refuse(CameraMindError, \"STYLE_CLONING_REFUSED\"", "STYLE_CLONING"),
+    ("m4_grammar_approval_unverified", "mind_universe/camera_mind.py",
+     "        return any(s.get(\"id\") == statement_id and s.get(\"actor\") == \"EBRAHIM\" for s in sts)",
+     "        return True", "AUTHORITY_ESCALATION"),
+    ("m4_grammar_captain_approves", "mind_universe/camera_mind.py",
+     "        return any(s.get(\"id\") == statement_id and s.get(\"actor\") == \"EBRAHIM\" for s in sts)",
+     "        return any(s.get(\"id\") == statement_id for s in sts)", "AUTHORITY_ESCALATION"),
+    ("m4_motif_intent_assumed", "mind_universe/camera_mind.py",
+     "                   \"provenance\": provenance, \"intentionality\": \"UNKNOWN\", \"intent_evidence\": [],",
+     "                   \"provenance\": provenance, \"intentionality\": \"INTENDED\", \"intent_evidence\": [],", "MANUFACTURED_INTENT"),
+    ("m4_single_occurrence_is_rhyme", "mind_universe/camera_mind.py",
+     "            if len(rows) >= min_occurrences:",
+     "            if True:", "FALSE_PATTERN"),
+    ("m4_shot_without_source", "mind_universe/camera_mind.py",
+     "        self._need(evidence_id, provenance, \"SHOT_SOURCE_REQUIRED\", scene_ref=scene_ref, label=label)",
+     "        pass", "MISSING_PROVENANCE"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -861,7 +906,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
