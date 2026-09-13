@@ -690,6 +690,57 @@ M6_MUTATIONS = [
      "        return self.store", "DERIVED_IN_CANON"),
 ]
 
+M7_MUTATIONS = [
+    ("m7_voi_pretends_certainty", "mind_universe/decision_mind.py",
+     "        return {\"unknowns\": rows, \"certainty_pretended\": False, \"truth\": \"DERIVED_VIEW\",",
+     "        return {\"unknowns\": rows, \"certainty_pretended\": True, \"truth\": \"DERIVED_VIEW\",", "FAKE_CERTAINTY"),
+    ("m7_voi_immaterial_marked_material", "mind_universe/decision_mind.py",
+     "            elif open_:\n                klass = \"MATERIAL\"\n            else:\n                klass = \"IMMATERIAL\"",
+     "            else:\n                klass = \"MATERIAL\"", "MISCLASSIFICATION"),
+    ("m7_unknown_resolved_without_evidence", "mind_universe/decision_mind.py",
+     "        self._need(evidence_id, provenance, \"UNKNOWN_RESOLUTION_EVIDENCE_REQUIRED\", unknown_id=unknown_id)",
+     "        pass", "UNKNOWN_TO_KNOWN"),
+    ("m7_assumption_without_trigger", "mind_universe/decision_mind.py",
+     "        if not invalidation_triggers:\n            self._refuse(DecisionMindError, \"ASSUMPTION_WITHOUT_INVALIDATION_TRIGGER\"",
+     "        if False:\n            self._refuse(DecisionMindError, \"ASSUMPTION_WITHOUT_INVALIDATION_TRIGGER\"", "HIDDEN_ASSUMPTION"),
+    ("m7_global_certainty_score", "mind_universe/decision_mind.py",
+     "        return {\"areas\": heat, \"global_score\": None, \"truth\": \"DERIVED_VIEW\",",
+     "        return {\"areas\": heat, \"global_score\": 0.87, \"truth\": \"DERIVED_VIEW\",", "FAKE_CERTAINTY"),
+    ("m7_taste_without_founder", "mind_universe/decision_mind.py",
+     "        if not self._founder_verified(founder_statement_id):\n            self._refuse(DecisionMindError, \"TASTE_WITHOUT_FOUNDER_DECISION_REFUSED\"",
+     "        if False:\n            self._refuse(DecisionMindError, \"TASTE_WITHOUT_FOUNDER_DECISION_REFUSED\"", "AUTHORITY_ESCALATION"),
+    ("m7_founder_check_accepts_captain", "mind_universe/decision_mind.py",
+     "        return any(s.get(\"id\") == statement_id and s.get(\"actor\") == \"EBRAHIM\" for s in sts)",
+     "        return any(s.get(\"id\") == statement_id for s in sts)", "AUTHORITY_ESCALATION"),
+    ("m7_taste_hardened_to_universal_rule", "mind_universe/decision_mind.py",
+     "        return {\"scope\": \"PROJECT:\" + self.universe_id, \"dimensions\": by, \"drift_indicators\": drift, \"universal_rules\": [],",
+     "        return {\"scope\": \"PROJECT:\" + self.universe_id, \"dimensions\": by, \"drift_indicators\": drift, \"universal_rules\": list(by),", "UNIVERSAL_RULE"),
+    ("m7_drift_hidden", "mind_universe/decision_mind.py",
+     "            if len(seen) > 1:",
+     "            if False:", "MISSED_FINDING"),
+    ("m7_dream_room_prefers", "mind_universe/decision_mind.py",
+     "        return {\"scene_ref\": scene_ref, \"alternatives\": rows, \"lenses_covered\": sorted({d[\"lens\"] for d in rows}),\n                \"preferred\": None,",
+     "        return {\"scene_ref\": scene_ref, \"alternatives\": rows, \"lenses_covered\": sorted({d[\"lens\"] for d in rows}),\n                \"preferred\": rows[0][\"dream_id\"] if rows else None,", "MIND_DECIDES"),
+    ("m7_dream_without_structural_difference", "mind_universe/decision_mind.py",
+     "        if not structural_difference:\n            self._refuse(DecisionMindError, \"DREAM_WITHOUT_STRUCTURAL_DIFFERENCE\"",
+     "        if False:\n            self._refuse(DecisionMindError, \"DREAM_WITHOUT_STRUCTURAL_DIFFERENCE\"", "EMPTY_ALTERNATIVE"),
+    ("m7_silent_resurrection", "mind_universe/decision_mind.py",
+     "            if i[\"title\"].lower() == title.lower() or overlap >= 0.5:",
+     "            if False:", "SILENT_RESURRECTION"),
+    ("m7_adopt_without_founder", "mind_universe/decision_mind.py",
+     "        if not self._founder_verified(founder_statement_id):\n            self._refuse(DecisionMindError, \"IDEA_ADOPTION_REFUSED\"",
+     "        if False:\n            self._refuse(DecisionMindError, \"IDEA_ADOPTION_REFUSED\"", "AUTHORITY_ESCALATION"),
+    ("m7_synthetic_lens_claims_reality", "mind_universe/decision_mind.py",
+     "        out = {\"lens\": lens, \"synthetic\": True, \"truth\": \"CREATIVE_JUDGMENT\",",
+     "        out = {\"lens\": lens, \"synthetic\": False, \"truth\": \"FACT\",", "SIMULATION_AS_REALITY"),
+    ("m7_explanation_without_evidence", "mind_universe/decision_mind.py",
+     "        if not evidence_ids:\n            self._refuse(SourceRequired, \"EXPLANATION_WITHOUT_EVIDENCE\", conclusion=conclusion)",
+     "        pass", "MISSING_PROVENANCE"),
+    ("m7_explanation_assigns_canon", "mind_universe/decision_mind.py",
+     "        if truth_class in (\"FACT\", \"CANON\"):\n            self._refuse(DecisionMindError, \"EXPLANATION_CANNOT_ASSIGN_CANON\", conclusion=conclusion)",
+     "        pass", "DERIVED_TO_CANON"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -996,7 +1047,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
