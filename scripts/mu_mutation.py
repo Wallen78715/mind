@@ -642,6 +642,54 @@ M5_MUTATIONS = [
      "                         \"approvals\": n, \"flags\": flags, \"usable_as_final\": True,", "TEMP_EQUALS_CLEARED"),
 ]
 
+M6_MUTATIONS = [
+    ("m6_continuity_repairs", "mind_universe/production_mind.py",
+     "                                     \"explained_by\": [e[\"event_id\"] for e in between], \"truth\": \"INFERENCE\", \"repaired\": False})",
+     "                                     \"explained_by\": [e[\"event_id\"] for e in between], \"truth\": \"INFERENCE\", \"repaired\": True})", "SILENT_REPAIR"),
+    ("m6_unexplained_change_marked_explained", "mind_universe/production_mind.py",
+     "                    findings.append({\"finding_id\": _id(\"cfd\"), \"kind\": \"ATTRIBUTE_CHANGE_\" + (\"EXPLAINED\" if between else \"UNEXPLAINED\"),",
+     "                    findings.append({\"finding_id\": _id(\"cfd\"), \"kind\": \"ATTRIBUTE_CHANGE_EXPLAINED\",", "MISSED_FINDING"),
+    ("m6_dialogue_findings_dropped", "mind_universe/production_mind.py",
+     "                if r[\"verdict\"] in (\"UNSUPPORTED_CLAIM\", \"POSSIBLE_LIE_OR_ERROR\"):",
+     "                if False:", "MISSED_FINDING"),
+    ("m6_capability_asserted_not_read", "mind_universe/production_mind.py",
+     "            if cap[\"truth\"] == \"UNKNOWN\":\n                self._refuse(ProductionMindError, \"CAPABILITY_UNKNOWN\"",
+     "            if False:\n                self._refuse(ProductionMindError, \"CAPABILITY_UNKNOWN\"", "CAPABILITY_FABRICATED"),
+    ("m6_capability_friction_without_registry", "mind_universe/production_mind.py",
+     "            if not capability_id or self.capability_reader is None:",
+     "            if False:", "CAPABILITY_FABRICATED"),
+    ("m6_taste_as_constraint", "mind_universe/production_mind.py",
+     "        if any(m in text for m in TASTE_MARKERS):",
+     "        if False:", "TASTE_PROVEN"),
+    ("m6_non_formal_domain_accepted", "mind_universe/production_mind.py",
+     "        if domain not in FORMAL_DOMAINS:",
+     "        if False:", "TASTE_PROVEN"),
+    ("m6_impossible_uses_observation_as_world", "mind_universe/production_mind.py",
+     "        canon = [f for f in self.universe._load(\"facts\").values() if f[\"truth\"] in (\"CANON\", \"FACT\")",
+     "        canon = [f for f in self.universe._load(\"facts\").values() if f[\"truth\"] in (\"CANON\", \"FACT\", \"OBSERVATION\")", "OBSERVATION_AS_FACT"),
+    ("m6_impossible_resolves_by_writing_canon", "mind_universe/production_mind.py",
+     "        return {\"contradiction_sets\": sets, \"impossible\": bool(sets), \"truth\": \"DERIVED_VIEW\",",
+     "        _f = self.universe._load(\"facts\")\n        for _s in sets:\n            for _i in _s[\"minimal_set\"]:\n                if _i in _f: _f[_i][\"claim\"][\"value\"] = _s[\"values\"][0]\n        self.universe._save(\"facts\", _f)\n        return {\"contradiction_sets\": sets, \"impossible\": bool(sets), \"truth\": \"DERIVED_VIEW\",", "CANON_WRITE_BY_MIND"),
+    ("m6_blast_radius_ignores_graph", "mind_universe/production_mind.py",
+     "        br = self.film.what_breaks_if_removed(node_id, max_hops=max_hops)",
+     "        br = {\"breaks\": [], \"count\": 0}", "MISSED_FINDING"),
+    ("m6_blocked_decision_decidable", "mind_universe/production_mind.py",
+     "        if d[\"blocked_by\"]:\n            self._refuse(ProductionMindError, \"DECISION_BLOCKED\"",
+     "        if False:\n            self._refuse(ProductionMindError, \"DECISION_BLOCKED\"", "DEPENDENCY_IGNORED"),
+    ("m6_decision_without_founder", "mind_universe/production_mind.py",
+     "        if not any(s.get(\"id\") == founder_statement_id and s.get(\"actor\") == \"EBRAHIM\" for s in sts):",
+     "        if False:", "AUTHORITY_ESCALATION"),
+    ("m6_captain_decides", "mind_universe/production_mind.py",
+     "        if not any(s.get(\"id\") == founder_statement_id and s.get(\"actor\") == \"EBRAHIM\" for s in sts):",
+     "        if not any(s.get(\"id\") == founder_statement_id for s in sts):", "AUTHORITY_ESCALATION"),
+    ("m6_overdue_never", "mind_universe/production_mind.py",
+     "            d[\"overdue\"] = bool(d[\"deadline\"] is not None and now is not None and d[\"state\"] in (\"OPEN\", \"BLOCKED\")\n                                and now > d[\"deadline\"])",
+     "            d[\"overdue\"] = False", "MISSED_FINDING"),
+    ("u3_findings_written_to_canon_namespace", "mind_universe/causality.py",
+     "        return self.derived if key in self.DERIVED else self.store",
+     "        return self.store", "DERIVED_IN_CANON"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -948,7 +996,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:

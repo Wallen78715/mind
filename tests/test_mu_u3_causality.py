@@ -170,6 +170,24 @@ class ContradictionTests(_Base):
         kinds = sorted(f["kind"] for f in self.c.detect_contradictions()["findings"])
         self.assertIn("KNOWLEDGE_BEFORE_ACQUISITION", kinds); self.assertIn("MUTUALLY_EXCLUSIVE_STATES", kinds)
 
+    def test_findings_and_counterfactuals_live_in_mind_not_universe(self):
+        """MU-D10: derived analysis never lands in the canon namespace."""
+        self.u.assert_fact(self.key, "location", "harbour", prov(), valid_from=0, valid_to=20)
+        self.u.assert_fact(self.key, "location", "attic", prov(src="script:v2"), valid_from=10, valid_to=30)
+        fp = own.fingerprint([self.u.store.base])
+        self.c.detect_contradictions()
+        self.c.counterfactual_remove_event(self.storm["event_id"], "x")   # creates a branch record in UNIVERSE (branches.json)
+        names = self.c.derived.list_names()
+        self.assertIn("contradictions.json", names); self.assertIn("counterfactuals.json", names)
+        self.assertNotIn("contradictions.json", self.u.store.list_names())
+        self.assertNotIn("counterfactuals.json", self.u.store.list_names())
+        c = own.census(self.root.path)
+        self.assertIn(os.path.join("mind", "u1", "contradictions.json"), c["MIND"]["u1"])
+        # only branches.json may change in UNIVERSE (the counterfactual branch itself)
+        after = own.fingerprint([self.u.store.base])
+        touched = [k for k in set(fp) | set(after) if fp.get(k) != after.get(k)]
+        self.assertEqual([os.path.basename(t) for t in touched], ["branches.json"])
+
     def test_no_contradiction_without_evidence(self):
         self.u.assert_fact(self.key, "location", "harbour", prov(), valid_from=0)
         self.u.assert_fact(self.key, "colour", "red", prov(), valid_from=0)

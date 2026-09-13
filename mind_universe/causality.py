@@ -63,6 +63,9 @@ class WorldCausality:
 
     FILES = {"links": "causal_links.json", "rules": "world_rules.json", "findings": "contradictions.json",
              "counterfactuals": "counterfactuals.json"}
+    # world knowledge (links, rules) is UNIVERSE-owned; findings and counterfactual
+    # registers are DERIVED analysis and live in the MIND namespace (MU-D10)
+    DERIVED = ("findings", "counterfactuals")
 
     def __init__(self, runtime_root, universe, audit, knowledge=None):
         self.universe = universe
@@ -70,12 +73,16 @@ class WorldCausality:
         self.audit = audit
         self.knowledge = knowledge
         self.store = GovernedStore(runtime_root, "UNIVERSE", self.universe_id, audit)
+        self.derived = GovernedStore(runtime_root, "MIND", self.universe_id, audit)
+
+    def _store_for(self, key):
+        return self.derived if key in self.DERIVED else self.store
 
     def _load(self, key):
-        return self.store.read_json(self.FILES[key], {})
+        return self._store_for(key).read_json(self.FILES[key], {})
 
     def _save(self, key, data):
-        self.store.write_json(self.FILES[key], data)
+        self._store_for(key).write_json(self.FILES[key], data)
 
     def _event(self, event_id):
         e = self.universe._load("events").get(event_id)

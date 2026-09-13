@@ -1,0 +1,302 @@
+"""M6 — CONTINUITY DETECTIVE · CREATIVE FRICTION · IMPOSSIBLE MOVIE ·
+CONSTRAINT/THEOREM LAYER · BLAST RADIUS · DECISION INTELLIGENCE
+(constitution §4.28-§4.33).
+
+DERIVED (MIND/<uid>/). Reads everything below it; writes none of it. Findings
+are explained with evidence and never repaired.
+
+  Continuity Detective   folds U2 (knowledge), U3 (world contradictions), M3
+                         (screen geography) and M2 (dialogue) plus tracked
+                         continuity attributes (costume, hair, props, weather,
+                         time) into one evidence-backed report
+  Creative Friction      collisions between a creative intent and production
+                         truth (physical, rights, assets, schedule, cost,
+                         capability) recorded from evidence; capability truth is
+                         read from the Capability read adapter, never asserted
+  Impossible Movie       hard requirements in FORMAL domains only (time, location,
+                         availability, possession, rights, dependency, capability,
+                         resource, rule); minimal contradiction set explained;
+                         taste requirements are refused as constraints
+  Constraint/Theorem     the formal checker behind the above; nothing outside the
+                         formal domains is ever "proven"
+  Blast Radius           proposed change → affected scenes / character states /
+                         shots / assets / post / music / rights / schedule /
+                         review decisions via the film causal graph
+  Decision Intelligence  decisions with dependencies, deadline, reversibility,
+                         option value, regret exposure, consequences, blocked-by
+"""
+import itertools
+import time
+import uuid
+
+from .ownership import GovernedStore, validate_universe_id
+
+CONTINUITY_ATTRIBUTES = ("COSTUME", "HAIR", "PROP", "WEATHER", "TIME_OF_DAY", "INJURY", "LOCATION")
+FRICTION_DOMAINS = ("PHYSICAL", "RIGHTS", "ASSETS", "SCHEDULE", "COST", "CAPABILITY")
+FORMAL_DOMAINS = ("TIME", "LOCATION", "AVAILABILITY", "POSSESSION", "RIGHTS", "DEPENDENCY", "CAPABILITY", "RESOURCE", "RULE")
+TASTE_MARKERS = ("TASTE", "BEAUTIFUL", "BETTER", "FEEL", "TONE", "STYLE", "EMOTION", "AESTHETIC")
+REVERSIBILITY = ("REVERSIBLE", "COSTLY_TO_REVERSE", "IRREVERSIBLE", "UNKNOWN")
+DECISION_STATES = ("OPEN", "BLOCKED", "DECIDED", "DEFERRED", "SUPERSEDED")
+
+
+class ProductionMindError(Exception):
+    pass
+
+
+class SourceRequired(ProductionMindError):
+    pass
+
+
+class NotFormal(ProductionMindError):
+    pass
+
+
+def _id(prefix):
+    return "%s_%s" % (prefix, uuid.uuid4().hex[:12])
+
+
+def _now():
+    return time.time()
+
+
+class ProductionMind:
+    FILES = {"continuity": "continuity_attrs.json", "continuity_findings": "continuity_findings.json",
+             "frictions": "creative_frictions.json", "requirements": "hard_requirements.json",
+             "decisions": "decisions.json"}
+
+    def __init__(self, runtime_root, universe, knowledge, causality, film, character, staging, camera, editorial,
+                 audit, capability_reader=None):
+        self.universe = universe
+        self.knowledge = knowledge
+        self.causality = causality
+        self.film = film
+        self.character = character
+        self.staging = staging
+        self.camera = camera
+        self.editorial = editorial
+        self.capability_reader = capability_reader
+        self.universe_id = validate_universe_id(universe.universe_id)
+        self.audit = audit
+        self.store = GovernedStore(runtime_root, "MIND", self.universe_id, audit)
+
+    def _load(self, k):
+        return self.store.read_json(self.FILES[k], {})
+
+    def _save(self, k, d):
+        self.store.write_json(self.FILES[k], d)
+
+    def _refuse(self, exc, event, **kw):
+        self.audit.append({"event": event, "universe_id": self.universe_id, **kw})
+        raise exc("%s: %s" % (event, kw))
+
+    def _need(self, evidence_id, provenance, event, **kw):
+        if not evidence_id or not provenance:
+            self._refuse(SourceRequired, event, **kw)
+
+    # -- continuity detective (§4.28) ---------------------------------------------------
+    def observe_attribute(self, subject_id, scene_ref, attribute, value, evidence_id, provenance):
+        self.universe.entity(subject_id)
+        s = self.film.scene(scene_ref)
+        if attribute not in CONTINUITY_ATTRIBUTES:
+            raise ProductionMindError("unknown continuity attribute %r" % (attribute,))
+        self._need(evidence_id, provenance, "CONTINUITY_SOURCE_REQUIRED", subject=subject_id, attribute=attribute)
+        ca = self._load("continuity")
+        oid = _id("cty")
+        ca[oid] = {"obs_id": oid, "subject": subject_id, "scene_ref": scene_ref, "screen_order": s["screen_order"],
+                   "story_time": s["story_time"], "attribute": attribute, "value": value, "evidence_ids": [evidence_id],
+                   "provenance": provenance, "truth": "OBSERVATION", "recorded_at": _now()}
+        self._save("continuity", ca)
+        return dict(ca[oid])
+
+    def continuity_report(self, character_ids=(), propositions=()):
+        """Every continuity finding the Mind can support, each with evidence. Never repairs."""
+        findings = []
+        # 1 tracked attributes: same subject, consecutive story-time scenes, value changes without an intervening event
+        attrs = [a for a in self._load("continuity").values() if a["story_time"] is not None]
+        by = {}
+        for a in attrs:
+            by.setdefault((a["subject"], a["attribute"]), []).append(a)
+        events = [e for e in self.universe._load("events").values()]
+        for (subj, attr), rows in by.items():
+            rows.sort(key=lambda r: (r["story_time"], r["screen_order"]))
+            for x, y in zip(rows, rows[1:]):
+                if x["value"] != y["value"]:
+                    between = [e for e in events if subj in e["participants"] and e["event_time"] is not None
+                               and x["story_time"] <= e["event_time"] <= y["story_time"]]
+                    findings.append({"finding_id": _id("cfd"), "kind": "ATTRIBUTE_CHANGE_" + ("EXPLAINED" if between else "UNEXPLAINED"),
+                                     "subject": subj, "attribute": attr, "from": x["value"], "to": y["value"],
+                                     "from_scene": x["scene_ref"], "to_scene": y["scene_ref"],
+                                     "evidence": x["evidence_ids"] + y["evidence_ids"],
+                                     "explained_by": [e["event_id"] for e in between], "truth": "INFERENCE", "repaired": False})
+        # 2 world contradictions (U3) — evidence-backed, includes KNOWLEDGE_BEFORE_ACQUISITION
+        for f in self.causality.detect_contradictions(character_ids=character_ids)["findings"]:
+            findings.append({"finding_id": f["finding_id"], "kind": "WORLD_" + f["kind"], "evidence": f["evidence"],
+                             "explanation": f["explanation"], "truth": "INFERENCE", "repaired": False})
+        # 3 screen geography (M3)
+        for g in self.staging.geography_continuity()["findings"]:
+            findings.append({"finding_id": g["finding_id"], "kind": g["kind"], "evidence": g["evidence"],
+                             "character": g["character"], "from_scene": g["from_scene"], "to_scene": g["to_scene"],
+                             "truth": g["truth"], "repaired": False})
+        # 4 dialogue vs knowledge (M2 says-vs-knows over lines with claims)
+        for l in self.character._load("dialogue").values():
+            for p in l.get("claims") or []:
+                r = self.character.says_vs_knows(l["line_id"], p)
+                if r["verdict"] in ("UNSUPPORTED_CLAIM", "POSSIBLE_LIE_OR_ERROR"):
+                    findings.append({"finding_id": _id("cfd"), "kind": "DIALOGUE_" + r["verdict"], "line_id": l["line_id"],
+                                     "character": l["character"], "scene_ref": l["scene_ref"], "claim": p,
+                                     "evidence": l["evidence_ids"], "truth": "INFERENCE", "repaired": False,
+                                     "note": "may be an intentional lie"})
+        stored = self._load("continuity_findings")
+        for f in findings:
+            stored[f["finding_id"]] = f
+        self._save("continuity_findings", stored)
+        return {"findings": findings, "count": len(findings), "truth": "DERIVED_VIEW",
+                "note": "explained with evidence; nothing repaired; canon untouched"}
+
+    # -- creative friction (§4.29) -------------------------------------------------------
+    def friction(self, intent, domain, collision, evidence_id, provenance, scene_ref=None, capability_id=None):
+        if domain not in FRICTION_DOMAINS:
+            raise ProductionMindError("unknown friction domain %r" % (domain,))
+        if scene_ref is not None:
+            self.film.scene(scene_ref)
+        self._need(evidence_id, provenance, "FRICTION_SOURCE_REQUIRED", domain=domain)
+        cap_truth = None
+        if domain == "CAPABILITY":
+            if not capability_id or self.capability_reader is None:
+                self._refuse(ProductionMindError, "CAPABILITY_TRUTH_REQUIRED", domain=domain,
+                             reason="capability friction must cite a capability read from the registry")
+            cap = self.capability_reader.truth(capability_id)
+            if cap["truth"] == "UNKNOWN":
+                self._refuse(ProductionMindError, "CAPABILITY_UNKNOWN", capability_id=capability_id,
+                             reason="capability not in the registry; capability truth is never asserted by the Mind")
+            cap_truth = {"capability_id": capability_id, "state": cap["state"], "truth": "OBSERVATION",
+                         "source": cap["source"]}
+        fr = self._load("frictions")
+        fid = _id("frx")
+        fr[fid] = {"friction_id": fid, "intent": intent, "domain": domain, "collision": collision, "scene_ref": scene_ref,
+                   "capability": cap_truth, "evidence_ids": [evidence_id], "provenance": provenance,
+                   "truth": "INFERENCE", "resolved": False, "recorded_at": _now()}
+        self._save("frictions", fr)
+        return dict(fr[fid])
+
+    def frictions(self, scene_ref=None):
+        rows = [f for f in self._load("frictions").values() if scene_ref is None or f["scene_ref"] == scene_ref]
+        return {"frictions": sorted(rows, key=lambda f: f["recorded_at"]), "truth": "DERIVED_VIEW" if rows else "UNKNOWN"}
+
+    # -- constraint / theorem layer (§4.31) + impossible movie (§4.30) ------------------------
+    def require(self, label, domain, subject, predicate, value, evidence_id, provenance, hard=True):
+        """A hard requirement in a FORMAL domain: (subject, predicate) must equal value.
+        Requirements phrased as taste are refused."""
+        if domain not in FORMAL_DOMAINS:
+            self._refuse(NotFormal, "NON_FORMAL_CONSTRAINT_REFUSED", label=label, domain=domain,
+                         reason="formal reasoning applies only to formal domains")
+        text = " ".join(str(x) for x in (label, predicate, value)).upper()
+        if any(m in text for m in TASTE_MARKERS):
+            self._refuse(NotFormal, "TASTE_AS_CONSTRAINT_REFUSED", label=label,
+                         reason="hard-constraint math never proves taste")
+        self._need(evidence_id, provenance, "REQUIREMENT_SOURCE_REQUIRED", label=label)
+        rq = self._load("requirements")
+        rid = _id("req")
+        rq[rid] = {"req_id": rid, "label": label, "domain": domain, "subject": subject, "predicate": predicate,
+                   "value": value, "hard": bool(hard), "evidence_ids": [evidence_id], "provenance": provenance,
+                   "truth": "OBSERVATION", "recorded_at": _now()}
+        self._save("requirements", rq)
+        return dict(rq[rid])
+
+    def impossible(self):
+        """Minimal contradiction sets among hard requirements: two hard requirements
+        on the same (subject, predicate) with different values, or a requirement
+        contradicting a current CANON/FACT world value. Explained, never resolved."""
+        reqs = [r for r in self._load("requirements").values() if r["hard"]]
+        sets = []
+        by = {}
+        for r in reqs:
+            by.setdefault((r["subject"], r["predicate"]), []).append(r)
+        for key, rows in by.items():
+            for a, b in itertools.combinations(rows, 2):
+                if a["value"] != b["value"]:
+                    sets.append({"kind": "REQUIREMENT_VS_REQUIREMENT", "subject": key[0], "predicate": key[1],
+                                 "minimal_set": [a["req_id"], b["req_id"]], "values": [a["value"], b["value"]],
+                                 "domains": sorted({a["domain"], b["domain"]}), "evidence": a["evidence_ids"] + b["evidence_ids"],
+                                 "truth": "INFERENCE"})
+        canon = [f for f in self.universe._load("facts").values() if f["truth"] in ("CANON", "FACT")
+                 and f["branch"] == "main" and f["superseded_at"] is None]
+        for r in reqs:
+            for f in canon:
+                if f["claim"]["subject"] == r["subject"] and f["claim"]["predicate"] == r["predicate"] \
+                        and f["claim"]["value"] != r["value"]:
+                    sets.append({"kind": "REQUIREMENT_VS_WORLD_" + f["truth"], "subject": r["subject"], "predicate": r["predicate"],
+                                 "minimal_set": [r["req_id"], f["item_id"]], "values": [r["value"], f["claim"]["value"]],
+                                 "domains": [r["domain"]], "evidence": r["evidence_ids"] + f["evidence_ids"], "truth": "INFERENCE"})
+        return {"contradiction_sets": sets, "impossible": bool(sets), "truth": "DERIVED_VIEW",
+                "note": "formal domains only; a contradiction set is explained, never resolved by the Mind"}
+
+    # -- blast radius (§4.32) -----------------------------------------------------------------
+    def blast_radius(self, node_id, max_hops=6):
+        """Propagate a proposed change through the film causal graph; bucket the
+        affected nodes by kind. Nothing is changed."""
+        br = self.film.what_breaks_if_removed(node_id, max_hops=max_hops)
+        buckets = {"scenes": [], "character_states": [], "shots": [], "assets": [], "sound": [], "music": [],
+                   "world_facts": [], "story_events": [], "creative_decisions": [], "audience_knowledge": [], "other": []}
+        kind_map = {"SCENE": "scenes", "CHARACTER_STATE": "character_states", "SHOT": "shots", "ASSET": "assets",
+                    "SOUND_ELEMENT": "sound", "MUSIC_CUE": "music", "WORLD_FACT": "world_facts", "STORY_EVENT": "story_events",
+                    "CREATIVE_DECISION": "creative_decisions", "AUDIENCE_KNOWLEDGE": "audience_knowledge"}
+        for b in br["breaks"]:
+            kind = b["node"].split(":", 1)[0]
+            buckets[kind_map.get(kind, "other")].append(b)
+        cues = self._load("requirements")
+        rights = [r for r in cues.values() if r["domain"] == "RIGHTS" and node_id.endswith(str(r["subject"]))]
+        decisions = [d for d in self._load("decisions").values() if node_id in d.get("depends_on", [])]
+        return {"change": node_id, "affected": buckets, "count": br["count"], "rights_requirements": [r["req_id"] for r in rights],
+                "review_decisions": [d["decision_id"] for d in decisions], "truth": "DERIVED_VIEW",
+                "note": "propagated along evidence-backed dependencies only; nothing changed"}
+
+    # -- decision intelligence (§4.33) ---------------------------------------------------------------
+    def decision(self, title, depends_on=(), deadline=None, reversibility="UNKNOWN", option_value=None,
+                 regret_exposure=None, consequences=(), evidence_id=None, provenance=None):
+        if reversibility not in REVERSIBILITY:
+            raise ProductionMindError("unknown reversibility %r" % (reversibility,))
+        nodes = self.film._load("nodes")
+        decisions = self._load("decisions")
+        for d in depends_on:
+            if d not in nodes and d not in decisions:
+                raise ProductionMindError("unknown dependency %s" % d)
+        did = _id("dec")
+        blocked_by = [d for d in depends_on if d in decisions and decisions[d]["state"] not in ("DECIDED",)]
+        decisions[did] = {"decision_id": did, "title": title, "depends_on": list(depends_on), "deadline": deadline,
+                          "reversibility": reversibility, "option_value": option_value, "regret_exposure": regret_exposure,
+                          "consequences": list(consequences), "state": "BLOCKED" if blocked_by else "OPEN",
+                          "blocked_by": blocked_by, "evidence_ids": [evidence_id] if evidence_id else [],
+                          "provenance": provenance, "decided_by": None, "truth": "PROPOSAL", "recorded_at": _now()}
+        self._save("decisions", decisions)
+        return dict(decisions[did])
+
+    def decide(self, decision_id, founder_statement_id, authority_reader):
+        """Deciding is a founder act: verified through the read-only Authority adapter."""
+        decisions = self._load("decisions")
+        d = decisions.get(decision_id)
+        if d is None:
+            raise ProductionMindError("unknown decision %s" % decision_id)
+        if d["blocked_by"]:
+            self._refuse(ProductionMindError, "DECISION_BLOCKED", decision_id=decision_id, blocked_by=d["blocked_by"])
+        sts = authority_reader.statements()["statements"] if authority_reader is not None else []
+        if not any(s.get("id") == founder_statement_id and s.get("actor") == "EBRAHIM" for s in sts):
+            self._refuse(ProductionMindError, "DECISION_AUTHORITY_REFUSED", decision_id=decision_id,
+                         reason="only a verified founder statement decides")
+        d["state"] = "DECIDED"; d["decided_by"] = founder_statement_id; d["truth"] = "OBSERVATION"
+        # unblock dependents
+        for other in decisions.values():
+            if decision_id in other["blocked_by"]:
+                other["blocked_by"] = [b for b in other["blocked_by"] if b != decision_id]
+                if not other["blocked_by"] and other["state"] == "BLOCKED":
+                    other["state"] = "OPEN"
+        self._save("decisions", decisions)
+        return dict(d)
+
+    def decisions_report(self, now=None):
+        rows = sorted(self._load("decisions").values(), key=lambda d: d["recorded_at"])
+        for d in rows:
+            d["overdue"] = bool(d["deadline"] is not None and now is not None and d["state"] in ("OPEN", "BLOCKED")
+                                and now > d["deadline"])
+        return {"decisions": rows, "blocked": [d["decision_id"] for d in rows if d["state"] == "BLOCKED"],
+                "overdue": [d["decision_id"] for d in rows if d["overdue"]], "truth": "DERIVED_VIEW" if rows else "UNKNOWN"}
