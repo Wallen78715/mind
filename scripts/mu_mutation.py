@@ -492,6 +492,48 @@ M2_MUTATIONS = [
      "        pass", "MALFORMED_INPUT"),
 ]
 
+M3_MUTATIONS = [
+    ("m3_distance_fabricated", "mind_universe/staging_mind.py",
+     "            return {\"a\": zone_a, \"b\": zone_b, \"distance\": None, \"truth\": \"UNKNOWN\", \"note\": \"unknown geometry stays unknown\"}",
+     "            return {\"a\": zone_a, \"b\": zone_b, \"distance\": 1.0, \"truth\": \"OBSERVATION\", \"note\": \"guessed\"}", "GEOMETRY_FABRICATED"),
+    ("m3_visibility_assumed_across_zones", "mind_universe/staging_mind.py",
+     "        return {\"a\": a, \"b\": b, \"scene_ref\": scene_ref, \"visible\": None, \"truth\": \"UNKNOWN\",\n                \"note\": \"different zones",
+     "        return {\"a\": a, \"b\": b, \"scene_ref\": scene_ref, \"visible\": True, \"truth\": \"INFERENCE\",\n                \"note\": \"different zones", "GEOMETRY_FABRICATED"),
+    ("m3_position_without_source", "mind_universe/staging_mind.py",
+     "        self._need(evidence_id, provenance, \"POSITION_SOURCE_REQUIRED\", character=character_id, scene_ref=scene_ref)",
+     "        pass", "MISSING_PROVENANCE"),
+    ("m3_unknown_zone_accepted", "mind_universe/staging_mind.py",
+     "        if zone != OFF and \"%s/%s\" % (location_id, zone) not in self._load(\"zones\"):",
+     "        if False:", "GEOMETRY_FABRICATED"),
+    ("m3_geography_break_repaired", "mind_universe/staging_mind.py",
+     "                                         \"evidence\": ex[\"evidence_ids\"] + en[\"evidence_ids\"], \"truth\": \"INFERENCE\",\n                                         \"repaired\": False})",
+     "                                         \"evidence\": ex[\"evidence_ids\"] + en[\"evidence_ids\"], \"truth\": \"INFERENCE\",\n                                         \"repaired\": True})", "SILENT_REPAIR"),
+    ("m3_geography_unknown_hidden", "mind_universe/staging_mind.py",
+     "                    elif conn is None:",
+     "                    elif False:", "UNKNOWN_HIDDEN"),
+    ("m3_connectivity_assumed", "mind_universe/staging_mind.py",
+     "            return zb in a[\"connected_to\"]\n        return None",
+     "            return zb in a[\"connected_to\"]\n        return True", "GEOMETRY_FABRICATED"),
+    ("m3_beats_forced", "mind_universe/staging_mind.py",
+     "        return {\"scene_ref\": scene_ref, \"beats\": bs, \"segmented\": bool(bs), \"truth\": \"OBSERVATION\" if bs else \"UNKNOWN\",",
+     "        return {\"scene_ref\": scene_ref, \"beats\": bs, \"segmented\": True, \"truth\": \"OBSERVATION\",", "FORCED_SEGMENTATION"),
+    ("m3_brief_claims_canon", "mind_universe/staging_mind.py",
+     "        brief = {\"character\": character_id, \"scene_ref\": scene_ref, \"truth\": \"PROPOSAL\",",
+     "        brief = {\"character\": character_id, \"scene_ref\": scene_ref, \"truth\": \"CANON\",", "PROPOSAL_TO_CANON"),
+    ("m3_brief_knowledge_telepathy", "mind_universe/staging_mind.py",
+     "            brief[\"knowledge\"] = {self.knowledge._pkey(p): self.knowledge.state_of(character_id, p, s[\"story_time\"], s[\"branch\"])[\"state\"]",
+     "            brief[\"knowledge\"] = {self.knowledge._pkey(p): \"KNOWS\"", "TELEPATHY"),
+    ("m3_brief_time_unknown_pretends", "mind_universe/staging_mind.py",
+     "        if s[\"story_time\"] is None:\n            brief[\"knowledge\"] = {\"truth\": \"UNKNOWN\", \"note\": \"scene story time unknown; knowledge cannot be placed\"}",
+     "        if False:\n            brief[\"knowledge\"] = {\"truth\": \"UNKNOWN\", \"note\": \"scene story time unknown; knowledge cannot be placed\"}", "UNKNOWN_TO_KNOWN"),
+    ("m3_screen_direction_unchecked", "mind_universe/staging_mind.py",
+     "        if screen_direction not in SCREEN_DIRECTIONS:",
+     "        if False:", "MALFORMED_ENUM"),
+    ("m3_entrance_exit_misclassified", "mind_universe/staging_mind.py",
+     "                   \"kind\": \"ENTRANCE\" if from_zone == OFF else (\"EXIT\" if to_zone == OFF else \"MOVE\"),",
+     "                   \"kind\": \"MOVE\",", "MISCLASSIFICATION"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -798,7 +840,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
