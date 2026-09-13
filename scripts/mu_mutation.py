@@ -445,19 +445,19 @@ SELF_TEST_CONTROLS = [
                   "Storage in this base is JSON documents",
                   "Storage in this base is JSON documents (control no-op)", "CONTROL")),
     ("MALFORMED_MUTANT", ("ctl_malformed_syntax_error", "mind_universe/ownership.py",
-                          "OWNERS = (\"CAPTAIN\", \"UNIVERSE\", \"MIND\")",
-                          "OWNERS = (\"CAPTAIN\", \"UNIVERSE\", \"MIND\"", "CONTROL")),
+                          "MU_WRITABLE_OWNERS = (\"UNIVERSE\", \"MIND\")",
+                          "MU_WRITABLE_OWNERS = (\"UNIVERSE\", \"MIND\"", "CONTROL")),
     ("MALFORMED_MUTANT", ("ctl_crash_at_import", "mind_universe/ownership.py",
-                          "OWNERS = (\"CAPTAIN\", \"UNIVERSE\", \"MIND\")",
-                          "raise RuntimeError('crash is not a kill')\nOWNERS = (\"CAPTAIN\", \"UNIVERSE\", \"MIND\")",
+                          "MU_WRITABLE_OWNERS = (\"UNIVERSE\", \"MIND\")",
+                          "raise RuntimeError('crash is not a kill')\nMU_WRITABLE_OWNERS = (\"UNIVERSE\", \"MIND\")",
                           "CONTROL")),
     ("NOT_APPLIED", ("ctl_not_applied_anchor_missing", "mind_universe/ownership.py",
                      "THIS ANCHOR DOES NOT EXIST 0xDEADBEEF", "x", "CONTROL")),
     ("NOT_APPLIED", ("ctl_not_applied_unreachable_module", "scripts/mu_gate.py",
                      "import argparse", "import argparse  # unreachable by battery", "CONTROL")),
     ("TIMEOUT", ("ctl_timeout_hang_at_import", "mind_universe/ownership.py",
-                 "OWNERS = (\"CAPTAIN\", \"UNIVERSE\", \"MIND\")",
-                 "import time as _t; _t.sleep(60)\nOWNERS = (\"CAPTAIN\", \"UNIVERSE\", \"MIND\")",
+                 "MU_WRITABLE_OWNERS = (\"UNIVERSE\", \"MIND\")",
+                 "import time as _t; _t.sleep(60)\nMU_WRITABLE_OWNERS = (\"UNIVERSE\", \"MIND\")",
                  "CONTROL")),
 ]
 
@@ -644,8 +644,35 @@ def _load_resume(path):
     return done
 
 
-def campaign(mutants, timeout, evidence_path=None, label="MU", resume_path=None):
+def baseline_green(timeout=600, repo=REPO):
+    """MU-D8: a mutant can only be credited against a GREEN baseline. Run the
+    unmutated battery in a disposable copy first; a red baseline makes every
+    verdict meaningless (red-by-default reads as 'killed')."""
+    with tempfile.TemporaryDirectory(prefix="mu-baseline-") as tmp:
+        dst = os.path.join(tmp, "candidate")
+        shutil.copytree(repo, dst, ignore=shutil.ignore_patterns(".git", "__pycache__", "var", "*.pyc", "evidence"))
+        res = run_battery(dst, None, timeout)
+    if res.get("timeout") or res.get("infra_error"):
+        return {"green": False, "reason": "baseline battery did not complete", "detail": res}
+    b = parse_battery(res["out"] + res["err"])
+    return {"green": bool(b["ok"] and b["ran"] > 0), "ran": b["ran"], "failures": b["failures"],
+            "errors": b["errors"], "failing": b["failing"]}
+
+
+def campaign(mutants, timeout, evidence_path=None, label="MU", resume_path=None, skip_baseline=False):
     before = tree_state()
+    base = {"green": None, "skipped": True} if skip_baseline else baseline_green(timeout=max(timeout, 300))
+    if not skip_baseline:
+        print("BASELINE: %s (%s tests, failures=%s errors=%s)" % (
+            "GREEN" if base["green"] else "RED — campaign refused", base.get("ran"), base.get("failures"), base.get("errors")))
+        if not base["green"]:
+            ev = {"label": label, "repo": REPO, "head": before["head"], "baseline": base, "mutants": [],
+                  "summary": {k: 0 for k in VERDICTS}, "total": 0, "refused": "BASELINE_RED",
+                  "generated_at": time.time()}
+            if evidence_path:
+                with open(evidence_path, "w", encoding="utf-8") as f:
+                    json.dump(ev, f, indent=1, sort_keys=True)
+            return ev
     done = _load_resume(resume_path)
     results = [done[m[0]] for m in mutants if m[0] in done]
     if results:
@@ -667,7 +694,7 @@ def campaign(mutants, timeout, evidence_path=None, label="MU", resume_path=None)
                 "index_clean": after["index"] == "",
                 "head_unchanged": before["head"] == after["head"],
                 "tags_unchanged": before["tags"] == after["tags"]}
-    evidence = {"label": label, "repo": REPO, "head": after["head"],
+    evidence = {"label": label, "repo": REPO, "head": after["head"], "baseline": base,
                 "mutants": results, "summary": summary, "restoration": restored,
                 "total": len(results), "generated_at": time.time()}
     if evidence_path:
@@ -679,7 +706,9 @@ def campaign(mutants, timeout, evidence_path=None, label="MU", resume_path=None)
 
 def self_test(timeout=20, evidence_path=None):
     print("HARNESS SELF-TEST — each control must produce its expected verdict")
-    ok = True
+    base = baseline_green(timeout=max(timeout, 300))
+    ok = bool(base["green"])
+    print("BASELINE: %s" % ("GREEN" if base["green"] else "RED — self-test cannot be trusted"))
     rows = []
     for expected, mutant in SELF_TEST_CONTROLS:
         r = run_mutant(mutant, timeout=timeout)
@@ -692,7 +721,7 @@ def self_test(timeout=20, evidence_path=None):
             "PASS" if good else "FAIL", mutant[0], expected, got, r["reason"]))
     if evidence_path:
         with open(evidence_path, "w", encoding="utf-8") as f:
-            json.dump({"self_test": rows, "pass": ok}, f, indent=1)
+            json.dump({"self_test": rows, "baseline": base, "pass": ok}, f, indent=1)
     print("HARNESS SELF-TEST:", "PASS" if ok else "FAIL — harness verdicts are not trustworthy")
     return ok
 
@@ -721,6 +750,9 @@ def main(argv=None):
         random.seed(a.seed)
         mutants = random.sample(mutants, min(a.sample, len(mutants)))
     ev = campaign(mutants, a.timeout, a.evidence, resume_path=a.resume)
+    if ev.get("refused"):
+        print("MUTATION CAMPAIGN: REFUSED (%s)" % ev["refused"])
+        return 4
     bad = ev["summary"]["SURVIVED"] + ev["summary"]["HARNESS_ERROR"] + \
         ev["summary"]["INFRA_ERROR"] + ev["summary"]["MALFORMED_MUTANT"] + \
         ev["summary"]["TIMEOUT"] + ev["summary"]["NOT_APPLIED"]

@@ -421,6 +421,8 @@ class OwnershipFirewallTests(_Base):
         self.assertEqual(self.mu_audit.verify_chain(), len(self.mu_audit.entries()))
 
     def test_census_reports_orphans_never_adopts(self):
+        with self.assertRaises(own.OwnershipViolation):   # audited refusal creates the AUDIT ledger file
+            own.GovernedStore(self.root.path, "MIND", "u1", self.mu_audit).write_json("..", {})
         own.GovernedStore(self.root.path, "UNIVERSE", "u1", self.mu_audit).write_json("e.json", {})
         own.GovernedStore(self.root.path, "MIND", "u1", self.mu_audit).write_json("d.json", {})
         stray = os.path.join(self.root.path, "stray.json")
@@ -625,6 +627,13 @@ class MutationHarnessTests(unittest.TestCase):
             with open(os.path.join(REPO, rel), encoding="utf-8") as f:
                 self.assertIn(old, f.read(), name)
             self.assertNotEqual(old, new, name)
+
+    def test_self_test_control_anchors_exist(self):
+        for expected, (name, rel, old, new, fam) in self.h.SELF_TEST_CONTROLS:
+            if name == "ctl_not_applied_anchor_missing":
+                continue
+            with open(os.path.join(REPO, rel), encoding="utf-8") as f:
+                self.assertIn(old, f.read(), name)
 
     def test_inherited_mutants_loadable(self):
         inh = self.h.load_inherited()
