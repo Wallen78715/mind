@@ -1,0 +1,31 @@
+{
+  "program": "FORGE-MU-00 bootstrap (Cinematic Mind x Captain Commander Universe)",
+  "creation_time_utc": "2026-09-13T16:03:27Z",
+  "writer_identity": "Claude (isolated sandbox session; single-tenant; non-persistent between tasks)",
+  "source_root": "/home/claude/work/captain-mind (extracted from Founder-uploaded captain-mind-FULL-TRANSFER-3018537 tarball, sha256 0788eec900e30274...)",
+  "source_head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+  "source_tree": "5960465fa527f7f1c02279d3734e1982a070bd15",
+  "source_branch": "master",
+  "source_head_subject": "CM-04B checkpoint (source 0c3e1b0): 707/707 x3 ... 288/288 mutants, D1-D45 0 open",
+  "source_head_date": "2026-09-06T22:51:57Z",
+  "forge_root": "/home/claude/work/forge-mind-universe-01",
+  "forge_branch": "forge/mind-universe-01",
+  "forge_base_sha": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+  "hollywood_zero_repository": "ABSENT ON THIS MACHINE (machine-wide .git search: only captain-mind + one pip sdist cache)",
+  "anchor_shas": {"f825ff8": "ABSENT", "1dcca7d": "ABSENT", "648e632": "ABSENT", "eba9b11": "ABSENT"},
+  "tree_state": {"dirty_worktree": 0, "dirty_index": 0, "untracked": 0, "ignored_only": "__pycache__ from battery runs"},
+  "other_writers": "NONE OBSERVED (process table: firecracker init, kernel threads, rclone mount; no editor/git/python other than this probe)",
+  "protected_refs_count": 13,
+  "battery_verified_here": {"tests": 707, "runs": 3, "result": "OK all runs", "seconds_per_run": "~9"},
+  "mutation_verified_here": {"declared": 288, "random_sample_run": 14, "sample_killed": 14, "novel_independent_mutants": 7, "novel_killed": 7, "equivalent_mutants_discarded": 1},
+  "target_identity_hazard": "battery is cwd-relative; no in-battery assertion of repo root/HEAD/candidate (constitution 11.2 not yet met)",
+  "epistemic_labels_implemented": ["FOUNDER_FACT","OBSERVATION","INFERENCE","SIMULATION","EXTERNAL_CLAIM"],
+  "epistemic_labels_required_missing": ["FACT","CANON","CREATIVE_JUDGMENT","HYPOTHESIS","PROPOSAL","UNKNOWN","CONFLICTED"],
+  "directives_received": {
+    "FORGE-MIND-01 (chat text)": "TRUNCATED at section 060 mid-sentence",
+    "FORGE-MU-00 (chat text)": "COMPLETE (000-027 + final command)",
+    "FORGE-MIND-X constitution (docx)": "COMPLETE, sha256 3fd4b536afb8c5b0..., captured at specs/FORGE-MIND-X-DIRECTIVE.md",
+    "FORGE-MU-01 full directive": "NOT RECEIVED"
+  },
+  "product_behavior_changed_in_baseline": false
+}
