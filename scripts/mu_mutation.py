@@ -534,6 +534,27 @@ M3_MUTATIONS = [
      "                   \"kind\": \"MOVE\",", "MISCLASSIFICATION"),
 ]
 
+X1_MUTATIONS = [
+    ("x1_audience_lead_ignores_screen_order", "mind_universe/cross_checks.py",
+     "            if a[\"screen_order\"] <= s[\"screen_order\"]:\n                known[",
+     "            if True:\n                known[", "FUTURE_REVEAL_LEAK"),
+    ("x1_audience_lead_telepathy", "mind_universe/cross_checks.py",
+     "            st = self.knowledge.state_of(character_id, p, s[\"story_time\"], s[\"branch\"])[\"state\"]\n            world =",
+     "            st = \"KNOWS\"\n            world =", "TELEPATHY"),
+    ("x1_lead_unknown_time_pretends", "mind_universe/cross_checks.py",
+     "        if s[\"story_time\"] is None:\n            return {\"scene_ref\": scene_ref, \"character\": character_id, \"lead\": [], \"truth\": \"UNKNOWN\",",
+     "        if False:\n            return {\"scene_ref\": scene_ref, \"character\": character_id, \"lead\": [], \"truth\": \"UNKNOWN\",", "UNKNOWN_TO_KNOWN"),
+    ("x1_information_load_counts_repeats", "mind_universe/cross_checks.py",
+     "                if k not in seen:\n                    seen.add(k)\n                    new.append(a[\"proposition\"])",
+     "                seen.add(k)\n                new.append(a[\"proposition\"])", "DOUBLE_COUNT"),
+    ("x1_audit_ignores_claims", "mind_universe/cross_checks.py",
+     "            for p in l.get(\"claims\") or []:",
+     "            for p in []:", "SILENT_OMISSION"),
+    ("x1_emotion_check_ignores_state", "mind_universe/cross_checks.py",
+     "            if st in (\"DOES_NOT_KNOW\",):",
+     "            if False:", "MISSED_FINDING"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -840,7 +861,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:

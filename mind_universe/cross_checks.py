@@ -1,0 +1,90 @@
+"""X1 — CROSS-ENGINE INTELLIGENCE (emergent capabilities, §093/§154).
+
+None of these exist in the specification. Each became possible only because
+U2 (knowledge on the story clock), M1 (audience on the screen clock, scenes
+with both clocks) and M2 (lines, emotions with causes) now share ids and
+clocks. Each is a fold over existing evidence; nothing is inferred beyond what
+the underlying engines already classify, and nothing is written.
+
+  audience_lead        "What does the audience know that Alex doesn't, right now?"
+                       for every proposition the audience has learned by a scene
+  information_load     propositions the audience learns per scene (screen order)
+  scene_knowledge_audit
+                       every line in a scene with an attached claim, checked
+                       against the speaker's U2 state at the scene's story time
+  emotion_cause_check  emotional transitions whose stated cause is a proposition
+                       the character cannot hold at that time
+"""
+
+CAPABILITY_TRUTH = "DERIVED_VIEW"
+
+
+class CrossChecks:
+    def __init__(self, universe, knowledge, film, character):
+        self.universe = universe
+        self.knowledge = knowledge
+        self.film = film
+        self.character = character
+
+    def audience_lead(self, character_id, scene_ref):
+        s = self.film.scene(scene_ref)
+        self.universe.entity(character_id)
+        if s["story_time"] is None:
+            return {"scene_ref": scene_ref, "character": character_id, "lead": [], "truth": "UNKNOWN",
+                    "note": "scene story time unknown; character knowledge cannot be placed"}
+        known = {}
+        for a in self.film._load("audience").values():
+            if a["screen_order"] <= s["screen_order"]:
+                known[self.knowledge._pkey(a["proposition"])] = a["proposition"]
+        lead, shared = [], []
+        for key, p in sorted(known.items()):
+            st = self.knowledge.state_of(character_id, p, s["story_time"], s["branch"])["state"]
+            world = self.knowledge.world_truth(p, s["story_time"], s["branch"])
+            row = {"proposition": p, "character_state": st, "world": world["status"]}
+            (lead if st in ("DOES_NOT_KNOW", "FALSE_BELIEF", "SUSPECTS") else shared).append(row)
+        return {"scene_ref": scene_ref, "character": character_id, "lead": lead, "shared": shared,
+                "truth": CAPABILITY_TRUTH, "note": "audience by screen order vs character by story time"}
+
+    def information_load(self):
+        scenes = sorted(self.film._load("scenes").values(), key=lambda s: s["screen_order"])
+        aud = list(self.film._load("audience").values())
+        seen = set()
+        out = []
+        for s in scenes:
+            new = []
+            for a in sorted((a for a in aud if a["scene_ref"] == s["scene_ref"]), key=lambda a: a["recorded_at"]):
+                k = self.knowledge._pkey(a["proposition"])
+                if k not in seen:
+                    seen.add(k)
+                    new.append(a["proposition"])
+            out.append({"scene_ref": s["scene_ref"], "screen_order": s["screen_order"], "new_propositions": new,
+                        "count": len(new)})
+        return {"scenes": out, "total": len(seen), "truth": CAPABILITY_TRUTH,
+                "note": "counts of first audience exposure per scene; no judgement of 'too much'"}
+
+    def scene_knowledge_audit(self, scene_ref):
+        s = self.film.scene(scene_ref)
+        lines = [l for l in self.character._load("dialogue").values() if l["scene_ref"] == scene_ref]
+        rows = []
+        for l in sorted(lines, key=lambda l: l["recorded_at"]):
+            for p in l.get("claims") or []:
+                r = self.character.says_vs_knows(l["line_id"], p)
+                rows.append({"line_id": l["line_id"], "character": l["character"], "claim": p,
+                             "verdict": r["verdict"], "speaker_state": r.get("speaker_state"), "truth": r["truth"]})
+        flagged = [r for r in rows if r["verdict"] in ("UNSUPPORTED_CLAIM", "POSSIBLE_LIE_OR_ERROR")]
+        return {"scene_ref": scene_ref, "checked": rows, "flagged": flagged, "story_time": s["story_time"],
+                "truth": CAPABILITY_TRUTH if s["story_time"] is not None else "UNKNOWN",
+                "note": "flags are analysis: a lie may be intentional; an unsupported claim may be a missing path"}
+
+    def emotion_cause_check(self, character_id):
+        rows = []
+        for e in self.character._load("emotion").values():
+            if e["character"] != character_id or not e.get("cause_proposition") or e["story_time"] is None:
+                continue
+            st = self.knowledge.state_of(character_id, e["cause_proposition"], e["story_time"])["state"]
+            if st in ("DOES_NOT_KNOW",):
+                rows.append({"emotion_id": e["emotion_id"], "scene_ref": e["scene_ref"], "state": e["state"],
+                             "cause": e["cause_proposition"], "character_state": st, "truth": "INFERENCE",
+                             "finding": "EMOTION_CAUSED_BY_UNHELD_KNOWLEDGE"})
+        return {"character": character_id, "findings": rows, "truth": CAPABILITY_TRUTH,
+                "note": "a character reacting to something they have no path to know; possible source gap"}

@@ -253,7 +253,8 @@ class CharacterMind:
                 "evidence": last["evidence_ids"], "note": last["note"], "truth": "INFERENCE"}
 
     # -- emotional continuity twin --------------------------------------------------------
-    def emotional_state(self, character_id, scene_ref, state, intensity_band, cause, evidence_id, provenance, note=""):
+    def emotional_state(self, character_id, scene_ref, state, intensity_band, cause, evidence_id, provenance, note="",
+                        cause_proposition=None):
         self._character(character_id)
         s = self._scene(scene_ref)
         if intensity_band not in INTENSITY_BANDS:
@@ -267,6 +268,7 @@ class CharacterMind:
         eid = _id("emo")
         es[eid] = {"emotion_id": eid, "character": character_id, "scene_ref": scene_ref, "screen_order": s["screen_order"],
                    "story_time": s["story_time"], "state": state, "intensity_band": intensity_band, "cause": cause,
+                   "cause_proposition": cause_proposition,
                    "evidence_ids": [evidence_id], "provenance": provenance, "source_version": ver, "note": note,
                    "truth": "OBSERVATION", "recorded_at": _now()}
         self._save("emotion", es)
@@ -300,7 +302,7 @@ class CharacterMind:
         return out
 
     # -- dialogue, subtext, behavior-vs-dialogue -------------------------------------------
-    def record_line(self, character_id, scene_ref, text, evidence_id, provenance, addressed_to=None):
+    def record_line(self, character_id, scene_ref, text, evidence_id, provenance, addressed_to=None, claims=()):
         self._character(character_id)
         s = self._scene(scene_ref)
         self._need(evidence_id, provenance, "LINE_SOURCE_REQUIRED", character=character_id)
@@ -309,7 +311,7 @@ class CharacterMind:
         ls = self._load("dialogue")
         lid = _id("lin")
         ls[lid] = {"line_id": lid, "character": character_id, "scene_ref": scene_ref, "screen_order": s["screen_order"],
-                   "story_time": s["story_time"], "text": text, "addressed_to": addressed_to,
+                   "story_time": s["story_time"], "text": text, "addressed_to": addressed_to, "claims": list(claims),
                    "evidence_ids": [evidence_id], "provenance": provenance, "truth": "OBSERVATION", "recorded_at": _now()}
         self._save("dialogue", ls)
         return dict(ls[lid])
