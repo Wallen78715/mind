@@ -435,6 +435,63 @@ M1_MUTATIONS = [
      "        pass", "CROSS_UNIVERSE_LEAK"),
 ]
 
+M2_MUTATIONS = [
+    ("m2_emotion_without_source", "mind_universe/character_mind.py",
+     "        ver = self._need(evidence_id, provenance, \"EMOTION_INVENTED_WITHOUT_SOURCE\", character=character_id,\n                         scene_ref=scene_ref)",
+     "        ver = None", "EMOTION_INVENTED"),
+    ("m2_emotion_scalar_accepted", "mind_universe/character_mind.py",
+     "        if isinstance(state, (int, float)) and not isinstance(state, bool):",
+     "        if False:", "FAKE_SCALAR"),
+    ("m2_motivation_invented", "mind_universe/character_mind.py",
+     "        if klass != \"UNKNOWN\":\n            self._need(evidence_id, provenance, \"MOTIVATION_INVENTION_REFUSED\"",
+     "        if False:\n            self._need(evidence_id, provenance, \"MOTIVATION_INVENTION_REFUSED\"", "MOTIVATION_INVENTED"),
+    ("m2_why_invents_motive", "mind_universe/character_mind.py",
+     "            return {\"character\": character_id, \"scene_ref\": scene_ref, \"action\": action, \"class\": \"UNKNOWN\",\n                    \"motive\": None, \"truth\": \"UNKNOWN\", \"candidates\": [],",
+     "            return {\"character\": character_id, \"scene_ref\": scene_ref, \"action\": action, \"class\": \"SUPPORTED_INFERENCE\",\n                    \"motive\": \"assumed\", \"truth\": \"INFERENCE\", \"candidates\": [],", "MOTIVATION_INVENTED"),
+    ("m2_subtext_canon_allowed", "mind_universe/character_mind.py",
+     "        if canonical:\n            self._refuse(CharacterMindError, \"SUBTEXT_CANON_REFUSED\"",
+     "        if False:\n            self._refuse(CharacterMindError, \"SUBTEXT_CANON_REFUSED\"", "INTERPRETATION_TO_CANON"),
+    ("m2_subtext_reported_as_canon", "mind_universe/character_mind.py",
+     "                   \"evidence_ids\": [evidence_id], \"provenance\": provenance, \"truth\": \"CREATIVE_JUDGMENT\",\n                   \"recorded_at\": _now()}",
+     "                   \"evidence_ids\": [evidence_id], \"provenance\": provenance, \"truth\": \"CANON\",\n                   \"recorded_at\": _now()}", "INTERPRETATION_TO_CANON"),
+    ("m2_relationship_measurement", "mind_universe/character_mind.py",
+     "        return {\"a\": a, \"b\": b, \"dimensions\": by_dim, \"measurement\": None,",
+     "        return {\"a\": a, \"b\": b, \"dimensions\": by_dim, \"measurement\": 0.5,", "RELATIONSHIP_TO_FACT"),
+    ("m2_agency_score", "mind_universe/character_mind.py",
+     "        return {\"character\": character_id, \"outcomes\": rows, \"counts\": counts, \"score\": None,",
+     "        return {\"character\": character_id, \"outcomes\": rows, \"counts\": counts, \"score\": sum(counts.values()),", "UNIVERSAL_SCORE"),
+    ("m2_knowledge_dimension_asserted", "mind_universe/character_mind.py",
+     "        if dimension == \"KNOWLEDGE\":\n            self._refuse(CharacterMindError, \"KNOWLEDGE_DIMENSION_IS_READ_FROM_U2\"",
+     "        if False:\n            self._refuse(CharacterMindError, \"KNOWLEDGE_DIMENSION_IS_READ_FROM_U2\"", "KNOWLEDGE_CONTAMINATION"),
+    ("m2_knowledge_contamination", "mind_universe/character_mind.py",
+     "                    st = self.knowledge.state_of(character_id, p, sc[\"story_time\"], sc[\"branch\"])[\"state\"]",
+     "                    st = \"KNOWS\"", "KNOWLEDGE_CONTAMINATION"),
+    ("m2_stale_ignored", "mind_universe/character_mind.py",
+     "                if cur is not None and cur != e[\"source_version\"]:",
+     "                if False:", "STALE_MEMORY_ACCEPTED"),
+    ("m2_power_invented_without_evidence", "mind_universe/character_mind.py",
+     "            return {\"a\": a, \"b\": b, \"scene_ref\": scene_ref, \"leverage\": \"UNKNOWN\", \"truth\": \"UNKNOWN\", \"evidence\": []}",
+     "            return {\"a\": a, \"b\": b, \"scene_ref\": scene_ref, \"leverage\": a, \"truth\": \"INFERENCE\", \"evidence\": []}", "UNKNOWN_TO_KNOWN"),
+    ("m2_power_future_evidence_leaks", "mind_universe/character_mind.py",
+     "                and r[\"dimension\"] == \"POWER\" and r[\"screen_order\"] <= s[\"screen_order\"]]",
+     "                and r[\"dimension\"] == \"POWER\"]", "FUTURE_LEAK"),
+    ("m2_says_vs_knows_ignores_u2", "mind_universe/character_mind.py",
+     "        st = self.knowledge.state_of(line[\"character\"], proposition_claimed, line[\"story_time\"])[\"state\"]",
+     "        st = \"KNOWS\"", "KNOWLEDGE_CONTAMINATION"),
+    ("m2_transition_always_supported", "mind_universe/character_mind.py",
+     "            supported = a[\"state\"] == b[\"state\"] or bool(b[\"cause\"])",
+     "            supported = True", "EMOTION_INVENTED"),
+    ("m2_story_order_collapsed_to_screen", "mind_universe/character_mind.py",
+     "        placed = sorted((e for e in rows if e[\"story_time\"] is not None), key=lambda e: (e[\"story_time\"], e[\"screen_order\"]))",
+     "        placed = sorted((e for e in rows if e[\"story_time\"] is not None), key=lambda e: e[\"screen_order\"])", "CLOCK_COLLAPSE"),
+    ("m2_unplaced_scenes_hidden", "mind_universe/character_mind.py",
+     "        unplaced = [e[\"scene_ref\"] for e in rows if e[\"story_time\"] is None]",
+     "        unplaced = []", "SILENT_OMISSION"),
+    ("m2_self_relationship_allowed", "mind_universe/character_mind.py",
+     "        if a == b:\n            raise CharacterMindError(\"a relationship needs two characters\")",
+     "        pass", "MALFORMED_INPUT"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -741,7 +798,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
