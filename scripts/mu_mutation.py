@@ -312,6 +312,60 @@ U2_MUTATIONS = [
      "            if False:", "TELEPATHY"),
 ]
 
+U3_MUTATIONS = [
+    ("u3_adjacency_becomes_causality", "mind_universe/causality.py",
+     "                and a[\"event_time\"] <= b[\"event_time\"], \"causal\": bool(found),",
+     "                and a[\"event_time\"] <= b[\"event_time\"], \"causal\": True,", "FALSE_CAUSALITY"),
+    ("u3_link_without_evidence_allowed", "mind_universe/causality.py",
+     "        if not evidence_id or not mechanism or not provenance:",
+     "        if False:", "FALSE_CAUSALITY"),
+    ("u3_cause_after_effect_allowed", "mind_universe/causality.py",
+     "        if c[\"event_time\"] is not None and e[\"event_time\"] is not None and kind != \"PREVENTS\" \\\n                and c[\"event_time\"] > e[\"event_time\"]:",
+     "        if False:", "TEMPORAL_PARADOX"),
+    ("u3_self_cause_allowed", "mind_universe/causality.py",
+     "        if cause_event == effect_event:",
+     "        if False:", "FALSE_CAUSALITY"),
+    ("u3_link_created_as_fact", "mind_universe/causality.py",
+     "        if truth not in (\"INFERENCE\", \"HYPOTHESIS\", \"OBSERVATION\"):",
+     "        if False:", "INFERENCE_TO_FACT"),
+    ("u3_traversal_unbounded", "mind_universe/causality.py",
+     "            if d >= max_hops:\n                continue",
+     "            if False:\n                continue", "UNBOUNDED_TRAVERSAL"),
+    ("u3_cross_branch_event_changes_fact", "mind_universe/causality.py",
+     "            if old[\"branch\"] != ev[\"branch\"]:",
+     "            if False:", "BRANCH_LEAK"),
+    ("u3_rule_invented_without_evidence", "mind_universe/causality.py",
+     "        if not evidence_id or not provenance:\n            self.audit.append({\"event\": \"RULE_INVENTION_REFUSED\"",
+     "        if False:\n            self.audit.append({\"event\": \"RULE_INVENTION_REFUSED\"", "RULE_INVENTED"),
+    ("u3_rule_for_manufactures_rule", "mind_universe/causality.py",
+     "                \"truth\": \"OBSERVATION\" if hits else \"UNKNOWN\",\n                \"note\": None if hits else \"no rule is known; the engine does not invent one\"}",
+     "                \"truth\": \"OBSERVATION\",\n                \"note\": None}", "UNKNOWN_TO_KNOWN"),
+    ("u3_contradiction_overlap_ignored", "mind_universe/causality.py",
+     "                    if self._overlap(a, b):",
+     "                    if True:", "FALSE_CONTRADICTION"),
+    ("u3_contradiction_silently_repaired", "mind_universe/causality.py",
+     "             \"at\": at, \"branch\": branch, \"truth\": \"INFERENCE\", \"repaired\": False, \"recorded_at\": _now()}",
+     "             \"at\": at, \"branch\": branch, \"truth\": \"INFERENCE\", \"repaired\": True, \"recorded_at\": _now()}", "SILENT_REPAIR"),
+    ("u3_finding_without_evidence", "mind_universe/causality.py",
+     "                            {\"facts\": [a[\"item_id\"], b[\"item_id\"]]}, branch=branch))",
+     "                            {\"facts\": []}, branch=branch))", "MISSING_EVIDENCE"),
+    ("u3_forbidden_value_rule_ignored", "mind_universe/causality.py",
+     "                if rule[\"kind\"] == \"FORBIDDEN_VALUE\" and f[\"claim\"][\"value\"] == rule[\"constraint\"]:",
+     "                if False:", "MISSED_CONTRADICTION"),
+    ("u3_knowledge_before_acquisition_ignored", "mind_universe/causality.py",
+     "                if wt[\"status\"] == \"NOT_YET\":\n                    findings.append(self._finding(\"KNOWLEDGE_BEFORE_ACQUISITION\",",
+     "                if False:\n                    findings.append(self._finding(\"KNOWLEDGE_BEFORE_ACQUISITION\",", "MISSED_CONTRADICTION"),
+    ("u3_spatial_unknown_reported_known", "mind_universe/causality.py",
+     "        return {\"entity\": entity_id, \"kind\": kind, \"relations\": rels, \"truth\": \"OBSERVATION\" if rels else \"UNKNOWN\",",
+     "        return {\"entity\": entity_id, \"kind\": kind, \"relations\": rels, \"truth\": \"OBSERVATION\",", "UNKNOWN_TO_KNOWN"),
+    ("u3_counterfactual_writes_main", "mind_universe/causality.py",
+     "        cfs = self._load(\"counterfactuals\")\n        cid = _id(\"cfx\")",
+     "        _e = self.universe._load(\"events\"); _e[event_id][\"occurred\"] = False; self.universe._save(\"events\", _e)\n        cfs = self._load(\"counterfactuals\")\n        cid = _id(\"cfx\")", "COUNTERFACTUAL_TO_CANON"),
+    ("u3_counterfactual_propagates_without_links", "mind_universe/causality.py",
+     "        deps = self.effects_of(event_id, kinds=(\"CAUSES\", \"REQUIRES\"), max_hops=max_hops)",
+     "        deps = {\"effects\": [{\"event\": e, \"via\": None, \"kind\": \"ASSUMED\", \"hops\": 1, \"truth\": \"COUNTERFACTUAL\", \"strength\": \"UNKNOWN\"} for e in self.universe._load(\"events\") if e != event_id]}", "FALSE_CAUSALITY"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -589,7 +643,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
