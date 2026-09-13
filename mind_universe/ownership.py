@@ -5,6 +5,7 @@ Storage in this base is JSON documents ("tables") under directories.
 Ownership is declared, not inferred:
 
     <runtime root>/captain/...        CAPTAIN     (never written by MU)
+  <runtime root>/_audit/...         AUDIT       (MU's own hash-chained ledger)
     <runtime root>/universe/<uid>/... UNIVERSE    (owned per universe_id)
     <runtime root>/mind/<uid>/...     MIND        (owned per universe_id)
 
@@ -22,8 +23,8 @@ import json
 import os
 import re
 
-OWNERS = ("CAPTAIN", "UNIVERSE", "MIND")
-OWNER_DIR = {"CAPTAIN": "captain", "UNIVERSE": "universe", "MIND": "mind"}
+OWNERS = ("CAPTAIN", "UNIVERSE", "MIND", "AUDIT")
+OWNER_DIR = {"CAPTAIN": "captain", "UNIVERSE": "universe", "MIND": "mind", "AUDIT": "_audit"}
 MU_WRITABLE_OWNERS = ("UNIVERSE", "MIND")
 _UID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 _NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
@@ -43,7 +44,7 @@ def namespace_path(runtime_root, owner, universe_id=None):
     if owner not in OWNERS:
         raise OwnershipViolation("unknown owner: %r" % (owner,))
     base = os.path.join(runtime_root, OWNER_DIR[owner])
-    if owner == "CAPTAIN":
+    if owner in ("CAPTAIN", "AUDIT"):
         return base
     return os.path.join(base, validate_universe_id(universe_id))
 
@@ -156,7 +157,7 @@ def census(runtime_root):
     """Classify every file under a runtime root by declared owner.
     Unclassifiable files are ORPHANS and are reported, never adopted."""
     runtime_root = os.path.realpath(runtime_root)
-    result = {"CAPTAIN": [], "UNIVERSE": {}, "MIND": {}, "ORPHAN": []}
+    result = {"CAPTAIN": [], "AUDIT": [], "UNIVERSE": {}, "MIND": {}, "ORPHAN": []}
     for dirpath, _dirs, files in os.walk(runtime_root):
         for fn in files:
             fp = os.path.join(dirpath, fn)
@@ -164,13 +165,15 @@ def census(runtime_root):
             parts = rel.split(os.sep)
             if parts[0] == OWNER_DIR["CAPTAIN"] and len(parts) >= 2:
                 result["CAPTAIN"].append(rel)
+            elif parts[0] == OWNER_DIR["AUDIT"] and len(parts) >= 2:
+                result["AUDIT"].append(rel)
             elif parts[0] in (OWNER_DIR["UNIVERSE"], OWNER_DIR["MIND"]) \
                     and len(parts) >= 3 and _UID_RE.match(parts[1]):
                 owner = "UNIVERSE" if parts[0] == OWNER_DIR["UNIVERSE"] else "MIND"
                 result[owner].setdefault(parts[1], []).append(rel)
             else:
                 result["ORPHAN"].append(rel)
-    for k in ("CAPTAIN", "ORPHAN"):
+    for k in ("CAPTAIN", "AUDIT", "ORPHAN"):
         result[k].sort()
     return result
 

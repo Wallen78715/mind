@@ -27,7 +27,7 @@ class _Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="mu-u3-")
         self.root = rr.IsolatedRuntimeRoot(os.path.join(self.tmp, "runtime"))
-        self.audit = AuditLedger(os.path.join(self.root.subdir("mind"), "_audit", "audit.jsonl"))
+        self.audit = AuditLedger(os.path.join(self.root.subdir("_audit"), "audit.jsonl"))
         cap = os.path.join(self.root.path, "captain")
         self.authority = AuthorityModel(Store(cap), AuditLedger(os.path.join(cap, "audit.jsonl")))
         self.u = uv.Universe(self.root.path, "u1", self.audit, authority_reader=ro.AuthorityReadAdapter(self.authority, "u1"))

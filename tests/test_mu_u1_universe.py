@@ -32,7 +32,7 @@ class _Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="mu-u1-")
         self.root = rr.IsolatedRuntimeRoot(os.path.join(self.tmp, "runtime"))
-        self.audit = AuditLedger(os.path.join(self.root.subdir("mind"), "_audit", "audit.jsonl"))
+        self.audit = AuditLedger(os.path.join(self.root.subdir("_audit"), "audit.jsonl"))
         cap = os.path.join(self.root.path, "captain")
         self.cap_store = Store(cap)
         self.cap_audit = AuditLedger(os.path.join(cap, "audit.jsonl"))

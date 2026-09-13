@@ -42,7 +42,7 @@ class _Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="mu-t-")
         self.root = rr.IsolatedRuntimeRoot(os.path.join(self.tmp, "runtime"))
-        self.mu_audit = AuditLedger(os.path.join(self.root.subdir("mind"), "_audit", "audit.jsonl"))
+        self.mu_audit = AuditLedger(os.path.join(self.root.subdir("_audit"), "audit.jsonl"))
         # a REAL captain-mind stack living under the CAPTAIN namespace
         self.cap_dir = os.path.join(self.root.path, "captain")
         self.cap_store = Store(self.cap_dir)
@@ -409,7 +409,8 @@ class OwnershipFirewallTests(_Base):
         u.write_json("w.json", {"world": 1}); m.write_json("d.json", {"derived": 1})
         auth.approval_state("subject-x"); auth.statements(); cap.truth("planning")
         cap.truth("nope"); cap.all_truth(); hz.status(); hz.read("film_dna")
-        for bad in ("../../captain/authority.json", "../../captain/audit.jsonl"):
+        for bad in ("../../captain/authority.json", "../../captain/audit.jsonl",
+                    "../../_audit/audit.jsonl"):
             with self.assertRaises(own.OwnershipViolation):
                 m.write_json(bad, {})
         st = auth.statements()["statements"]; st.clear()
@@ -432,6 +433,8 @@ class OwnershipFirewallTests(_Base):
         self.assertEqual(c["UNIVERSE"], {"u1": [os.path.join("universe", "u1", "e.json")]})
         self.assertIn(os.path.join("mind", "u1", "d.json"), c["MIND"]["u1"])
         self.assertTrue(any(p.endswith("authority.json") for p in c["CAPTAIN"]))
+        self.assertTrue(any(p.endswith("audit.jsonl") for p in c["AUDIT"]))
+        self.assertNotIn("AUDIT", [x.split(os.sep)[0] for x in c["ORPHAN"]])
 
     def test_restart_durable_state_and_audit_chain(self):
         s = own.GovernedStore(self.root.path, "UNIVERSE", "u1", self.mu_audit)
@@ -618,7 +621,7 @@ class MutationHarnessTests(unittest.TestCase):
         self.assertFalse(any(k.startswith("MU_EXPECTED_") for k in env))
 
     def test_all_mu_mutant_anchors_exist_in_source(self):
-        for name, rel, old, new, fam in self.h.MU_MUTATIONS + self.h.U1_MUTATIONS + self.h.U2_MUTATIONS + self.h.U3_MUTATIONS:
+        for name, rel, old, new, fam in self.h.MU_MUTATIONS + self.h.U1_MUTATIONS + self.h.U2_MUTATIONS + self.h.U3_MUTATIONS + self.h.M1_MUTATIONS:
             with open(os.path.join(REPO, rel), encoding="utf-8") as f:
                 self.assertIn(old, f.read(), name)
             self.assertNotEqual(old, new, name)
