@@ -27,12 +27,33 @@ def _cmdline(pid):
         return None
 
 
+def _session_of(pid):
+    """Session id from /proc/<pid>/stat (field 6). None if unreadable."""
+    try:
+        with open("/proc/%d/stat" % pid, "r", encoding="utf-8") as f:
+            stat = f.read()
+        # comm may contain spaces/parens: split after the last ')'
+        fields = stat[stat.rindex(")") + 2:].split()
+        return int(fields[3])
+    except (OSError, ValueError, IndexError):
+        return None
+
+
 def writers_on(root, exclude_pids=None):
-    """Return {"holders": [...], "unknown": [...], "excluded": [...]}."""
+    """Return {"holders": [...], "same_session": [...], "unknown": [...],
+    "excluded": [...]}.
+
+    "Self" is the probe's own session: the probe, its ancestors and the
+    shell pipeline it was launched from all share one session id. A
+    genuinely foreign writer (another agent, a daemon, a detached
+    campaign) lives in a different session and is reported as a holder.
+    Same-session holders are listed separately, never counted, never
+    hidden."""
     root = os.path.realpath(root)
     me, parent = os.getpid(), os.getppid()
+    my_session = _session_of(me)
     exclude = set(exclude_pids or ()) | {me, parent}
-    holders, unknown = [], []
+    holders, unknown, same_session = [], [], []
     for entry in os.listdir("/proc"):
         if not entry.isdigit():
             continue
@@ -59,9 +80,13 @@ def writers_on(root, exclude_pids=None):
             except OSError:
                 pass
         if hit:
-            holders.append({"pid": pid, "how": hit, "cmd": _cmdline(pid)})
-    return {"root": root, "holders": holders, "unknown": unknown,
-            "excluded": sorted(exclude)}
+            rec = {"pid": pid, "how": hit, "cmd": _cmdline(pid)}
+            if my_session is not None and _session_of(pid) == my_session:
+                same_session.append(rec)
+            else:
+                holders.append(rec)
+    return {"root": root, "holders": holders, "same_session": same_session,
+            "unknown": unknown, "excluded": sorted(exclude), "session": my_session}
 
 
 def assert_no_other_writer(root, exclude_pids=None):

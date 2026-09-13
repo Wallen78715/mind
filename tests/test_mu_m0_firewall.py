@@ -520,7 +520,8 @@ class ProcessForensicsTests(unittest.TestCase):
             self.assertNotIn(os.getpid(), [h["pid"] for h in rep["holders"]])
             self.assertIn(os.getpid(), rep["excluded"])
             self.assertEqual(rep["holders"], [])
-            child = subprocess.Popen(["sleep", "30"], cwd=d)
+            # a foreign writer = different session (another agent / daemon)
+            child = subprocess.Popen(["sleep", "30"], cwd=d, start_new_session=True)
             try:
                 time.sleep(0.2)
                 rep = pf.writers_on(d)
@@ -533,12 +534,25 @@ class ProcessForensicsTests(unittest.TestCase):
             time.sleep(0.1)
             self.assertEqual(pf.writers_on(d)["holders"], [])
 
+    def test_same_session_pipeline_is_reported_not_counted(self):
+        with tempfile.TemporaryDirectory() as d:
+            child = subprocess.Popen(["sleep", "30"], cwd=d)  # same session as the probe
+            try:
+                time.sleep(0.2)
+                rep = pf.writers_on(d)
+                self.assertEqual(rep["holders"], [])
+                self.assertEqual([h["pid"] for h in rep["same_session"]], [child.pid])
+                pf.assert_no_other_writer(d)
+            finally:
+                child.kill(); child.wait()
+
     def test_open_fd_holder_detected(self):
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "held.txt")
             open(p, "w").close()
             child = subprocess.Popen([sys.executable, "-c",
-                                      "import time; f=open(%r); time.sleep(30)" % p], cwd="/")
+                                      "import time; f=open(%r); time.sleep(30)" % p], cwd="/",
+                                     start_new_session=True)
             try:
                 time.sleep(0.4)
                 rep = pf.writers_on(d)

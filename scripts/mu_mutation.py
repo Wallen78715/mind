@@ -139,9 +139,12 @@ MU_MUTATIONS = [
      "        if callable(getattr(obj, n, None)) and _WRITE_VERB_RE.match(n):",
      "        if False:", "WRITE_SURFACE"),
     # --- process forensics ---------------------------------------------------
-    ("m0_forensics_counts_self", "mind_universe/process_forensics.py",
-     "    exclude = set(exclude_pids or ()) | {me, parent}",
-     "    exclude = set(exclude_pids or ())", "SELF_MATCH"),
+    ("m0_forensics_session_exclusion_removed", "mind_universe/process_forensics.py",
+     "            if my_session is not None and _session_of(pid) == my_session:",
+     "            if False:", "SELF_MATCH"),
+    ("m0_forensics_foreign_session_hidden", "mind_universe/process_forensics.py",
+     "            else:\n                holders.append(rec)",
+     "            else:\n                same_session.append(rec)", "SELF_MATCH"),
     ("m0_forensics_ignores_cwd_holders", "mind_universe/process_forensics.py",
      "        if _inside(os.path.realpath(cwd), root):\n            hit = \"cwd\"",
      "        if False:\n            hit = \"cwd\"", "SELF_MATCH"),
@@ -344,13 +347,33 @@ def tree_state(repo=REPO):
             "tags": _sha((g("show-ref", "--tags") or "").encode())[:16]}
 
 
-def campaign(mutants, timeout, evidence_path=None, label="MU"):
+def _load_resume(path):
+    done = {}
+    if path and os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    rec = json.loads(line)
+                    done[rec["name"]] = rec
+    return done
+
+
+def campaign(mutants, timeout, evidence_path=None, label="MU", resume_path=None):
     before = tree_state()
-    results = []
+    done = _load_resume(resume_path)
+    results = [done[m[0]] for m in mutants if m[0] in done]
+    if results:
+        print("resumed %d previously recorded verdicts from %s" % (len(results), resume_path))
     for m in mutants:
+        if m[0] in done:
+            continue
         r = run_mutant(m, timeout=timeout)
         results.append(r)
-        print("%-17s %-52s %s" % (r["verdict"], r["name"], r["reason"]))
+        if resume_path:
+            with open(resume_path, "a", encoding="utf-8") as f:
+                f.write(json.dumps(r, sort_keys=True) + "\n")
+        print("%-17s %-52s %s" % (r["verdict"], r["name"], r["reason"]), flush=True)
     after = tree_state()
     summary = {k: sum(1 for r in results if r["verdict"] == k) for k in VERDICTS}
     restored = {"worktree_restored": before["worktree"] == after["worktree"],
@@ -399,6 +422,7 @@ def main(argv=None):
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--evidence", default=None)
+    ap.add_argument("--resume", default=None, help="JSONL of per-mutant verdicts; skips done mutants")
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
@@ -408,7 +432,7 @@ def main(argv=None):
     if a.sample:
         random.seed(a.seed)
         mutants = random.sample(mutants, min(a.sample, len(mutants)))
-    ev = campaign(mutants, a.timeout, a.evidence)
+    ev = campaign(mutants, a.timeout, a.evidence, resume_path=a.resume)
     bad = ev["summary"]["SURVIVED"] + ev["summary"]["HARNESS_ERROR"] + \
         ev["summary"]["INFRA_ERROR"] + ev["summary"]["MALFORMED_MUTANT"] + \
         ev["summary"]["TIMEOUT"] + ev["summary"]["NOT_APPLIED"]
