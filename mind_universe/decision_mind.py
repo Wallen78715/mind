@@ -96,6 +96,9 @@ class DecisionMind:
     def register_unknown(self, question, area, decision_ids=(), acquisition="", provenance=None):
         if area not in UNCERTAINTY_AREAS:
             raise DecisionMindError("unknown uncertainty area %r" % (area,))
+        if not provenance:
+            self._refuse(SourceRequired, "UNKNOWN_PROVENANCE_REQUIRED", question=question,
+                         reason="an UNKNOWN is Mind knowledge about a gap; it still needs provenance (MU-D13)")
         decisions = self.production._load("decisions")
         for d in decision_ids:
             if d not in decisions:

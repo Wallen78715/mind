@@ -256,6 +256,9 @@ class ProductionMind:
                  regret_exposure=None, consequences=(), evidence_id=None, provenance=None):
         if reversibility not in REVERSIBILITY:
             raise ProductionMindError("unknown reversibility %r" % (reversibility,))
+        if not provenance:
+            self._refuse(SourceRequired, "DECISION_PROVENANCE_REQUIRED", title=title,
+                         reason="a decision is Mind knowledge; KNOWLEDGE REQUIRES PROVENANCE (MU-D13)")
         nodes = self.film._load("nodes")
         decisions = self._load("decisions")
         for d in depends_on:

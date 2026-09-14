@@ -623,7 +623,7 @@ class MutationHarnessTests(unittest.TestCase):
         self.assertFalse(any(k.startswith("MU_EXPECTED_") for k in env))
 
     def test_all_mu_mutant_anchors_exist_in_source(self):
-        for name, rel, old, new, fam in self.h.MU_MUTATIONS + self.h.U1_MUTATIONS + self.h.U2_MUTATIONS + self.h.U3_MUTATIONS + self.h.M1_MUTATIONS + self.h.M2_MUTATIONS + self.h.M3_MUTATIONS + self.h.X1_MUTATIONS + self.h.M4_MUTATIONS + self.h.M5_MUTATIONS + self.h.M6_MUTATIONS + self.h.M7_MUTATIONS + self.h.MM1_MUTATIONS + self.h.MM2_MUTATIONS + self.h.MM3_MUTATIONS + self.h.LAB_MUTATIONS:
+        for name, rel, old, new, fam in self.h.MU_MUTATIONS + self.h.U1_MUTATIONS + self.h.U2_MUTATIONS + self.h.U3_MUTATIONS + self.h.M1_MUTATIONS + self.h.M2_MUTATIONS + self.h.M3_MUTATIONS + self.h.X1_MUTATIONS + self.h.M4_MUTATIONS + self.h.M5_MUTATIONS + self.h.M6_MUTATIONS + self.h.M7_MUTATIONS + self.h.MM1_MUTATIONS + self.h.MM2_MUTATIONS + self.h.MM3_MUTATIONS + self.h.LAB_MUTATIONS + self.h.SYS_MUTATIONS:
             with open(os.path.join(REPO, rel), encoding="utf-8") as f:
                 self.assertIn(old, f.read(), name)
             self.assertNotEqual(old, new, name)

@@ -56,15 +56,15 @@ class _Base(unittest.TestCase):
 
 class VoiAndAssumptionTests(_Base):
     def test_value_of_information_prioritises_material_unknowns(self):
-        d1 = self.p.decision("lock harbour", depends_on=["SCENE:sc1"], deadline=100)
-        d2 = self.p.decision("book crane", deadline=50)
-        u1 = self.d.register_unknown("Is the harbour available in October?", "PRODUCTION", [d1["decision_id"]], acquisition="call the port")
-        u2 = self.d.register_unknown("Colour of the key?", "WORLD")
-        u3 = self.d.register_unknown("Crane weight limit?", "PRODUCTION", [d2["decision_id"]])
+        d1 = self.p.decision("lock harbour", depends_on=["SCENE:sc1"], deadline=100, provenance=prov())
+        d2 = self.p.decision("book crane", deadline=50, provenance=prov())
+        u1 = self.d.register_unknown("Is the harbour available in October?", "PRODUCTION", [d1["decision_id"]], acquisition="call the port", provenance=prov())
+        u2 = self.d.register_unknown("Colour of the key?", "WORLD", provenance=prov())
+        u3 = self.d.register_unknown("Crane weight limit?", "PRODUCTION", [d2["decision_id"]], provenance=prov())
         with self.assertRaises(dm.DecisionMindError):
-            self.d.register_unknown("x", "VIBES")
+            self.d.register_unknown("x", "VIBES", provenance=prov())
         with self.assertRaises(dm.DecisionMindError):
-            self.d.register_unknown("x", "WORLD", ["dec_nope"])
+            self.d.register_unknown("x", "WORLD", ["dec_nope"], provenance=prov())
         v = self.d.value_of_information()
         self.assertEqual([r["class"] for r in v["unknowns"]], ["MATERIAL", "MATERIAL", "UNKNOWN"])
         self.assertEqual(v["unknowns"][0]["unknown_id"], u3["unknown_id"])   # earlier deadline first
@@ -84,7 +84,7 @@ class VoiAndAssumptionTests(_Base):
         self.assertEqual(len(self.evs("ASSUMPTION_WITHOUT_INVALIDATION_TRIGGER")), 1)
         a = self.d.assume("the bridge exists in 1962", "WORLD", ["archive shows demolition before 1962"], prov())
         self.assertEqual(a["truth"], "HYPOTHESIS")
-        self.d.register_unknown("q", "WORLD")
+        self.d.register_unknown("q", "WORLD", provenance=prov())
         h = self.d.uncertainty_heatmap()
         self.assertEqual((h["areas"]["WORLD"]["assumptions"], h["areas"]["WORLD"]["unknowns"], h["global_score"]), (1, 1, None))
         with self.assertRaises(dm.SourceRequired):
@@ -179,7 +179,7 @@ class SyntheticAndExplanationTests(_Base):
 
     def test_canon_untouched(self):
         fp = own.fingerprint([self.u.store.base])
-        self.d.register_unknown("q", "WORLD"); self.d.assume("a", "WORLD", ["t"], prov())
+        self.d.register_unknown("q", "WORLD", provenance=prov()); self.d.assume("a", "WORLD", ["t"], prov())
         self.d.learn_taste("PACE", "slow", self.founder(), "e", prov()); self.d.dream("sc1", "EPIC", "x", prov(), "y")
         i = self.d.idea("t", "s", prov()); self.d.synthetic_lens("WORLD_COMPLEXITY"); self.d.value_of_information()
         self.d.uncertainty_heatmap(); self.d.taste_profile(); self.d.genealogy(i["idea_id"])

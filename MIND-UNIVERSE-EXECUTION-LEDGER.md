@@ -84,3 +84,16 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - Mutant inventory: 259 declared (MU 30, U1 31, U2 16, U3 18, M1 20, M2 18, M3 13, X1 6, M4 14, M5 13,
   M6 15, M7 16, MM1 19, MM2 16, MM3 15). Campaign on candidate 1b3a969 (151 mutants) in progress;
   later packages await their own campaign on a later candidate.
+
+## MU-SYS — SYSTEM SCENARIO (2026-09-14)
+- tests/test_mu_system_scenario.py drives a six-scene short film through U1-U3, M1-M7, X1, MM1-MM3 and the
+  Layer III firewall and then checks GLOBAL invariants: canon fingerprint unchanged by the whole Mind (only
+  the counterfactual branch record, by design), census without orphans, audit chain intact, zero
+  epistemic-audit findings, no derived record claiming FACT/CANON, no firewall breach, regression
+  invariants preserved, cold restart reproduces answers. Run three times.
+- Defect MU-D13 found by the scenario's epistemic-audit assertion: M6 `decision()` and M7
+  `register_unknown()` accepted `provenance=None` while the auditor (correctly) flags MISSING_PROVENANCE —
+  two engines disagreed on the provenance law. Fixed: provenance is mandatory for both (audited refusals
+  DECISION_PROVENANCE_REQUIRED / UNKNOWN_PROVENANCE_REQUIRED); two SYS mutants guard it.
+- Evidence-diversity expectation was wrong in the first draft of the scenario (one provenance family is
+  one family); the scenario now uses script, shotlist and floorplan provenance and asserts three families.

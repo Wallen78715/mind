@@ -70,7 +70,7 @@ class ScorecardAndQualityTests(_Base):
         self.assertEqual(self.m2.scorecard()["dimensions"]["stale_state_count"], 2)
 
     def test_decision_quality_needs_evidence(self):
-        d = self.p.decision("lock harbour", deadline=10)
+        d = self.p.decision("lock harbour", deadline=10, provenance=prov())
         with self.assertRaises(mm2.MetaMind2Error):
             self.m2.record_recommendation("dec_nope", "x", ["e"])
         with self.assertRaises(mm2.MetaMind2Error):
@@ -86,9 +86,9 @@ class ScorecardAndQualityTests(_Base):
 
 class AttentionAndRouterTests(_Base):
     def test_attention_compressor_orders_and_limits(self):
-        d1 = self.p.decision("late irreversible", deadline=10, reversibility="IRREVERSIBLE")
-        d2 = self.p.decision("open minor", deadline=999)
-        self.d.register_unknown("harbour available?", "PRODUCTION", [d2["decision_id"]])
+        d1 = self.p.decision("late irreversible", deadline=10, reversibility="IRREVERSIBLE", provenance=prov())
+        d2 = self.p.decision("open minor", deadline=999, provenance=prov())
+        self.d.register_unknown("harbour available?", "PRODUCTION", [d2["decision_id"]], provenance=prov())
         self.m1.critique("SCENE:sc1", "RIGHTS", "song not cleared", ["cue:1"], severity="BLOCKER")
         self.p.require("a", "LOCATION", self.alex, "location", "x", "e1", prov())
         self.p.require("b", "LOCATION", self.alex, "location", "y", "e2", prov())

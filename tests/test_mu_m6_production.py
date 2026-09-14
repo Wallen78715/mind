@@ -147,11 +147,11 @@ class BlastRadiusAndDecisionTests(_Base):
         self.assertEqual(self.p.blast_radius("SCENE:sc3")["count"], 0)
 
     def test_decisions_blocked_and_founder_only(self):
-        d1 = self.p.decision("lock the harbour location", depends_on=["SCENE:sc1"], deadline=100, reversibility="COSTLY_TO_REVERSE")
-        d2 = self.p.decision("book the crane", depends_on=[d1["decision_id"]], deadline=50)
+        d1 = self.p.decision("lock the harbour location", depends_on=["SCENE:sc1"], deadline=100, reversibility="COSTLY_TO_REVERSE", provenance=prov())
+        d2 = self.p.decision("book the crane", depends_on=[d1["decision_id"]], deadline=50, provenance=prov())
         self.assertEqual((d1["state"], d2["state"], d2["blocked_by"]), ("OPEN", "BLOCKED", [d1["decision_id"]]))
         with self.assertRaises(pm.ProductionMindError):
-            self.p.decision("x", depends_on=["SCENE:nope"])
+            self.p.decision("x", depends_on=["SCENE:nope"], provenance=prov())
         with self.assertRaises(pm.ProductionMindError):
             self.p.decide(d2["decision_id"], self.founder(), self.reader)     # blocked
         with self.assertRaises(pm.ProductionMindError):
