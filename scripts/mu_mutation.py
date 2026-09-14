@@ -951,6 +951,33 @@ SYS_MUTATIONS = [
      "        if False:\n            self._refuse(SourceRequired, \"UNKNOWN_PROVENANCE_REQUIRED\"", "MISSING_PROVENANCE"),
 ]
 
+ING_MUTATIONS = [
+    ("ing_story_time_from_screen_order", "mind_universe/ingest.py",
+     "            scene_rec = self.film.register_scene(ref, sc[\"index\"], None, self._prov(src, \"scene %d heading line %d\" % (sc[\"index\"], sc[\"source_line\"])),",
+     "            scene_rec = self.film.register_scene(ref, sc[\"index\"], float(sc[\"index\"]), self._prov(src, \"scene %d heading line %d\" % (sc[\"index\"], sc[\"source_line\"])),", "CLOCK_COLLAPSE"),
+    ("ing_ambiguous_name_resolved_silently", "mind_universe/ingest.py",
+     "                    elif r[\"resolution\"] == \"AMBIGUOUS\":\n                        report[\"ambiguous_names\"].append({\"name\": name, \"candidates\": r[\"candidates\"], \"scene\": ref})\n                        cid = None",
+     "                    elif r[\"resolution\"] == \"AMBIGUOUS\":\n                        cid = r[\"candidates\"][0]", "ALIAS_CONFUSION"),
+    ("ing_provenance_version_not_hash", "mind_universe/ingest.py",
+     "        return make_provenance(src[\"source_id\"], \"SCREENPLAY\", self.universe.universe_id, src[\"source_version\"],",
+     "        return make_provenance(src[\"source_id\"], \"SCREENPLAY\", self.universe.universe_id, \"v1\",", "MISSING_PROVENANCE"),
+    ("ing_parenthetical_as_dialogue", "mind_universe/ingest.py",
+     "                if t.startswith(\"(\") and t.endswith(\")\"):\n                    block.append({\"kind\": \"PARENTHETICAL\", \"text\": t, \"line\": j + 1, \"n\": line_no})",
+     "                if False:\n                    block.append({\"kind\": \"PARENTHETICAL\", \"text\": t, \"line\": j + 1, \"n\": line_no})", "MISCLASSIFICATION"),
+    ("ing_unparsed_dropped_silently", "mind_universe/ingest.py",
+     "            out[\"unparsed\"].append({\"line\": i + 1, \"text\": raw, \"reason\": \"all-caps line with no dialogue after it: cue or shouted action? not guessed\"})",
+     "            pass", "SILENT_OMISSION"),
+    ("ing_new_draft_overwrites", "mind_universe/ingest.py",
+     "        if seen:\n            self.audit.append({\"event\": \"INGEST_REFUSED\"",
+     "        if False:\n            self.audit.append({\"event\": \"INGEST_REFUSED\"", "SILENT_OVERWRITE"),
+    ("ing_transition_treated_as_action", "mind_universe/ingest.py",
+     "        if TRANSITION_RE.match(s):",
+     "        if False:", "MISCLASSIFICATION"),
+    ("ing_line_evidence_not_per_line", "mind_universe/ingest.py",
+     "                    ev = \"%s#%s:L%d\" % (src[\"source_id\"], ref, b[\"n\"])",
+     "                    ev = src[\"source_id\"]", "MISSING_PROVENANCE"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -1257,7 +1284,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:

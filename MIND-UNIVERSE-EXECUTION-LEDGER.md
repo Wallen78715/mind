@@ -144,3 +144,11 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - scripts/mu_checkpoint_gate.py accepts --self-audit and refuses when it did not pass or binds to another head.
 - Emergent from §093: Layer II was specified to audit Layer I's records; pointing it at the forge's own
   repository (proof coverage) found MU-D14. The self-audit is now a standing checkpoint input.
+
+## MU-ING — SOURCE INGESTION (2026-09-14)
+- specs/MU-ING-DIRECTIVE.md. First real source path: Fountain screenplays with content-hash provenance,
+  conservative parser (UNPARSED instead of guesses), screen-order scenes with story time UNKNOWN, entity
+  resolution that never picks among ambiguous names, per-line evidence ids, idempotent re-ingest, refusal of
+  a second draft (supersession NOT BUILT — creative/epistemic debt). 9 tests; 8 ING mutants.
+- Sample screenplay in the test is original text written for the test; no third-party material.
+- Still true: no Founder-supplied screenplay has been loaded. The path exists; the source does not.
