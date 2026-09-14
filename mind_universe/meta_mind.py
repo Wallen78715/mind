@@ -69,7 +69,11 @@ class MetaMind:
                            "continuity_attrs.json", "continuity_findings.json", "creative_frictions.json",
                            "hard_requirements.json", "decisions.json", "unknowns.json", "assumptions.json",
                            "taste_memory.json", "dream_room.json", "idea_genealogy.json", "explanations.json",
-                           "contradictions.json", "counterfactuals.json")
+                           "contradictions.json", "counterfactuals.json",
+                           # MU-D19: Layer III and source-path stores were outside the sweep
+                           "lab_activation.json", "lab_outputs.json", "lab_promotions.json", "drafts.json")
+    # labels that are not epistemic classes but are legitimate on derived records
+    NON_CLASS_LABELS = ("DERIVED_VIEW", "PROPOSAL", "STALE", "COUNTERFACTUAL", "LAB_SIMULATION")
 
     def __init__(self, runtime_root, universe, audit):
         self.universe = universe
@@ -96,15 +100,18 @@ class MetaMind:
                 if isinstance(rec, dict):
                     yield fn, rid, rec
 
-    def epistemic_audit(self, current_source_versions=None):
-        """Findings, each with the record that produced it. Nothing is changed."""
+    def epistemic_audit(self, current_source_versions=None, evidence_registry=None):
+        """Findings, each with the record that produced it. Nothing is changed.
+        With an evidence registry, every evidence id is resolved (DANGLING_EVIDENCE)."""
         findings = []
         current = current_source_versions or self._load("sources")
+        if evidence_registry is not None:
+            findings += evidence_registry.audit_records(self._iter_records())["findings"]
         for fn, rid, rec in self._iter_records():
             truth = rec.get("truth")
             if truth in DERIVED_FORBIDDEN:
                 findings.append({"kind": "DERIVED_RECORD_CLAIMS_" + truth, "store": fn, "record": rid, "truth": "INFERENCE"})
-            if truth is not None and truth not in ALL_CLASSES + ("DERIVED_VIEW", "PROPOSAL", "STALE", "COUNTERFACTUAL"):
+            if truth is not None and truth not in ALL_CLASSES + self.NON_CLASS_LABELS:
                 findings.append({"kind": "UNKNOWN_TRUTH_LABEL", "store": fn, "record": rid, "label": truth, "truth": "INFERENCE"})
             prov = rec.get("provenance")
             if "provenance" in rec and not prov:

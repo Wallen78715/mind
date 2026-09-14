@@ -142,7 +142,8 @@ class FountainIngestor:
 
     DRAFTS_FILE = "drafts.json"
 
-    def __init__(self, universe, film, character, audit, meta=None):
+    def __init__(self, universe, film, character, audit, meta=None, evidence_registry=None):
+        self.evidence_registry = evidence_registry
         self.universe = universe
         self.film = film
         self.character = character
@@ -203,6 +204,14 @@ class FountainIngestor:
             raise IngestError("a different screenplay document is already ingested (%s); multi-document universes are "
                               "NOT BUILT — recorded as debt, not guessed" % other_docs)
         parsed = parse_fountain(text)
+        if self.evidence_registry is not None:
+            # the versioned document is the registered evidence source for every per-line id
+            self.evidence_registry.register_source("%s@%s" % (src["source_id"], src["version12"]), "SCREENPLAY",
+                                                   src["source_version"], "ingest:%s" % name,
+                                                   description="draft of %s" % src["source_id"], sha256=src["sha256"])
+            if not any(x["source_id"] == "ingest:" for x in self.evidence_registry.sources()["sources"]):
+                self.evidence_registry.register_source("ingest:", "OTHER", "1", "mind_universe.ingest",
+                                                       description="ingestion events (draft supersession)", family_prefix=True)
         supersession = None
         same_doc = [k for k in seen if k[0] == src["source_id"]]
         if same_doc:

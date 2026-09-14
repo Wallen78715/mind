@@ -5,6 +5,7 @@
 
 Builds the system-scenario fixture (tests/test_mu_system_scenario.py) in a
 disposable runtime root, then runs Layer II over it:
+  * evidence registry             every evidence id resolves (0 DANGLING)
   * epistemic audit (§5.1)        must report 0 findings
   * architecture drift (§5.24)    must report 0 critical findings
   * contamination probe (§5.25)   must report 0 leaks between fixture universes
@@ -79,7 +80,10 @@ def run():
         coverage = S.meta3.proof_coverage(REPO)
         census = own.census(root.path)
         chain_ok = audit.verify_chain() == len(audit.entries())
+        dangling = S.evr.audit_records(S.meta1._iter_records())
         checks = {
+            "dangling_evidence": dangling["count"],
+            "evidence_ids_checked": dangling["checked"],
             "epistemic_audit_non_stale_findings": len(non_stale),
             "stale_records_expected_after_source_advance": stale,
             "architecture_drift_critical": len(critical),
@@ -90,7 +94,8 @@ def run():
             "audit_chain_ok": chain_ok,
             "firewall_breaches": len(S.fw.report()["breaches"]),
         }
-        must = (checks["epistemic_audit_non_stale_findings"] == 0 and checks["architecture_drift_critical"] == 0
+        must = (checks["dangling_evidence"] == 0 and checks["evidence_ids_checked"] > 0
+                and checks["epistemic_audit_non_stale_findings"] == 0 and checks["architecture_drift_critical"] == 0
                 and checks["contamination_leaks"] == 0 and checks["proof_coverage_islands"] == 0
                 and checks["proof_coverage_partial"] == 0 and checks["census_orphans"] == 0 and chain_ok
                 and checks["firewall_breaches"] == 0 and stale > 0)

@@ -1029,6 +1029,33 @@ INHERITED_REPAIR_MUTATIONS = [
      "            current = \"CAPTAIN\"", "INHERITED_REPAIR"),
 ]
 
+EVR_MUTATIONS = [
+    ("evr_dangling_resolves", "mind_universe/evidence.py",
+     "        if best is None:\n            return {\"evidence_id\": evidence_id, \"status\": \"DANGLING\", \"reason\": \"no registered source matches\"}",
+     "        if best is None:\n            return {\"evidence_id\": evidence_id, \"status\": \"RESOLVED\", \"source_id\": None, \"kind\": None, \"version\": None, \"supplied_by\": None, \"locator\": evidence_id, \"family\": False, \"truth\": \"OBSERVATION\"}", "DANGLING_EVIDENCE_ACCEPTED"),
+    ("evr_family_prefix_is_evidence", "mind_universe/evidence.py",
+     "                if evidence_id.startswith(sid) and len(evidence_id) > len(sid):",
+     "                if evidence_id.startswith(sid):", "DANGLING_EVIDENCE_ACCEPTED"),
+    ("evr_version_overwrite_allowed", "mind_universe/evidence.py",
+     "        if source_id in reg and reg[source_id][\"version\"] != version:",
+     "        if False:", "SILENT_OVERWRITE"),
+    ("evr_supplier_optional", "mind_universe/evidence.py",
+     "        if not source_id or not version or not supplied_by:",
+     "        if not source_id:", "MISSING_PROVENANCE"),
+    ("evr_audit_hides_dangling", "mind_universe/evidence.py",
+     "                if r[\"status\"] != \"RESOLVED\":\n                    findings.append(",
+     "                if False:\n                    findings.append(", "MISSED_FINDING"),
+    ("mm1_audit_ignores_registry", "mind_universe/meta_mind.py",
+     "        if evidence_registry is not None:\n            findings += evidence_registry.audit_records(self._iter_records())[\"findings\"]",
+     "        pass", "MISSED_FINDING"),
+    ("mm1_lab_stores_outside_sweep", "mind_universe/meta_mind.py",
+     "                           \"lab_activation.json\", \"lab_outputs.json\", \"lab_promotions.json\", \"drafts.json\")",
+     "                           \"drafts.json\")", "SILENT_OMISSION"),
+    ("ing_source_not_registered", "mind_universe/ingest.py",
+     "        if self.evidence_registry is not None:\n            # the versioned document is the registered evidence source for every per-line id",
+     "        if False:\n            # the versioned document is the registered evidence source for every per-line id", "MISSING_PROVENANCE"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -1338,7 +1365,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS) + list(X2_MUTATIONS) + list(INHERITED_REPAIR_MUTATIONS) + list(DRAFT_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS) + list(X2_MUTATIONS) + list(INHERITED_REPAIR_MUTATIONS) + list(EVR_MUTATIONS) + list(DRAFT_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:

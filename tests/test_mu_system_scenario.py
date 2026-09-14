@@ -25,7 +25,7 @@ from captain_mind.capability import CapabilityRegistry, CapabilityState
 from captain_mind.persistence import Store
 
 from mind_universe import adapters_readonly as ro, camera_mind as cam, causality as cz, character_mind as cm
-from mind_universe import cross_checks as xc, decision_mind as dm, editorial_mind as em, epistemic as ep
+from mind_universe import cross_checks as xc, decision_mind as dm, editorial_mind as em, epistemic as ep, evidence as evr
 from mind_universe import film_mind as fm, frontier_lab as lab, knowledge as kn, meta_mind as mm, meta_mind2 as mm2
 from mind_universe import meta_mind3 as mm3, ownership as own, production_mind as pm, runtime_root as rr
 from mind_universe import staging_mind as sm, universe as uv
@@ -59,6 +59,24 @@ class Stack:
         self.meta3 = mm3.MetaMind3(root, self.u, self.meta1, self.meta2, audit)
         self.fw = lab.FrontierFirewall(root, self.u, audit, authority_reader=self.reader)
         self.nd = lab.NarrativeDynamics(self.fw, self.u, self.k, self.z, self.c)
+        self.evr = evr.EvidenceRegistry(root, self.u, audit)
+
+
+# Every evidence family the scenario cites is a declared source with a supplier; ids outside these are DANGLING.
+SCENARIO_SOURCES = (
+    ("script:", "SCREENPLAY", "v3", "writer"), ("bible:", "BIBLE", "v1", "showrunner"), ("scene:", "SCREENPLAY", "v3", "writer"),
+    ("location-scout:", "LOCATION_SCOUT", "v1", "locations"), ("dir:", "NOTES", "v1", "director"), ("plan:", "FLOORPLAN", "v1", "art dept"),
+    ("floorplan:", "FLOORPLAN", "v1", "art dept"), ("blocking:", "NOTES", "v1", "1st AD"), ("shotlist:", "SHOTLIST", "v1", "DP"),
+    ("dailies:", "DAILIES", "d3", "lab"), ("ed:", "EDL", "v1", "editor"), ("cut:", "EDL", "v1", "editor"), ("edl:", "EDL", "v1", "editor"),
+    ("temp:", "MUSIC", "v1", "editor"), ("screening:", "REVIEW", "v1", "producer"), ("review:", "REVIEW", "v1", "founder"),
+    ("cont:", "CONTINUITY_LOG", "v1", "script supervisor"), ("sched:", "SCHEDULE", "v1", "line producer"),
+    ("lab:", "OTHER", "v1", "research"), ("delivery:", "OTHER", "v1", "post"), ("n", "NOTES", "v1", "graph notes"),
+)
+
+
+def register_scenario_sources(registry):
+    for sid, kind, ver, who in SCENARIO_SOURCES:
+        registry.register_source(sid, kind, ver, who, family_prefix=True)
 
 
 class EndToEndScenario(unittest.TestCase):
@@ -203,6 +221,14 @@ class EndToEndScenario(unittest.TestCase):
         # ---- META (MM1-MM3) over everything above ------------------------------------
         aud = S.meta1.epistemic_audit()
         self.assertEqual(aud["count"], 0, aud["findings"][:3])
+        # evidence integrity: with no sources declared every id dangles; once the families are declared, none does
+        dangling = S.meta1.epistemic_audit(evidence_registry=S.evr)
+        checked = S.evr.audit_records(S.meta1._iter_records())["checked"]
+        self.assertGreater(checked, 30); self.assertEqual(dangling["count"], checked)      # nothing declared: all dangle
+        self.assertIn("lab_outputs.json", {fn for fn, _, _ in S.meta1._iter_records()})     # Layer III is inside the sweep
+        register_scenario_sources(S.evr)
+        dangling = S.meta1.epistemic_audit(evidence_registry=S.evr)
+        self.assertEqual(dangling["count"], 0, [f["evidence_id"] for f in dangling["findings"]][:12])
         div = S.meta1.evidence_diversity()
         self.assertEqual(div["independent_families"], 3)     # script, shotlist, floorplan
         self.assertFalse(div["single_source_corroboration"])
