@@ -20,7 +20,7 @@ Ingestion registers scenes in SCREEN order with story time UNKNOWN (a script
 gives the order the audience sees, not when things happen), creates LOCATION
 and CHARACTER entities once, refuses to resolve ambiguous names silently, and
 records every dialogue line with an evidence id of the form
-fountain:<hash12>#S<scene>:L<line>. Nothing is promoted, nothing is canon.
+screenplay:<doc>@<version12>#S<scene>:L<line>. Nothing is promoted, nothing is canon.
 """
 import hashlib
 import re
@@ -285,7 +285,7 @@ class FountainIngestor:
                 for b in el["block"]:
                     if b["kind"] != "DIALOGUE":
                         continue
-                    ev = "%s#%s:L%d" % (src["source_id"], ref, b["n"])
+                    ev = "%s@%s#%s:L%d" % (src["source_id"], src["version12"], ref, b["n"])   # bound to the draft version
                     self.character.record_line(ent_by_name[el["character"]], ref, b["text"], ev,
                                                self._prov(src, "dialogue line %d" % b["line"]))
                     report["lines"] += 1

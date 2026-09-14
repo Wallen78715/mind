@@ -217,3 +217,8 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   live, diff reported, staleness advanced in MM1, no engine sees retired scenes (single seam in FilmMind._load).
   13 ingestion tests; 8 DRAFT mutants. Next: delta campaign since 4b9fe8f + gate + self-test + self-audit +
   checkpoint gate for a new delta candidate.
+- MU-D18 (process): commit 1e9ccb1 was made with a RED battery — one stale mutant anchor
+  (ing_new_draft_overwrites) after the supersession change; the shell chain used ';' instead of '&&' so the
+  commit ran despite exit=1. Fixed in the next commit (anchor replaced; per-line evidence ids now carry the
+  draft version `screenplay:<doc>@<version12>#S<n>:L<k>`, which the identity change had silently dropped).
+  Rule restated: commit chains must be '&&'-gated on the battery exit status.

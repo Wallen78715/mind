@@ -14,7 +14,7 @@ provenance envelope (§3.2) and the Founder's "no real source has ever been load
 - `FountainIngestor.ingest(text)`: scenes registered in SCREEN order with story time UNKNOWN (a script gives
   the order the audience sees, not when things happen); LOCATION and CHARACTER entities created once with
   screenplay provenance or resolved through `resolve_name` (AMBIGUOUS is reported, never picked); every
-  dialogue line recorded with evidence id `fountain:<hash12>#S<n>:L<k>`; report is OBSERVATION with
+  dialogue line recorded with evidence id `screenplay:<doc>@<version12>#S<n>:L<k>` (bound to the draft version); report is OBSERVATION with
   `promoted: []`. Same version re-ingested → idempotent (`already_ingested`). A DIFFERENT version while scenes
   exist → refused (INGEST_REFUSED): draft supersession over existing scenes is NOT BUILT and is recorded as
   debt rather than invented.

@@ -108,7 +108,7 @@ class IngestTests(unittest.TestCase):
         alex = self.u.resolve_name("ALEX")["candidates"][0]
         lines = [l for l in self.c._load("dialogue").values() if l["character"] == alex]
         self.assertEqual(len(lines), 3)
-        self.assertTrue(all(l["evidence_ids"][0].startswith(rep["source"]["source_id"] + "#S") for l in lines))
+        self.assertTrue(all(l["evidence_ids"][0].startswith(rep["source"]["source_id"] + "@" + rep["source"]["version12"] + "#S") for l in lines))
         self.assertEqual(len(rep["unparsed"]), 1)
         # no telepathy, no invented time: the Mind cannot place knowledge and says so
         P = kn.KnowledgeEngine.proposition(alex, "has", "key")
