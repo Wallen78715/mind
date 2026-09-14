@@ -801,6 +801,57 @@ MM1_MUTATIONS = [
      "        pass", "MISSING_PROVENANCE"),
 ]
 
+MM2_MUTATIONS = [
+    ("mm2_single_vanity_score", "mind_universe/meta_mind2.py",
+     "        return {\n            \"single_score\": None,",
+     "        return {\n            \"single_score\": 0.91,", "VANITY_SCORE"),
+    ("mm2_stale_count_hidden", "mind_universe/meta_mind2.py",
+     "        stale = self.meta1.stale_records()[\"count\"]",
+     "        stale = 0", "STALE_HIDDEN"),
+    ("mm2_outcome_without_evidence", "mind_universe/meta_mind2.py",
+     "        if not evidence_id:\n            raise MetaMind2Error(\"an outcome needs evidence\")",
+     "        pass", "MISSING_PROVENANCE"),
+    ("mm2_attention_no_limit", "mind_universe/meta_mind2.py",
+     "        return {\"total_signals\": len(items), \"for_founder\": items[:limit], \"suppressed\": max(0, len(items) - limit),",
+     "        return {\"total_signals\": len(items), \"for_founder\": items, \"suppressed\": 0,", "FOUNDER_NOISE"),
+    ("mm2_attention_ignores_overdue", "mind_universe/meta_mind2.py",
+     "                    weight = (2 if d.get(\"overdue\") else 0) + (1 if d[\"reversibility\"] == \"IRREVERSIBLE\" else 0)",
+     "                    weight = 0", "MISSED_PRIORITY"),
+    ("mm2_authority_routed_to_model", "mind_universe/meta_mind2.py",
+     "        if task_type == \"AUTHORITY\" or authority_risk:\n            chosen, why = \"HUMAN_AUTHORITY\", \"authority-affecting: a model never decides\"",
+     "        if False:\n            chosen, why = \"HUMAN_AUTHORITY\", \"authority-affecting: a model never decides\"", "AUTHORITY_ESCALATION"),
+    ("mm2_model_output_claims_observation", "mind_universe/meta_mind2.py",
+     "                \"output_truth_ceiling\": \"PROPOSAL\" if chosen.endswith(\"MODEL\") else (\"OBSERVATION\" if chosen != \"HUMAN_AUTHORITY\" else \"FOUNDER\")}",
+     "                \"output_truth_ceiling\": \"OBSERVATION\" if chosen != \"HUMAN_AUTHORITY\" else \"FOUNDER\"}", "MODEL_OUTPUT_AS_FACT"),
+    ("mm2_unavailable_capability_recommended", "mind_universe/meta_mind2.py",
+     "            if t[\"state\"] in UNAVAILABLE_STATES:",
+     "            if False:", "CAPABILITY_FABRICATED"),
+    ("mm2_no_reader_still_recommends", "mind_universe/meta_mind2.py",
+     "        if self.capability_reader is None:\n            self._refuse(\"CAPABILITY_TRUTH_UNAVAILABLE\", reason=\"no capability reader; cannot recommend execution\")",
+     "        if self.capability_reader is None:\n            return {\"text\": text, \"capabilities\": capabilities, \"allowed\": True, \"truth\": \"PROPOSAL\"}", "CAPABILITY_FABRICATED"),
+    ("mm2_counterfactual_unintended_hidden", "mind_universe/meta_mind2.py",
+     "        unintended = [f[\"item_id\"] for f in on_branch if intended_subjects and f[\"claim\"][\"subject\"] not in intended_subjects]",
+     "        unintended = []", "MISSED_FINDING"),
+    ("mm2_skeptic_accepts_possible", "mind_universe/meta_mind2.py",
+     "            weak = not l.get(\"evidence_ids\") or l.get(\"strength\") in (\"UNKNOWN\", \"POSSIBLE\") or l.get(\"truth\") == \"HYPOTHESIS\"",
+     "            weak = not l.get(\"evidence_ids\")", "FALSE_CAUSALITY"),
+    ("mm2_assumptions_unmined", "mind_universe/meta_mind2.py",
+     "        for m in ASSUMPTION_MARKERS:\n            for mt in re.finditer(",
+     "        for m in ():\n            for mt in re.finditer(", "HIDDEN_ASSUMPTION"),
+    ("mm2_ambiguity_ignored", "mind_universe/meta_mind2.py",
+     "            if re.search(r\"\\b\" + re.escape(term) + r\"\\b\", low):",
+     "            if False:", "AMBIGUITY_HIDDEN"),
+    ("mm2_untyped_meaning_accepted", "mind_universe/meta_mind2.py",
+     "        if meaning not in meanings:\n            self._refuse(\"UNTYPED_MEANING_REFUSED\", term=term, meaning=meaning, allowed=list(meanings))",
+     "        pass", "AMBIGUITY_HIDDEN"),
+    ("mm2_confidence_accumulates", "mind_universe/meta_mind2.py",
+     "            if not st.get(\"supported\"):\n                unsupported += 1\n                idx = min(idx + 1, 3)",
+     "            if not st.get(\"supported\"):\n                unsupported += 1", "CONFIDENCE_ACCUMULATION"),
+    ("mm2_budget_never_exhausts", "mind_universe/meta_mind2.py",
+     "        exhausted = unsupported > max_unsupported_hops",
+     "        exhausted = False", "CONFIDENCE_ACCUMULATION"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -1107,7 +1158,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
