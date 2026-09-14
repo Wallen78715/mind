@@ -1,0 +1,63 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 965
+ },
+ "generated_at": 1789379715.2731314,
+ "head": "39ac1c519b61cd472902604fea873bd19b6bebaf",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "866db2126b49d963",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_cognitive_research_04b.TestMultiYearLab.test_lab_runs_and_honest.test_lab_runs_and_honest",
+     "test_cognitive_research_04b.TestTaintResearch.test_adversarial_injection_contained.test_adversarial_injection_contained",
+     "test_cognitive_research_04b.TestTaintResearch.test_multi_hop_stays_untrusted.test_multi_hop_stays_untrusted",
+     "test_cognitive_research_04b.TestTeflon04B.test_full_teflon_pass.test_full_teflon_pass",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 5,
+    "ok": false,
+    "ran": 965
+   },
+   "battery_executed": true,
+   "bytes_changed": 5673,
+   "duration_s": 14.95,
+   "family": "INHERITED_REPAIR",
+   "file": "captain_mind/cognitive_research_04b.py",
+   "import_crash": false,
+   "mutated_sha": "029101b4b7148b2b",
+   "name": "mu_inh_4b_adversarial_injection_cleaned_fixed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/tmp/mu-frozen-repair",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 1,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 1
+}

@@ -199,3 +199,15 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - Inherited 288: resumed on the frozen base candidate; supplementary evidence to follow. captain_mind/ has
   not changed since 3018537.
 - Evidence files: evidence/MU-FINAL-*.json (9 files). Tag mind-universe-l1-l2-evidence -> this commit.
+
+## Inherited 288 — supplementary evidence for base 4b9fe8f (2026-09-14)
+- evidence/MU-FINAL-INHERITED-CAMPAIGN-4b9fe8f.json: baseline GREEN (943); 287/288 KILLED, 0 survived, 0 timeout,
+  0 not-applied, **1 MALFORMED_MUTANT**; restoration complete.
+- MU-D16: `4b_adversarial_injection_cleaned` in the inherited registry (scripts/test_the_tests.py) replaces an
+  indented line with an un-indented one, so the mutated file never compiled. The base harness at 3018537 read
+  that crash as a kill — exactly the crash≠kill weakness the bootstrap report named. The inherited registry is
+  left untouched (captain lineage). A compilable MU-side mutant with the same intent
+  (mu_inh_4b_adversarial_injection_cleaned_fixed) was run alone on frozen 39ac1c5 (product byte-identical to the
+  delta candidate 29bd8da): 1/1 KILLED on a GREEN baseline (evidence/MU-FINAL-INHERITED-REPAIR-39ac1c5.json).
+- Honest reading: the inherited suite's 288/288 at the base was 287 real kills + 1 crash miscounted as a kill.
+  On this candidate the same protection is now evidenced by a real kill.

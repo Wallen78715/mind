@@ -174,7 +174,8 @@
     "MU-D12",
     "MU-D13",
     "MU-D14",
-    "MU-D15"
+    "MU-D15",
+    "MU-D16"
    ],
    "delta_candidate": {
     "checkpoint_gate": {
@@ -248,7 +249,58 @@
     "tag": "mind-universe-l1-l2-delta-candidate"
    },
    "generated_at": 1789374493.7826738,
-   "inherited_288": "IN PROGRESS on the frozen base candidate 4b9fe8f (resumable JSONL); to be recorded as supplementary evidence when complete; captain_mind/ is unchanged since 3018537 (invariance argued, not proven)",
+   "inherited_288": {
+    "baseline": {
+     "errors": 0,
+     "failing": [],
+     "failures": 0,
+     "green": true,
+     "ran": 943
+    },
+    "head": "4b9fe8f9119374735927c6d5f3abc995ee43b2a4",
+    "malformed": [
+     "4b_adversarial_injection_cleaned (inherited registry drops indentation; never compiled; base harness counted the crash as a kill) \u2014 MU-D16"
+    ],
+    "repair_run": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 965
+     },
+     "head": "39ac1c519b61cd472902604fea873bd19b6bebaf",
+     "mutant": "mu_inh_4b_adversarial_injection_cleaned_fixed",
+     "product_identical_to_delta_candidate": true,
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 1,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     }
+    },
+    "restoration": {
+     "head_unchanged": true,
+     "index_clean": true,
+     "index_restored": true,
+     "tags_unchanged": true,
+     "worktree_clean": true,
+     "worktree_restored": true
+    },
+    "summary": {
+     "HARNESS_ERROR": 0,
+     "INFRA_ERROR": 0,
+     "KILLED": 287,
+     "MALFORMED_MUTANT": 1,
+     "NOT_APPLIED": 0,
+     "SURVIVED": 0,
+     "TIMEOUT": 0
+    },
+    "total": 288
+   },
    "mutants_declared_at_delta_candidate": 290,
    "mutants_declared_total": 274,
    "packet": "FINAL \u2014 UNIVERSE (U1-U3) + CINEMATIC MIND LAYER I (M1-M7, X1) + META-MIND LAYER II (MM1-MM3) + LAYER III FIREWALL (LAB) + SYSTEM SCENARIO; delta: ingestion (ING), story-time anchors, X2, MU-D14, MU-D15",
