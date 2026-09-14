@@ -152,3 +152,12 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   a second draft (supersession NOT BUILT — creative/epistemic debt). 9 tests; 8 ING mutants.
 - Sample screenplay in the test is original text written for the test; no third-party material.
 - Still true: no Founder-supplied screenplay has been loaded. The path exists; the source does not.
+
+## MU-ANCHOR + harness delta campaigns (2026-09-14)
+- FilmMind.anchor_story_time: an ingested scene is placed on the story clock only from evidence; overwriting an
+  anchor is refused unless `supersede=True` (history kept, audited STORY_TIME_ANCHORED). Ingest → anchor →
+  knowledge placement now works end to end in the test (S3 left unanchored stays UNKNOWN). 2 mutants.
+- scripts/mu_mutation.py: `--changed-since <sha>` selects mutants whose target file differs between that
+  SHA and HEAD (evidence records the changed-file list); `--list` prints a selection without running.
+  This is how the delta owed on meta_mind3.py / ingest.py / film_mind.py will be run on the next candidate
+  after the full campaign on 4b9fe8f reports.

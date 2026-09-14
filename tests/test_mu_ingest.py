@@ -146,6 +146,29 @@ class IngestTests(unittest.TestCase):
         meta.advance_source(rep["source"]["source_id"], "different", "delivery:v2")
         self.assertGreaterEqual(meta.stale_records()["count"], 9)   # 3 scenes + 6 lines (+ entities are UNIVERSE)
 
+    def test_story_time_anchors_need_evidence_and_never_overwrite(self):
+        rep = self.ing.ingest(SAMPLE)
+        alex = self.u.resolve_name("ALEX")["candidates"][0]
+        pv = ep.make_provenance("director:notes-v1", "NOTES", "film1", "v1", "read")
+        with self.assertRaises(fm.EvidenceRequired):
+            self.f.anchor_story_time("S1", 10.0, "", pv)
+        with self.assertRaises(fm.FilmMindError):
+            self.f.anchor_story_time("S1", "night", "notes:1", pv)
+        self.f.anchor_story_time("S1", 10.0, "notes:1", pv)
+        self.f.anchor_story_time("S2", 11.0, "notes:1", pv)
+        with self.assertRaises(fm.FilmMindError):
+            self.f.anchor_story_time("S1", 99.0, "notes:2", pv)              # overwrite refused
+        self.assertEqual(self.f.scene("S1")["story_time"], 10.0)
+        self.f.anchor_story_time("S1", 9.0, "notes:2", pv, supersede=True, reason="revised timeline")
+        self.assertEqual([h["to"] for h in self.f.scene("S1")["story_time_history"]], [10.0, 9.0])
+        # now the story clock exists for S1/S2: knowledge can be placed, S3 stays UNKNOWN
+        P = kn.KnowledgeEngine.proposition(alex, "has", "key")
+        self.f.audience_learns(P, "S1", pv)
+        cc = xc.CrossChecks(self.u, self.k, self.f, self.c)
+        self.assertEqual(cc.audience_lead(alex, "S2")["truth"], "DERIVED_VIEW")
+        self.assertEqual(cc.audience_lead(alex, "S3")["truth"], "UNKNOWN")
+        self.assertEqual(len([e for e in self.audit.entries() if e["event"] == "STORY_TIME_ANCHORED"]), 3)
+
     def test_canon_untouched_by_ingestion_except_entities_and_audited(self):
         before = set(self.u._load("entities"))
         fp = own.fingerprint([os.path.join(self.u.store.base, "facts.json")])

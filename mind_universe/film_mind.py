@@ -103,6 +103,30 @@ class FilmMind:
             raise FilmMindError("unknown scene %s" % scene_ref)
         return dict(s)
 
+    def anchor_story_time(self, scene_ref, story_time, evidence_id, provenance, reason="", supersede=False):
+        """Place a scene on the STORY clock from evidence (a source or a founder
+        statement id as evidence). An ingested scene starts UNKNOWN; anchoring
+        never happens without evidence and never silently overwrites an anchor."""
+        s = self._load("scenes")
+        if scene_ref not in s:
+            raise FilmMindError("unknown scene %s" % scene_ref)
+        if story_time is None or isinstance(story_time, bool) or not isinstance(story_time, (int, float)):
+            raise FilmMindError("story_time must be numeric story time")
+        if not evidence_id or not provenance:
+            self._refuse(EvidenceRequired, "STORY_TIME_ANCHOR_EVIDENCE_REQUIRED", scene_ref=scene_ref)
+        prev = s[scene_ref]["story_time"]
+        if prev is not None and not supersede:
+            self._refuse(FilmMindError, "STORY_TIME_ANCHOR_OVERWRITE_REFUSED", scene_ref=scene_ref,
+                         previous=prev, proposed=story_time, reason="anchors are superseded explicitly, never overwritten")
+        hist = s[scene_ref].setdefault("story_time_history", [])
+        hist.append({"from": prev, "to": float(story_time), "evidence_id": evidence_id, "provenance": provenance,
+                     "reason": reason, "at": _now()})
+        s[scene_ref]["story_time"] = float(story_time)
+        self._save("scenes", s)
+        self.audit.append({"event": "STORY_TIME_ANCHORED", "universe_id": self.universe_id, "scene_ref": scene_ref,
+                           "from": prev, "to": float(story_time), "evidence_id": evidence_id})
+        return dict(s[scene_ref])
+
     # -- audience by SCREEN order ---------------------------------------------------
     def audience_learns(self, proposition, scene_ref, provenance):
         s = self.scene(scene_ref)

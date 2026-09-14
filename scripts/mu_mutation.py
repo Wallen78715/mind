@@ -978,6 +978,15 @@ ING_MUTATIONS = [
      "                    ev = src[\"source_id\"]", "MISSING_PROVENANCE"),
 ]
 
+ANCHOR_MUTATIONS = [
+    ("m1_anchor_without_evidence", "mind_universe/film_mind.py",
+     "        if not evidence_id or not provenance:\n            self._refuse(EvidenceRequired, \"STORY_TIME_ANCHOR_EVIDENCE_REQUIRED\", scene_ref=scene_ref)",
+     "        pass", "MISSING_PROVENANCE"),
+    ("m1_anchor_silent_overwrite", "mind_universe/film_mind.py",
+     "        if prev is not None and not supersede:",
+     "        if False:", "SILENT_OVERWRITE"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -1281,18 +1290,38 @@ def main(argv=None):
     ap.add_argument("--evidence", default=None)
     ap.add_argument("--resume", default=None, help="JSONL of per-mutant verdicts; skips done mutants")
     ap.add_argument("--prefix", default=None, help="only mutants whose name starts with this")
+    ap.add_argument("--list", action="store_true", help="print the selected mutants and exit without running")
+    ap.add_argument("--changed-since", default=None,
+                    help="delta campaign: only mutants whose target file differs between this SHA and HEAD")
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
         mutants = [m for m in mutants if m[0].startswith(a.prefix)]
+    changed = None
+    if a.changed_since:
+        changed = sorted(set(subprocess.check_output(
+            ["git", "-C", REPO, "diff", "--name-only", a.changed_since, "HEAD"], text=True).split()))
+        mutants = [m for m in mutants if m[1] in changed]
+        print("DELTA since %s: %d changed files, %d mutants selected" % (a.changed_since[:12], len(changed), len(mutants)))
     if a.sample:
         random.seed(a.seed)
         mutants = random.sample(mutants, min(a.sample, len(mutants)))
+    if a.list:
+        for m in mutants:
+            print("%-48s %-34s %s" % (m[0], m[1], m[4]))
+        print("%d mutants selected" % len(mutants))
+        return 0
     ev = campaign(mutants, a.timeout, a.evidence, resume_path=a.resume)
+    if changed is not None and a.evidence and os.path.exists(a.evidence):
+        with open(a.evidence, "r", encoding="utf-8") as f:
+            _e = json.load(f)
+        _e["delta"] = {"changed_since": a.changed_since, "changed_files": changed}
+        with open(a.evidence, "w", encoding="utf-8") as f:
+            json.dump(_e, f, indent=1, sort_keys=True)
     if ev.get("refused"):
         print("MUTATION CAMPAIGN: REFUSED (%s)" % ev["refused"])
         return 4

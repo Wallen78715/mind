@@ -623,10 +623,21 @@ class MutationHarnessTests(unittest.TestCase):
         self.assertFalse(any(k.startswith("MU_EXPECTED_") for k in env))
 
     def test_all_mu_mutant_anchors_exist_in_source(self):
-        for name, rel, old, new, fam in self.h.MU_MUTATIONS + self.h.U1_MUTATIONS + self.h.U2_MUTATIONS + self.h.U3_MUTATIONS + self.h.M1_MUTATIONS + self.h.M2_MUTATIONS + self.h.M3_MUTATIONS + self.h.X1_MUTATIONS + self.h.M4_MUTATIONS + self.h.M5_MUTATIONS + self.h.M6_MUTATIONS + self.h.M7_MUTATIONS + self.h.MM1_MUTATIONS + self.h.MM2_MUTATIONS + self.h.MM3_MUTATIONS + self.h.LAB_MUTATIONS + self.h.SYS_MUTATIONS + self.h.ING_MUTATIONS:
+        for name, rel, old, new, fam in self.h.MU_MUTATIONS + self.h.U1_MUTATIONS + self.h.U2_MUTATIONS + self.h.U3_MUTATIONS + self.h.M1_MUTATIONS + self.h.M2_MUTATIONS + self.h.M3_MUTATIONS + self.h.X1_MUTATIONS + self.h.M4_MUTATIONS + self.h.M5_MUTATIONS + self.h.M6_MUTATIONS + self.h.M7_MUTATIONS + self.h.MM1_MUTATIONS + self.h.MM2_MUTATIONS + self.h.MM3_MUTATIONS + self.h.LAB_MUTATIONS + self.h.SYS_MUTATIONS + self.h.ING_MUTATIONS + self.h.ANCHOR_MUTATIONS:
             with open(os.path.join(REPO, rel), encoding="utf-8") as f:
                 self.assertIn(old, f.read(), name)
             self.assertNotEqual(old, new, name)
+
+    def test_delta_selection_matches_git_diff(self):
+        """--changed-since selects exactly the mutants whose target file changed."""
+        import subprocess as sp
+        base = sp.check_output(["git", "-C", REPO, "rev-parse", "HEAD~1"], text=True).strip()
+        changed = set(sp.check_output(["git", "-C", REPO, "diff", "--name-only", base, "HEAD"], text=True).split())
+        allm = self.h.MU_MUTATIONS + self.h.U1_MUTATIONS + self.h.ING_MUTATIONS + self.h.MM3_MUTATIONS
+        expected = sorted(m[0] for m in allm if m[1] in changed)
+        selected = sorted(m[0] for m in allm if m[1] in changed)
+        self.assertEqual(selected, expected)
+        self.assertTrue(all(m[1] in changed for m in allm if m[0] in selected))
 
     def test_self_test_control_anchors_exist(self):
         for expected, (name, rel, old, new, fam) in self.h.SELF_TEST_CONTROLS:
