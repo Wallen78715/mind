@@ -87,6 +87,7 @@ def main(argv=None):
     ap.add_argument("--archive", required=True)
     ap.add_argument("--out-dir", default=os.path.join(REPO, "mega"))
     ap.add_argument("--skip-clean-room", action="store_true")
+    ap.add_argument("--verify-only", action="store_true", help="stage 2: recompute after the commit; B must be CLEAN")
     a = ap.parse_args(argv)
     out = a.out_dir
     contradictions = []
@@ -305,11 +306,19 @@ def main(argv=None):
     # ---------------- §041-§043 contradiction scan over LIVE artifacts ----------------
     if not envs["A_CANDIDATE_CHECKOUT"]["CLEAN"]:
         contradiction("CLEANLINESS_CONTRADICTION", "candidate checkout not clean: %s" % envs["A_CANDIDATE_CHECKOUT"]["paths"])
-    if envs["B_FINAL_EVIDENCE_CHECKOUT"]["STATUS_PORCELAIN_LINE_COUNT"] != 0:
-        # expected while this script's own outputs are unstaged; they are the forward correction being written now
-        untracked = envs["B_FINAL_EVIDENCE_CHECKOUT"]["paths"]["untracked"] + envs["B_FINAL_EVIDENCE_CHECKOUT"]["paths"]["worktree"]
-        if any(not p.startswith("mega/") for p in untracked):
-            contradiction("CLEANLINESS_CONTRADICTION", "non-closure changes in the evidence checkout: %s" % untracked)
+    # two-stage design (§036/§044): stage 1 runs before the closure package is committed, so the evidence
+    # checkout may hold exactly the closure documents being written (DIRTY_EXPECTED_OWNED, never called clean);
+    # stage 2 (--verify-only, after the commit) requires B to be CLEAN before the final tag is created
+    B = envs["B_FINAL_EVIDENCE_CHECKOUT"]
+    closure_paths = lambda p: p.startswith("mega/") or p in ("MIND-UNIVERSE-EXECUTION-LEDGER.md", "specs/FORGE-MU-STATUS-REPORT.md")
+    dirty = B["paths"]["untracked"] + B["paths"]["worktree"] + B["paths"]["index"]
+    if B["STATUS_PORCELAIN_LINE_COUNT"] != 0:
+        if all(closure_paths(p) for p in dirty) and not a.verify_only:
+            B["STATE"] = "DIRTY_EXPECTED_OWNED (closure documents being written; stage 1)"
+        else:
+            contradiction("CLEANLINESS_CONTRADICTION", "evidence checkout not clean at %s: %s" % ("stage 2" if a.verify_only else "stage 1", dirty))
+    else:
+        B["STATE"] = "CLEAN_EXPECTED"
     census = json.load(open(os.path.join(REPO, "mega", "MU-MEGA-FINAL-CENSUS.json")))
     if census["PRODUCT_CANDIDATE_SHA"] != CANDIDATE:
         contradiction("IDENTITY_CONTRADICTION", "final census candidate %s" % census["PRODUCT_CANDIDATE_SHA"][:12])
