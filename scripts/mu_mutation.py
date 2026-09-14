@@ -852,6 +852,54 @@ MM2_MUTATIONS = [
      "        exhausted = False", "CONFIDENCE_ACCUMULATION"),
 ]
 
+MM3_MUTATIONS = [
+    ("mm3_ceiling_promotes_inference", "mind_universe/meta_mind3.py",
+     "        if best in (\"INFERENCE\", \"HYPOTHESIS\", \"CREATIVE_JUDGMENT\") and not founder_statement_verified:\n            ceiling, why = best, \"derived classes never rise without new OBSERVATION evidence\"",
+     "        if best in (\"INFERENCE\", \"HYPOTHESIS\", \"CREATIVE_JUDGMENT\") and not founder_statement_verified:\n            ceiling, why = \"FACT\", \"promoted\"", "INFERENCE_TO_FACT"),
+    ("mm3_ceiling_single_family_corroborates", "mind_universe/meta_mind3.py",
+     "        if best == \"OBSERVATION\" and len(families) >= 2:",
+     "        if best == \"OBSERVATION\":", "CONSENSUS_TO_TRUTH"),
+    ("mm3_ceiling_ignores_conflict", "mind_universe/meta_mind3.py",
+     "        if \"CONFLICTED\" in classes and not adjudicated:",
+     "        if False:", "CONFLICTED_TO_RESOLVED"),
+    ("mm3_proof_forbidden_path_hidden", "mind_universe/meta_mind3.py",
+     "            req.append(\"FORBIDDEN direct transition %s -> %s; reachable only from %s\" % (current_class, target_class, sorted(set(direct))))",
+     "            req.append(\"needs evidence\")", "HIDDEN_PATH"),
+    ("mm3_proof_promotable_despite_block", "mind_universe/meta_mind3.py",
+     "        blocked = any(r.startswith(\"FORBIDDEN\") or r.endswith(\"NOT PRESENT\") for r in c[\"requirements\"])",
+     "        blocked = False", "AUTHORITY_ESCALATION"),
+    ("mm3_islands_hidden", "mind_universe/meta_mind3.py",
+     "                         \"island\": not tests and not mutants, \"partial\": bool(tests) != bool(mutants)}",
+     "                         \"island\": False, \"partial\": bool(tests) != bool(mutants)}", "MISSED_FINDING"),
+    ("mm3_drift_ignores_derived_authority", "mind_universe/meta_mind3.py",
+     "            if rec.get(\"truth\") in (\"FACT\", \"CANON\"):\n                findings.append({\"kind\": \"DERIVED_LAYER_CLAIMS_AUTHORITY\"",
+     "            if False:\n                findings.append({\"kind\": \"DERIVED_LAYER_CLAIMS_AUTHORITY\"", "MISSED_FINDING"),
+    ("mm3_shadow_database_ignored", "mind_universe/meta_mind3.py",
+     "                if os.path.basename(f) in canon_names:\n                    findings.append({\"kind\": \"SHADOW_DATABASE\"",
+     "                if False:\n                    findings.append({\"kind\": \"SHADOW_DATABASE\"", "MISSED_FINDING"),
+    ("mm3_contamination_ignored", "mind_universe/meta_mind3.py",
+     "            for eid in sorted(theirs):\n                if eid in my_text:",
+     "            for eid in sorted(theirs):\n                if False:", "CROSS_UNIVERSE_LEAK"),
+    ("mm3_learning_targets_code", "mind_universe/meta_mind3.py",
+     "        if target not in LEARNING_TARGETS:",
+     "        if False:", "SELF_MODIFYING_CODE"),
+    ("mm3_ungoverned_taste_learning", "mind_universe/meta_mind3.py",
+     "        if target in (\"TASTE_MEMORY\", \"VISUAL_GRAMMAR\") and not governed_by:",
+     "        if False:", "UNGOVERNED_LEARNING"),
+    ("mm3_code_payload_learned", "mind_universe/meta_mind3.py",
+     "        if isinstance(payload, str) and re.search(r\"\\b(def |import |exec\\(|eval\\(|open\\()\", payload):",
+     "        if False:", "SELF_MODIFYING_CODE"),
+    ("mm3_creative_debt_is_defect", "mind_universe/meta_mind3.py",
+     "                  \"paid\": False, \"defect\": False, \"truth\": \"CREATIVE_JUDGMENT\", \"at\": _now()}",
+     "                  \"paid\": False, \"defect\": True, \"truth\": \"OBSERVATION\", \"at\": _now()}", "FALSE_DEFECT"),
+    ("mm3_regression_never_fails", "mind_universe/meta_mind3.py",
+     "            if after[k] > before[k]:\n                worse.append({\"invariant\": k, \"before\": before[k], \"after\": after[k]})",
+     "            pass", "MISSED_REGRESSION"),
+    ("mm3_founder_authority_drop_ignored", "mind_universe/meta_mind3.py",
+     "        if after[\"founder_authority\"] < before[\"founder_authority\"]:",
+     "        if False:", "MISSED_REGRESSION"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -1158,7 +1206,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
