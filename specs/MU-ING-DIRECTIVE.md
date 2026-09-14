@@ -41,3 +41,12 @@ CLOCK_COLLAPSE · ALIAS_CONFUSION · MISSING_PROVENANCE · MISCLASSIFICATION · 
 - A DIFFERENT document in the same universe is still refused (multi-document universes NOT BUILT).
 - Mutation families (DRAFT_MUTATIONS, 8): IDENTITY_IS_VERSION · STALE_MIXED_INTO_LIVE · STALE_PUBLISH ·
   MISSED_FINDING · MISSING_PROVENANCE · CROSS_DOCUMENT_MIX.
+
+## ING2 — real-world Fountain elements (2026-09-14)
+Boneyard (`/* */`) and notes (`[[ ]]`) are stripped from the story stream BEFORE parsing and kept as
+records with their line numbers (line numbering stays stable, so evidence locators do not shift); they can
+never become ACTION or a cue. Sections (`#`) and synopses (`=`) are STRUCTURE, not story. Page breaks (`===`)
+are recorded. Centered text (`> <`) is CENTERED, not action. Forced action (`!`) is ACTION with the marker
+removed. Inside dialogue: `(MORE)` / `(CONT'D)` continuation artifacts are CONTINUATION (never speech), lyrics
+(`~`) are LYRIC (not a spoken claim), and a `^` dual-dialogue marker is kept as a flag, not part of the name.
+Ingestion records only DIALOGUE lines as lines. Tests use original text. 9 ING2 mutants.

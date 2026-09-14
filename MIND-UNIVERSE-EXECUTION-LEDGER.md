@@ -254,3 +254,10 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - Gate PASS: 975/975 x3 digest caf29d4592d7d0ee; forge clean; no other writer. Delta campaign (--changed-since 4b9fe8f): 90/90
   KILLED on a GREEN baseline (975), chained to the base campaign. Self-test PASS; self-audit PASS. Checkpoint gate PASS.
   Tag mind-universe-l1-l2-cli-candidate -> 83bef43; evidence tag moved to this commit.
+
+## MU-ING2 — real-world Fountain elements (2026-09-14)
+- Boneyard/notes stripped before parsing and kept as records (line numbers stable); sections/synopses are
+  structure; page breaks recorded; centered text, forced action, lyrics, (MORE)/(CONT'D) continuations and dual
+  dialogue classified — none can become story action or a spoken claim. 3 tests; 9 ING2 mutants (314 declared).
+- Found while writing the test: a `^` dual-dialogue marker prevented cue detection, so a dual speaker's lines
+  were silently dropped (treated as action). Fixed before commit; guarded by ing2_dual_marker_lost.

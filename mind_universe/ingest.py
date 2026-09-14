@@ -52,9 +52,35 @@ def source_of(text, name="screenplay.fountain"):
             "bytes": len(text.encode("utf-8")), "sha256": h, "version12": h[:12]}
 
 
+NOTE_RE = re.compile(r"\[\[(.*?)\]\]", re.S)
+BONEYARD_RE = re.compile(r"/\*(.*?)\*/", re.S)
+PAGE_BREAK_RE = re.compile(r"^={3,}$")
+
+
+def _strip_non_story(text):
+    """Boneyard (/* */) and notes ([[ ]]) are not story. They are removed from the
+    parse stream and returned as records with their line numbers, never as ACTION."""
+    notes, boneyard = [], []
+
+    def _cut(pattern, bucket, kind):
+        def repl(m):
+            line = text_holder[0].count("\n", 0, m.start()) + 1
+            bucket.append({"kind": kind, "text": m.group(1).strip(), "line": line})
+            return "\n" * m.group(0).count("\n")     # keep line numbering stable
+        text_holder[0] = pattern.sub(repl, text_holder[0])
+
+    text_holder = [text]
+    _cut(BONEYARD_RE, boneyard, "BONEYARD")
+    _cut(NOTE_RE, notes, "NOTE")
+    return text_holder[0], notes, boneyard
+
+
 def parse_fountain(text):
-    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
-    out = {"title_page": {}, "scenes": [], "transitions": [], "unparsed": [], "characters": {}, "line_count": len(lines)}
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text, notes, boneyard = _strip_non_story(text)
+    lines = text.split("\n")
+    out = {"title_page": {}, "scenes": [], "transitions": [], "unparsed": [], "characters": {}, "line_count": len(lines),
+           "notes": notes, "boneyard": boneyard, "structure": [], "page_breaks": []}
     i = 0
     # title page: Key: value lines until the first blank line
     if lines and ":" in lines[0] and lines[0].split(":", 1)[0].strip().lower() in TITLE_KEYS:
@@ -90,8 +116,30 @@ def parse_fountain(text):
             line_no = 0
             i += 1
             continue
+        if s.startswith("#"):                       # section (structure, not story)
+            out["structure"].append({"kind": "SECTION", "depth": len(s) - len(s.lstrip("#")), "text": s.lstrip("#").strip(), "line": i + 1,
+                                     "after_scene": scene["index"] if scene else 0})
+            i += 1
+            continue
+        if s.startswith("=") and not PAGE_BREAK_RE.match(s):   # synopsis (structure, not story)
+            out["structure"].append({"kind": "SYNOPSIS", "text": s[1:].strip(), "line": i + 1, "after_scene": scene["index"] if scene else 0})
+            i += 1
+            continue
+        if PAGE_BREAK_RE.match(s):
+            out["page_breaks"].append(i + 1)
+            i += 1
+            continue
         if scene is None:
             out["unparsed"].append({"line": i + 1, "text": raw, "reason": "text before the first scene heading"})
+            i += 1
+            continue
+        if s.startswith(">") and s.endswith("<") and len(s) > 2:      # centered text: recorded, not story action
+            scene["elements"].append({"kind": "CENTERED", "text": s[1:-1].strip(), "line": i + 1})
+            i += 1
+            continue
+        if s.startswith("!"):                                          # forced action
+            line_no += 1
+            scene["elements"].append({"kind": "ACTION", "text": s[1:].strip(), "line": i + 1, "n": line_no, "forced": True})
             i += 1
             continue
         if TRANSITION_RE.match(s):
@@ -100,24 +148,33 @@ def parse_fountain(text):
             continue
         ext = None
         cue = s
+        dual = cue.endswith("^")                    # dual-dialogue marker is not part of the name
+        if dual:
+            cue = cue[:-1].strip()
         em = EXTENSION_RE.search(cue)
         if em:
             ext = em.group(1).upper()
             cue = cue[:em.start()].strip()
         if prev_blank and nxt and CUE_RE.match(cue) and not cue.endswith(":") and len(cue) <= 40 and any(ch.isalpha() for ch in cue):
             # character cue + dialogue block
-            name = cue.rstrip("^").strip()
+            name = cue.strip()
             j = i + 1
             block = []
             while j < len(lines) and lines[j].strip():
                 t = lines[j].strip()
+                if t.upper() in ("(MORE)", "(CONT'D)", "(CONT’D)"):        # page-break continuation artifacts, not speech
+                    block.append({"kind": "CONTINUATION", "text": t, "line": j + 1})
+                    j += 1
+                    continue
                 line_no += 1
                 if t.startswith("(") and t.endswith(")"):
                     block.append({"kind": "PARENTHETICAL", "text": t, "line": j + 1, "n": line_no})
+                elif t.startswith("~"):
+                    block.append({"kind": "LYRIC", "text": t[1:].strip(), "line": j + 1, "n": line_no})
                 else:
                     block.append({"kind": "DIALOGUE", "text": t, "line": j + 1, "n": line_no})
                 j += 1
-            scene["elements"].append({"kind": "CUE", "character": name, "extension": ext, "line": i + 1, "block": block})
+            scene["elements"].append({"kind": "CUE", "character": name, "extension": ext, "dual": dual, "line": i + 1, "block": block})
             if name not in scene["characters"]:
                 scene["characters"].append(name)
             out["characters"].setdefault(name, []).append(scene["index"])

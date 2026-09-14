@@ -82,6 +82,100 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(ig.source_of("x", "drafts/Untitled v3.TXT")["source_id"], "screenplay:untitled-v3")
 
 
+REAL_WORLD = """Title: EDGE CASES
+Author: Forge Test
+
+# ACT ONE
+
+= Alex arrives and the argument starts.
+
+INT. HARBOUR OFFICE - NIGHT
+
+/* This whole paragraph is boneyard and must never become action.
+ALEX
+I am not in the script. */
+
+Rain against the glass. [[Director: consider a wider lens here.]] ALEX shakes out a coat.
+
+!TAKE COVER
+
+> THE END OF THE BEGINNING <
+
+ALEX
+I told you.
+(MORE)
+
+===
+
+ALEX (CONT'D)
+(quietly)
+I told you twice.
+
+SAM ^
+~Row, row, row your boat.
+And then she stops singing.
+
+MIRA
+Enough.
+
+CUT TO:
+
+EXT. HARBOUR - CONTINUOUS
+
+Wind.
+"""
+
+
+class RealWorldElementsTests(unittest.TestCase):
+    def test_non_story_elements_never_become_action(self):
+        p = ig.parse_fountain(REAL_WORLD)
+        self.assertEqual(p["title_page"]["title"], "EDGE CASES")
+        self.assertEqual([x["kind"] for x in p["structure"]], ["SECTION", "SYNOPSIS"])
+        self.assertEqual(p["structure"][0]["text"], "ACT ONE"); self.assertEqual(p["structure"][1]["after_scene"], 0)
+        self.assertEqual(len(p["boneyard"]), 1); self.assertIn("not in the script", p["boneyard"][0]["text"])
+        self.assertEqual(len(p["notes"]), 1); self.assertIn("wider lens", p["notes"][0]["text"])
+        self.assertEqual(p["page_breaks"], [24])
+        sc1 = p["scenes"][0]
+        actions = [e for e in sc1["elements"] if e["kind"] == "ACTION"]
+        texts = " ".join(a["text"] for a in actions)
+        self.assertNotIn("boneyard", texts); self.assertNotIn("wider lens", texts); self.assertNotIn("THE END", texts)
+        self.assertIn("Rain against the glass.", texts); self.assertIn("ALEX shakes out a coat.", texts)
+        forced = [a for a in actions if a.get("forced")]
+        self.assertEqual(forced[0]["text"], "TAKE COVER")
+        self.assertEqual([e["text"] for e in sc1["elements"] if e["kind"] == "CENTERED"], ["THE END OF THE BEGINNING"])
+        self.assertEqual(sc1["characters"], ["ALEX", "SAM", "MIRA"])       # the boneyard ALEX cue did not count
+        cues = [e for e in sc1["elements"] if e["kind"] == "CUE"]
+        self.assertEqual([c["character"] for c in cues], ["ALEX", "ALEX", "SAM", "MIRA"])
+        self.assertEqual([b["kind"] for b in cues[0]["block"]], ["DIALOGUE", "CONTINUATION"])
+        self.assertEqual((cues[1]["extension"], [b["kind"] for b in cues[1]["block"]]), ("CONT'D", ["PARENTHETICAL", "DIALOGUE"]))
+        self.assertTrue(cues[2]["dual"]); self.assertFalse(cues[1]["dual"])
+        self.assertEqual([b["kind"] for b in cues[2]["block"]], ["LYRIC", "DIALOGUE"])
+        self.assertEqual(cues[2]["block"][0]["text"], "Row, row, row your boat.")
+        self.assertEqual(p["transitions"][0]["text"], "CUT TO:")
+        self.assertEqual(p["unparsed"], [])
+
+    def test_line_numbers_survive_stripping(self):
+        p = ig.parse_fountain(REAL_WORLD)
+        self.assertEqual(p["scenes"][0]["source_line"], 8)
+        self.assertEqual(p["notes"][0]["line"], 14); self.assertEqual(p["boneyard"][0]["line"], 10)
+
+    def test_ingest_records_only_dialogue_as_lines(self):
+        tmp = tempfile.mkdtemp(prefix="mu-ing2-")
+        try:
+            root = rr.IsolatedRuntimeRoot(os.path.join(tmp, "runtime"))
+            audit = AuditLedger(os.path.join(root.subdir("_audit"), "audit.jsonl"))
+            u = uv.Universe(root.path, "film1", audit); k = kn.KnowledgeEngine(root.path, u, audit)
+            f = fm.FilmMind(root.path, u, k, audit); c = cm.CharacterMind(root.path, u, k, f, audit)
+            rep = ig.FountainIngestor(u, f, c, audit).ingest(REAL_WORLD, name="edge.fountain")
+            self.assertEqual(rep["lines"], 4)                                  # told you / told you twice / stops singing / Enough
+            self.assertEqual(sorted(rep["characters_created"]), ["ALEX", "MIRA", "SAM"])
+            texts = sorted(l["text"] for l in c._load("dialogue").values())
+            self.assertNotIn("Row, row, row your boat.", texts)                # a lyric is not a spoken claim
+            self.assertNotIn("(MORE)", texts)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 class IngestTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="mu-ing-")

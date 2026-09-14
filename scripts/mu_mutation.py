@@ -1068,6 +1068,36 @@ CLI_MUTATIONS = [
      "    if r[\"candidates\"]:\n        return r[\"candidates\"][0], None", "ALIAS_CONFUSION"),
 ]
 
+ING2_MUTATIONS = [
+    ("ing2_boneyard_parsed_as_script", "mind_universe/ingest.py",
+     "    _cut(BONEYARD_RE, boneyard, \"BONEYARD\")\n    _cut(NOTE_RE, notes, \"NOTE\")",
+     "    _cut(NOTE_RE, notes, \"NOTE\")", "NON_STORY_AS_STORY"),
+    ("ing2_note_becomes_action", "mind_universe/ingest.py",
+     "    _cut(BONEYARD_RE, boneyard, \"BONEYARD\")\n    _cut(NOTE_RE, notes, \"NOTE\")",
+     "    _cut(BONEYARD_RE, boneyard, \"BONEYARD\")", "NON_STORY_AS_STORY"),
+    ("ing2_synopsis_as_action", "mind_universe/ingest.py",
+     "        if s.startswith(\"=\") and not PAGE_BREAK_RE.match(s):   # synopsis (structure, not story)",
+     "        if False:", "NON_STORY_AS_STORY"),
+    ("ing2_section_as_action", "mind_universe/ingest.py",
+     "        if s.startswith(\"#\"):                       # section (structure, not story)",
+     "        if False:", "NON_STORY_AS_STORY"),
+    ("ing2_centered_as_action", "mind_universe/ingest.py",
+     "        if s.startswith(\">\") and s.endswith(\"<\") and len(s) > 2:      # centered text: recorded, not story action",
+     "        if False:", "NON_STORY_AS_STORY"),
+    ("ing2_lyric_as_dialogue", "mind_universe/ingest.py",
+     "                elif t.startswith(\"~\"):\n                    block.append({\"kind\": \"LYRIC\", \"text\": t[1:].strip(), \"line\": j + 1, \"n\": line_no})",
+     "                elif False:\n                    block.append({\"kind\": \"LYRIC\", \"text\": t[1:].strip(), \"line\": j + 1, \"n\": line_no})", "MISCLASSIFICATION"),
+    ("ing2_more_as_dialogue", "mind_universe/ingest.py",
+     "                if t.upper() in (\"(MORE)\", \"(CONT'D)\", \"(CONT’D)\"):        # page-break continuation artifacts, not speech",
+     "                if False:", "MISCLASSIFICATION"),
+    ("ing2_dual_marker_lost", "mind_universe/ingest.py",
+     "        dual = cue.endswith(\"^\")                    # dual-dialogue marker is not part of the name\n        if dual:\n            cue = cue[:-1].strip()",
+     "        dual = False\n        if cue.endswith(\"^\"):\n            cue = cue[:-1].strip()", "SILENT_OMISSION"),
+    ("ing2_line_numbers_shift_after_strip", "mind_universe/ingest.py",
+     "            return \"\\n\" * m.group(0).count(\"\\n\")     # keep line numbering stable",
+     "            return \"\"", "EVIDENCE_LOCATOR_WRONG"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -1377,7 +1407,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS) + list(X2_MUTATIONS) + list(INHERITED_REPAIR_MUTATIONS) + list(EVR_MUTATIONS) + list(DRAFT_MUTATIONS) + list(CLI_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS) + list(X2_MUTATIONS) + list(INHERITED_REPAIR_MUTATIONS) + list(EVR_MUTATIONS) + list(DRAFT_MUTATIONS) + list(ING2_MUTATIONS) + list(CLI_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
