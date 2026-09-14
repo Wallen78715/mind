@@ -12,6 +12,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("ckg", os.path.join(REPO, "scripts", "mu_checkpoint_gate.py"))
 ckg = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ckg)
+_GIT_HERE = os.path.isdir(os.path.join(REPO, ".git")) or os.path.isfile(os.path.join(REPO, ".git"))
 
 SHA = "a" * 40
 
@@ -60,6 +61,7 @@ class CheckpointGateTests(unittest.TestCase):
             self.assertFalse(r["pass"], label)
             self.assertTrue(r["findings"], label)
 
+    @unittest.skipUnless(_GIT_HERE, "no git in tree under test (MU-D15: copy-safe)")
     def test_short_sha_binds_and_tag_checked_against_repo(self):
         g, c, s = good()
         head = subprocess.check_output(["git", "-C", REPO, "rev-parse", "HEAD"], text=True).strip()
@@ -112,6 +114,7 @@ class CheckpointGateTests(unittest.TestCase):
         self.assertFalse(ckg.check(SHA, g, d, s, base_campaign=red)["pass"])                # base must itself pass
         self.assertFalse(ckg.check(SHA, g, c, s, base_campaign=base)["pass"])               # base given for a non-delta
 
+    @unittest.skipUnless(_GIT_HERE, "no git in tree under test (MU-D15: copy-safe)")
     def test_real_checkpoint_evidence_binds(self):
         ev = os.path.join(REPO, "evidence")
         g = json.load(open(os.path.join(ev, "MU-U1-M3-GATE-1b3a969.json")))

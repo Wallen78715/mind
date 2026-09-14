@@ -628,6 +628,7 @@ class MutationHarnessTests(unittest.TestCase):
                 self.assertIn(old, f.read(), name)
             self.assertNotEqual(old, new, name)
 
+    @unittest.skipUnless(_GIT_HERE, "no git in tree under test (MU-D15: copy-safe)")
     def test_delta_selection_matches_git_diff(self):
         """--changed-since selects exactly the mutants whose target file changed."""
         import subprocess as sp

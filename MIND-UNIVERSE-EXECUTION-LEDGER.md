@@ -175,3 +175,10 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
    `mu_gate.py --runs 3`, `mu_self_audit.py`; then `mu_checkpoint_gate.py` with all evidence; tag
    `mind-universe-l1-l2-candidate` (4b9fe8f) / `-delta-candidate` (HEAD) / `-evidence`.
 3. Export; update the status report with the final numbers.
+
+## MU-D15 — three new tests were not mutant-copy-safe (2026-09-14)
+- The delta stage of the finalization was REFUSED by the harness (BASELINE RED: 965 tests, 3 errors) while the
+  gate on the same commit was green: test_real_checkpoint_evidence_binds, test_short_sha_binds_and_tag_checked_
+  against_repo and test_delta_selection_matches_git_diff need the repository's git, which disposable mutant copies
+  do not have. Same class as MU-D1. The baseline-green guard (MU-D8) caught it before any verdict was credited.
+  Fixed with the existing `_GIT_HERE` skip pattern; verified green (8 skips) in a copy without .git. Test-only change.
