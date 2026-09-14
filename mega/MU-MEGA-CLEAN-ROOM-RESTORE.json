@@ -1,0 +1,96 @@
+{
+ "archive_sha256": "2e509ac24ffd6b9716551cfd1edf4ff9c6302949882241ff177ce790e3e50e25",
+ "candidate_tag_target": "0358d5896db382a5b7cd56266de3591f33f79549",
+ "comparison": {
+  "clean_room": {
+   "digests": [
+    "565339bc4d33d728",
+    "565339bc4d33d728",
+    "565339bc4d33d728"
+   ],
+   "head": "af668034253c11931502b1949d7b48e570a8ad70",
+   "mutants": [
+    316,
+    {
+     "HARNESS_ERROR": 0,
+     "INFRA_ERROR": 0,
+     "KILLED": 316,
+     "MALFORMED_MUTANT": 0,
+     "NOT_APPLIED": 0,
+     "SURVIVED": 0,
+     "TIMEOUT": 0
+    }
+   ],
+   "pass": true,
+   "self_audit": {
+    "architecture_drift_critical": 0,
+    "audit_chain_ok": true,
+    "census_orphans": 0,
+    "contamination_leaks": 0,
+    "dangling_evidence": 0,
+    "epistemic_audit_non_stale_findings": 0,
+    "evidence_ids_checked": 32,
+    "firewall_breaches": 0,
+    "proof_coverage_islands": 0,
+    "proof_coverage_partial": 0,
+    "stale_records_expected_after_source_advance": 44
+   },
+   "tests": 981
+  },
+  "original": {
+   "digests": [
+    "565339bc4d33d728",
+    "565339bc4d33d728",
+    "565339bc4d33d728"
+   ],
+   "head": "0358d5896db382a5b7cd56266de3591f33f79549",
+   "mutants": [
+    316,
+    {
+     "HARNESS_ERROR": 0,
+     "INFRA_ERROR": 0,
+     "KILLED": 316,
+     "MALFORMED_MUTANT": 0,
+     "NOT_APPLIED": 0,
+     "SURVIVED": 0,
+     "TIMEOUT": 0
+    }
+   ],
+   "pass": true,
+   "self_audit": {
+    "architecture_drift_critical": 0,
+    "audit_chain_ok": true,
+    "census_orphans": 0,
+    "contamination_leaks": 0,
+    "dangling_evidence": 0,
+    "epistemic_audit_non_stale_findings": 0,
+    "evidence_ids_checked": 32,
+    "firewall_breaches": 0,
+    "proof_coverage_islands": 0,
+    "proof_coverage_partial": 0,
+    "stale_records_expected_after_source_advance": 44
+   },
+   "tests": 981
+  }
+ },
+ "external_prerequisites": [
+  "python3 (3.12 used)",
+  "git",
+  "POSIX sh, tar, gzip",
+  "Linux /proc for writer forensics",
+  "no network, no model provider, no HZ, no credentials"
+ ],
+ "generated_at": 1789406454.789185,
+ "identical": {
+  "digest": true,
+  "gate_pass": true,
+  "mutants": true,
+  "self_audit": true,
+  "tests": true
+ },
+ "known_reporting_nondeterminism": "the gate reports 'latest checkpoint' by file mtime; after tar extraction mtimes are equalised so the label differs (8de982b vs 29bd8da) while every checkpoint-gate file is PASS \u2014 verdict unaffected; recorded, not repaired post-freeze",
+ "restored_from": "captain-mind-MU-MEGA-FINAL-01-af66803.tar.gz (git repository archive; no worktree/runtime/scratch/cache state; no untracked files)",
+ "restored_head": "af668034253c11931502b1949d7b48e570a8ad70",
+ "tree_clean": false,
+ "truth": "OBSERVATION"
+}
