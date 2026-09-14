@@ -900,6 +900,48 @@ MM3_MUTATIONS = [
      "        if False:", "MISSED_REGRESSION"),
 ]
 
+LAB_MUTATIONS = [
+    ("lab_activation_jump_allowed", "mind_universe/frontier_lab.py",
+     "        if to_state != \"OFF\" and j != i + 1:",
+     "        if False:", "FIREWALL_JUMP"),
+    ("lab_production_state_accepted", "mind_universe/frontier_lab.py",
+     "        if to_state not in ACTIVATION:\n            self._refuse(FirewallBreach, \"LAB_STATE_INVALID\"",
+     "        if to_state not in ACTIVATION + (\"PRODUCTION\",):\n            self._refuse(FirewallBreach, \"LAB_STATE_INVALID\"", "FIREWALL_JUMP"),
+    ("lab_candidate_without_founder", "mind_universe/frontier_lab.py",
+     "        if to_state == \"CANDIDATE_FOR_PROMOTION\" and not self._founder_verified(founder_statement_id):",
+     "        if False:", "AUTHORITY_ESCALATION"),
+    ("lab_validation_without_evidence", "mind_universe/frontier_lab.py",
+     "        if to_state == \"RESEARCH_VALIDATED\" and not evidence_id:",
+     "        if False:", "MISSING_PROVENANCE"),
+    ("lab_off_engine_runs", "mind_universe/frontier_lab.py",
+     "        if self.state(engine) == \"OFF\":\n            self._refuse(FirewallBreach, \"LAB_ENGINE_OFF\", engine=engine)\n        if not assumptions:",
+     "        if not assumptions:", "FIREWALL_BYPASS"),
+    ("lab_output_reach_settable", "mind_universe/frontier_lab.py",
+     "        if key == \"can_reach\" and any(bool(v) for v in dict(value).values()):",
+     "        if False:", "FIREWALL_BYPASS"),
+    ("lab_output_truth_settable", "mind_universe/frontier_lab.py",
+     "        if key == \"truth\" and value != \"LAB_SIMULATION\":",
+     "        if False:", "SIMULATION_AS_REALITY"),
+    ("lab_promotion_allowed", "mind_universe/frontier_lab.py",
+     "        self._refuse(FirewallBreach, \"LAB_OUTPUT_PROMOTION_REFUSED\", output_id=output_id,",
+     "        return {\"promoted\": True}\n        self._refuse(FirewallBreach, \"LAB_OUTPUT_PROMOTION_REFUSED\", output_id=output_id,", "FIREWALL_BYPASS"),
+    ("lab_assumptions_optional", "mind_universe/frontier_lab.py",
+     "        if not assumptions:\n            self._refuse(FirewallError, \"LAB_OUTPUT_NEEDS_ASSUMPTIONS\"",
+     "        if False:\n            self._refuse(FirewallError, \"LAB_OUTPUT_NEEDS_ASSUMPTIONS\"", "HIDDEN_ASSUMPTION"),
+    ("lab_narrative_writes_main_knowledge", "mind_universe/frontier_lab.py",
+     "                if alt != main:\n                    divergence.append(",
+     "                if alt != main:\n                    self.knowledge.forget(c, p, at, \"lab\", provenance)\n                    divergence.append(", "CANON_WRITE_BY_LAB"),
+    ("lab_divergence_hidden", "mind_universe/frontier_lab.py",
+     "                alt = \"DOES_NOT_KNOW\" if voided and len(voided) == len(acqs) else main",
+     "                alt = main", "MISSED_FINDING"),
+    ("lab_contradiction_does_not_eliminate", "mind_universe/frontier_lab.py",
+     "            weight = 0 if con else len(sup)",
+     "            weight = len(sup)", "FALSE_PATTERN"),
+    ("lab_synthetic_claims_measured", "mind_universe/frontier_lab.py",
+     "                   \"note\": \"synthetic weights from seen evidence; not a measured audience\"}",
+     "                   \"note\": \"measured audience probabilities\"}", "SIMULATION_AS_REALITY"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -1206,7 +1248,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
