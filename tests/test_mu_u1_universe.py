@@ -146,6 +146,17 @@ class EpistemicContractTests(_Base):
         eng.transition(item, "CANON", "founder", founder_statement_id=self.founder())
         self.assertEqual(item.truth, "CANON")
 
+    def test_proposal_to_canon_needs_founder_and_proposal_never_becomes_fact(self):
+        eng = ep.TransitionEngine(self.audit, self.reader)
+        item = ep.EpistemicItem("i", {"x": 1}, "PROPOSAL", prov())
+        with self.assertRaises(ep.ForbiddenTransition):
+            eng.transition(item, "FACT", "a proposal is not a fact", evidence_id="e", founder_statement_id=self.founder())
+        with self.assertRaises(ep.AuthorityRequired):
+            eng.transition(item, "CANON", "no founder")
+        self.assertEqual(item.truth, "PROPOSAL")
+        eng.transition(item, "CANON", "founder", founder_statement_id=self.founder())
+        self.assertEqual(item.truth, "CANON")
+
     def test_conflicted_resolves_only_by_adjudication_never_to_canon(self):
         eng = ep.TransitionEngine(self.audit, self.reader)
         item = ep.EpistemicItem("i", {"x": 1}, "OBSERVATION", prov())

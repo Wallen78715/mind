@@ -76,6 +76,30 @@ class CeilingAndProofTests(_Base):
             shutil.rmtree(empty, ignore_errors=True)
 
 
+class ProofCoverageReadsDeclaredMutantsTests(_Base):
+    def test_mutant_with_parentheses_in_replacement_is_seen(self):
+        """MU-D14: regex scraping hid mutants whose replacement text contained ')'."""
+        import tempfile
+        repo = tempfile.mkdtemp(prefix="mu-cov-")
+        os.makedirs(os.path.join(repo, "tests")); os.makedirs(os.path.join(repo, "scripts"))
+        with open(os.path.join(repo, "tests", "test_mu_x.py"), "w") as f:
+            f.write("def test_canon_untouched(): pass\ndef test_telepathy_refused(): pass\n")
+        with open(os.path.join(repo, "scripts", "mu_mutation.py"), "w") as f:
+            f.write('X_MUTATIONS = [("x_writes_canon", "mind_universe/a.py", "old", '
+                    '"_f = self.universe._load(\\"facts\\"); self.universe._save(\\"facts\\", _f)", "CANON_WRITE_BY_MIND")]\n'
+                    'Y_MUTATIONS = [("y_telepathy", "mind_universe/b.py", "old", "new", "TELEPATHY")]\n'
+                    'NOT_A_LIST_MUTATIONS = 3\n')
+        cov = self.m3.proof_coverage(repo)
+        self.assertEqual(cov["laws"]["DERIVED_NEVER_WRITES_CANON"]["mutants"], ["x_writes_canon"])
+        self.assertEqual(cov["laws"]["NO_TELEPATHY"]["mutants"], ["y_telepathy"])
+        self.assertTrue(cov["laws"]["DERIVED_NEVER_WRITES_CANON"]["proven"])
+        self.assertEqual(cov["partial"], [l for l in cov["partial"] if l not in ("DERIVED_NEVER_WRITES_CANON", "NO_TELEPATHY")])
+
+    def test_real_repo_has_no_partials_either(self):
+        cov = self.m3.proof_coverage(REPO)
+        self.assertEqual(cov["partial"], [], cov["partial"])
+
+
 class DriftAndContaminationTests(_Base):
     def test_architecture_drift_finds_planted_problems(self):
         self.u.assert_fact(self.alex, "status", "alive", prov(), valid_from=0)   # UNIVERSE/facts.json exists

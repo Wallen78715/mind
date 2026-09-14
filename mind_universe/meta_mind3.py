@@ -148,6 +148,22 @@ class MetaMind3:
         return dict(c)
 
     # -- 5.23 proof coverage graph -------------------------------------------------------------------
+    @staticmethod
+    def _declared_mutants(harness_path):
+        """Load every *_MUTATIONS list declared by the harness (no campaign is run)."""
+        if not os.path.exists(harness_path):
+            return []
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("mu_mutation_decl", harness_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        rows = []
+        for attr in sorted(dir(mod)):
+            val = getattr(mod, attr)
+            if attr.endswith("_MUTATIONS") and isinstance(val, list):
+                rows += [m for m in val if isinstance(m, tuple) and len(m) == 5]
+        return rows
+
     def proof_coverage(self, repo_root):
         """Map permanent laws to tests and mutants by grepping the battery and the
         harness for law tokens; unproven islands are laws with neither."""
@@ -169,18 +185,17 @@ class MetaMind3:
             if fn.startswith("test_mu_") and fn.endswith(".py"):
                 with open(os.path.join(tests_dir, fn), encoding="utf-8") as f:
                     test_text += "\n### %s\n" % fn + f.read()
-        harness_text = ""
-        if os.path.exists(harness):
-            with open(harness, encoding="utf-8") as f:
-                harness_text = f.read()
+        declared = self._declared_mutants(harness)
         rows = {}
         for law in PERMANENT_LAWS:
             toks = tokens.get(law, (law,))
             tests = sorted({m.group(1) for t in toks for m in re.finditer(r"def (test_[a-z0-9_]*" + re.escape(t.lower()) + r"[a-z0-9_]*)", test_text, re.I)})
             tests += sorted({fn for fn in re.findall(r"### (test_mu_[a-z0-9_]+\.py)", test_text)
                              if any(t.lower() in test_text.split("### " + fn, 1)[1].split("###", 1)[0].lower() for t in toks)}) if not tests else []
-            mutants = sorted({m.group(1) for t in toks for m in re.finditer(r'\("([a-z0-9_]+)", "mind_universe/[a-z_]+\.py"[^\)]*?' + re.escape(t) + r'"\)', harness_text, re.S)})
-            mutants = mutants or sorted({m.group(1) for t in toks for m in re.finditer(r'\("([a-z0-9_]*' + re.escape(t.lower()) + r'[a-z0-9_]*)",', harness_text, re.I)})
+            # MU-D14: mutants are read from the harness's declared lists (name, file, old, new, family),
+            # not regex-scraped: replacement text containing ')' hid real mutants and produced false PARTIALs
+            mutants = sorted({name for name, _f, _o, _n, fam in declared
+                              if any(t.lower() in fam.lower() or t.lower() in name.lower() for t in toks)})
             rows[law] = {"tests": tests, "mutants": mutants, "proven": bool(tests and mutants),
                          "island": not tests and not mutants, "partial": bool(tests) != bool(mutants)}
         cov = self._load("coverage")

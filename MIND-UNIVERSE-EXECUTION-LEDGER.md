@@ -123,3 +123,14 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   baseline. The final campaign on 4b9fe8f re-runs every M0 mutant under the guarded harness and resolves it.
 - Tag convention from here: `<name>-candidate` -> the gated/mutated tree; `<name>-evidence` -> the evidence
   commit. Added mind-universe-m0-candidate -> 7ceb116.
+
+## MU-D14 — proof-coverage graph under-reported mutation coverage (2026-09-14)
+- Running §5.23 proof_coverage over the real repository reported DERIVED_NEVER_WRITES_CANON and
+  PROPOSAL_NE_CANON as PARTIAL. Cause: the mapper regex-scraped the harness and could not see mutants whose
+  replacement text contained ')' (e.g. m6_impossible_resolves_by_writing_canon). Fixed: declared
+  *_MUTATIONS lists are loaded from the harness module and matched by family/name token. Also added an
+  explicitly named U1 test for PROPOSAL≠CANON. Result on the real repo: 15/15 permanent laws PROVEN
+  (tests AND mutants), 0 islands, 0 partials. This is a token-level map, not a semantic proof.
+- Evidence note: this fix lands AFTER the final-campaign candidate 4b9fe8f was frozen. meta_mind3.py
+  therefore needs a delta run (MM3 mutants + battery x3 + gate on the new candidate) after the full campaign
+  reports; recorded here so it is not forgotten.
