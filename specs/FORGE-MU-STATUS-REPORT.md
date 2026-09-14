@@ -2,7 +2,7 @@
 
 Written by Claude (controlled engineering writer). Every claim below is bounded by the truth ceiling at the end.
 
-## What exists (forge branch `forge/mind-universe-01`, HEAD 8267d59, base captain-mind @ 3018537)
+## What exists (forge branch `forge/mind-universe-01`, HEAD 3703445 (product candidate 0358d58), base captain-mind @ 3018537)
 - **M0 firewall** — target identity, isolated runtime roots, ownership namespaces (captain / universe / mind / _audit),
   read-only adapters to Authority, Capability and the HZ contract (HZ answers NOT CONNECTED only), writer forensics,
   mutation harness with seven verdicts, baseline-green guard and self-test, gate, checkpoint gate, self-audit.
@@ -40,6 +40,9 @@ Written by Claude (controlled engineering writer). Every claim below is bounded 
 - Declared mutants: 302 across 23 families (M0, U1-U3, M1-M7, X1-X2, MM1-MM3, LAB, SYS, ING, ANCHOR).
 - Defects found by the project's own machinery: MU-D1..D14 — all fixed, all recorded in the ledger,
   including one evidence-integrity incident (M1 committed red; its campaign discarded; harness now refuses red baselines).
+
+## MU-MEGA-FINAL-01 closure
+See mega/MU-MEGA-CLOSURE-REPORT.md: builder candidate 0358d58 (tag mu-mega-final-01-builder-candidate), completion gate PASS on nine floors, 316/316 mutants KILLED, clean-room restore identical. Not independently audited; not release-ready; HZ not connected; no real screenplay.
 
 ## Evidence status — FINAL CHECKPOINT (fully bound, verified from a clean-room restore)
 - BASE candidate `4b9fe8f` (tag mind-universe-l1-l2-candidate): gate PASS 943/943 x3 identical digests; FULL campaign
