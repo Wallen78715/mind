@@ -23,6 +23,7 @@ records every dialogue line with an evidence id of the form
 screenplay:<doc>@<version12>#S<scene>:L<line>. Nothing is promoted, nothing is canon.
 """
 import hashlib
+import unicodedata
 import re
 import time
 
@@ -99,6 +100,12 @@ def parse_fountain(text):
         prev_blank = i == 0 or not lines[i - 1].strip()
         nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
         if not s:
+            i += 1
+            continue
+        # Unicode traps: control/format characters (RTL override, zero-width, BOM...) can disguise a
+        # heading, a cue or a name. Such a line never becomes structure, a speaker or a spoken claim.
+        if any(unicodedata.category(ch) in ("Cc", "Cf") for ch in s):
+            out["unparsed"].append({"line": i + 1, "text": raw, "reason": "control/format characters in line; not guessed"})
             i += 1
             continue
         forced = s.startswith(".") and not s.startswith("..")
@@ -179,6 +186,10 @@ def parse_fountain(text):
                 scene["characters"].append(name)
             out["characters"].setdefault(name, []).append(scene["index"])
             i = j
+            continue
+        if prev_blank and nxt and cue == cue.upper() and any(ch.isalpha() and ord(ch) > 127 for ch in cue) and len(cue) <= 40:
+            out["unparsed"].append({"line": i + 1, "text": raw, "reason": "cue-like line with non-ASCII letters (homoglyph?); not guessed"})
+            i += 1
             continue
         if CUE_RE.match(cue) and len(cue) <= 40 and any(ch.isalpha() for ch in cue) and not nxt:
             out["unparsed"].append({"line": i + 1, "text": raw, "reason": "all-caps line with no dialogue after it: cue or shouted action? not guessed"})

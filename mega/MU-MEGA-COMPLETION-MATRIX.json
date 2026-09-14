@@ -1,0 +1,623 @@
+{
+ "capabilities": {
+  "assurance.gates": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "assurance.mutation_harness": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "assurance.self_audit": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "firewall.ownership": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "firewall.process_forensics": "IMPLEMENTED_WITH_LIMITATION",
+  "firewall.readonly_adapters": "IMPLEMENTED_WITH_LIMITATION",
+  "firewall.runtime_root": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "firewall.target_identity": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "lab.audience_belief_sim": "EXPERIMENTAL_QUARANTINED",
+  "lab.firewall": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "lab.narrative_dynamics": "EXPERIMENTAL_QUARANTINED",
+  "meta.mind1": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "meta.mind2": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "meta.mind3": "IMPLEMENTED_WITH_LIMITATION",
+  "mind.camera": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "mind.character": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "mind.cross_checks": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "mind.decision": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "mind.editorial": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "mind.film": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "mind.production": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "mind.staging": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "operator.cli": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "source.evidence_registry": "IMPLEMENTED_WITH_LIMITATION",
+  "source.ingest": "IMPLEMENTED_WITH_LIMITATION",
+  "universe.causality": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "universe.epistemic": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "universe.knowledge": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+  "universe.world": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+ },
+ "generated_at": 1789401801.8672843,
+ "head": "9eb1d47a6934773359a85e4a609a40512f4d18bc",
+ "hidden_eighth_state": [],
+ "status_counts": {
+  "BLOCKED_EXTERNAL": 1,
+  "DEFERRED_BY_ARCHITECTURE": 12,
+  "EXPERIMENTAL_QUARANTINED": 2,
+  "IMPLEMENTED_AND_BUILDER_VERIFIED": 81,
+  "IMPLEMENTED_WITH_LIMITATION": 46,
+  "NOT_APPLICABLE": 2,
+  "REJECTED": 0
+ },
+ "truth": "OBSERVATION",
+ "waves": {
+  "A": {
+   "evidence": "mega/MU-MEGA-SYSTEM-CENSUS.json",
+   "note": "machine census (git+AST)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AA": {
+   "evidence": "",
+   "note": "theme interpretation not built; would be CREATIVE_JUDGMENT over evidence",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "AB": {
+   "evidence": "camera_mind.py motifs (intentionality UNKNOWN)",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AC": {
+   "evidence": "",
+   "note": "tone lens not built",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "AD": {
+   "evidence": "character_mind.py emotional continuity",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AE": {
+   "evidence": "editorial_mind.py rhythm; cross_checks information_load",
+   "note": "no scene-length/ratio observations",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "AF": {
+   "evidence": "knowledge.py + film_mind.py two clocks + cross_checks audience_lead",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AG": {
+   "evidence": "film_mind.py questions/reveals; knowledge.py secrets",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AH": {
+   "evidence": "",
+   "note": "genre lenses not built; would be optional interpretive modules",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "AI": {
+   "evidence": "camera_mind.py + staging_mind.py",
+   "note": "proposals only",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "AJ": {
+   "evidence": "camera_mind.py (shot proposals never authority)",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AK": {
+   "evidence": "editorial_mind.py (SIMULATION, never picture)",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AL": {
+   "evidence": "editorial_mind.py sound/music (TEMP\u2260CLEARED)",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AM": {
+   "evidence": "staging_mind.py performance_brief (PROPOSAL)",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AN": {
+   "evidence": "production_mind.py attributes/frictions",
+   "note": "no automatic extraction from prose",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "AO": {
+   "evidence": "editorial_mind.py clearance states; production_mind RIGHTS domain",
+   "note": "rights_known/unknown/claimed only; no external verification",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "AP": {
+   "evidence": "decision_mind.py dream room",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AQ": {
+   "evidence": "production_mind.py impossible(); decision_mind resurrection_check",
+   "note": "option-vs-canon collision check not a single API",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "AR": {
+   "evidence": "production_mind.py decisions (founder-only decide)",
+   "note": "no supersession state on decisions",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "AS": {
+   "evidence": "ownership namespaces + truth labels + lab quarantine",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AT": {
+   "evidence": "meta_mind.py staleness; scenario source advance",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AU": {
+   "evidence": "meta_mind*.py",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AV": {
+   "evidence": "meta_mind.py lineage/critics; meta_mind2 assumptions",
+   "note": "no single self-critique API",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "AW": {
+   "evidence": "decision_mind.py explain (one-line/detailed/forensic)",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AX": {
+   "evidence": "evidence.py audit_records over meta sweep (MU-D19)",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "AY": {
+   "evidence": "evidence.py families",
+   "note": "prefix collisions resolved by longest match; supplier revocation not modelled",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "AZ": {
+   "evidence": "meta_mind.py staleness (CURRENT/STALE)",
+   "note": "SUPERSEDED/REVOKED not modelled as evidence states",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "B": {
+   "evidence": "mega/MU-MEGA-CAPABILITY-REGISTRY.json",
+   "note": "validated against the census population",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "BA": {
+   "evidence": "mega/MU-MEGA-COMPLETION-MATRIX.json (this note)",
+   "note": "DECISION: integrity verification (existence/resolution/hash) is separated from content access in EvidenceRegistry; a kernel-independent, lockdown-proof verification path needs external anchoring that does not exist here \u2014 not claimed",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "BB": {
+   "evidence": "meta_mind.py DERIVED_STORE_FILES",
+   "note": "declared store list (see BC/BD)",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "BC": {
+   "evidence": "scripts/mu_census.py state_stores vs auditor list (Wave BC check)",
+   "note": "independent AST discovery of stores compared with the auditor's list at completion-gate time",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "BD": {
+   "evidence": "",
+   "note": "CIRCULAR_POPULATION remains OPEN as a class; mitigated by the census cross-check, not closed",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "BE": {
+   "evidence": "",
+   "note": "BRITTLE_STRING_MATCH remains OPEN (proof-coverage token map)",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "BF": {
+   "evidence": "census route_grep",
+   "note": "no routes exist; none created",
+   "status": "NOT_APPLICABLE"
+  },
+  "BG": {
+   "evidence": "",
+   "note": "REAL_SCREENPLAY = BLOCKED_INPUT; only original fixtures ingested",
+   "status": "BLOCKED_EXTERNAL"
+  },
+  "BH": {
+   "evidence": "evidence.py SOURCE_KINDS",
+   "note": "registration supported; no documents supplied",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "BI": {
+   "evidence": "tests/test_mu_hostile_screenplay.py",
+   "note": "hostile fixtures stay content",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "BJ": {
+   "evidence": "tests/test_mu_hostile_screenplay.py",
+   "note": "no content plane reaches authority",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "BK": {
+   "evidence": "tests/test_mu_hostile_screenplay.py",
+   "note": "eight attack classes covered; not exhaustive",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "BL": {
+   "evidence": "",
+   "note": "no large-work measurement performed (1 CPU sandbox)",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "BM": {
+   "evidence": "tests/test_mu_ingest.py drafts",
+   "note": "two-draft stress only",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "BN": {
+   "evidence": "cross-universe tests in every battery; contamination probe",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "BO": {
+   "evidence": "ownership.py fingerprint proofs",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "BP": {
+   "evidence": "",
+   "note": "bridge contract not specified beyond read adapters",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "BQ": {
+   "evidence": "",
+   "note": "HZ future output contract not specified; HZ absent",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "BR": {
+   "evidence": "adapters_readonly.py + lab tests",
+   "note": "synthetic HZ contract fixture only",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "BS": {
+   "evidence": "frontier_lab.py ENGINES (13 named slots)",
+   "note": "programme says 28 slots; 13 are named here, 2 built; the remaining are unnamed and OFF",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "BT": {
+   "evidence": "frontier_lab.py activation ladder",
+   "note": "admission criteria enforced by the firewall, not per-slot dossiers",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "BU": {
+   "evidence": "frontier_lab.py one-step activation",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "BV": {
+   "evidence": "lab tests: OFF keeps the core working",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "BW": {
+   "evidence": "frontier_lab.py boundary",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "BX": {
+   "evidence": "no optimisation targets exist; score: None everywhere",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "BY": {
+   "evidence": "decision_mind.py synthetic lenses",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "BZ": {
+   "evidence": "",
+   "note": "no similarity engine exists",
+   "status": "NOT_APPLICABLE"
+  },
+  "C": {
+   "evidence": "mind_universe/universe.py",
+   "note": "16 entity kinds incl. works/documents via OBJECT/ARTIFACT; no dedicated 'work' entity",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "CA": {
+   "evidence": "",
+   "note": "Founder briefing engine not built",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "CB": {
+   "evidence": "",
+   "note": "not-a-decision filter not built",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "CC": {
+   "evidence": "production_mind.py decisions vs founder statements",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CD": {
+   "evidence": "",
+   "note": "creative brief generation not built",
+   "status": "DEFERRED_BY_ARCHITECTURE"
+  },
+  "CE": {
+   "evidence": "score: None across engines; scorecard has no single score",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CF": {
+   "evidence": "self-audit checks (evidence_ids_checked)",
+   "note": "coverage exposed for evidence only",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "CG": {
+   "evidence": "tests/test_mu_system_scenario.py",
+   "note": "one composed chain",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "CH": {
+   "evidence": "meta_mind.py contradiction_core + CONFLICTED class",
+   "note": "propagation to dependents via staleness only",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "CI": {
+   "evidence": "meta_mind.py stale_records",
+   "note": "blast radius by source version only",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "CJ": {
+   "evidence": "restart tests in every battery",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CK": {
+   "evidence": "universe.py canon lock; runtime_root writer lock",
+   "note": "concurrency proven for canon and root only",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "CL": {
+   "evidence": "temporal refusals in universe/knowledge",
+   "note": "no timezone/timestamp attacks (numeric story time)",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "CM": {
+   "evidence": "refusal tests across batteries",
+   "note": "not exhaustive",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "CN": {
+   "evidence": "epistemic.py transition table + pairwise test",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CO": {
+   "evidence": "mutation families per law; proof coverage 15/15",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CP": {
+   "evidence": "harness MU_REACHED probe; target-identity tests",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CQ": {
+   "evidence": "harness NOT_APPLIED verdict",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CR": {
+   "evidence": "harness per-mutant meta-evidence",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CS": {
+   "evidence": "seven verdicts",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CT": {
+   "evidence": "evidence/MU-FINAL-MUTATION-CAMPAIGN-4b9fe8f.json + deltas",
+   "note": "full 274 on base; deltas chained",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CU": {
+   "evidence": "harness self-test (7 controls) + checkpoint-gate tests",
+   "note": "post-commit-gate and fake-pass-count are process rules, not meta-mutants",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "CV": {
+   "evidence": "gate x3 identical digests at every checkpoint",
+   "note": "three runs, not a long flake campaign",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "CW": {
+   "evidence": "scripts/mu_completion_gate.py",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CX": {
+   "evidence": "scripts/mu_self_audit.py + completion gate",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CY": {
+   "evidence": "mega/MU-MEGA-COMPLETION-MATRIX.json",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "CZ": {
+   "evidence": "census orphan_candidates = []",
+   "note": "no dead product modules; nothing deleted",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "D": {
+   "evidence": "mind_universe/universe.py",
+   "note": "seven time fields; numeric story time only, no calendar/timezone",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "DA": {
+   "evidence": "specs/*.md vs census",
+   "note": "docs describe built engines; completion matrix is the machine truth",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "DB": {
+   "evidence": "mega/MU-MEGA-CLAIM-CENSUS.json",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "DC": {
+   "evidence": "clean-room restore + checkpoint gate re-run",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "DD": {
+   "evidence": "tarball restore",
+   "note": "archive = git repository export; no reconstruction from evidence alone",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "DE": {
+   "evidence": "mega/MU-MEGA-LINEAGE.json hz block",
+   "note": "HZ absent; MU_CAUSED_HZ_CHANGE = NO",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "DF": {
+   "evidence": "ownership fingerprint proofs",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "DG": {
+   "evidence": "frontier_lab.py",
+   "note": "13 named slots OFF/quarantined; 28-slot list not defined by this programme",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "DH": {
+   "evidence": "status report truth ceiling",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "DI": {
+   "evidence": "candidate tag at completion",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "DJ": {
+   "evidence": "mega/ evidence package + manifest",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "DK": {
+   "evidence": "mega/MU-MEGA-RED-TEAM-HANDOFF.md (prepared, not executed)",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "E": {
+   "evidence": "mind_universe/epistemic.py, meta_mind.py, evidence.py",
+   "note": "claims carry evidence ids and source families; invalidation propagates via staleness; no explicit claim\u2192derived-claim edge store",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "F": {
+   "evidence": "causality.py, meta_mind.py contradiction_core",
+   "note": "found, classified, never resolved",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "G": {
+   "evidence": "epistemic.py UNKNOWN/CONFLICTED; confidence bands",
+   "note": "no manufactured numeric confidence",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "H": {
+   "evidence": "ingest.py parse_fountain",
+   "note": "no page model; spans are line numbers",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "I": {
+   "evidence": "ingest.py drafts",
+   "note": "older drafts retired STALE, never erased",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "J": {
+   "evidence": "ingest.py scene diff",
+   "note": "textual diff only; creative significance is not inferred",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "K": {
+   "evidence": "film_mind.py purposes/questions",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "L": {
+   "evidence": "character_mind.py",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "M": {
+   "evidence": "knowledge.py NO TELEPATHY",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "N": {
+   "evidence": "character_mind.py relationships",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "O": {
+   "evidence": "character_mind.py arc (template None)",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "P": {
+   "evidence": "character_mind.py lines/subtext/says_vs_knows",
+   "note": "no recipient/promise/threat/question typing",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "Q": {
+   "evidence": "causality.py rules",
+   "note": "four rule kinds; no genre-expectation class",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "R": {
+   "evidence": "universe.py LOCATION + staging zones",
+   "note": "no location-level narrative object beyond entity+zones",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "S": {
+   "evidence": "universe.py facts/relations (location, ownership, DESTROYED)",
+   "note": "custody/transfer are facts, not a dedicated prop engine",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "T": {
+   "evidence": "causality.py links (adjacency\u2260causality)",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "U": {
+   "evidence": "production_mind.py continuity_report",
+   "note": "returns findings; no CONSISTENT_WITH_OBSERVED_EVIDENCE verdict vocabulary",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "V": {
+   "evidence": "film_mind.py two clocks + anchors",
+   "note": "no partial-order/simultaneity vocabulary",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "W": {
+   "evidence": "causality.py why/effects_of",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "X": {
+   "evidence": "causality.py counterfactual branches",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  },
+  "Y": {
+   "evidence": "film_mind.py setup/payoff, purposes, questions",
+   "note": "no act/sequence lens",
+   "status": "IMPLEMENTED_WITH_LIMITATION"
+  },
+  "Z": {
+   "evidence": "film_mind.py marks + analysis",
+   "note": "",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED"
+  }
+ }
+}

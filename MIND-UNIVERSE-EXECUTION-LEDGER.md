@@ -265,3 +265,28 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 ## ING2 CHECKPOINT — candidate 8de982b (2026-09-14)
 - Gate PASS 978/978 x3 digest 335634ac673d4502; delta (--changed-since 4b9fe8f) 99/99 KILLED on GREEN baseline (978) chained to the base
   campaign; self-test PASS; self-audit PASS; checkpoint gate PASS. Tag mind-universe-l1-l2-ing2-candidate -> 8de982b.
+
+## MU-MEGA-FINAL-01 — programme start (2026-09-14)
+- §002 baseline measured (mega/MU-MEGA-LINEAGE.json): CLEAN_EXPECTED at 9eb1d47 (ING2 bound). Programme's expected
+  start figures were measured, not accepted: EVR 6eb7436 tag intact; c9bfc62 history unaltered; later bound
+  checkpoints CLI 83bef43 and ING2 8de982b exist. HZ absent machine-wide; MU_CAUSED_HZ_CHANGE = NO.
+- §003 forward branch forge/mind-universe-mega-final-01 from 9eb1d47.
+- Wave A: scripts/mu_census.py (git+AST population) → mega/MU-MEGA-SYSTEM-CENSUS.json: 199 files, 75 product
+  modules, 154 engine classes, 917 public methods, 89 stores, 978 tests, 316 mutants / 26 lists, 0 orphans, no routes.
+  Two census defects fixed while writing it (import resolution; self-matching greps).
+- Wave B/CY: scripts/mu_capabilities.py → registry (29 capabilities, 27/27 engine classes covered, validated
+  against the census) and completion matrix (every programme wave classified in the seven statuses; 12 DEFERRED,
+  1 BLOCKED_EXTERNAL (real screenplay), 2 NOT_APPLICABLE, 2 EXPERIMENTAL_QUARANTINED).
+- Waves BI/BJ/BK: tests/test_mu_hostile_screenplay.py — instruction injection, fake founder approval, FACT/canon
+  commands, Layer III/HZ commands, evidence spoofing, duplicate headings, RTL-override/zero-width/homoglyph
+  traps, nested notes/boneyard: all remain content; parser now reports control/format characters and
+  non-ASCII cue-likes as UNPARSED (never guessed). 2 HOSTILE mutants.
+- Wave BB: Meta-Mind's own meta_* stores are now inside the epistemic auditor's sweep (no hidden population);
+  the scorecard's provenance coverage counts knowledge records only.
+- Wave CT/§501: the campaign population is now every declared *_MUTATIONS list (no hand-maintained sum).
+- Wave CW/DB/DJ/DK: scripts/mu_completion_gate.py (F1-F9), mega/MU-MEGA-CLAIM-CENSUS.json,
+  mega/MU-MEGA-EVIDENCE-MANIFEST.json, mega/MU-MEGA-RED-TEAM-HANDOFF.md (prepared, not executed).
+- COMPLETION GATE at this commit: REFUSED on F5 only — 2 declared mutants (HOSTILE) and the changed modules
+  have no delta verdict yet. All other floors green: battery 981/981 x3 identical digest; census stable; registry
+  PASS; 69/79 stores audited (10 non-derived by design); latest checkpoint 8de982b; self-audit PASS; HZ absent; no
+  routes; no forbidden status language. The delta campaign runs next; no candidate is frozen before the gate passes.

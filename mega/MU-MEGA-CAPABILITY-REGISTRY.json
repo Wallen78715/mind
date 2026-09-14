@@ -1,0 +1,570 @@
+{
+ "capabilities": [
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "firewall.target_identity",
+   "engine_classes": [],
+   "layer": "M0",
+   "limitations": [],
+   "mutation_floor": {
+    "MU_MUTATIONS": 30
+   },
+   "owner_module": "mind_universe/target_identity.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_m0_firewall.py": 57
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "firewall.runtime_root",
+   "engine_classes": [
+    "IsolatedRuntimeRoot",
+    "WriterLock"
+   ],
+   "layer": "M0",
+   "limitations": [],
+   "mutation_floor": {
+    "MU_MUTATIONS": 30
+   },
+   "owner_module": "mind_universe/runtime_root.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_m0_firewall.py": 57
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "firewall.ownership",
+   "engine_classes": [
+    "GovernedStore"
+   ],
+   "layer": "M0",
+   "limitations": [
+    "CAPTAIN namespace write forbidden is proven locally (fingerprint); no external bridge exists"
+   ],
+   "mutation_floor": {
+    "MU_MUTATIONS": 30
+   },
+   "owner_module": "mind_universe/ownership.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_m0_firewall.py": 57
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "firewall.readonly_adapters",
+   "engine_classes": [
+    "AuthorityReadAdapter",
+    "CapabilityReadAdapter",
+    "HZReadAdapter"
+   ],
+   "layer": "M0",
+   "limitations": [
+    "HZ adapter answers NOT CONNECTED only; HZ is absent machine-wide"
+   ],
+   "mutation_floor": {
+    "MU_MUTATIONS": 30
+   },
+   "owner_module": "mind_universe/adapters_readonly.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_WITH_LIMITATION",
+   "test_floor": {
+    "tests/test_mu_m0_firewall.py": 57
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "firewall.process_forensics",
+   "engine_classes": [],
+   "layer": "M0",
+   "limitations": [
+    "/proc-based; session-aware; Linux only"
+   ],
+   "mutation_floor": {
+    "MU_MUTATIONS": 30
+   },
+   "owner_module": "mind_universe/process_forensics.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_WITH_LIMITATION",
+   "test_floor": {
+    "tests/test_mu_m0_firewall.py": 57
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "universe.epistemic",
+   "engine_classes": [
+    "EpistemicItem",
+    "TransitionEngine"
+   ],
+   "layer": "U1",
+   "limitations": [
+    "nine classes; programme \u00a7007 names 12 candidate classes \u2014 SOURCE_FACT/PREDICTION/SIMULATION/DERIVED_MEMORY/EXPERIMENTAL_OUTPUT map to FACT/HYPOTHESIS/PROPOSAL/non-class labels (DERIVED_VIEW, LAB_SIMULATION, STALE); see completion matrix note"
+   ],
+   "mutation_floor": {
+    "U1_MUTATIONS": 31
+   },
+   "owner_module": "mind_universe/epistemic.py",
+   "state": "UNIVERSE namespace / harness",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_u1_universe.py": 33
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "universe.world",
+   "engine_classes": [
+    "Universe"
+   ],
+   "layer": "U1",
+   "limitations": [
+    "story time is numeric or None; no calendar dates/timezones"
+   ],
+   "mutation_floor": {
+    "U1_MUTATIONS": 31
+   },
+   "owner_module": "mind_universe/universe.py",
+   "state": "UNIVERSE namespace / harness",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_u1_universe.py": 33
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "universe.knowledge",
+   "engine_classes": [
+    "KnowledgeEngine"
+   ],
+   "layer": "U2",
+   "limitations": [],
+   "mutation_floor": {
+    "U2_MUTATIONS": 16
+   },
+   "owner_module": "mind_universe/knowledge.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_u2_knowledge.py": 18
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "universe.causality",
+   "engine_classes": [
+    "WorldCausality"
+   ],
+   "layer": "U3",
+   "limitations": [
+    "contradiction kinds fixed at six; rules limited to four kinds"
+   ],
+   "mutation_floor": {
+    "U3_MUTATIONS": 17
+   },
+   "owner_module": "mind_universe/causality.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_u3_causality.py": 17
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "mind.film",
+   "engine_classes": [
+    "FilmMind"
+   ],
+   "layer": "M1",
+   "limitations": [
+    "scenes are mirrored, not owned (HZ owns scene canon)"
+   ],
+   "mutation_floor": {
+    "ANCHOR_MUTATIONS": 2,
+    "M1_MUTATIONS": 20
+   },
+   "owner_module": "mind_universe/film_mind.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_ingest.py": 16,
+    "tests/test_mu_m1_film_mind.py": 20
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "mind.character",
+   "engine_classes": [
+    "CharacterMind"
+   ],
+   "layer": "M2",
+   "limitations": [],
+   "mutation_floor": {
+    "M2_MUTATIONS": 18
+   },
+   "owner_module": "mind_universe/character_mind.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_m2_character_mind.py": 15
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "mind.staging",
+   "engine_classes": [
+    "StagingMind"
+   ],
+   "layer": "M3",
+   "limitations": [
+    "visibility only within one zone; no line-of-sight model"
+   ],
+   "mutation_floor": {
+    "M3_MUTATIONS": 13
+   },
+   "owner_module": "mind_universe/staging_mind.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_m3_staging.py": 10
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "mind.camera",
+   "engine_classes": [
+    "CameraMind"
+   ],
+   "layer": "M4",
+   "limitations": [
+    "proposals only; no production authority"
+   ],
+   "mutation_floor": {
+    "M4_MUTATIONS": 14
+   },
+   "owner_module": "mind_universe/camera_mind.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_m4_camera.py": 7
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "mind.editorial",
+   "engine_classes": [
+    "EditorialMind"
+   ],
+   "layer": "M5",
+   "limitations": [
+    "TEMP\u2260CLEARED enforced; no rights verification exists (rights are evidence ids, never clearance)"
+   ],
+   "mutation_floor": {
+    "M5_MUTATIONS": 13
+   },
+   "owner_module": "mind_universe/editorial_mind.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_m5_editorial.py": 5
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "mind.production",
+   "engine_classes": [
+    "ProductionMind"
+   ],
+   "layer": "M6",
+   "limitations": [
+    "formal domains only for impossibility"
+   ],
+   "mutation_floor": {
+    "M6_MUTATIONS": 15,
+    "SYS_MUTATIONS": 2
+   },
+   "owner_module": "mind_universe/production_mind.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_m6_production.py": 6
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "mind.decision",
+   "engine_classes": [
+    "DecisionMind"
+   ],
+   "layer": "M7",
+   "limitations": [
+    "founder decisions verified through the Authority read adapter only"
+   ],
+   "mutation_floor": {
+    "M7_MUTATIONS": 16,
+    "SYS_MUTATIONS": 2
+   },
+   "owner_module": "mind_universe/decision_mind.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_m7_decision.py": 8
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "mind.cross_checks",
+   "engine_classes": [
+    "CrossChecks"
+   ],
+   "layer": "X1/X2",
+   "limitations": [],
+   "mutation_floor": {
+    "X1_MUTATIONS": 6,
+    "X2_MUTATIONS": 2
+   },
+   "owner_module": "mind_universe/cross_checks.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_ingest.py": 16,
+    "tests/test_mu_x1_cross_checks.py": 5
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "meta.mind1",
+   "engine_classes": [
+    "MetaMind"
+   ],
+   "layer": "MM1",
+   "limitations": [
+    "auditor population is a declared store list (CIRCULAR_POPULATION class) \u2014 see Wave BC/BD"
+   ],
+   "mutation_floor": {
+    "MM1_MUTATIONS": 19
+   },
+   "owner_module": "mind_universe/meta_mind.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_evidence.py": 5,
+    "tests/test_mu_mm1_meta.py": 12
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "meta.mind2",
+   "engine_classes": [
+    "MetaMind2"
+   ],
+   "layer": "MM2",
+   "limitations": [],
+   "mutation_floor": {
+    "MM2_MUTATIONS": 16
+   },
+   "owner_module": "mind_universe/meta_mind2.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_mm2_meta.py": 10
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "meta.mind3",
+   "engine_classes": [
+    "MetaMind3"
+   ],
+   "layer": "MM3",
+   "limitations": [
+    "proof-coverage graph is a token-level map, not a semantic proof (BRITTLE_STRING_MATCH class)"
+   ],
+   "mutation_floor": {
+    "MM3_MUTATIONS": 15
+   },
+   "owner_module": "mind_universe/meta_mind3.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_WITH_LIMITATION",
+   "test_floor": {
+    "tests/test_mu_mm3_meta.py": 11
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "lab.firewall",
+   "engine_classes": [
+    "FrontierFirewall"
+   ],
+   "layer": "LAB",
+   "limitations": [],
+   "mutation_floor": {
+    "LAB_MUTATIONS": 13
+   },
+   "owner_module": "mind_universe/frontier_lab.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_lab_frontier.py": 5
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "lab.narrative_dynamics",
+   "engine_classes": [
+    "NarrativeDynamics"
+   ],
+   "layer": "LAB",
+   "limitations": [
+    "OFF by default; SANDBOX only; outputs LAB_SIMULATION; promotion refused"
+   ],
+   "mutation_floor": {
+    "LAB_MUTATIONS": 13
+   },
+   "owner_module": "mind_universe/frontier_lab.py",
+   "state": "MIND namespace (derived)",
+   "status": "EXPERIMENTAL_QUARANTINED",
+   "test_floor": {
+    "tests/test_mu_lab_frontier.py": 5
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "lab.audience_belief_sim",
+   "engine_classes": [
+    "AudienceBeliefSim"
+   ],
+   "layer": "LAB",
+   "limitations": [
+    "synthetic; never real audience evidence"
+   ],
+   "mutation_floor": {
+    "LAB_MUTATIONS": 13
+   },
+   "owner_module": "mind_universe/frontier_lab.py",
+   "state": "MIND namespace (derived)",
+   "status": "EXPERIMENTAL_QUARANTINED",
+   "test_floor": {
+    "tests/test_mu_lab_frontier.py": 5
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "source.ingest",
+   "engine_classes": [
+    "FountainIngestor"
+   ],
+   "layer": "ING",
+   "limitations": [
+    "Fountain only; one document per universe; REAL_SCREENPLAY = BLOCKED_INPUT (no authorized screenplay supplied)"
+   ],
+   "mutation_floor": {
+    "DRAFT_MUTATIONS": 7,
+    "ING2_MUTATIONS": 9,
+    "ING_MUTATIONS": 8
+   },
+   "owner_module": "mind_universe/ingest.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_WITH_LIMITATION",
+   "test_floor": {
+    "tests/test_mu_ingest.py": 16
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "source.evidence_registry",
+   "engine_classes": [
+    "EvidenceRegistry"
+   ],
+   "layer": "EVR",
+   "limitations": [
+    "registry proves existence/resolution, not content integrity (Wave BA decision recorded)"
+   ],
+   "mutation_floor": {
+    "EVR_MUTATIONS": 8
+   },
+   "owner_module": "mind_universe/evidence.py",
+   "state": "MIND namespace (derived)",
+   "status": "IMPLEMENTED_WITH_LIMITATION",
+   "test_floor": {
+    "tests/test_mu_evidence.py": 5
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "operator.cli",
+   "engine_classes": [],
+   "layer": "CLI",
+   "limitations": [],
+   "mutation_floor": {
+    "CLI_MUTATIONS": 3
+   },
+   "owner_module": "scripts/mu_cli.py",
+   "state": "UNIVERSE namespace / harness",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_cli.py": 3
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "assurance.mutation_harness",
+   "engine_classes": [],
+   "layer": "M0",
+   "limitations": [
+    "self-test with seven controls; baseline-green guard"
+   ],
+   "mutation_floor": {},
+   "owner_module": "scripts/mu_mutation.py",
+   "state": "UNIVERSE namespace / harness",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_m0_firewall.py": 57
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "assurance.gates",
+   "engine_classes": [],
+   "layer": "M0",
+   "limitations": [],
+   "mutation_floor": {},
+   "owner_module": "scripts/mu_gate.py",
+   "state": "UNIVERSE namespace / harness",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_checkpoint_gate.py": 7,
+    "tests/test_mu_m0_firewall.py": 57
+   }
+  },
+  {
+   "authority": "NONE (analysis only; founder statements verified via read adapter)",
+   "capability_id": "assurance.self_audit",
+   "engine_classes": [],
+   "layer": "MM",
+   "limitations": [
+    "audits the scenario fixture, not a real film"
+   ],
+   "mutation_floor": {},
+   "owner_module": "scripts/mu_self_audit.py",
+   "state": "UNIVERSE namespace / harness",
+   "status": "IMPLEMENTED_AND_BUILDER_VERIFIED",
+   "test_floor": {
+    "tests/test_mu_system_scenario.py": 1
+   }
+  }
+ ],
+ "generated_at": 1789401801.866523,
+ "head": "9eb1d47a6934773359a85e4a609a40512f4d18bc",
+ "population_check": {
+  "engines_covered": 27,
+  "engines_in_census": 27,
+  "findings": []
+ },
+ "truth": "OBSERVATION"
+}

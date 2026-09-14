@@ -1,0 +1,59 @@
+{
+ "battery": {
+  "all_ok": true,
+  "digests": [
+   "565339bc4d33d728",
+   "565339bc4d33d728",
+   "565339bc4d33d728"
+  ],
+  "identical": true,
+  "runs": [
+   [
+    981,
+    true
+   ],
+   [
+    981,
+    true
+   ],
+   [
+    981,
+    true
+   ]
+  ]
+ },
+ "census_files": {
+  "docs": 30,
+  "evidence": 37,
+  "product": 75,
+  "python": 126,
+  "scripts": 6,
+  "tests": 45,
+  "tracked": 199
+ },
+ "declared_mutants": 316,
+ "findings": [
+  "F5 declared mutants with no recorded verdict on the lineage: 2 e.g. ['hostile_control_chars_become_structure', 'hostile_homoglyph_cue_accepted']"
+ ],
+ "generated_at": 1789401802.6351647,
+ "head": "9eb1d47a6934773359a85e4a609a40512f4d18bc",
+ "latest_checkpoint_gate": "8de982b616eaa32582eabcf18c6fb26d9b914028",
+ "mutants_accounted": 314,
+ "pass": false,
+ "self_audit": {
+  "architecture_drift_critical": 0,
+  "audit_chain_ok": true,
+  "census_orphans": 0,
+  "contamination_leaks": 0,
+  "dangling_evidence": 0,
+  "epistemic_audit_non_stale_findings": 0,
+  "evidence_ids_checked": 32,
+  "firewall_breaches": 0,
+  "proof_coverage_islands": 0,
+  "proof_coverage_partial": 0,
+  "stale_records_expected_after_source_advance": 44
+ },
+ "stores_audited": 69,
+ "stores_discovered": 79,
+ "truth": "OBSERVATION"
+}

@@ -1,0 +1,38 @@
+{
+ "forward_branch": "forge/mind-universe-mega-final-01",
+ "forward_branch_base": "9eb1d47a6934773359a85e4a609a40512f4d18bc",
+ "hz": {
+  "MU_CAUSED_HZ_CHANGE": "NO (nothing exists here to change; no HZ path was ever created)",
+  "expected_identity_from_programme": "de47375",
+  "observable": false,
+  "observed": "HZ ABSENT machine-wide (no repository, no path, no credentials, no routes)"
+ },
+ "measured_start": {
+  "base_campaign": "274/274 KILLED on 4b9fe8f (evidence/MU-FINAL-MUTATION-CAMPAIGN-4b9fe8f.json)",
+  "battery_at_start": "978/978 x3 335634ac673d4502 (ING2 gate)",
+  "evr_candidate_tag": "6eb7436",
+  "evr_evidence_commit_exists": "commit",
+  "evr_evidence_commit_unaltered_tree": "35990d017a8a10ab321e87ca9a41c828e3d74ef0",
+  "inherited_288": "287 KILLED + 1 MALFORMED (MU-D16) on 4b9fe8f",
+  "later_bound_checkpoints": {
+   "cli": "83bef43",
+   "ing2": "8de982b"
+  },
+  "latest_delta_campaign": "99/99 KILLED on 8de982b (evidence/MU-ING2-DELTA-CAMPAIGN-8de982b.json)",
+  "latest_evidence_commit": "9eb1d47",
+  "source_master": "3018537",
+  "state_classification": "CLEAN_EXPECTED (tree clean, no processes, no locks, no ports)"
+ },
+ "programme": "MU-MEGA-FINAL-01",
+ "programme_expected_start": {
+  "base_campaign": "274/274",
+  "battery": "972/972 x3 9faafed1256dad8e",
+  "evidence_commit": "c9bfc62",
+  "evr_candidate": "6eb7436",
+  "evr_delta": "87/87",
+  "mutants": "302 / 23 lists"
+ },
+ "started_at": "2026-09-14T15:53:38Z",
+ "tag_governance": "'<name>-candidate' tags are immutable pointers to gated trees; 'mind-universe-l1-l2-evidence' is a moving pointer to the latest evidence commit (established convention since the FINAL checkpoint); no candidate tag has been moved; no historical evidence commit has been rewritten.",
+ "truth": "OBSERVATION"
+}

@@ -89,9 +89,12 @@ class MetaMind2:
         kinds = {}
         for f in audit["findings"]:
             kinds[f["kind"]] = kinds.get(f["kind"], 0) + 1
-        records = sum(1 for _ in self.meta1._iter_records())
+        # provenance coverage is about KNOWLEDGE records: Layer II's own meta_* bookkeeping (audits, lineage,
+        # dissent, predictions...) is swept for forbidden classes by the auditor (Wave BB) but is not knowledge
+        knowledge = [(fn, rid, r) for fn, rid, r in self.meta1._iter_records() if not fn.startswith("meta_")]
+        records = len(knowledge)
         with_prov = sum(1 for _fn, _rid, r in self.meta1._iter_records() if isinstance(r.get("provenance"), dict))
-        structural = sum(1 for _fn, _rid, r in self.meta1._iter_records() if "provenance" not in r)  # index records (graph nodes)
+        structural = sum(1 for _fn, _rid, r in knowledge if "provenance" not in r)  # index records (graph nodes)
         conclusions = records - structural
         unknown_kept = sum(1 for _fn, _rid, r in self.meta1._iter_records() if r.get("truth") == "UNKNOWN")
         div = self.meta1.evidence_diversity()

@@ -1,0 +1,74 @@
+{
+ "claims": {
+  "all_evidence_resolves": {
+   "coverage": 32,
+   "limitation": "fixture-scoped; 'all evidence in existence' is not claimed",
+   "mutation": "EVR_MUTATIONS",
+   "population": "every evidence-bearing field in every audited derived store (scenario fixture)",
+   "proof_credibility": "BUILDER_VERIFIED",
+   "test": "tests/test_mu_evidence.py, tests/test_mu_system_scenario.py",
+   "truth": "OBSERVATION"
+  },
+  "all_outputs_audited": {
+   "coverage": "69/69",
+   "limitation": "CIRCULAR_POPULATION mitigated by independent discovery, not closed",
+   "mutation": "mm1_lab_stores_outside_sweep",
+   "population": "census-discovered stores vs auditor list (F3)",
+   "proof_credibility": "BUILDER_VERIFIED",
+   "test": "tests/test_mu_mm1_meta.py, scenario lab-store assertion",
+   "truth": "OBSERVATION"
+  },
+  "captain_namespace_write_forbidden": {
+   "limitation": "local firewall; no bridge exists",
+   "mutation": "MU_MUTATIONS (5)",
+   "population": "GovernedStore writers",
+   "proof_credibility": "BUILDER_VERIFIED",
+   "test": "tests/test_mu_m0_firewall.py",
+   "truth": "OBSERVATION"
+  },
+  "counterfactual_cannot_mutate_canon": {
+   "limitation": "",
+   "mutation": "u3_counterfactual_writes_main, u1_counterfactual_merge_allowed",
+   "population": "COUNTERFACTUAL branches",
+   "proof_credibility": "BUILDER_VERIFIED",
+   "test": "tests/test_mu_u3_causality.py, tests/test_mu_u1_universe.py",
+   "truth": "OBSERVATION"
+  },
+  "hz_unconnected": {
+   "limitation": "HZ absent; nothing to connect to",
+   "mutation": "m0_hz_adapter_fabricates_value",
+   "population": "filesystem + imports + routes (F8)",
+   "proof_credibility": "BUILDER_VERIFIED",
+   "test": "tests/test_mu_m0_firewall.py HZ adapter",
+   "truth": "OBSERVATION"
+  },
+  "layer_iii_quarantined": {
+   "limitation": "13 named slots; 2 built",
+   "mutation": "LAB_MUTATIONS",
+   "population": "lab stores inside auditor sweep; firewall report",
+   "proof_credibility": "BUILDER_VERIFIED",
+   "test": "tests/test_mu_lab_frontier.py, scenario",
+   "truth": "OBSERVATION"
+  },
+  "permanent_laws_have_tests_and_mutants": {
+   "coverage": "15/15 proven",
+   "limitation": "BRITTLE_STRING_MATCH class (token map, not semantic proof)",
+   "mutation": "MM3_MUTATIONS",
+   "population": "15 permanent laws (token map)",
+   "proof_credibility": "BUILDER_VERIFIED",
+   "test": "tests/test_mu_mm3_meta.py",
+   "truth": "INFERENCE"
+  },
+  "screenplay_is_data_not_instruction": {
+   "limitation": "not exhaustive",
+   "mutation": "HOSTILE_MUTATIONS",
+   "population": "hostile fixture classes (8)",
+   "proof_credibility": "BUILDER_VERIFIED",
+   "test": "tests/test_mu_hostile_screenplay.py",
+   "truth": "OBSERVATION"
+  }
+ },
+ "generated_at": 1789401802.6321185,
+ "head": "9eb1d47a6934773359a85e4a609a40512f4d18bc",
+ "truth": "OBSERVATION"
+}

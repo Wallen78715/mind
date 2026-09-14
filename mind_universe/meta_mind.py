@@ -91,7 +91,9 @@ class MetaMind:
     # -- 5.1 epistemic auditor ------------------------------------------------------------
     def _iter_records(self):
         for fn in self.mind.list_names():
-            if fn.startswith("meta_") or fn not in self.DERIVED_STORE_FILES:
+            # Layer I derived stores by declared list; Layer II's own meta_* stores are ALWAYS swept (Wave BB):
+            # no hidden epistemic population, including the auditor's own records
+            if not (fn.startswith("meta_") or fn in self.DERIVED_STORE_FILES):
                 continue
             data = self.mind.read_json(fn, {})
             if not isinstance(data, dict):

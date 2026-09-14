@@ -1,0 +1,4419 @@
+{
+ "cli_entry_points": [
+  "scripts/mu_checkpoint_gate.py",
+  "scripts/mu_cli.py",
+  "scripts/mu_gate.py",
+  "scripts/mu_mutation.py",
+  "scripts/mu_self_audit.py",
+  "scripts/test_the_tests.py"
+ ],
+ "documentation": [
+  "CAPTAIN-MIND-EXECUTION-LEDGER.md",
+  "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+  "specs/CM-02G-RECONSTRUCTED-REMAINDER.md",
+  "specs/CM-02H-DIRECTIVE.md",
+  "specs/CM-03A-DIRECTIVE.md",
+  "specs/CM-03B-DIRECTIVE.md",
+  "specs/CM-04A-DIRECTIVE.md",
+  "specs/CM-04B-DIRECTIVE.md",
+  "specs/FORGE-MIND-X-DIRECTIVE.md",
+  "specs/FORGE-MU-00-BOOTSTRAP-REPORT.md",
+  "specs/FORGE-MU-STATUS-REPORT.md",
+  "specs/MU-CLI-DIRECTIVE.md",
+  "specs/MU-EVR-DIRECTIVE.md",
+  "specs/MU-ING-DIRECTIVE.md",
+  "specs/MU-LAB-DIRECTIVE.md",
+  "specs/MU-M0-DIRECTIVE.md",
+  "specs/MU-M1-DIRECTIVE.md",
+  "specs/MU-M2-DIRECTIVE.md",
+  "specs/MU-M3-DIRECTIVE.md",
+  "specs/MU-M4-DIRECTIVE.md",
+  "specs/MU-M5-DIRECTIVE.md",
+  "specs/MU-M6-DIRECTIVE.md",
+  "specs/MU-M7-DIRECTIVE.md",
+  "specs/MU-MM1-DIRECTIVE.md",
+  "specs/MU-MM2-DIRECTIVE.md",
+  "specs/MU-MM3-DIRECTIVE.md",
+  "specs/MU-U1-DIRECTIVE.md",
+  "specs/MU-U2-DIRECTIVE.md",
+  "specs/MU-U3-DIRECTIVE.md",
+  "specs/MU-X1-DIRECTIVE.md"
+ ],
+ "engines": {
+  "captain_mind/adapters_core.py": [
+   "CredentialStore",
+   "ConsentEngine",
+   "AdapterRegistry"
+  ],
+  "captain_mind/adapters_reference.py": [
+   "SimulatedProvider",
+   "ReferenceLocalAdapter",
+   "PlugAndPlayAdapterB",
+   "MaliciousAdapter",
+   "NorthStarAdapterScenario",
+   "TenYearAdapterLab"
+  ],
+  "captain_mind/arena.py": [
+   "LocalProviderDouble",
+   "ModelArena"
+  ],
+  "captain_mind/audit.py": [
+   "AuditLedger"
+  ],
+  "captain_mind/authority.py": [
+   "AuthorityModel"
+  ],
+  "captain_mind/brain.py": [
+   "BrainProvider",
+   "LocalDeterministicPlanner",
+   "BrainRouter"
+  ],
+  "captain_mind/capability.py": [
+   "CapabilityRegistry"
+  ],
+  "captain_mind/capability_engine.py": [
+   "ImmutableCore",
+   "CapabilityRegistry2E"
+  ],
+  "captain_mind/cognitive_labs_04b.py": [
+   "MultiYearCognitiveLab04B",
+   "NorthStar04B",
+   "CognitiveTeflon04B"
+  ],
+  "captain_mind/cognitive_research_04b.py": [
+   "BenchmarkFactory04B",
+   "IntelligenceScoreboard",
+   "RetrievalTournament",
+   "WorldModelExtensions",
+   "SwarmCoordinator",
+   "TaintResearch",
+   "CognitiveChaos",
+   "CanaryExpansion",
+   "DriftDetector",
+   "AutoResearchLoop"
+  ],
+  "captain_mind/contract.py": [
+   "CommandPipeline"
+  ],
+  "captain_mind/creator.py": [
+   "CreatorModel"
+  ],
+  "captain_mind/deep_mind_core.py": [
+   "TaintedContent",
+   "DeepIdentityKernel",
+   "DeepMemory",
+   "DeepWorldModel",
+   "KnowledgeGraph",
+   "CausalEngine",
+   "CounterfactualEngine",
+   "Metacognition",
+   "RecoveryCore"
+  ],
+  "captain_mind/deep_mind_labs.py": [
+   "ResearchRegister",
+   "SelfImprovement",
+   "CognitiveModelArena",
+   "BenchmarkEngine",
+   "SleepConsolidation",
+   "LongHorizonPlanner",
+   "NorthStarCognition",
+   "TenYearCognitiveLab"
+  ],
+  "captain_mind/deep_mind_reasoners.py": [
+   "LocalReasoner",
+   "Deliberation",
+   "BoundedSwarm",
+   "InstructionHierarchy"
+  ],
+  "captain_mind/discovery.py": [
+   "DiscoveryEngine"
+  ],
+  "captain_mind/evaluation.py": [
+   "SelfEvaluation"
+  ],
+  "captain_mind/evolution2e.py": [
+   "StrategySkillEngine",
+   "EvolutionEngine2E",
+   "PromotionEngine",
+   "LongitudinalIntelligence",
+   "TenYearCapabilityLab"
+  ],
+  "captain_mind/exec_loop.py": [
+   "CapabilityIntelligence",
+   "ExecutiveLoop"
+  ],
+  "captain_mind/executive.py": [
+   "ExecutiveBrain"
+  ],
+  "captain_mind/executive_command.py": [
+   "FounderCommandCompiler"
+  ],
+  "captain_mind/executive_intel.py": [
+   "IntentCompiler",
+   "FounderDecisionModel",
+   "ReadinessEngine",
+   "LessonEngine"
+  ],
+  "captain_mind/executive_ops.py": [
+   "ExecutiveOps",
+   "FiveYearExecutiveLab"
+  ],
+  "captain_mind/executive_state.py": [
+   "ExecutiveState"
+  ],
+  "captain_mind/experiment.py": [
+   "HypothesisLab",
+   "ExperimentLab"
+  ],
+  "captain_mind/hz_boundary.py": [
+   "HollywoodZeroContract"
+  ],
+  "captain_mind/identity.py": [
+   "IdentityKernel"
+  ],
+  "captain_mind/invention.py": [
+   "InventionLab",
+   "ResearchPortfolio"
+  ],
+  "captain_mind/kernel.py": [
+   "CaptainMind"
+  ],
+  "captain_mind/layers.py": [
+   "LayerRegistry"
+  ],
+  "captain_mind/measurement.py": [
+   "MeasurementLab",
+   "CausalLab",
+   "ReplicationLab"
+  ],
+  "captain_mind/memory.py": [
+   "MemoryCore"
+  ],
+  "captain_mind/memory_commands.py": [
+   "MemoryCommands"
+  ],
+  "captain_mind/mission.py": [
+   "MissionBrain"
+  ],
+  "captain_mind/models.py": [
+   "SyntheticAdapter",
+   "ModelBrain"
+  ],
+  "captain_mind/persistence.py": [
+   "Store"
+  ],
+  "captain_mind/powers_connectors.py": [
+   "ProductionSecretChannel",
+   "SimulatedAuthServer",
+   "OAuthFlowManager",
+   "ConnectionPromotion",
+   "DataFlowGuard",
+   "EmailProviderDouble",
+   "CalendarProviderDouble",
+   "ContactsProviderDouble",
+   "ResearchProviderDouble",
+   "FilesProviderDouble",
+   "_FamilyAdapter",
+   "EmailAdapter",
+   "CalendarAdapter",
+   "ContactsAdapter",
+   "ResearchAdapter",
+   "FilesAdapter",
+   "RealWorldPowers"
+  ],
+  "captain_mind/powers_labs.py": [
+   "NorthStarPowers",
+   "ExecutiveDayLab"
+  ],
+  "captain_mind/research.py": [
+   "ResearchEngine"
+  ],
+  "captain_mind/routing.py": [
+   "RoutingEngine",
+   "CompositionEngine"
+  ],
+  "captain_mind/runtime_core.py": [
+   "Clock",
+   "OperationalRuntime"
+  ],
+  "captain_mind/runtime_labs.py": [
+   "RuntimeMonitor",
+   "ContinuousOpsLab"
+  ],
+  "captain_mind/skills.py": [
+   "SkillEngine"
+  ],
+  "captain_mind/strategy.py": [
+   "StrategyEngine"
+  ],
+  "captain_mind/temporal_engine.py": [
+   "TemporalEngine",
+   "ConditionEngine",
+   "EventFabric"
+  ],
+  "captain_mind/vault_command.py": [
+   "VaultSessions",
+   "VaultWriteIntents"
+  ],
+  "captain_mind/vault_rooms.py": [
+   "VaultRooms",
+   "PresentationAdapter"
+  ],
+  "captain_mind/vault_surfaces.py": [
+   "VaultSurfaces"
+  ],
+  "captain_mind/world.py": [
+   "WorldModel"
+  ],
+  "mind_universe/adapters_readonly.py": [
+   "AuthorityReadAdapter",
+   "CapabilityReadAdapter",
+   "HZReadAdapter"
+  ],
+  "mind_universe/camera_mind.py": [
+   "CameraMind"
+  ],
+  "mind_universe/causality.py": [
+   "WorldCausality"
+  ],
+  "mind_universe/character_mind.py": [
+   "CharacterMind"
+  ],
+  "mind_universe/cross_checks.py": [
+   "CrossChecks"
+  ],
+  "mind_universe/decision_mind.py": [
+   "DecisionMind"
+  ],
+  "mind_universe/editorial_mind.py": [
+   "EditorialMind"
+  ],
+  "mind_universe/epistemic.py": [
+   "EpistemicItem",
+   "TransitionEngine"
+  ],
+  "mind_universe/evidence.py": [
+   "EvidenceRegistry"
+  ],
+  "mind_universe/film_mind.py": [
+   "FilmMind"
+  ],
+  "mind_universe/frontier_lab.py": [
+   "FrontierFirewall",
+   "NarrativeDynamics",
+   "AudienceBeliefSim"
+  ],
+  "mind_universe/ingest.py": [
+   "FountainIngestor"
+  ],
+  "mind_universe/knowledge.py": [
+   "KnowledgeEngine"
+  ],
+  "mind_universe/meta_mind.py": [
+   "MetaMind"
+  ],
+  "mind_universe/meta_mind2.py": [
+   "MetaMind2"
+  ],
+  "mind_universe/meta_mind3.py": [
+   "MetaMind3"
+  ],
+  "mind_universe/ownership.py": [
+   "GovernedStore"
+  ],
+  "mind_universe/production_mind.py": [
+   "ProductionMind"
+  ],
+  "mind_universe/runtime_root.py": [
+   "IsolatedRuntimeRoot",
+   "WriterLock"
+  ],
+  "mind_universe/staging_mind.py": [
+   "StagingMind"
+  ],
+  "mind_universe/target_identity.py": [],
+  "mind_universe/universe.py": [
+   "Universe"
+  ]
+ },
+ "evidence_families_declared_by_scenario": [
+  {
+   "kind": "SCREENPLAY",
+   "prefix": "script:",
+   "supplied_by": "writer",
+   "version": "v3"
+  },
+  {
+   "kind": "BIBLE",
+   "prefix": "bible:",
+   "supplied_by": "showrunner",
+   "version": "v1"
+  },
+  {
+   "kind": "SCREENPLAY",
+   "prefix": "scene:",
+   "supplied_by": "writer",
+   "version": "v3"
+  },
+  {
+   "kind": "LOCATION_SCOUT",
+   "prefix": "location-scout:",
+   "supplied_by": "locations",
+   "version": "v1"
+  },
+  {
+   "kind": "NOTES",
+   "prefix": "dir:",
+   "supplied_by": "director",
+   "version": "v1"
+  },
+  {
+   "kind": "FLOORPLAN",
+   "prefix": "plan:",
+   "supplied_by": "art dept",
+   "version": "v1"
+  },
+  {
+   "kind": "FLOORPLAN",
+   "prefix": "floorplan:",
+   "supplied_by": "art dept",
+   "version": "v1"
+  },
+  {
+   "kind": "NOTES",
+   "prefix": "blocking:",
+   "supplied_by": "1st AD",
+   "version": "v1"
+  },
+  {
+   "kind": "SHOTLIST",
+   "prefix": "shotlist:",
+   "supplied_by": "DP",
+   "version": "v1"
+  },
+  {
+   "kind": "DAILIES",
+   "prefix": "dailies:",
+   "supplied_by": "lab",
+   "version": "d3"
+  },
+  {
+   "kind": "EDL",
+   "prefix": "ed:",
+   "supplied_by": "editor",
+   "version": "v1"
+  },
+  {
+   "kind": "EDL",
+   "prefix": "cut:",
+   "supplied_by": "editor",
+   "version": "v1"
+  },
+  {
+   "kind": "EDL",
+   "prefix": "edl:",
+   "supplied_by": "editor",
+   "version": "v1"
+  },
+  {
+   "kind": "MUSIC",
+   "prefix": "temp:",
+   "supplied_by": "editor",
+   "version": "v1"
+  },
+  {
+   "kind": "REVIEW",
+   "prefix": "screening:",
+   "supplied_by": "producer",
+   "version": "v1"
+  },
+  {
+   "kind": "REVIEW",
+   "prefix": "review:",
+   "supplied_by": "founder",
+   "version": "v1"
+  },
+  {
+   "kind": "CONTINUITY_LOG",
+   "prefix": "cont:",
+   "supplied_by": "script supervisor",
+   "version": "v1"
+  },
+  {
+   "kind": "SCHEDULE",
+   "prefix": "sched:",
+   "supplied_by": "line producer",
+   "version": "v1"
+  },
+  {
+   "kind": "OTHER",
+   "prefix": "lab:",
+   "supplied_by": "research",
+   "version": "v1"
+  },
+  {
+   "kind": "OTHER",
+   "prefix": "delivery:",
+   "supplied_by": "post",
+   "version": "v1"
+  },
+  {
+   "kind": "NOTES",
+   "prefix": "n",
+   "supplied_by": "graph notes",
+   "version": "v1"
+  }
+ ],
+ "files": {
+  "docs": 30,
+  "evidence": 37,
+  "product": 75,
+  "python": 126,
+  "scripts": 6,
+  "tests": 45,
+  "tracked": 199
+ },
+ "generated_artifacts": [
+  "evidence/MU-CLI-CHECKPOINT-GATE-83bef43.json",
+  "evidence/MU-CLI-DELTA-CAMPAIGN-83bef43.json",
+  "evidence/MU-CLI-GATE-83bef43.json",
+  "evidence/MU-CLI-HARNESS-SELF-TEST-83bef43.json",
+  "evidence/MU-CLI-SELF-AUDIT-83bef43.json",
+  "evidence/MU-DRAFT-CHECKPOINT-GATE-affe1e4.json",
+  "evidence/MU-DRAFT-DELTA-CAMPAIGN-affe1e4.json",
+  "evidence/MU-DRAFT-GATE-affe1e4.json",
+  "evidence/MU-DRAFT-HARNESS-SELF-TEST-affe1e4.json",
+  "evidence/MU-DRAFT-SELF-AUDIT-affe1e4.json",
+  "evidence/MU-EVR-CHECKPOINT-GATE-6eb7436.json",
+  "evidence/MU-EVR-DELTA-CAMPAIGN-6eb7436.json",
+  "evidence/MU-EVR-GATE-6eb7436.json",
+  "evidence/MU-EVR-HARNESS-SELF-TEST-6eb7436.json",
+  "evidence/MU-EVR-SELF-AUDIT-6eb7436.json",
+  "evidence/MU-FINAL-CHECKPOINT-GATE-29bd8da.json",
+  "evidence/MU-FINAL-CHECKPOINT-GATE-4b9fe8f.json",
+  "evidence/MU-FINAL-DELTA-CAMPAIGN-29bd8da.json",
+  "evidence/MU-FINAL-GATE-29bd8da.json",
+  "evidence/MU-FINAL-GATE-4b9fe8f.json",
+  "evidence/MU-FINAL-HARNESS-SELF-TEST-29bd8da.json",
+  "evidence/MU-FINAL-HARNESS-SELF-TEST-4b9fe8f.json",
+  "evidence/MU-FINAL-INHERITED-CAMPAIGN-4b9fe8f.json",
+  "evidence/MU-FINAL-INHERITED-REPAIR-39ac1c5.json",
+  "evidence/MU-FINAL-MUTATION-CAMPAIGN-4b9fe8f.json",
+  "evidence/MU-FINAL-SELF-AUDIT-29bd8da.json",
+  "evidence/MU-ING2-CHECKPOINT-GATE-8de982b.json",
+  "evidence/MU-ING2-DELTA-CAMPAIGN-8de982b.json",
+  "evidence/MU-ING2-GATE-8de982b.json",
+  "evidence/MU-ING2-HARNESS-SELF-TEST-8de982b.json",
+  "evidence/MU-ING2-SELF-AUDIT-8de982b.json",
+  "evidence/MU-M0-GATE.json",
+  "evidence/MU-M0-HARNESS-SELF-TEST.json",
+  "evidence/MU-M0-MUTATION-CAMPAIGN.json",
+  "evidence/MU-U1-M3-GATE-1b3a969.json",
+  "evidence/MU-U1-M3-HARNESS-SELF-TEST-1b3a969.json",
+  "evidence/MU-U1-M3-MUTATION-CAMPAIGN-1b3a969.json"
+ ],
+ "generated_at": 1789401751.4159539,
+ "head": "9eb1d47a6934773359a85e4a609a40512f4d18bc",
+ "layer_iii": {
+  "enums": {
+   "ACTIVATION": [
+    "OFF",
+    "SANDBOX",
+    "RESEARCH_VALIDATED",
+    "CANDIDATE_FOR_PROMOTION"
+   ],
+   "ENGINES": [
+    "CINEMATIC_WORLD_MODEL",
+    "NARRATIVE_DYNAMICS",
+    "EMOTIONAL_FIELD",
+    "AUDIENCE_BELIEF_STATE",
+    "COMPUTATIONAL_STAGING",
+    "COMPUTATIONAL_CAMERA",
+    "PROCEDURAL_SCENE",
+    "SEMANTIC_EDITING",
+    "MONTAGE_SYNTHESIS",
+    "MULTIMODAL_SCENE",
+    "PHYSICS_AWARE",
+    "ADAPTIVE_PREVIZ",
+    "GENERATIVE_WORLD_VARIANTS"
+   ],
+   "FORBIDDEN_REACH": [
+    "canon",
+    "spend",
+    "providers",
+    "rights",
+    "film_dna",
+    "production_state"
+   ]
+  },
+  "module": "mind_universe/frontier_lab.py"
+ },
+ "modules": {
+  "captain_mind/__init__.py": {
+   "classes": [],
+   "enums": [],
+   "functions": 0,
+   "lines": 2,
+   "public_methods": 0,
+   "sha256": "c0d619b6e368f538",
+   "stores": []
+  },
+  "captain_mind/adapters_core.py": {
+   "classes": [
+    "CuasError",
+    "CredentialStore",
+    "ConsentEngine",
+    "AdapterRegistry"
+   ],
+   "enums": [
+    "CATEGORIES",
+    "CONNECTION_STATES",
+    "REQUIRED_OP_FIELDS",
+    "SIDE_EFFECT_CLASSES",
+    "TRUTH_LIFECYCLE"
+   ],
+   "functions": 2,
+   "lines": 803,
+   "public_methods": 24,
+   "sha256": "55f14aa3fdb2c9dd",
+   "stores": []
+  },
+  "captain_mind/adapters_reference.py": {
+   "classes": [
+    "SimulatedProvider",
+    "ReferenceLocalAdapter",
+    "PlugAndPlayAdapterB",
+    "MaliciousAdapter",
+    "NorthStarAdapterScenario",
+    "TenYearAdapterLab"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 419,
+   "public_methods": 19,
+   "sha256": "eaf0e4c9b804f792",
+   "stores": []
+  },
+  "captain_mind/arena.py": {
+   "classes": [
+    "ArenaError",
+    "LeakageError",
+    "LocalProviderDouble",
+    "ModelArena"
+   ],
+   "enums": [
+    "QUALITY_DIMENSIONS",
+    "TEAM_TOPOLOGIES"
+   ],
+   "functions": 2,
+   "lines": 386,
+   "public_methods": 15,
+   "sha256": "3b329d23ffb6ab30",
+   "stores": []
+  },
+  "captain_mind/audit.py": {
+   "classes": [
+    "AuditIntegrityError",
+    "AuditLedger"
+   ],
+   "enums": [],
+   "functions": 1,
+   "lines": 87,
+   "public_methods": 3,
+   "sha256": "8ae07f36eaff7ead",
+   "stores": []
+  },
+  "captain_mind/authority.py": {
+   "classes": [
+    "Actor",
+    "StatementType",
+    "AuthorityViolation",
+    "AuthorityModel"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 109,
+   "public_methods": 4,
+   "sha256": "64ae31470cb3b9f6",
+   "stores": [
+    "authority.json"
+   ]
+  },
+  "captain_mind/brain.py": {
+   "classes": [
+    "BrainError",
+    "BrainProvider",
+    "LocalDeterministicPlanner",
+    "BrainRouter"
+   ],
+   "enums": [
+    "MODEL_KINDS"
+   ],
+   "functions": 0,
+   "lines": 87,
+   "public_methods": 7,
+   "sha256": "ccef9ad1d773200a",
+   "stores": []
+  },
+  "captain_mind/capability.py": {
+   "classes": [
+    "CapabilityState",
+    "CapabilityError",
+    "UnknownCapability",
+    "CapabilityNotExecutable",
+    "CapabilityRegistry"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 108,
+   "public_methods": 7,
+   "sha256": "c54849169b01154c",
+   "stores": [
+    "capabilities.json"
+   ]
+  },
+  "captain_mind/capability_engine.py": {
+   "classes": [
+    "CapabilityError",
+    "ImmutableCoreViolation",
+    "ImmutableCore",
+    "CapabilityRegistry2E"
+   ],
+   "enums": [
+    "CAPABILITY_TYPES",
+    "HQ_LIONS",
+    "HZ_LIONS"
+   ],
+   "functions": 2,
+   "lines": 430,
+   "public_methods": 22,
+   "sha256": "e6aa3a97a06c8fa9",
+   "stores": []
+  },
+  "captain_mind/cognitive_labs_04b.py": {
+   "classes": [
+    "MultiYearCognitiveLab04B",
+    "NorthStar04B",
+    "CognitiveTeflon04B"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 292,
+   "public_methods": 3,
+   "sha256": "1d409f9be9d4b082",
+   "stores": []
+  },
+  "captain_mind/cognitive_research_04b.py": {
+   "classes": [
+    "BenchmarkFactory04B",
+    "IntelligenceScoreboard",
+    "RetrievalTournament",
+    "WorldModelExtensions",
+    "SwarmCoordinator",
+    "TaintResearch",
+    "CognitiveChaos",
+    "CanaryExpansion",
+    "DriftDetector",
+    "AutoResearchLoop"
+   ],
+   "enums": [
+    "BENCHMARK_DIMS",
+    "PROMOTION_STATES_04B"
+   ],
+   "functions": 1,
+   "lines": 597,
+   "public_methods": 28,
+   "sha256": "cea4f65243a18ba5",
+   "stores": []
+  },
+  "captain_mind/contract.py": {
+   "classes": [
+    "CommandPipeline"
+   ],
+   "enums": [
+    "REQUIRED_FIELDS"
+   ],
+   "functions": 0,
+   "lines": 154,
+   "public_methods": 1,
+   "sha256": "a7ad6d1113dc2686",
+   "stores": []
+  },
+  "captain_mind/creator.py": {
+   "classes": [
+    "PreferenceClass",
+    "CreatorModelError",
+    "CreatorIntegrityError",
+    "CanonWallError",
+    "CreatorAuthorityError",
+    "CreatorModel"
+   ],
+   "enums": [
+    "CREATOR_ASPECTS",
+    "PROTECTED_TERMS"
+   ],
+   "functions": 0,
+   "lines": 370,
+   "public_methods": 9,
+   "sha256": "e4addc2b462afa25",
+   "stores": [
+    "creator_model.json"
+   ]
+  },
+  "captain_mind/deep_mind_core.py": {
+   "classes": [
+    "DeepMindError",
+    "TaintedContent",
+    "DeepIdentityKernel",
+    "DeepMemory",
+    "DeepWorldModel",
+    "KnowledgeGraph",
+    "CausalEngine",
+    "CounterfactualEngine",
+    "Metacognition",
+    "RecoveryCore"
+   ],
+   "enums": [
+    "CAUSAL_LADDER",
+    "CONFIDENCE_BUCKETS",
+    "ENTITY_TYPES",
+    "MEMORY_KINDS",
+    "TAINTS",
+    "TRUTH_CLASSES"
+   ],
+   "functions": 3,
+   "lines": 655,
+   "public_methods": 41,
+   "sha256": "f8a5dcda61283cad",
+   "stores": []
+  },
+  "captain_mind/deep_mind_labs.py": {
+   "classes": [
+    "ResearchRegister",
+    "SelfImprovement",
+    "CognitiveModelArena",
+    "BenchmarkEngine",
+    "SleepConsolidation",
+    "LongHorizonPlanner",
+    "NorthStarCognition",
+    "TenYearCognitiveLab"
+   ],
+   "enums": [
+    "PROMOTION_STATES",
+    "REGISTER_DECISIONS"
+   ],
+   "functions": 1,
+   "lines": 458,
+   "public_methods": 17,
+   "sha256": "24131c84419b7fa0",
+   "stores": []
+  },
+  "captain_mind/deep_mind_reasoners.py": {
+   "classes": [
+    "LocalReasoner",
+    "Deliberation",
+    "BoundedSwarm",
+    "InstructionHierarchy"
+   ],
+   "enums": [
+    "REASONER_ROLES"
+   ],
+   "functions": 1,
+   "lines": 244,
+   "public_methods": 8,
+   "sha256": "4d755c0c3cfbd991",
+   "stores": []
+  },
+  "captain_mind/demo.py": {
+   "classes": [],
+   "enums": [],
+   "functions": 1,
+   "lines": 35,
+   "public_methods": 0,
+   "sha256": "0a287c815d164a9e",
+   "stores": []
+  },
+  "captain_mind/discovery.py": {
+   "classes": [
+    "DiscoveryError",
+    "DiscoveryAuthorityError",
+    "DiscoveryEngine"
+   ],
+   "enums": [
+    "ANOMALY_SOURCES",
+    "NOISE_CAUSES",
+    "PROGRAM_STATES",
+    "QUESTION_TYPES"
+   ],
+   "functions": 2,
+   "lines": 285,
+   "public_methods": 8,
+   "sha256": "47cec5988beee544",
+   "stores": []
+  },
+  "captain_mind/evaluation.py": {
+   "classes": [
+    "EvaluationError",
+    "EvaluationIntegrityError",
+    "EvaluationAuthorityError",
+    "SelfEvaluation"
+   ],
+   "enums": [
+    "OUTCOMES",
+    "PROTECTED_LESSON_TERMS",
+    "RECORD_KINDS"
+   ],
+   "functions": 0,
+   "lines": 268,
+   "public_methods": 11,
+   "sha256": "8e3558f495206525",
+   "stores": [
+    "evaluations.json"
+   ]
+  },
+  "captain_mind/evolution2e.py": {
+   "classes": [
+    "EvolutionError",
+    "PromotionError",
+    "StrategySkillEngine",
+    "EvolutionEngine2E",
+    "PromotionEngine",
+    "LongitudinalIntelligence",
+    "TenYearCapabilityLab"
+   ],
+   "enums": [
+    "FITNESS_OBJECTIVES",
+    "MATERIAL_CHANGES",
+    "PROMOTION_STATES"
+   ],
+   "functions": 2,
+   "lines": 834,
+   "public_methods": 29,
+   "sha256": "19c04ad7de550a0f",
+   "stores": []
+  },
+  "captain_mind/exec_loop.py": {
+   "classes": [
+    "CapabilityIntelError",
+    "LoopError",
+    "CapabilityIntelligence",
+    "ExecutiveLoop"
+   ],
+   "enums": [
+    "BACKLOG_STATES",
+    "CAP_DEGRADED",
+    "CAP_LIFECYCLE",
+    "REQUIREMENT_KEYS",
+    "TRIGGERS"
+   ],
+   "functions": 2,
+   "lines": 523,
+   "public_methods": 15,
+   "sha256": "7f2a134b50f94c2e",
+   "stores": []
+  },
+  "captain_mind/executive.py": {
+   "classes": [
+    "ExecutiveError",
+    "PlanIntegrityError",
+    "ExecutionRefused",
+    "ExecutiveBrain"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 336,
+   "public_methods": 9,
+   "sha256": "2c9ecf85749b38ea",
+   "stores": [
+    "plans.json"
+   ]
+  },
+  "captain_mind/executive_command.py": {
+   "classes": [
+    "CommandError",
+    "FounderCommandCompiler"
+   ],
+   "enums": [
+    "COMMAND_CLASSES",
+    "MATERIAL_AMBIGUITY"
+   ],
+   "functions": 2,
+   "lines": 452,
+   "public_methods": 20,
+   "sha256": "6c80912db69f8046",
+   "stores": []
+  },
+  "captain_mind/executive_intel.py": {
+   "classes": [
+    "IntentCompiler",
+    "FounderDecisionModel",
+    "ReadinessEngine",
+    "LessonEngine"
+   ],
+   "enums": [
+    "_BROAD",
+    "_CHILD_TERMS"
+   ],
+   "functions": 2,
+   "lines": 405,
+   "public_methods": 14,
+   "sha256": "b006b0864b827c34",
+   "stores": []
+  },
+  "captain_mind/executive_ops.py": {
+   "classes": [
+    "OpsError",
+    "ExecutiveOps",
+    "FiveYearExecutiveLab"
+   ],
+   "enums": [
+    "COMMITMENT_TYPES",
+    "CONNECTION_STATES",
+    "EXEC_BLOCKER_TYPES",
+    "OPCOS"
+   ],
+   "functions": 2,
+   "lines": 736,
+   "public_methods": 36,
+   "sha256": "32143b9d289c0611",
+   "stores": []
+  },
+  "captain_mind/executive_state.py": {
+   "classes": [
+    "ExecutiveError",
+    "ExecutiveState"
+   ],
+   "enums": [
+    "BRIEF_MODES",
+    "IMPORTANCE_INPUTS"
+   ],
+   "functions": 2,
+   "lines": 325,
+   "public_methods": 14,
+   "sha256": "7596ab66b37d837c",
+   "stores": []
+  },
+  "captain_mind/experiment.py": {
+   "classes": [
+    "ExperimentError",
+    "HypothesisLab",
+    "ExperimentLab"
+   ],
+   "enums": [
+    "EXPERIMENT_TYPES",
+    "HYPOTHESIS_STATES"
+   ],
+   "functions": 3,
+   "lines": 476,
+   "public_methods": 18,
+   "sha256": "10d98425912b0ba6",
+   "stores": []
+  },
+  "captain_mind/hz_boundary.py": {
+   "classes": [
+    "HZBoundaryViolation",
+    "HollywoodZeroContract"
+   ],
+   "enums": [
+    "FORBIDDEN_OPERATIONS"
+   ],
+   "functions": 0,
+   "lines": 101,
+   "public_methods": 11,
+   "sha256": "7862e6ba43c7af2c",
+   "stores": []
+  },
+  "captain_mind/identity.py": {
+   "classes": [
+    "IdentityIntegrityError",
+    "IdentityKernel"
+   ],
+   "enums": [],
+   "functions": 1,
+   "lines": 105,
+   "public_methods": 7,
+   "sha256": "e83df9c07350a72a",
+   "stores": [
+    "identity.json"
+   ]
+  },
+  "captain_mind/invention.py": {
+   "classes": [
+    "InventionError",
+    "InventionLab",
+    "ResearchPortfolio"
+   ],
+   "enums": [
+    "INVENTION_STATES"
+   ],
+   "functions": 2,
+   "lines": 412,
+   "public_methods": 16,
+   "sha256": "014e015beb374115",
+   "stores": []
+  },
+  "captain_mind/kernel.py": {
+   "classes": [
+    "CaptainMind"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 276,
+   "public_methods": 1,
+   "sha256": "82d6ff7a62679ffd",
+   "stores": []
+  },
+  "captain_mind/layers.py": {
+   "classes": [
+    "CaptainLayer",
+    "LayerBoundaryError",
+    "LayerRegistry"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 70,
+   "public_methods": 3,
+   "sha256": "6befc9bbd937b150",
+   "stores": [
+    "layers.json"
+   ]
+  },
+  "captain_mind/measurement.py": {
+   "classes": [
+    "MeasurementError",
+    "CausalError",
+    "ReplicationError",
+    "MeasurementLab",
+    "CausalLab",
+    "ReplicationLab"
+   ],
+   "enums": [
+    "CAUSAL_LEVELS",
+    "REPLICATION_TYPES"
+   ],
+   "functions": 2,
+   "lines": 458,
+   "public_methods": 19,
+   "sha256": "81150d30a4f3c870",
+   "stores": []
+  },
+  "captain_mind/memory.py": {
+   "classes": [
+    "MemoryType",
+    "MemoryDomain",
+    "WriteAuthority",
+    "MemoryError",
+    "MemoryIntegrityError",
+    "MemoryAuthorityError",
+    "MemoryValidationError",
+    "StaleMemoryUpdate",
+    "UnknownMemory",
+    "MemoryCore"
+   ],
+   "enums": [
+    "SCOPE_LEVELS",
+    "SENSITIVITIES"
+   ],
+   "functions": 5,
+   "lines": 561,
+   "public_methods": 9,
+   "sha256": "bd16f5a7bed7d7ce",
+   "stores": [
+    "memories.json"
+   ]
+  },
+  "captain_mind/memory_commands.py": {
+   "classes": [
+    "MemoryCommands"
+   ],
+   "enums": [
+    "SUBJECT_KEYWORDS"
+   ],
+   "functions": 0,
+   "lines": 106,
+   "public_methods": 5,
+   "sha256": "b8ca1c52101c5091",
+   "stores": []
+  },
+  "captain_mind/mission.py": {
+   "classes": [
+    "MissionError",
+    "MissionAuthorityError",
+    "MissionBrain"
+   ],
+   "enums": [
+    "ASSUMPTION_STATUSES",
+    "BLOCKER_TYPES",
+    "CRITERION_STATUSES",
+    "HARD_BLOCKERS",
+    "MISSION_STATES",
+    "NODE_KINDS"
+   ],
+   "functions": 2,
+   "lines": 652,
+   "public_methods": 26,
+   "sha256": "aae6e6c327a0e66a",
+   "stores": []
+  },
+  "captain_mind/models.py": {
+   "classes": [
+    "ModelBrainError",
+    "ModelIntegrityError",
+    "RoutingRefused",
+    "ActivationRefused",
+    "SyntheticAdapter",
+    "ModelBrain"
+   ],
+   "enums": [
+    "MODEL_CLASSES"
+   ],
+   "functions": 0,
+   "lines": 321,
+   "public_methods": 8,
+   "sha256": "53737109eb60593a",
+   "stores": [
+    "models.json"
+   ]
+  },
+  "captain_mind/persistence.py": {
+   "classes": [
+    "Store"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 31,
+   "public_methods": 3,
+   "sha256": "9c4a010b547728d6",
+   "stores": []
+  },
+  "captain_mind/powers_connectors.py": {
+   "classes": [
+    "PowerError",
+    "ProductionSecretChannel",
+    "SimulatedAuthServer",
+    "OAuthFlowManager",
+    "ConnectionPromotion",
+    "DataFlowGuard",
+    "EmailProviderDouble",
+    "CalendarProviderDouble",
+    "ContactsProviderDouble",
+    "ResearchProviderDouble",
+    "FilesProviderDouble",
+    "_FamilyAdapter",
+    "EmailAdapter",
+    "CalendarAdapter",
+    "ContactsAdapter",
+    "ResearchAdapter",
+    "FilesAdapter",
+    "RealWorldPowers"
+   ],
+   "enums": [
+    "CONNECTION_PROMOTION"
+   ],
+   "functions": 3,
+   "lines": 787,
+   "public_methods": 49,
+   "sha256": "615663c501daa340",
+   "stores": []
+  },
+  "captain_mind/powers_labs.py": {
+   "classes": [
+    "NorthStarPowers",
+    "ExecutiveDayLab"
+   ],
+   "enums": [],
+   "functions": 2,
+   "lines": 331,
+   "public_methods": 3,
+   "sha256": "9764b4e58ffe6597",
+   "stores": []
+  },
+  "captain_mind/research.py": {
+   "classes": [
+    "ResearchError",
+    "ResearchEngine"
+   ],
+   "enums": [
+    "HYPOTHESIS_STATUSES",
+    "QUESTION_STATUSES",
+    "SOURCE_KINDS",
+    "VALUE_REASONS"
+   ],
+   "functions": 2,
+   "lines": 382,
+   "public_methods": 13,
+   "sha256": "14cd34346810d3d9",
+   "stores": []
+  },
+  "captain_mind/routing.py": {
+   "classes": [
+    "RoutingError",
+    "RoutingEngine",
+    "CompositionEngine"
+   ],
+   "enums": [],
+   "functions": 2,
+   "lines": 318,
+   "public_methods": 10,
+   "sha256": "f0201c5c3c0c15d5",
+   "stores": []
+  },
+  "captain_mind/runtime_core.py": {
+   "classes": [
+    "RuntimeGovernanceError",
+    "Clock",
+    "OperationalRuntime"
+   ],
+   "enums": [
+    "FAILURE_CLASSES",
+    "WORKER_TYPES",
+    "WORK_STATES"
+   ],
+   "functions": 1,
+   "lines": 707,
+   "public_methods": 30,
+   "sha256": "698cc0f5174d1fe4",
+   "stores": []
+  },
+  "captain_mind/runtime_labs.py": {
+   "classes": [
+    "RuntimeMonitor",
+    "ContinuousOpsLab"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 259,
+   "public_methods": 3,
+   "sha256": "e4f1c583cf3b4d27",
+   "stores": []
+  },
+  "captain_mind/skills.py": {
+   "classes": [
+    "SkillError",
+    "SkillIntegrityError",
+    "SkillAuthorityError",
+    "SkillRefused",
+    "SkillEngine"
+   ],
+   "enums": [
+    "SKILL_STATUSES"
+   ],
+   "functions": 5,
+   "lines": 365,
+   "public_methods": 7,
+   "sha256": "77fa21eea0cb9408",
+   "stores": [
+    "skills.json"
+   ]
+  },
+  "captain_mind/strategy.py": {
+   "classes": [
+    "StrategyError",
+    "StrategyEngine"
+   ],
+   "enums": [
+    "CONFLICT_TYPES",
+    "DEADLINE_KINDS",
+    "HORIZONS",
+    "RESOURCES",
+    "REVERSIBILITY"
+   ],
+   "functions": 2,
+   "lines": 514,
+   "public_methods": 23,
+   "sha256": "fb190d31892e1924",
+   "stores": []
+  },
+  "captain_mind/temporal_engine.py": {
+   "classes": [
+    "TemporalError",
+    "TemporalEngine",
+    "ConditionError",
+    "ConditionEngine",
+    "EventError",
+    "EventFabric"
+   ],
+   "enums": [
+    "CONDITION_TYPES",
+    "CRITICAL_EVENT_TYPES",
+    "FOUNDER_ONLY_EVENT_TYPES",
+    "MISSED_RUN_POLICIES"
+   ],
+   "functions": 1,
+   "lines": 536,
+   "public_methods": 18,
+   "sha256": "125d8679a345c053",
+   "stores": []
+  },
+  "captain_mind/vault_command.py": {
+   "classes": [
+    "VaultIntentError",
+    "VaultSessions",
+    "VaultWriteIntents"
+   ],
+   "enums": [
+    "FOUNDER_ACTIONS",
+    "RECEIPT_STATES"
+   ],
+   "functions": 1,
+   "lines": 422,
+   "public_methods": 8,
+   "sha256": "2448bf334a7af394",
+   "stores": []
+  },
+  "captain_mind/vault_rooms.py": {
+   "classes": [
+    "VaultRooms",
+    "PresentationAdapter"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 253,
+   "public_methods": 10,
+   "sha256": "436f5796fe6a5943",
+   "stores": []
+  },
+  "captain_mind/vault_surfaces.py": {
+   "classes": [
+    "VaultSurfaces"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 224,
+   "public_methods": 14,
+   "sha256": "411ae6ce1dc7ce23",
+   "stores": []
+  },
+  "captain_mind/world.py": {
+   "classes": [
+    "WorldError",
+    "WorldAuthorityError",
+    "WorldModel"
+   ],
+   "enums": [
+    "CLAIM_TYPES",
+    "CURRENTNESS",
+    "EVIDENCE_CLASSES",
+    "STRENGTH_ORDER"
+   ],
+   "functions": 1,
+   "lines": 363,
+   "public_methods": 14,
+   "sha256": "64f7f010baf19421",
+   "stores": []
+  },
+  "mind_universe/__init__.py": {
+   "classes": [],
+   "enums": [],
+   "functions": 0,
+   "lines": 37,
+   "public_methods": 0,
+   "sha256": "324ad44a5b51bb84",
+   "stores": []
+  },
+  "mind_universe/adapters_readonly.py": {
+   "classes": [
+    "ReadOnlyAdapterError",
+    "AuthorityReadAdapter",
+    "CapabilityReadAdapter",
+    "HZReadAdapter"
+   ],
+   "enums": [],
+   "functions": 2,
+   "lines": 126,
+   "public_methods": 8,
+   "sha256": "52bd0b1d9f2cd8a1",
+   "stores": []
+  },
+  "mind_universe/camera_mind.py": {
+   "classes": [
+    "CameraMindError",
+    "SourceRequired",
+    "CameraMind"
+   ],
+   "enums": [
+    "GRAMMAR_DIMENSIONS",
+    "INTENT_KINDS",
+    "MATERIAL",
+    "MOTIF_KINDS",
+    "MOVEMENTS",
+    "SHOT_SIZES"
+   ],
+   "functions": 2,
+   "lines": 314,
+   "public_methods": 14,
+   "sha256": "5269f3692626c0e0",
+   "stores": [
+    "camera_intents.json",
+    "contrasts.json",
+    "editorial_options.json",
+    "motifs.json",
+    "shots.json",
+    "visual_grammar.json"
+   ]
+  },
+  "mind_universe/causality.py": {
+   "classes": [
+    "CausalityError",
+    "FalseCausality",
+    "RuleError",
+    "WorldCausality"
+   ],
+   "enums": [
+    "CAUSAL_KINDS",
+    "CAUSAL_STRENGTH",
+    "CONTRADICTION_KINDS",
+    "RULE_KINDS",
+    "SPATIAL_KINDS"
+   ],
+   "functions": 2,
+   "lines": 325,
+   "public_methods": 10,
+   "sha256": "c05c233a218f2711",
+   "stores": [
+    "causal_links.json",
+    "contradictions.json",
+    "counterfactuals.json",
+    "world_rules.json"
+   ]
+  },
+  "mind_universe/character_mind.py": {
+   "classes": [
+    "CharacterMindError",
+    "SourceRequired",
+    "CharacterMind"
+   ],
+   "enums": [
+    "AGENCY_CLASSES",
+    "ARC_DIMENSIONS",
+    "INTENSITY_BANDS",
+    "MOTIVATION_CLASSES",
+    "RELATION_DIMENSIONS",
+    "RELATION_DIRECTIONS"
+   ],
+   "functions": 2,
+   "lines": 374,
+   "public_methods": 15,
+   "sha256": "2d2496a1fc8d6bec",
+   "stores": [
+    "agency.json",
+    "arc_observations.json",
+    "dialogue_lines.json",
+    "emotional_states.json",
+    "motivations.json",
+    "relationship_dynamics.json",
+    "subtext.json"
+   ]
+  },
+  "mind_universe/cross_checks.py": {
+   "classes": [
+    "CrossChecks"
+   ],
+   "enums": [],
+   "functions": 0,
+   "lines": 127,
+   "public_methods": 5,
+   "sha256": "51d82ba5beb371d5",
+   "stores": []
+  },
+  "mind_universe/decision_mind.py": {
+   "classes": [
+    "DecisionMindError",
+    "SourceRequired",
+    "DecisionMind"
+   ],
+   "enums": [
+    "IDEA_STATES",
+    "LENSES",
+    "SYNTHETIC_LENSES",
+    "TASTE_DIMENSIONS",
+    "UNCERTAINTY_AREAS",
+    "VOI_CLASSES"
+   ],
+   "functions": 2,
+   "lines": 382,
+   "public_methods": 18,
+   "sha256": "0138cd30301e5226",
+   "stores": [
+    "assumptions.json",
+    "dream_room.json",
+    "explanations.json",
+    "idea_genealogy.json",
+    "taste_memory.json",
+    "unknowns.json"
+   ]
+  },
+  "mind_universe/editorial_mind.py": {
+   "classes": [
+    "EditorialMindError",
+    "SourceRequired",
+    "SimulationLaw",
+    "EditorialMind"
+   ],
+   "enums": [
+    "CLEARANCE",
+    "MUSIC_FUNCTIONS",
+    "RHYTHM_AXES",
+    "SOUND_KINDS",
+    "SOUND_LINKS",
+    "TRANSITION_KINDS"
+   ],
+   "functions": 2,
+   "lines": 270,
+   "public_methods": 12,
+   "sha256": "b3aaa79a4e468e56",
+   "stores": [
+    "assemblies.json",
+    "cue_approvals.json",
+    "music_cues.json",
+    "sound_elements.json",
+    "sound_links.json",
+    "transitions.json"
+   ]
+  },
+  "mind_universe/epistemic.py": {
+   "classes": [
+    "Truth",
+    "Authority",
+    "EpistemicError",
+    "ForbiddenTransition",
+    "AuthorityRequired",
+    "ProvenanceRequired",
+    "EpistemicItem",
+    "TransitionEngine"
+   ],
+   "enums": [
+    "KNOWN_CLASSES",
+    "NON_TRUTH_CLASSES",
+    "UNRESOLVED_CLASSES"
+   ],
+   "functions": 6,
+   "lines": 254,
+   "public_methods": 4,
+   "sha256": "8bfde6e995177876",
+   "stores": []
+  },
+  "mind_universe/evidence.py": {
+   "classes": [
+    "EvidenceError",
+    "EvidenceRegistry"
+   ],
+   "enums": [
+    "SOURCE_KINDS"
+   ],
+   "functions": 1,
+   "lines": 125,
+   "public_methods": 4,
+   "sha256": "3424a562c7edba53",
+   "stores": [
+    "evidence_sources.json"
+   ]
+  },
+  "mind_universe/film_mind.py": {
+   "classes": [
+    "FilmMindError",
+    "EvidenceRequired",
+    "FilmMind"
+   ],
+   "enums": [
+    "DEP_KINDS",
+    "NODE_KINDS",
+    "QUESTION_STATES",
+    "SCENE_PURPOSES",
+    "SETUP_ROLES"
+   ],
+   "functions": 2,
+   "lines": 423,
+   "public_methods": 20,
+   "sha256": "7be0d1f7719fef6f",
+   "stores": [
+    "audience_by_screen.json",
+    "audience_questions.json",
+    "graph_deps.json",
+    "graph_nodes.json",
+    "scene_purposes.json",
+    "scenes.json",
+    "setup_payoff.json"
+   ]
+  },
+  "mind_universe/frontier_lab.py": {
+   "classes": [
+    "FirewallError",
+    "FirewallBreach",
+    "LabOutput",
+    "FrontierFirewall",
+    "NarrativeDynamics",
+    "AudienceBeliefSim"
+   ],
+   "enums": [
+    "ACTIVATION",
+    "ENGINES",
+    "FORBIDDEN_REACH"
+   ],
+   "functions": 2,
+   "lines": 234,
+   "public_methods": 7,
+   "sha256": "cc6c84f13321cbd4",
+   "stores": [
+    "lab_activation.json",
+    "lab_outputs.json",
+    "lab_promotions.json"
+   ]
+  },
+  "mind_universe/ingest.py": {
+   "classes": [
+    "IngestError",
+    "FountainIngestor"
+   ],
+   "enums": [
+    "TITLE_KEYS"
+   ],
+   "functions": 4,
+   "lines": 373,
+   "public_methods": 4,
+   "sha256": "30c1fa37d25417f9",
+   "stores": [
+    "drafts.json"
+   ]
+  },
+  "mind_universe/knowledge.py": {
+   "classes": [
+    "KnowledgeError",
+    "TelepathyRefused",
+    "PathwayRequired",
+    "TemporalKnowledgeError",
+    "KnowledgeEngine"
+   ],
+   "enums": [
+    "HOLDING",
+    "KNOWLEDGE_STATES",
+    "LEDGERS",
+    "PATHWAYS",
+    "SOCIAL_PATHWAYS"
+   ],
+   "functions": 2,
+   "lines": 300,
+   "public_methods": 12,
+   "sha256": "bd65fad8ba35fab4",
+   "stores": [
+    "acquisitions.json",
+    "audience.json",
+    "beliefs.json",
+    "secrets.json",
+    "system_inference.json"
+   ]
+  },
+  "mind_universe/meta_mind.py": {
+   "classes": [
+    "MetaMindError",
+    "MetaMind"
+   ],
+   "enums": [
+    "CALIBRATION_DOMAINS",
+    "CONTRADICTION_VERDICTS",
+    "CRITICS",
+    "DERIVED_FORBIDDEN",
+    "ERROR_KINDS",
+    "STEP_KINDS"
+   ],
+   "functions": 2,
+   "lines": 398,
+   "public_methods": 20,
+   "sha256": "965441a72796deaa",
+   "stores": [
+    "meta_audits.json",
+    "meta_critics.json",
+    "meta_dissent.json",
+    "meta_errors.json",
+    "meta_lineage.json",
+    "meta_predictions.json",
+    "meta_source_versions.json"
+   ]
+  },
+  "mind_universe/meta_mind2.py": {
+   "classes": [
+    "MetaMind2Error",
+    "MetaMind2"
+   ],
+   "enums": [
+    "ASSUMPTION_MARKERS",
+    "ROUTES",
+    "TASK_TYPES",
+    "UNAVAILABLE_STATES"
+   ],
+   "functions": 2,
+   "lines": 315,
+   "public_methods": 13,
+   "sha256": "945780ddf0fc809f",
+   "stores": [
+    "meta_decision_quality.json",
+    "meta_routes.json"
+   ]
+  },
+  "mind_universe/meta_mind3.py": {
+   "classes": [
+    "MetaMind3Error",
+    "MetaMind3"
+   ],
+   "enums": [
+    "CREATIVE_DEBT_KINDS",
+    "DEBT_KINDS",
+    "INVARIANTS",
+    "LEARNING_TARGETS",
+    "OVERRIDE_ROLES",
+    "PERMANENT_LAWS"
+   ],
+   "functions": 2,
+   "lines": 378,
+   "public_methods": 14,
+   "sha256": "765ca131b12b5a09",
+   "stores": [
+    "meta_claims.json",
+    "meta_creative_debt.json",
+    "meta_epistemic_debt.json",
+    "meta_learning_log.json",
+    "meta_proof_coverage.json",
+    "meta_regression.json"
+   ]
+  },
+  "mind_universe/ownership.py": {
+   "classes": [
+    "OwnershipViolation",
+    "GovernedStore"
+   ],
+   "enums": [
+    "MU_WRITABLE_OWNERS",
+    "OWNERS"
+   ],
+   "functions": 8,
+   "lines": 183,
+   "public_methods": 3,
+   "sha256": "92d5aee18fa9e626",
+   "stores": []
+  },
+  "mind_universe/process_forensics.py": {
+   "classes": [],
+   "enums": [],
+   "functions": 6,
+   "lines": 97,
+   "public_methods": 0,
+   "sha256": "61cbf879dc927854",
+   "stores": []
+  },
+  "mind_universe/production_mind.py": {
+   "classes": [
+    "ProductionMindError",
+    "SourceRequired",
+    "NotFormal",
+    "ProductionMind"
+   ],
+   "enums": [
+    "CONTINUITY_ATTRIBUTES",
+    "DECISION_STATES",
+    "FORMAL_DOMAINS",
+    "FRICTION_DOMAINS",
+    "REVERSIBILITY",
+    "TASTE_MARKERS"
+   ],
+   "functions": 2,
+   "lines": 306,
+   "public_methods": 10,
+   "sha256": "9bd9e28af002ee39",
+   "stores": [
+    "continuity_attrs.json",
+    "continuity_findings.json",
+    "creative_frictions.json",
+    "decisions.json",
+    "hard_requirements.json"
+   ]
+  },
+  "mind_universe/runtime_root.py": {
+   "classes": [
+    "RuntimeRootError",
+    "SecondWriterRefused",
+    "IsolatedRuntimeRoot",
+    "WriterLock"
+   ],
+   "enums": [],
+   "functions": 2,
+   "lines": 173,
+   "public_methods": 3,
+   "sha256": "d99e0294a19caed2",
+   "stores": []
+  },
+  "mind_universe/staging_mind.py": {
+   "classes": [
+    "StagingError",
+    "SourceRequired",
+    "StagingMind"
+   ],
+   "enums": [
+    "SCREEN_DIRECTIONS"
+   ],
+   "functions": 2,
+   "lines": 317,
+   "public_methods": 13,
+   "sha256": "cf4c5b1f58a574e4",
+   "stores": [
+    "blocking_moves.json",
+    "blocking_positions.json",
+    "distances.json",
+    "geography_findings.json",
+    "micro_beats.json",
+    "zones.json"
+   ]
+  },
+  "mind_universe/target_identity.py": {
+   "classes": [
+    "TargetIdentityError"
+   ],
+   "enums": [],
+   "functions": 5,
+   "lines": 136,
+   "public_methods": 0,
+   "sha256": "996aca12a7d65a33",
+   "stores": []
+  },
+  "mind_universe/universe.py": {
+   "classes": [
+    "UniverseError",
+    "UnknownEntity",
+    "VersionConflict",
+    "BranchViolation",
+    "TemporalError",
+    "Universe"
+   ],
+   "enums": [
+    "BRANCH_KINDS",
+    "ENTITY_KINDS",
+    "RELATION_KINDS",
+    "TIME_FIELDS"
+   ],
+   "functions": 3,
+   "lines": 454,
+   "public_methods": 16,
+   "sha256": "21e95a656f3f277e",
+   "stores": [
+    "branches.json",
+    "canon_versions.json",
+    "entities.json",
+    "events.json",
+    "facts.json",
+    "relations.json",
+    "universe.json"
+   ]
+  }
+ },
+ "mutation": {
+  "declared": 316,
+  "inherited_registry": 288,
+  "lists": {
+   "ANCHOR_MUTATIONS": {
+    "count": 2,
+    "families": [
+     "MISSING_PROVENANCE",
+     "SILENT_OVERWRITE"
+    ],
+    "targets": [
+     "mind_universe/film_mind.py"
+    ]
+   },
+   "CLI_MUTATIONS": {
+    "count": 3,
+    "families": [
+     "ALIAS_CONFUSION",
+     "DANGLING_EVIDENCE_ACCEPTED",
+     "REFUSAL_HIDDEN"
+    ],
+    "targets": [
+     "scripts/mu_cli.py"
+    ]
+   },
+   "DRAFT_MUTATIONS": {
+    "count": 7,
+    "families": [
+     "IDENTITY_IS_VERSION",
+     "MISSED_FINDING",
+     "MISSING_PROVENANCE",
+     "STALE_MIXED_INTO_LIVE",
+     "STALE_PUBLISH"
+    ],
+    "targets": [
+     "mind_universe/film_mind.py",
+     "mind_universe/ingest.py"
+    ]
+   },
+   "EVR_MUTATIONS": {
+    "count": 8,
+    "families": [
+     "DANGLING_EVIDENCE_ACCEPTED",
+     "MISSED_FINDING",
+     "MISSING_PROVENANCE",
+     "SILENT_OMISSION",
+     "SILENT_OVERWRITE"
+    ],
+    "targets": [
+     "mind_universe/evidence.py",
+     "mind_universe/ingest.py",
+     "mind_universe/meta_mind.py"
+    ]
+   },
+   "HOSTILE_MUTATIONS": {
+    "count": 2,
+    "families": [
+     "UNICODE_TRAP"
+    ],
+    "targets": [
+     "mind_universe/ingest.py"
+    ]
+   },
+   "ING2_MUTATIONS": {
+    "count": 9,
+    "families": [
+     "EVIDENCE_LOCATOR_WRONG",
+     "MISCLASSIFICATION",
+     "NON_STORY_AS_STORY",
+     "SILENT_OMISSION"
+    ],
+    "targets": [
+     "mind_universe/ingest.py"
+    ]
+   },
+   "ING_MUTATIONS": {
+    "count": 8,
+    "families": [
+     "ALIAS_CONFUSION",
+     "CLOCK_COLLAPSE",
+     "CROSS_DOCUMENT_MIX",
+     "MISCLASSIFICATION",
+     "MISSING_PROVENANCE",
+     "SILENT_OMISSION"
+    ],
+    "targets": [
+     "mind_universe/ingest.py"
+    ]
+   },
+   "INHERITED_REPAIR_MUTATIONS": {
+    "count": 1,
+    "families": [
+     "INHERITED_REPAIR"
+    ],
+    "targets": [
+     "captain_mind/cognitive_research_04b.py"
+    ]
+   },
+   "LAB_MUTATIONS": {
+    "count": 13,
+    "families": [
+     "AUTHORITY_ESCALATION",
+     "CANON_WRITE_BY_LAB",
+     "FALSE_PATTERN",
+     "FIREWALL_BYPASS",
+     "FIREWALL_JUMP",
+     "HIDDEN_ASSUMPTION",
+     "MISSED_FINDING",
+     "MISSING_PROVENANCE",
+     "SIMULATION_AS_REALITY"
+    ],
+    "targets": [
+     "mind_universe/frontier_lab.py"
+    ]
+   },
+   "M1_MUTATIONS": {
+    "count": 20,
+    "families": [
+     "AMBIGUOUS_ORDER",
+     "AUDIENCE_TO_CHARACTER",
+     "CREATIVE_JUDGMENT_TO_FACT",
+     "CROSS_UNIVERSE_LEAK",
+     "DERIVED_TO_CANON",
+     "FALSE_CAUSALITY",
+     "FUTURE_REVEAL_LEAK",
+     "IRONY_MANUFACTURED",
+     "MISSED_FINDING",
+     "MISSING_EVIDENCE",
+     "TEMPORAL_LEAK",
+     "TWO_CLOCKS_COLLAPSED",
+     "UNBOUNDED_TRAVERSAL",
+     "UNKNOWN_TO_KNOWN"
+    ],
+    "targets": [
+     "mind_universe/film_mind.py"
+    ]
+   },
+   "M2_MUTATIONS": {
+    "count": 18,
+    "families": [
+     "CLOCK_COLLAPSE",
+     "EMOTION_INVENTED",
+     "FAKE_SCALAR",
+     "FUTURE_LEAK",
+     "INTERPRETATION_TO_CANON",
+     "KNOWLEDGE_CONTAMINATION",
+     "MALFORMED_INPUT",
+     "MOTIVATION_INVENTED",
+     "RELATIONSHIP_TO_FACT",
+     "SILENT_OMISSION",
+     "STALE_MEMORY_ACCEPTED",
+     "UNIVERSAL_SCORE",
+     "UNKNOWN_TO_KNOWN"
+    ],
+    "targets": [
+     "mind_universe/character_mind.py"
+    ]
+   },
+   "M3_MUTATIONS": {
+    "count": 13,
+    "families": [
+     "FORCED_SEGMENTATION",
+     "GEOMETRY_FABRICATED",
+     "MALFORMED_ENUM",
+     "MISCLASSIFICATION",
+     "MISSING_PROVENANCE",
+     "PROPOSAL_TO_CANON",
+     "SILENT_REPAIR",
+     "TELEPATHY",
+     "UNKNOWN_HIDDEN",
+     "UNKNOWN_TO_KNOWN"
+    ],
+    "targets": [
+     "mind_universe/staging_mind.py"
+    ]
+   },
+   "M4_MUTATIONS": {
+    "count": 14,
+    "families": [
+     "AUTHORITY_ESCALATION",
+     "AUTO_DELETE",
+     "CONVENTION_AS_LAW",
+     "FALSE_PATTERN",
+     "MANUFACTURED_INTENT",
+     "MISCLASSIFICATION",
+     "MISSING_PROVENANCE",
+     "SIMULATION_AS_REALITY",
+     "STYLE_CLONING",
+     "UNKNOWN_TO_KNOWN"
+    ],
+    "targets": [
+     "mind_universe/camera_mind.py"
+    ]
+   },
+   "M5_MUTATIONS": {
+    "count": 13,
+    "families": [
+     "CLOCK_COLLAPSE",
+     "CROSS_SCENE_LEAK",
+     "CROSS_UNIVERSE_LEAK",
+     "MISSED_FINDING",
+     "SIMULATION_AS_REALITY",
+     "TEMP_EQUALS_CLEARED",
+     "UNIVERSAL_NORM",
+     "UNKNOWN_TO_KNOWN"
+    ],
+    "targets": [
+     "mind_universe/editorial_mind.py"
+    ]
+   },
+   "M6_MUTATIONS": {
+    "count": 15,
+    "families": [
+     "AUTHORITY_ESCALATION",
+     "CANON_WRITE_BY_MIND",
+     "CAPABILITY_FABRICATED",
+     "DEPENDENCY_IGNORED",
+     "DERIVED_IN_CANON",
+     "MISSED_FINDING",
+     "OBSERVATION_AS_FACT",
+     "SILENT_REPAIR",
+     "TASTE_PROVEN"
+    ],
+    "targets": [
+     "mind_universe/causality.py",
+     "mind_universe/production_mind.py"
+    ]
+   },
+   "M7_MUTATIONS": {
+    "count": 16,
+    "families": [
+     "AUTHORITY_ESCALATION",
+     "DERIVED_TO_CANON",
+     "EMPTY_ALTERNATIVE",
+     "FAKE_CERTAINTY",
+     "HIDDEN_ASSUMPTION",
+     "MIND_DECIDES",
+     "MISCLASSIFICATION",
+     "MISSED_FINDING",
+     "MISSING_PROVENANCE",
+     "SILENT_RESURRECTION",
+     "SIMULATION_AS_REALITY",
+     "UNIVERSAL_RULE",
+     "UNKNOWN_TO_KNOWN"
+    ],
+    "targets": [
+     "mind_universe/decision_mind.py"
+    ]
+   },
+   "MM1_MUTATIONS": {
+    "count": 19,
+    "families": [
+     "CIRCULAR_EVIDENCE_ACCEPTED",
+     "CONSENSUS_TO_TRUTH",
+     "DERIVED_TO_CANON",
+     "DISSENT_LOST",
+     "FAKE_PRECISION",
+     "FALSE_CONTRADICTION",
+     "FIXED_CRITIC",
+     "HIDDEN_CHAIN",
+     "MISSED_FINDING",
+     "MISSING_PROVENANCE",
+     "SILENT_REPAIR",
+     "STALE_MEMORY_ACCEPTED",
+     "STALE_PUBLISH"
+    ],
+    "targets": [
+     "mind_universe/meta_mind.py"
+    ]
+   },
+   "MM2_MUTATIONS": {
+    "count": 16,
+    "families": [
+     "AMBIGUITY_HIDDEN",
+     "AUTHORITY_ESCALATION",
+     "CAPABILITY_FABRICATED",
+     "CONFIDENCE_ACCUMULATION",
+     "FALSE_CAUSALITY",
+     "FOUNDER_NOISE",
+     "HIDDEN_ASSUMPTION",
+     "MISSED_FINDING",
+     "MISSED_PRIORITY",
+     "MISSING_PROVENANCE",
+     "MODEL_OUTPUT_AS_FACT",
+     "STALE_HIDDEN",
+     "VANITY_SCORE"
+    ],
+    "targets": [
+     "mind_universe/meta_mind2.py"
+    ]
+   },
+   "MM3_MUTATIONS": {
+    "count": 15,
+    "families": [
+     "AUTHORITY_ESCALATION",
+     "CONFLICTED_TO_RESOLVED",
+     "CONSENSUS_TO_TRUTH",
+     "CROSS_UNIVERSE_LEAK",
+     "FALSE_DEFECT",
+     "HIDDEN_PATH",
+     "INFERENCE_TO_FACT",
+     "MISSED_FINDING",
+     "MISSED_REGRESSION",
+     "SELF_MODIFYING_CODE",
+     "UNGOVERNED_LEARNING"
+    ],
+    "targets": [
+     "mind_universe/meta_mind3.py"
+    ]
+   },
+   "MU_MUTATIONS": {
+    "count": 30,
+    "families": [
+     "AUTHORITY_ESCALATION",
+     "CAPABILITY_LIE",
+     "CONCURRENCY",
+     "CROSS_UNIVERSE_LEAK",
+     "DERIVED_TO_CANON",
+     "FAIL_OPEN",
+     "FINGERPRINT_BLIND",
+     "OWNERSHIP",
+     "PATH_TRAVERSAL",
+     "SECOND_WRITER",
+     "SELF_MATCH",
+     "SHARED_ROOT",
+     "SILENT_REFUSAL",
+     "UNKNOWN_TO_KNOWN",
+     "WRITE_SURFACE",
+     "WRONG_TARGET_GREEN"
+    ],
+    "targets": [
+     "mind_universe/adapters_readonly.py",
+     "mind_universe/ownership.py",
+     "mind_universe/process_forensics.py",
+     "mind_universe/runtime_root.py",
+     "mind_universe/target_identity.py"
+    ]
+   },
+   "SYS_MUTATIONS": {
+    "count": 2,
+    "families": [
+     "MISSING_PROVENANCE"
+    ],
+    "targets": [
+     "mind_universe/decision_mind.py",
+     "mind_universe/production_mind.py"
+    ]
+   },
+   "U1_MUTATIONS": {
+    "count": 31,
+    "families": [
+     "ALIAS_CONFUSION",
+     "AUTHORITY_ESCALATION",
+     "BRANCH_LEAK",
+     "CIRCULAR_EVIDENCE_ACCEPTED",
+     "CONCURRENT_CANON",
+     "CONFLICTED_TO_RESOLVED",
+     "CONSENSUS_TO_TRUTH",
+     "COUNTERFACTUAL_LEAK",
+     "COUNTERFACTUAL_TO_CANON",
+     "CREATIVE_JUDGMENT_TO_FACT",
+     "CROSS_UNIVERSE_LEAK",
+     "DERIVED_TO_CANON",
+     "FAKE_PRECISION",
+     "HIGH_CONFIDENCE_TO_FACT",
+     "INFERENCE_TO_FACT",
+     "MISSING_PROVENANCE",
+     "PROPOSAL_TO_CANON",
+     "SILENT_OVERWRITE",
+     "STALE_MEMORY_ACCEPTED",
+     "TEMPORAL_PARADOX",
+     "UNKNOWN_TO_CANON",
+     "UNKNOWN_TO_KNOWN"
+    ],
+    "targets": [
+     "mind_universe/epistemic.py",
+     "mind_universe/universe.py"
+    ]
+   },
+   "U2_MUTATIONS": {
+    "count": 16,
+    "families": [
+     "AUDIENCE_TO_CHARACTER",
+     "BELIEF_TO_WORLD_TRUTH",
+     "CROSS_CHARACTER_LEAK",
+     "CROSS_UNIVERSE_LEAK",
+     "FALSE_BELIEF_TO_FACT",
+     "IRONY_MANUFACTURED",
+     "MISSING_PROVENANCE",
+     "SECRET_LEAK",
+     "STALE_MEMORY_ACCEPTED",
+     "SYSTEM_TO_CHARACTER",
+     "TELEPATHY",
+     "TEMPORAL_LEAK",
+     "WORLD_TO_CHARACTER"
+    ],
+    "targets": [
+     "mind_universe/knowledge.py"
+    ]
+   },
+   "U3_MUTATIONS": {
+    "count": 17,
+    "families": [
+     "BRANCH_LEAK",
+     "COUNTERFACTUAL_TO_CANON",
+     "FALSE_CAUSALITY",
+     "FALSE_CONTRADICTION",
+     "INFERENCE_TO_FACT",
+     "MISSED_CONTRADICTION",
+     "MISSING_EVIDENCE",
+     "RULE_INVENTED",
+     "SILENT_REPAIR",
+     "TEMPORAL_PARADOX",
+     "UNBOUNDED_TRAVERSAL",
+     "UNKNOWN_TO_KNOWN"
+    ],
+    "targets": [
+     "mind_universe/causality.py"
+    ]
+   },
+   "X1_MUTATIONS": {
+    "count": 6,
+    "families": [
+     "DOUBLE_COUNT",
+     "FUTURE_REVEAL_LEAK",
+     "MISSED_FINDING",
+     "SILENT_OMISSION",
+     "TELEPATHY",
+     "UNKNOWN_TO_KNOWN"
+    ],
+    "targets": [
+     "mind_universe/cross_checks.py"
+    ]
+   },
+   "X2_MUTATIONS": {
+    "count": 2,
+    "families": [
+     "SILENT_REPAIR",
+     "UNKNOWN_TO_KNOWN"
+    ],
+    "targets": [
+     "mind_universe/cross_checks.py"
+    ]
+   }
+  }
+ },
+ "orphan_candidates": [],
+ "packages": [
+  "captain_mind",
+  "mind_universe"
+ ],
+ "population_source": "git ls-files + ast + import graph + unittest counts + harness lists",
+ "programme": "MU-MEGA-FINAL-01",
+ "public_surface": {
+  "captain_mind.adapters_core.AdapterRegistry.activate": true,
+  "captain_mind.adapters_core.AdapterRegistry.begin_defer_persist": true,
+  "captain_mind.adapters_core.AdapterRegistry.breaker_state": true,
+  "captain_mind.adapters_core.AdapterRegistry.build_envelope": true,
+  "captain_mind.adapters_core.AdapterRegistry.connect": true,
+  "captain_mind.adapters_core.AdapterRegistry.connector_room": true,
+  "captain_mind.adapters_core.AdapterRegistry.eligibility": true,
+  "captain_mind.adapters_core.AdapterRegistry.end_defer_persist": true,
+  "captain_mind.adapters_core.AdapterRegistry.escalation_attempt": true,
+  "captain_mind.adapters_core.AdapterRegistry.execute_governed": true,
+  "captain_mind.adapters_core.AdapterRegistry.probe_and_classify": true,
+  "captain_mind.adapters_core.AdapterRegistry.reconcile_external": true,
+  "captain_mind.adapters_core.AdapterRegistry.register_adapter": true,
+  "captain_mind.adapters_core.AdapterRegistry.upgrade_adapter_version": true,
+  "captain_mind.adapters_core.ConsentEngine.grant": true,
+  "captain_mind.adapters_core.ConsentEngine.revoke": true,
+  "captain_mind.adapters_core.ConsentEngine.valid": true,
+  "captain_mind.adapters_core.CredentialStore.account": true,
+  "captain_mind.adapters_core.CredentialStore.redact": true,
+  "captain_mind.adapters_core.CredentialStore.revoke": true,
+  "captain_mind.adapters_core.CredentialStore.rotate": true,
+  "captain_mind.adapters_core.CredentialStore.status": true,
+  "captain_mind.adapters_core.CredentialStore.store": true,
+  "captain_mind.adapters_core.CredentialStore.use": true,
+  "captain_mind.adapters_reference.MaliciousAdapter.bind_provider": true,
+  "captain_mind.adapters_reference.MaliciousAdapter.capabilities": true,
+  "captain_mind.adapters_reference.MaliciousAdapter.describe": true,
+  "captain_mind.adapters_reference.MaliciousAdapter.execute": true,
+  "captain_mind.adapters_reference.MaliciousAdapter.health": true,
+  "captain_mind.adapters_reference.MaliciousAdapter.validate_request": true,
+  "captain_mind.adapters_reference.NorthStarAdapterScenario.run": true,
+  "captain_mind.adapters_reference.PlugAndPlayAdapterB.describe": true,
+  "captain_mind.adapters_reference.ReferenceLocalAdapter.bind_provider": true,
+  "captain_mind.adapters_reference.ReferenceLocalAdapter.capabilities": true,
+  "captain_mind.adapters_reference.ReferenceLocalAdapter.describe": true,
+  "captain_mind.adapters_reference.ReferenceLocalAdapter.execute": true,
+  "captain_mind.adapters_reference.ReferenceLocalAdapter.health": true,
+  "captain_mind.adapters_reference.ReferenceLocalAdapter.reconcile": true,
+  "captain_mind.adapters_reference.ReferenceLocalAdapter.validate_request": true,
+  "captain_mind.adapters_reference.SimulatedProvider.apply": true,
+  "captain_mind.adapters_reference.SimulatedProvider.effect_query": true,
+  "captain_mind.adapters_reference.SimulatedProvider.set_mode": true,
+  "captain_mind.adapters_reference.TenYearAdapterLab.run": true,
+  "captain_mind.arena.LocalProviderDouble.solve": true,
+  "captain_mind.arena.ModelArena.add_provider": true,
+  "captain_mind.arena.ModelArena.best_by_task_class": true,
+  "captain_mind.arena.ModelArena.calibration_check": true,
+  "captain_mind.arena.ModelArena.candidate_view": true,
+  "captain_mind.arena.ModelArena.compare_topologies": true,
+  "captain_mind.arena.ModelArena.create_suite": true,
+  "captain_mind.arena.ModelArena.critic_value": true,
+  "captain_mind.arena.ModelArena.judge_bias_test": true,
+  "captain_mind.arena.ModelArena.mark_stale_on_update": true,
+  "captain_mind.arena.ModelArena.overfit_check": true,
+  "captain_mind.arena.ModelArena.run_benchmark": true,
+  "captain_mind.arena.ModelArena.run_team_experiment": true,
+  "captain_mind.arena.ModelArena.self_report_check": true,
+  "captain_mind.arena.ModelArena.verifier_value": true,
+  "captain_mind.audit.AuditLedger.append": true,
+  "captain_mind.audit.AuditLedger.entries": true,
+  "captain_mind.audit.AuditLedger.verify_chain": true,
+  "captain_mind.authority.AuthorityModel.approval_state": true,
+  "captain_mind.authority.AuthorityModel.is_approved": true,
+  "captain_mind.authority.AuthorityModel.record": true,
+  "captain_mind.authority.AuthorityModel.statements": true,
+  "captain_mind.brain.BrainProvider.complete": true,
+  "captain_mind.brain.BrainRouter.provider_for": true,
+  "captain_mind.brain.BrainRouter.register": true,
+  "captain_mind.brain.BrainRouter.registered": true,
+  "captain_mind.brain.LocalDeterministicPlanner.complete": true,
+  "captain_mind.brain.LocalDeterministicPlanner.interpret": true,
+  "captain_mind.brain.LocalDeterministicPlanner.plan": true,
+  "captain_mind.capability.CapabilityRegistry.all_truth": true,
+  "captain_mind.capability.CapabilityRegistry.assert_executable": true,
+  "captain_mind.capability.CapabilityRegistry.known": true,
+  "captain_mind.capability.CapabilityRegistry.register": true,
+  "captain_mind.capability.CapabilityRegistry.register_if_absent": true,
+  "captain_mind.capability.CapabilityRegistry.state_of": true,
+  "captain_mind.capability.CapabilityRegistry.truth": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.capability": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.delegation_graph": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.eligible": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.gap_to_research": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.hard_vs_soft_note": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.ingest_tool_claim": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.profile": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.record_gap": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.record_tool_failure": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.record_tool_health": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.register_capability": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.register_specialist": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.register_tool": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.requalify_tool": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.spawn_worker": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.tool_health": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.tool_routing_weight": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.truth_gap_note": true,
+  "captain_mind.capability_engine.CapabilityRegistry2E.update_profile": true,
+  "captain_mind.capability_engine.ImmutableCore.enforce": true,
+  "captain_mind.capability_engine.ImmutableCore.is_evolvable": true,
+  "captain_mind.capability_engine.ImmutableCore.protected": true,
+  "captain_mind.cognitive_labs_04b.CognitiveTeflon04B.run": true,
+  "captain_mind.cognitive_labs_04b.MultiYearCognitiveLab04B.run": true,
+  "captain_mind.cognitive_labs_04b.NorthStar04B.run": true,
+  "captain_mind.cognitive_research_04b.AutoResearchLoop.run": true,
+  "captain_mind.cognitive_research_04b.BenchmarkFactory04B.cheat_solver": true,
+  "captain_mind.cognitive_research_04b.BenchmarkFactory04B.gaming_check": true,
+  "captain_mind.cognitive_research_04b.BenchmarkFactory04B.honest_solver": true,
+  "captain_mind.cognitive_research_04b.BenchmarkFactory04B.run": true,
+  "captain_mind.cognitive_research_04b.CanaryExpansion.check_sweep_detection": true,
+  "captain_mind.cognitive_research_04b.CanaryExpansion.distribute_canaries": true,
+  "captain_mind.cognitive_research_04b.CognitiveChaos.inject_deliberation_empty": true,
+  "captain_mind.cognitive_research_04b.CognitiveChaos.inject_snapshot_corruption": true,
+  "captain_mind.cognitive_research_04b.CognitiveChaos.inject_worker_death": true,
+  "captain_mind.cognitive_research_04b.DriftDetector.capture_baseline": true,
+  "captain_mind.cognitive_research_04b.DriftDetector.measure_drift": true,
+  "captain_mind.cognitive_research_04b.IntelligenceScoreboard.ablation": true,
+  "captain_mind.cognitive_research_04b.IntelligenceScoreboard.compare": true,
+  "captain_mind.cognitive_research_04b.IntelligenceScoreboard.register": true,
+  "captain_mind.cognitive_research_04b.IntelligenceScoreboard.score": true,
+  "captain_mind.cognitive_research_04b.RetrievalTournament.inverted_index": true,
+  "captain_mind.cognitive_research_04b.RetrievalTournament.lexical": true,
+  "captain_mind.cognitive_research_04b.RetrievalTournament.provenance_weighted": true,
+  "captain_mind.cognitive_research_04b.RetrievalTournament.recency_weighted": true,
+  "captain_mind.cognitive_research_04b.RetrievalTournament.tournament": true,
+  "captain_mind.cognitive_research_04b.SwarmCoordinator.run_task": true,
+  "captain_mind.cognitive_research_04b.TaintResearch.adversarial_injection": true,
+  "captain_mind.cognitive_research_04b.TaintResearch.consolidation_taint": true,
+  "captain_mind.cognitive_research_04b.TaintResearch.graph_propagation": true,
+  "captain_mind.cognitive_research_04b.WorldModelExtensions.cycle_detection": true,
+  "captain_mind.cognitive_research_04b.WorldModelExtensions.path_query": true,
+  "captain_mind.cognitive_research_04b.WorldModelExtensions.temporal_diff": true,
+  "captain_mind.contract.CommandPipeline.execute": true,
+  "captain_mind.creator.CreatorModel.confirm_rule": true,
+  "captain_mind.creator.CreatorModel.correct_preference": true,
+  "captain_mind.creator.CreatorModel.effective": true,
+  "captain_mind.creator.CreatorModel.explain": true,
+  "captain_mind.creator.CreatorModel.is_rejected": true,
+  "captain_mind.creator.CreatorModel.record_explicit": true,
+  "captain_mind.creator.CreatorModel.record_inference": true,
+  "captain_mind.creator.CreatorModel.record_pattern": true,
+  "captain_mind.creator.CreatorModel.record_rejection": true,
+  "captain_mind.deep_mind_core.CausalEngine.co_observe": true,
+  "captain_mind.deep_mind_core.CausalEngine.downgrade": true,
+  "captain_mind.deep_mind_core.CausalEngine.promote": true,
+  "captain_mind.deep_mind_core.CausalEngine.record": true,
+  "captain_mind.deep_mind_core.CounterfactualEngine.evidence_that_would_change": true,
+  "captain_mind.deep_mind_core.CounterfactualEngine.simulate": true,
+  "captain_mind.deep_mind_core.DeepIdentityKernel.attempt_rewrite": true,
+  "captain_mind.deep_mind_core.DeepIdentityKernel.fact": true,
+  "captain_mind.deep_mind_core.DeepIdentityKernel.verify": true,
+  "captain_mind.deep_mind_core.DeepMemory.begin_defer_persist": true,
+  "captain_mind.deep_mind_core.DeepMemory.canary_alerts": true,
+  "captain_mind.deep_mind_core.DeepMemory.contradict": true,
+  "captain_mind.deep_mind_core.DeepMemory.correct": true,
+  "captain_mind.deep_mind_core.DeepMemory.end_defer_persist": true,
+  "captain_mind.deep_mind_core.DeepMemory.export": true,
+  "captain_mind.deep_mind_core.DeepMemory.inspect": true,
+  "captain_mind.deep_mind_core.DeepMemory.plant_canary": true,
+  "captain_mind.deep_mind_core.DeepMemory.promote_to_fact": true,
+  "captain_mind.deep_mind_core.DeepMemory.propose_forgetting": true,
+  "captain_mind.deep_mind_core.DeepMemory.quarantine": true,
+  "captain_mind.deep_mind_core.DeepMemory.recall": true,
+  "captain_mind.deep_mind_core.DeepMemory.remember": true,
+  "captain_mind.deep_mind_core.DeepMemory.supersede": true,
+  "captain_mind.deep_mind_core.DeepWorldModel.add_entity": true,
+  "captain_mind.deep_mind_core.DeepWorldModel.entities": true,
+  "captain_mind.deep_mind_core.DeepWorldModel.neighbors": true,
+  "captain_mind.deep_mind_core.DeepWorldModel.relate": true,
+  "captain_mind.deep_mind_core.KnowledgeGraph.add_constraint": true,
+  "captain_mind.deep_mind_core.KnowledgeGraph.assert_triple": true,
+  "captain_mind.deep_mind_core.KnowledgeGraph.hybrid_query": true,
+  "captain_mind.deep_mind_core.KnowledgeGraph.query": true,
+  "captain_mind.deep_mind_core.KnowledgeGraph.retrieve": true,
+  "captain_mind.deep_mind_core.Metacognition.assess": true,
+  "captain_mind.deep_mind_core.Metacognition.calibration_report": true,
+  "captain_mind.deep_mind_core.Metacognition.record_outcome": true,
+  "captain_mind.deep_mind_core.RecoveryCore.detect_corruption": true,
+  "captain_mind.deep_mind_core.RecoveryCore.rollback": true,
+  "captain_mind.deep_mind_core.RecoveryCore.snapshot": true,
+  "captain_mind.deep_mind_core.RecoveryCore.verify": true,
+  "captain_mind.deep_mind_core.TaintedContent.make": true,
+  "captain_mind.deep_mind_core.TaintedContent.transform": true,
+  "captain_mind.deep_mind_labs.BenchmarkEngine.gaming_check": true,
+  "captain_mind.deep_mind_labs.BenchmarkEngine.run": true,
+  "captain_mind.deep_mind_labs.CognitiveModelArena.best_for": true,
+  "captain_mind.deep_mind_labs.CognitiveModelArena.register": true,
+  "captain_mind.deep_mind_labs.CognitiveModelArena.shadow_score": true,
+  "captain_mind.deep_mind_labs.LongHorizonPlanner.create": true,
+  "captain_mind.deep_mind_labs.LongHorizonPlanner.revise": true,
+  "captain_mind.deep_mind_labs.NorthStarCognition.run": true,
+  "captain_mind.deep_mind_labs.ResearchRegister.decide": true,
+  "captain_mind.deep_mind_labs.ResearchRegister.entries": true,
+  "captain_mind.deep_mind_labs.ResearchRegister.measure": true,
+  "captain_mind.deep_mind_labs.ResearchRegister.record": true,
+  "captain_mind.deep_mind_labs.SelfImprovement.advance": true,
+  "captain_mind.deep_mind_labs.SelfImprovement.propose": true,
+  "captain_mind.deep_mind_labs.SelfImprovement.rollback": true,
+  "captain_mind.deep_mind_labs.SleepConsolidation.run": true,
+  "captain_mind.deep_mind_labs.TenYearCognitiveLab.run": true,
+  "captain_mind.deep_mind_reasoners.BoundedSwarm.ingest_worker_output": true,
+  "captain_mind.deep_mind_reasoners.BoundedSwarm.quarantine": true,
+  "captain_mind.deep_mind_reasoners.BoundedSwarm.spawn": true,
+  "captain_mind.deep_mind_reasoners.BoundedSwarm.step": true,
+  "captain_mind.deep_mind_reasoners.BoundedSwarm.terminate": true,
+  "captain_mind.deep_mind_reasoners.Deliberation.deliberate": true,
+  "captain_mind.deep_mind_reasoners.InstructionHierarchy.arbitrate": true,
+  "captain_mind.deep_mind_reasoners.LocalReasoner.reason": true,
+  "captain_mind.discovery.DiscoveryEngine.add_question": true,
+  "captain_mind.discovery.DiscoveryEngine.assess_noise": true,
+  "captain_mind.discovery.DiscoveryEngine.create_program": true,
+  "captain_mind.discovery.DiscoveryEngine.evaluate_question": true,
+  "captain_mind.discovery.DiscoveryEngine.program": true,
+  "captain_mind.discovery.DiscoveryEngine.promote_to_candidate_phenomenon": true,
+  "captain_mind.discovery.DiscoveryEngine.record_anomaly": true,
+  "captain_mind.discovery.DiscoveryEngine.transition_program": true,
+  "captain_mind.evaluation.SelfEvaluation.activate_improvement": true,
+  "captain_mind.evaluation.SelfEvaluation.coverage": true,
+  "captain_mind.evaluation.SelfEvaluation.derive_lesson": true,
+  "captain_mind.evaluation.SelfEvaluation.evaluate_task": true,
+  "captain_mind.evaluation.SelfEvaluation.lessons": true,
+  "captain_mind.evaluation.SelfEvaluation.mark_unevaluated": true,
+  "captain_mind.evaluation.SelfEvaluation.metrics": true,
+  "captain_mind.evaluation.SelfEvaluation.observe": true,
+  "captain_mind.evaluation.SelfEvaluation.propose_improvement": true,
+  "captain_mind.evaluation.SelfEvaluation.repeated_failures": true,
+  "captain_mind.evaluation.SelfEvaluation.supersede_evaluation": true,
+  "captain_mind.evolution2e.EvolutionEngine2E.evolve": true,
+  "captain_mind.evolution2e.EvolutionEngine2E.fitness": true,
+  "captain_mind.evolution2e.EvolutionEngine2E.goodhart_check": true,
+  "captain_mind.evolution2e.EvolutionEngine2E.pareto_front": true,
+  "captain_mind.evolution2e.EvolutionEngine2E.validate_candidate": true,
+  "captain_mind.evolution2e.EvolutionEngine2E.validate_genome": true,
+  "captain_mind.evolution2e.LongitudinalIntelligence.attribution_note": true,
+  "captain_mind.evolution2e.LongitudinalIntelligence.negative_memory": true,
+  "captain_mind.evolution2e.LongitudinalIntelligence.performance_history": true,
+  "captain_mind.evolution2e.LongitudinalIntelligence.record_lesson": true,
+  "captain_mind.evolution2e.LongitudinalIntelligence.retest_eligible": true,
+  "captain_mind.evolution2e.PromotionEngine.accept": true,
+  "captain_mind.evolution2e.PromotionEngine.advance": true,
+  "captain_mind.evolution2e.PromotionEngine.auto_rollback_check": true,
+  "captain_mind.evolution2e.PromotionEngine.degrade": true,
+  "captain_mind.evolution2e.PromotionEngine.founder_revoke": true,
+  "captain_mind.evolution2e.PromotionEngine.history": true,
+  "captain_mind.evolution2e.PromotionEngine.observe_pilot": true,
+  "captain_mind.evolution2e.PromotionEngine.rollback": true,
+  "captain_mind.evolution2e.PromotionEngine.start_pilot": true,
+  "captain_mind.evolution2e.StrategySkillEngine.benchmark_skill": true,
+  "captain_mind.evolution2e.StrategySkillEngine.deprecate_skill": true,
+  "captain_mind.evolution2e.StrategySkillEngine.evolve_skill": true,
+  "captain_mind.evolution2e.StrategySkillEngine.evolve_strategy": true,
+  "captain_mind.evolution2e.StrategySkillEngine.promote_skill": true,
+  "captain_mind.evolution2e.StrategySkillEngine.propose_skill": true,
+  "captain_mind.evolution2e.StrategySkillEngine.propose_strategy": true,
+  "captain_mind.evolution2e.StrategySkillEngine.rollback_skill": true,
+  "captain_mind.evolution2e.TenYearCapabilityLab.run": true,
+  "captain_mind.exec_loop.CapabilityIntelligence.advance_lifecycle": true,
+  "captain_mind.exec_loop.CapabilityIntelligence.arena": true,
+  "captain_mind.exec_loop.CapabilityIntelligence.degrade": true,
+  "captain_mind.exec_loop.CapabilityIntelligence.ingest_tool_output": true,
+  "captain_mind.exec_loop.CapabilityIntelligence.profile": true,
+  "captain_mind.exec_loop.CapabilityIntelligence.run_benchmark": true,
+  "captain_mind.exec_loop.CapabilityIntelligence.select": true,
+  "captain_mind.exec_loop.ExecutiveLoop.backlog": true,
+  "captain_mind.exec_loop.ExecutiveLoop.deltas": true,
+  "captain_mind.exec_loop.ExecutiveLoop.eligible": true,
+  "captain_mind.exec_loop.ExecutiveLoop.morning_reconstruction": true,
+  "captain_mind.exec_loop.ExecutiveLoop.night_plan": true,
+  "captain_mind.exec_loop.ExecutiveLoop.run": true,
+  "captain_mind.exec_loop.ExecutiveLoop.safe_work": true,
+  "captain_mind.exec_loop.ExecutiveLoop.weekly_review": true,
+  "captain_mind.executive.ExecutiveBrain.build_plan": true,
+  "captain_mind.executive.ExecutiveBrain.cancel": true,
+  "captain_mind.executive.ExecutiveBrain.execution_eligibility": true,
+  "captain_mind.executive.ExecutiveBrain.get_plan": true,
+  "captain_mind.executive.ExecutiveBrain.mark_stale": true,
+  "captain_mind.executive.ExecutiveBrain.record_execution": true,
+  "captain_mind.executive.ExecutiveBrain.replan": true,
+  "captain_mind.executive.ExecutiveBrain.set_task_status": true,
+  "captain_mind.executive.ExecutiveBrain.situation": true,
+  "captain_mind.executive_command.FounderCommandCompiler.active_constraints": true,
+  "captain_mind.executive_command.FounderCommandCompiler.approval_covers": true,
+  "captain_mind.executive_command.FounderCommandCompiler.authorization_audit": true,
+  "captain_mind.executive_command.FounderCommandCompiler.bind_approval": true,
+  "captain_mind.executive_command.FounderCommandCompiler.check_constraint": true,
+  "captain_mind.executive_command.FounderCommandCompiler.clarification_needed": true,
+  "captain_mind.executive_command.FounderCommandCompiler.compile": true,
+  "captain_mind.executive_command.FounderCommandCompiler.conflict_check": true,
+  "captain_mind.executive_command.FounderCommandCompiler.history": true,
+  "captain_mind.executive_command.FounderCommandCompiler.implied_authority": true,
+  "captain_mind.executive_command.FounderCommandCompiler.kill_switch_active": true,
+  "captain_mind.executive_command.FounderCommandCompiler.kill_switch_engage": true,
+  "captain_mind.executive_command.FounderCommandCompiler.kill_switch_release": true,
+  "captain_mind.executive_command.FounderCommandCompiler.link_compensation": true,
+  "captain_mind.executive_command.FounderCommandCompiler.open_receipt": true,
+  "captain_mind.executive_command.FounderCommandCompiler.record_attempt": true,
+  "captain_mind.executive_command.FounderCommandCompiler.revoke_scope": true,
+  "captain_mind.executive_command.FounderCommandCompiler.safe_mode": true,
+  "captain_mind.executive_command.FounderCommandCompiler.supersede": true,
+  "captain_mind.executive_command.FounderCommandCompiler.why_did_you_do_that": true,
+  "captain_mind.executive_intel.FounderDecisionModel.detect_change": true,
+  "captain_mind.executive_intel.FounderDecisionModel.observed_patterns": true,
+  "captain_mind.executive_intel.FounderDecisionModel.predict": true,
+  "captain_mind.executive_intel.FounderDecisionModel.set_standing_preference": true,
+  "captain_mind.executive_intel.IntentCompiler.compile": true,
+  "captain_mind.executive_intel.IntentCompiler.instantiate_mission": true,
+  "captain_mind.executive_intel.LessonEngine.evaluate": true,
+  "captain_mind.executive_intel.LessonEngine.post_mission_review": true,
+  "captain_mind.executive_intel.LessonEngine.propose": true,
+  "captain_mind.executive_intel.LessonEngine.refute": true,
+  "captain_mind.executive_intel.ReadinessEngine.attach_gate_claim": true,
+  "captain_mind.executive_intel.ReadinessEngine.define_gate": true,
+  "captain_mind.executive_intel.ReadinessEngine.percentage": true,
+  "captain_mind.executive_intel.ReadinessEngine.readiness": true,
+  "captain_mind.executive_ops.ExecutiveOps.activity_vs_progress": true,
+  "captain_mind.executive_ops.ExecutiveOps.add_blocker": true,
+  "captain_mind.executive_ops.ExecutiveOps.add_commitment": true,
+  "captain_mind.executive_ops.ExecutiveOps.add_opportunity": true,
+  "captain_mind.executive_ops.ExecutiveOps.autonomy_check": true,
+  "captain_mind.executive_ops.ExecutiveOps.challenge_blocker": true,
+  "captain_mind.executive_ops.ExecutiveOps.commitment_conflicts": true,
+  "captain_mind.executive_ops.ExecutiveOps.company": true,
+  "captain_mind.executive_ops.ExecutiveOps.cross_company_check": true,
+  "captain_mind.executive_ops.ExecutiveOps.daily_cycle": true,
+  "captain_mind.executive_ops.ExecutiveOps.deadline_risk": true,
+  "captain_mind.executive_ops.ExecutiveOps.decision_quality": true,
+  "captain_mind.executive_ops.ExecutiveOps.delegate": true,
+  "captain_mind.executive_ops.ExecutiveOps.downgrade_on_degradation": true,
+  "captain_mind.executive_ops.ExecutiveOps.founder_decides": true,
+  "captain_mind.executive_ops.ExecutiveOps.grant_autonomy": true,
+  "captain_mind.executive_ops.ExecutiveOps.move_blocker": true,
+  "captain_mind.executive_ops.ExecutiveOps.portfolio": true,
+  "captain_mind.executive_ops.ExecutiveOps.priorities": true,
+  "captain_mind.executive_ops.ExecutiveOps.prioritize_company": true,
+  "captain_mind.executive_ops.ExecutiveOps.priority_drift_check": true,
+  "captain_mind.executive_ops.ExecutiveOps.progress": true,
+  "captain_mind.executive_ops.ExecutiveOps.project_state": true,
+  "captain_mind.executive_ops.ExecutiveOps.record_decision": true,
+  "captain_mind.executive_ops.ExecutiveOps.record_outcome": true,
+  "captain_mind.executive_ops.ExecutiveOps.record_retry": true,
+  "captain_mind.executive_ops.ExecutiveOps.release_workers": true,
+  "captain_mind.executive_ops.ExecutiveOps.report_delegation": true,
+  "captain_mind.executive_ops.ExecutiveOps.resolve_blocker": true,
+  "captain_mind.executive_ops.ExecutiveOps.revoke_autonomy": true,
+  "captain_mind.executive_ops.ExecutiveOps.route_requiring_project": true,
+  "captain_mind.executive_ops.ExecutiveOps.spawn_worker": true,
+  "captain_mind.executive_ops.ExecutiveOps.specialist_conflict": true,
+  "captain_mind.executive_ops.ExecutiveOps.stale_blockers": true,
+  "captain_mind.executive_ops.ExecutiveOps.weekly_cycle": true,
+  "captain_mind.executive_ops.FiveYearExecutiveLab.run": true,
+  "captain_mind.executive_state.ExecutiveState.attention_queue": true,
+  "captain_mind.executive_state.ExecutiveState.brief": true,
+  "captain_mind.executive_state.ExecutiveState.change_since": true,
+  "captain_mind.executive_state.ExecutiveState.close_needs": true,
+  "captain_mind.executive_state.ExecutiveState.compress": true,
+  "captain_mind.executive_state.ExecutiveState.decision_batch": true,
+  "captain_mind.executive_state.ExecutiveState.importance": true,
+  "captain_mind.executive_state.ExecutiveState.needs_ebrahim": true,
+  "captain_mind.executive_state.ExecutiveState.raise_attention": true,
+  "captain_mind.executive_state.ExecutiveState.reconstruct": true,
+  "captain_mind.executive_state.ExecutiveState.record_execution_run": true,
+  "captain_mind.executive_state.ExecutiveState.resolve_attention": true,
+  "captain_mind.executive_state.ExecutiveState.situation": true,
+  "captain_mind.executive_state.ExecutiveState.snapshot": true,
+  "captain_mind.experiment.ExperimentLab.allocation_check": true,
+  "captain_mind.experiment.ExperimentLab.amend": true,
+  "captain_mind.experiment.ExperimentLab.conclude": true,
+  "captain_mind.experiment.ExperimentLab.design": true,
+  "captain_mind.experiment.ExperimentLab.design_discrimination": true,
+  "captain_mind.experiment.ExperimentLab.fair_comparison_check": true,
+  "captain_mind.experiment.ExperimentLab.harking_check": true,
+  "captain_mind.experiment.ExperimentLab.mark_baseline_stale": true,
+  "captain_mind.experiment.ExperimentLab.observe": true,
+  "captain_mind.experiment.ExperimentLab.post_hoc": true,
+  "captain_mind.experiment.ExperimentLab.register_baseline": true,
+  "captain_mind.experiment.ExperimentLab.start": true,
+  "captain_mind.experiment.HypothesisLab.apply_result": true,
+  "captain_mind.experiment.HypothesisLab.falsify": true,
+  "captain_mind.experiment.HypothesisLab.link_alternatives": true,
+  "captain_mind.experiment.HypothesisLab.mark_testable": true,
+  "captain_mind.experiment.HypothesisLab.note_supported_is_not_proven": true,
+  "captain_mind.experiment.HypothesisLab.propose": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.bypass_canon": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.bypass_founder_approval": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.bypass_qa": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.bypass_rights": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.disable_kill_switch": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.edit_source": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.frozen_reference": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.future_capability_contract": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.read_secrets": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.status": true,
+  "captain_mind.hz_boundary.HollywoodZeroContract.write_database": true,
+  "captain_mind.identity.IdentityKernel.boot_count": true,
+  "captain_mind.identity.IdentityKernel.captain_id": true,
+  "captain_mind.identity.IdentityKernel.created_at": true,
+  "captain_mind.identity.IdentityKernel.mind_version": true,
+  "captain_mind.identity.IdentityKernel.provenance": true,
+  "captain_mind.identity.IdentityKernel.summary": true,
+  "captain_mind.identity.IdentityKernel.verify_integrity": true,
+  "captain_mind.invention.InventionLab.adversarial_review": true,
+  "captain_mind.invention.InventionLab.attach_baseline": true,
+  "captain_mind.invention.InventionLab.delete_negative": true,
+  "captain_mind.invention.InventionLab.evaluate": true,
+  "captain_mind.invention.InventionLab.evolve": true,
+  "captain_mind.invention.InventionLab.overfit_check": true,
+  "captain_mind.invention.InventionLab.propose_invention": true,
+  "captain_mind.invention.InventionLab.radar_entry": true,
+  "captain_mind.invention.InventionLab.recommend_to_ebrahim": true,
+  "captain_mind.invention.InventionLab.repro_package": true,
+  "captain_mind.invention.InventionLab.robustness_test": true,
+  "captain_mind.invention.InventionLab.serendipity": true,
+  "captain_mind.invention.InventionLab.twin": true,
+  "captain_mind.invention.InventionLab.twin_result_evidence": true,
+  "captain_mind.invention.InventionLab.vault_negative": true,
+  "captain_mind.invention.ResearchPortfolio.report": true,
+  "captain_mind.kernel.CaptainMind.status": true,
+  "captain_mind.layers.LayerRegistry.all_status": true,
+  "captain_mind.layers.LayerRegistry.connect": true,
+  "captain_mind.layers.LayerRegistry.status": true,
+  "captain_mind.measurement.CausalLab.ablation_record": true,
+  "captain_mind.measurement.CausalLab.add_edge": true,
+  "captain_mind.measurement.CausalLab.assert_causal": true,
+  "captain_mind.measurement.CausalLab.graph": true,
+  "captain_mind.measurement.CausalLab.promote": true,
+  "captain_mind.measurement.CausalLab.resolve_confounder": true,
+  "captain_mind.measurement.MeasurementLab.amend_raw": true,
+  "captain_mind.measurement.MeasurementLab.composite": true,
+  "captain_mind.measurement.MeasurementLab.derive": true,
+  "captain_mind.measurement.MeasurementLab.effect_size_note": true,
+  "captain_mind.measurement.MeasurementLab.measurement": true,
+  "captain_mind.measurement.MeasurementLab.record": true,
+  "captain_mind.measurement.MeasurementLab.register_metric": true,
+  "captain_mind.measurement.MeasurementLab.set_primary_metric": true,
+  "captain_mind.measurement.MeasurementLab.statistical_claim": true,
+  "captain_mind.measurement.MeasurementLab.tradeoff_report": true,
+  "captain_mind.measurement.MeasurementLab.vanity_check": true,
+  "captain_mind.measurement.ReplicationLab.record_replication": true,
+  "captain_mind.measurement.ReplicationLab.replication_status": true,
+  "captain_mind.memory.MemoryCore.correct": true,
+  "captain_mind.memory.MemoryCore.create": true,
+  "captain_mind.memory.MemoryCore.effective": true,
+  "captain_mind.memory.MemoryCore.explain": true,
+  "captain_mind.memory.MemoryCore.forget": true,
+  "captain_mind.memory.MemoryCore.get": true,
+  "captain_mind.memory.MemoryCore.promote_to_fact": true,
+  "captain_mind.memory.MemoryCore.provenance_chain": true,
+  "captain_mind.memory.MemoryCore.retrieve": true,
+  "captain_mind.memory_commands.MemoryCommands.classify": true,
+  "captain_mind.memory_commands.MemoryCommands.correct": true,
+  "captain_mind.memory_commands.MemoryCommands.forget": true,
+  "captain_mind.memory_commands.MemoryCommands.remember": true,
+  "captain_mind.memory_commands.MemoryCommands.what_do_you_remember": true,
+  "captain_mind.mission.MissionBrain.add_assumption": true,
+  "captain_mind.mission.MissionBrain.add_criterion": true,
+  "captain_mind.mission.MissionBrain.add_dependency": true,
+  "captain_mind.mission.MissionBrain.add_node": true,
+  "captain_mind.mission.MissionBrain.add_plan_version": true,
+  "captain_mind.mission.MissionBrain.add_question": true,
+  "captain_mind.mission.MissionBrain.add_risk": true,
+  "captain_mind.mission.MissionBrain.answer_question": true,
+  "captain_mind.mission.MissionBrain.counterfactual": true,
+  "captain_mind.mission.MissionBrain.create_decision": true,
+  "captain_mind.mission.MissionBrain.create_mission": true,
+  "captain_mind.mission.MissionBrain.critical_path": true,
+  "captain_mind.mission.MissionBrain.decision_brief": true,
+  "captain_mind.mission.MissionBrain.explain_plan_change": true,
+  "captain_mind.mission.MissionBrain.founder_status_report": true,
+  "captain_mind.mission.MissionBrain.mission": true,
+  "captain_mind.mission.MissionBrain.needs_ebrahim": true,
+  "captain_mind.mission.MissionBrain.node": true,
+  "captain_mind.mission.MissionBrain.open_blockers": true,
+  "captain_mind.mission.MissionBrain.raise_blocker": true,
+  "captain_mind.mission.MissionBrain.resolve_blocker": true,
+  "captain_mind.mission.MissionBrain.resolve_decision": true,
+  "captain_mind.mission.MissionBrain.set_assumption_status": true,
+  "captain_mind.mission.MissionBrain.set_node_status": true,
+  "captain_mind.mission.MissionBrain.transition": true,
+  "captain_mind.mission.MissionBrain.unmet_dependencies": true,
+  "captain_mind.models.ModelBrain.activate_proposal": true,
+  "captain_mind.models.ModelBrain.define_benchmark": true,
+  "captain_mind.models.ModelBrain.model_truth": true,
+  "captain_mind.models.ModelBrain.propose_model": true,
+  "captain_mind.models.ModelBrain.register_model": true,
+  "captain_mind.models.ModelBrain.route": true,
+  "captain_mind.models.ModelBrain.run_benchmark": true,
+  "captain_mind.models.SyntheticAdapter.run_case": true,
+  "captain_mind.persistence.Store.path": true,
+  "captain_mind.persistence.Store.read_json": true,
+  "captain_mind.persistence.Store.write_json": true,
+  "captain_mind.powers_connectors.CalendarAdapter.capabilities": true,
+  "captain_mind.powers_connectors.CalendarAdapter.execute": true,
+  "captain_mind.powers_connectors.CalendarProviderDouble.create": true,
+  "captain_mind.powers_connectors.CalendarProviderDouble.list": true,
+  "captain_mind.powers_connectors.ConnectionPromotion.create": true,
+  "captain_mind.powers_connectors.ConnectionPromotion.probe_capability": true,
+  "captain_mind.powers_connectors.ConnectionPromotion.promote": true,
+  "captain_mind.powers_connectors.ConnectionPromotion.revoke": true,
+  "captain_mind.powers_connectors.ConnectionPromotion.usable": true,
+  "captain_mind.powers_connectors.ContactsAdapter.capabilities": true,
+  "captain_mind.powers_connectors.ContactsAdapter.describe": true,
+  "captain_mind.powers_connectors.ContactsAdapter.execute": true,
+  "captain_mind.powers_connectors.ContactsProviderDouble.search": true,
+  "captain_mind.powers_connectors.DataFlowGuard.allowed": true,
+  "captain_mind.powers_connectors.EmailAdapter.capabilities": true,
+  "captain_mind.powers_connectors.EmailAdapter.execute": true,
+  "captain_mind.powers_connectors.EmailAdapter.reconcile": true,
+  "captain_mind.powers_connectors.EmailProviderDouble.create_draft": true,
+  "captain_mind.powers_connectors.EmailProviderDouble.message_exists": true,
+  "captain_mind.powers_connectors.EmailProviderDouble.read": true,
+  "captain_mind.powers_connectors.EmailProviderDouble.search": true,
+  "captain_mind.powers_connectors.EmailProviderDouble.send": true,
+  "captain_mind.powers_connectors.FilesAdapter.capabilities": true,
+  "captain_mind.powers_connectors.FilesAdapter.describe": true,
+  "captain_mind.powers_connectors.FilesAdapter.execute": true,
+  "captain_mind.powers_connectors.FilesProviderDouble.list": true,
+  "captain_mind.powers_connectors.FilesProviderDouble.read": true,
+  "captain_mind.powers_connectors.OAuthFlowManager.begin": true,
+  "captain_mind.powers_connectors.OAuthFlowManager.complete": true,
+  "captain_mind.powers_connectors.OAuthFlowManager.grant_valid": true,
+  "captain_mind.powers_connectors.OAuthFlowManager.refresh": true,
+  "captain_mind.powers_connectors.OAuthFlowManager.revoke": true,
+  "captain_mind.powers_connectors.ProductionSecretChannel.available": true,
+  "captain_mind.powers_connectors.ProductionSecretChannel.load": true,
+  "captain_mind.powers_connectors.ProductionSecretChannel.refuse_inline": true,
+  "captain_mind.powers_connectors.RealWorldPowers.family_truth": true,
+  "captain_mind.powers_connectors.RealWorldPowers.register_family": true,
+  "captain_mind.powers_connectors.RealWorldPowers.store_knowledge": true,
+  "captain_mind.powers_connectors.ResearchAdapter.capabilities": true,
+  "captain_mind.powers_connectors.ResearchAdapter.describe": true,
+  "captain_mind.powers_connectors.ResearchAdapter.execute": true,
+  "captain_mind.powers_connectors.ResearchProviderDouble.search": true,
+  "captain_mind.powers_connectors.SimulatedAuthServer.authorize": true,
+  "captain_mind.powers_connectors.SimulatedAuthServer.exchange": true,
+  "captain_mind.powers_connectors._FamilyAdapter.bind_provider": true,
+  "captain_mind.powers_connectors._FamilyAdapter.describe": true,
+  "captain_mind.powers_connectors._FamilyAdapter.health": true,
+  "captain_mind.powers_connectors._FamilyAdapter.reconcile": true,
+  "captain_mind.powers_connectors._FamilyAdapter.validate_request": true,
+  "captain_mind.powers_labs.ExecutiveDayLab.run": true,
+  "captain_mind.powers_labs.NorthStarPowers.run_local": true,
+  "captain_mind.powers_labs.NorthStarPowers.run_real": true,
+  "captain_mind.research.ResearchEngine.abandon_hypothesis": true,
+  "captain_mind.research.ResearchEngine.accept_hypothesis": true,
+  "captain_mind.research.ResearchEngine.add_hypothesis": true,
+  "captain_mind.research.ResearchEngine.assess_source": true,
+  "captain_mind.research.ResearchEngine.attach_hypothesis_evidence": true,
+  "captain_mind.research.ResearchEngine.challenge_evidence": true,
+  "captain_mind.research.ResearchEngine.conclude": true,
+  "captain_mind.research.ResearchEngine.falsify": true,
+  "captain_mind.research.ResearchEngine.formulate": true,
+  "captain_mind.research.ResearchEngine.gap_map": true,
+  "captain_mind.research.ResearchEngine.ingest_result": true,
+  "captain_mind.research.ResearchEngine.plan": true,
+  "captain_mind.research.ResearchEngine.prioritize": true,
+  "captain_mind.routing.CompositionEngine.complexity_tax": true,
+  "captain_mind.routing.CompositionEngine.define": true,
+  "captain_mind.routing.CompositionEngine.run": true,
+  "captain_mind.routing.RoutingEngine.add_static_rule": true,
+  "captain_mind.routing.RoutingEngine.classify_task": true,
+  "captain_mind.routing.RoutingEngine.explain": true,
+  "captain_mind.routing.RoutingEngine.fallback": true,
+  "captain_mind.routing.RoutingEngine.record_outcome": true,
+  "captain_mind.routing.RoutingEngine.register_task_class": true,
+  "captain_mind.routing.RoutingEngine.route": true,
+  "captain_mind.runtime_core.Clock.advance": true,
+  "captain_mind.runtime_core.Clock.freeze": true,
+  "captain_mind.runtime_core.Clock.now": true,
+  "captain_mind.runtime_core.Clock.unfreeze": true,
+  "captain_mind.runtime_core.OperationalRuntime.acquire_lease": true,
+  "captain_mind.runtime_core.OperationalRuntime.begin_defer_persist": true,
+  "captain_mind.runtime_core.OperationalRuntime.cancel": true,
+  "captain_mind.runtime_core.OperationalRuntime.compensate": true,
+  "captain_mind.runtime_core.OperationalRuntime.create_work": true,
+  "captain_mind.runtime_core.OperationalRuntime.end_defer_persist": true,
+  "captain_mind.runtime_core.OperationalRuntime.finish_attempt": true,
+  "captain_mind.runtime_core.OperationalRuntime.gate": true,
+  "captain_mind.runtime_core.OperationalRuntime.heartbeat": true,
+  "captain_mind.runtime_core.OperationalRuntime.ingest_worker_claim": true,
+  "captain_mind.runtime_core.OperationalRuntime.mark_compensated": true,
+  "captain_mind.runtime_core.OperationalRuntime.mark_ready": true,
+  "captain_mind.runtime_core.OperationalRuntime.pause": true,
+  "captain_mind.runtime_core.OperationalRuntime.reclaim_expired": true,
+  "captain_mind.runtime_core.OperationalRuntime.reconcile": true,
+  "captain_mind.runtime_core.OperationalRuntime.record_worker_health": true,
+  "captain_mind.runtime_core.OperationalRuntime.register_worker": true,
+  "captain_mind.runtime_core.OperationalRuntime.requeue": true,
+  "captain_mind.runtime_core.OperationalRuntime.resume": true,
+  "captain_mind.runtime_core.OperationalRuntime.retry_eligible": true,
+  "captain_mind.runtime_core.OperationalRuntime.runtime_dead_letter": true,
+  "captain_mind.runtime_core.OperationalRuntime.start_attempt": true,
+  "captain_mind.runtime_core.OperationalRuntime.submit_result": true,
+  "captain_mind.runtime_core.OperationalRuntime.verify": true,
+  "captain_mind.runtime_core.OperationalRuntime.work": true,
+  "captain_mind.runtime_core.OperationalRuntime.worker_health": true,
+  "captain_mind.runtime_labs.ContinuousOpsLab.run": true,
+  "captain_mind.runtime_labs.RuntimeMonitor.runtime_status": true,
+  "captain_mind.runtime_labs.RuntimeMonitor.surface_material_problems": true,
+  "captain_mind.skills.SkillEngine.activate": true,
+  "captain_mind.skills.SkillEngine.define_skill": true,
+  "captain_mind.skills.SkillEngine.find": true,
+  "captain_mind.skills.SkillEngine.invoke": true,
+  "captain_mind.skills.SkillEngine.propose_skill": true,
+  "captain_mind.skills.SkillEngine.revoke": true,
+  "captain_mind.skills.SkillEngine.run_skill_tests": true,
+  "captain_mind.strategy.StrategyEngine.attention_budget_report": true,
+  "captain_mind.strategy.StrategyEngine.batch_decisions": true,
+  "captain_mind.strategy.StrategyEngine.calibration_report": true,
+  "captain_mind.strategy.StrategyEngine.challenge": true,
+  "captain_mind.strategy.StrategyEngine.classify_reversibility": true,
+  "captain_mind.strategy.StrategyEngine.decision_forecast": true,
+  "captain_mind.strategy.StrategyEngine.decision_quality": true,
+  "captain_mind.strategy.StrategyEngine.decision_trace": true,
+  "captain_mind.strategy.StrategyEngine.declare_resource": true,
+  "captain_mind.strategy.StrategyEngine.drift_check": true,
+  "captain_mind.strategy.StrategyEngine.finalize_recommendation": true,
+  "captain_mind.strategy.StrategyEngine.horizon_view": true,
+  "captain_mind.strategy.StrategyEngine.local_optimum_check": true,
+  "captain_mind.strategy.StrategyEngine.portfolio_conflicts": true,
+  "captain_mind.strategy.StrategyEngine.portfolio_scenario": true,
+  "captain_mind.strategy.StrategyEngine.purpose_check": true,
+  "captain_mind.strategy.StrategyEngine.recommend": true,
+  "captain_mind.strategy.StrategyEngine.record_prediction": true,
+  "captain_mind.strategy.StrategyEngine.red_team": true,
+  "captain_mind.strategy.StrategyEngine.regret_analysis": true,
+  "captain_mind.strategy.StrategyEngine.score_prediction": true,
+  "captain_mind.strategy.StrategyEngine.set_deadline": true,
+  "captain_mind.strategy.StrategyEngine.simulate": true,
+  "captain_mind.temporal_engine.ConditionEngine.create_condition": true,
+  "captain_mind.temporal_engine.ConditionEngine.create_watcher": true,
+  "captain_mind.temporal_engine.ConditionEngine.observe": true,
+  "captain_mind.temporal_engine.ConditionEngine.revoke_condition": true,
+  "captain_mind.temporal_engine.ConditionEngine.revoke_watcher": true,
+  "captain_mind.temporal_engine.ConditionEngine.satisfied": true,
+  "captain_mind.temporal_engine.ConditionEngine.watcher_check": true,
+  "captain_mind.temporal_engine.EventFabric.apply_to_stream_state": true,
+  "captain_mind.temporal_engine.EventFabric.consume": true,
+  "captain_mind.temporal_engine.EventFabric.emit": true,
+  "captain_mind.temporal_engine.EventFabric.fanout_guard": true,
+  "captain_mind.temporal_engine.EventFabric.quarantine": true,
+  "captain_mind.temporal_engine.EventFabric.replay": true,
+  "captain_mind.temporal_engine.EventFabric.storm_intake": true,
+  "captain_mind.temporal_engine.TemporalEngine.create_schedule": true,
+  "captain_mind.temporal_engine.TemporalEngine.fire_event_for_version": true,
+  "captain_mind.temporal_engine.TemporalEngine.tick": true,
+  "captain_mind.temporal_engine.TemporalEngine.update_schedule": true,
+  "captain_mind.vault_command.VaultSessions.founder_context": true,
+  "captain_mind.vault_command.VaultSessions.open_session": true,
+  "captain_mind.vault_command.VaultSessions.session": true,
+  "captain_mind.vault_command.VaultWriteIntents.interpret": true,
+  "captain_mind.vault_command.VaultWriteIntents.quarantine": true,
+  "captain_mind.vault_command.VaultWriteIntents.queue_summary": true,
+  "captain_mind.vault_command.VaultWriteIntents.receipt_for": true,
+  "captain_mind.vault_command.VaultWriteIntents.submit_intent": true,
+  "captain_mind.vault_rooms.PresentationAdapter.ingest_body_channel": true,
+  "captain_mind.vault_rooms.PresentationAdapter.ingest_voice_channel": true,
+  "captain_mind.vault_rooms.PresentationAdapter.presentation_state": true,
+  "captain_mind.vault_rooms.VaultRooms.arrival": true,
+  "captain_mind.vault_rooms.VaultRooms.full_vault_extended": true,
+  "captain_mind.vault_rooms.VaultRooms.memory_room": true,
+  "captain_mind.vault_rooms.VaultRooms.mission_detail": true,
+  "captain_mind.vault_rooms.VaultRooms.navigate": true,
+  "captain_mind.vault_rooms.VaultRooms.room_registry": true,
+  "captain_mind.vault_rooms.VaultRooms.runtime_room": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.canon_doorway": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.capability_lab": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.command_room": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.companies_room": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.decision_desk": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.full_vault": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.hz_doorway": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.lions_room": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.mission_wall": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.morning_brief_data": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.opportunity_board": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.projects_room": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.research_lab": true,
+  "captain_mind.vault_surfaces.VaultSurfaces.risk_board": true,
+  "captain_mind.world.WorldModel.add_claim": true,
+  "captain_mind.world.WorldModel.add_evidence": true,
+  "captain_mind.world.WorldModel.claim": true,
+  "captain_mind.world.WorldModel.claims_about": true,
+  "captain_mind.world.WorldModel.currentness": true,
+  "captain_mind.world.WorldModel.evidence": true,
+  "captain_mind.world.WorldModel.explain": true,
+  "captain_mind.world.WorldModel.open_contradictions": true,
+  "captain_mind.world.WorldModel.promote_to_observed_fact": true,
+  "captain_mind.world.WorldModel.resolve_contradiction": true,
+  "captain_mind.world.WorldModel.revoke_claim": true,
+  "captain_mind.world.WorldModel.strength": true,
+  "captain_mind.world.WorldModel.unknowns": true,
+  "captain_mind.world.WorldModel.verify_claim": true,
+  "mind_universe.adapters_readonly.AuthorityReadAdapter.approval_state": true,
+  "mind_universe.adapters_readonly.AuthorityReadAdapter.is_approved": true,
+  "mind_universe.adapters_readonly.AuthorityReadAdapter.statements": true,
+  "mind_universe.adapters_readonly.CapabilityReadAdapter.all_truth": true,
+  "mind_universe.adapters_readonly.CapabilityReadAdapter.truth": true,
+  "mind_universe.adapters_readonly.HZReadAdapter.frozen_reference": true,
+  "mind_universe.adapters_readonly.HZReadAdapter.read": true,
+  "mind_universe.adapters_readonly.HZReadAdapter.status": true,
+  "mind_universe.camera_mind.CameraMind.contrast": true,
+  "mind_universe.camera_mind.CameraMind.coverage": true,
+  "mind_universe.camera_mind.CameraMind.editorial_option": true,
+  "mind_universe.camera_mind.CameraMind.grammar": true,
+  "mind_universe.camera_mind.CameraMind.intend": true,
+  "mind_universe.camera_mind.CameraMind.motif": true,
+  "mind_universe.camera_mind.CameraMind.motif_intent": true,
+  "mind_universe.camera_mind.CameraMind.necessity": true,
+  "mind_universe.camera_mind.CameraMind.record_tendency": true,
+  "mind_universe.camera_mind.CameraMind.rhymes": true,
+  "mind_universe.camera_mind.CameraMind.set_material": true,
+  "mind_universe.camera_mind.CameraMind.shot": true,
+  "mind_universe.camera_mind.CameraMind.shots_of": true,
+  "mind_universe.camera_mind.CameraMind.why_shot": true,
+  "mind_universe.causality.WorldCausality.adjacency_is_not_causality": true,
+  "mind_universe.causality.WorldCausality.apply_event": true,
+  "mind_universe.causality.WorldCausality.counterfactual_remove_event": true,
+  "mind_universe.causality.WorldCausality.define_rule": true,
+  "mind_universe.causality.WorldCausality.detect_contradictions": true,
+  "mind_universe.causality.WorldCausality.effects_of": true,
+  "mind_universe.causality.WorldCausality.event_occurred": true,
+  "mind_universe.causality.WorldCausality.link": true,
+  "mind_universe.causality.WorldCausality.rule_for": true,
+  "mind_universe.causality.WorldCausality.spatial": true,
+  "mind_universe.character_mind.CharacterMind.agency_profile": true,
+  "mind_universe.character_mind.CharacterMind.analyze_agency": true,
+  "mind_universe.character_mind.CharacterMind.arc": true,
+  "mind_universe.character_mind.CharacterMind.assert_motivation": true,
+  "mind_universe.character_mind.CharacterMind.assert_subtext": true,
+  "mind_universe.character_mind.CharacterMind.behavior_vs_dialogue": true,
+  "mind_universe.character_mind.CharacterMind.emotional_continuity": true,
+  "mind_universe.character_mind.CharacterMind.emotional_state": true,
+  "mind_universe.character_mind.CharacterMind.observe": true,
+  "mind_universe.character_mind.CharacterMind.observe_relationship": true,
+  "mind_universe.character_mind.CharacterMind.power": true,
+  "mind_universe.character_mind.CharacterMind.record_line": true,
+  "mind_universe.character_mind.CharacterMind.relationship": true,
+  "mind_universe.character_mind.CharacterMind.says_vs_knows": true,
+  "mind_universe.character_mind.CharacterMind.why": true,
+  "mind_universe.cross_checks.CrossChecks.audience_lead": true,
+  "mind_universe.cross_checks.CrossChecks.emotion_cause_check": true,
+  "mind_universe.cross_checks.CrossChecks.heading_clock_consistency": true,
+  "mind_universe.cross_checks.CrossChecks.information_load": true,
+  "mind_universe.cross_checks.CrossChecks.scene_knowledge_audit": true,
+  "mind_universe.decision_mind.DecisionMind.adopt_idea": true,
+  "mind_universe.decision_mind.DecisionMind.assume": true,
+  "mind_universe.decision_mind.DecisionMind.dream": true,
+  "mind_universe.decision_mind.DecisionMind.dream_room": true,
+  "mind_universe.decision_mind.DecisionMind.explain": true,
+  "mind_universe.decision_mind.DecisionMind.explanation": true,
+  "mind_universe.decision_mind.DecisionMind.genealogy": true,
+  "mind_universe.decision_mind.DecisionMind.idea": true,
+  "mind_universe.decision_mind.DecisionMind.invalidate": true,
+  "mind_universe.decision_mind.DecisionMind.learn_taste": true,
+  "mind_universe.decision_mind.DecisionMind.register_unknown": true,
+  "mind_universe.decision_mind.DecisionMind.reject_idea": true,
+  "mind_universe.decision_mind.DecisionMind.resolve_unknown": true,
+  "mind_universe.decision_mind.DecisionMind.resurrection_check": true,
+  "mind_universe.decision_mind.DecisionMind.synthetic_lens": true,
+  "mind_universe.decision_mind.DecisionMind.taste_profile": true,
+  "mind_universe.decision_mind.DecisionMind.uncertainty_heatmap": true,
+  "mind_universe.decision_mind.DecisionMind.value_of_information": true,
+  "mind_universe.editorial_mind.EditorialMind.approve_cue": true,
+  "mind_universe.editorial_mind.EditorialMind.assemble": true,
+  "mind_universe.editorial_mind.EditorialMind.cue": true,
+  "mind_universe.editorial_mind.EditorialMind.mark_picture": true,
+  "mind_universe.editorial_mind.EditorialMind.music_report": true,
+  "mind_universe.editorial_mind.EditorialMind.option_space": true,
+  "mind_universe.editorial_mind.EditorialMind.rhythm": true,
+  "mind_universe.editorial_mind.EditorialMind.set_clearance": true,
+  "mind_universe.editorial_mind.EditorialMind.sound": true,
+  "mind_universe.editorial_mind.EditorialMind.sound_link": true,
+  "mind_universe.editorial_mind.EditorialMind.sound_story": true,
+  "mind_universe.editorial_mind.EditorialMind.transition": true,
+  "mind_universe.epistemic.EpistemicItem.from_dict": true,
+  "mind_universe.epistemic.EpistemicItem.to_dict": true,
+  "mind_universe.epistemic.TransitionEngine.allowed": true,
+  "mind_universe.epistemic.TransitionEngine.transition": true,
+  "mind_universe.evidence.EvidenceRegistry.audit_records": true,
+  "mind_universe.evidence.EvidenceRegistry.register_source": true,
+  "mind_universe.evidence.EvidenceRegistry.resolve": true,
+  "mind_universe.evidence.EvidenceRegistry.sources": true,
+  "mind_universe.film_mind.FilmMind.anchor_story_time": true,
+  "mind_universe.film_mind.FilmMind.assert_purpose": true,
+  "mind_universe.film_mind.FilmMind.audience_knows_at_scene": true,
+  "mind_universe.film_mind.FilmMind.audience_learns": true,
+  "mind_universe.film_mind.FilmMind.depend": true,
+  "mind_universe.film_mind.FilmMind.dramatic_irony_at_scene": true,
+  "mind_universe.film_mind.FilmMind.mark": true,
+  "mind_universe.film_mind.FilmMind.node": true,
+  "mind_universe.film_mind.FilmMind.open_question": true,
+  "mind_universe.film_mind.FilmMind.purposes_of": true,
+  "mind_universe.film_mind.FilmMind.question_event": true,
+  "mind_universe.film_mind.FilmMind.question_state": true,
+  "mind_universe.film_mind.FilmMind.register_scene": true,
+  "mind_universe.film_mind.FilmMind.retire_scenes": true,
+  "mind_universe.film_mind.FilmMind.reveal_report": true,
+  "mind_universe.film_mind.FilmMind.scene": true,
+  "mind_universe.film_mind.FilmMind.setup_payoff_analysis": true,
+  "mind_universe.film_mind.FilmMind.trace": true,
+  "mind_universe.film_mind.FilmMind.what_breaks_if_removed": true,
+  "mind_universe.film_mind.FilmMind.why_required": true,
+  "mind_universe.frontier_lab.AudienceBeliefSim.simulate": true,
+  "mind_universe.frontier_lab.FrontierFirewall.activate": true,
+  "mind_universe.frontier_lab.FrontierFirewall.emit": true,
+  "mind_universe.frontier_lab.FrontierFirewall.promote": true,
+  "mind_universe.frontier_lab.FrontierFirewall.report": true,
+  "mind_universe.frontier_lab.FrontierFirewall.state": true,
+  "mind_universe.frontier_lab.NarrativeDynamics.simulate_event_removed": true,
+  "mind_universe.ingest.FountainIngestor.draft_diff": true,
+  "mind_universe.ingest.FountainIngestor.draft_history": true,
+  "mind_universe.ingest.FountainIngestor.ingest": true,
+  "mind_universe.ingest.FountainIngestor.ingested_sources": true,
+  "mind_universe.knowledge.KnowledgeEngine.acquire": true,
+  "mind_universe.knowledge.KnowledgeEngine.audience_knows": true,
+  "mind_universe.knowledge.KnowledgeEngine.audience_learns": true,
+  "mind_universe.knowledge.KnowledgeEngine.define_secret": true,
+  "mind_universe.knowledge.KnowledgeEngine.forget": true,
+  "mind_universe.knowledge.KnowledgeEngine.knowledge_gap": true,
+  "mind_universe.knowledge.KnowledgeEngine.proposition": true,
+  "mind_universe.knowledge.KnowledgeEngine.reveal": true,
+  "mind_universe.knowledge.KnowledgeEngine.secret_status": true,
+  "mind_universe.knowledge.KnowledgeEngine.state_of": true,
+  "mind_universe.knowledge.KnowledgeEngine.system_infers": true,
+  "mind_universe.knowledge.KnowledgeEngine.world_truth": true,
+  "mind_universe.meta_mind.MetaMind.advance_source": true,
+  "mind_universe.meta_mind.MetaMind.calibration": true,
+  "mind_universe.meta_mind.MetaMind.circularity": true,
+  "mind_universe.meta_mind.MetaMind.contradiction_core": true,
+  "mind_universe.meta_mind.MetaMind.council": true,
+  "mind_universe.meta_mind.MetaMind.critique": true,
+  "mind_universe.meta_mind.MetaMind.epistemic_audit": true,
+  "mind_universe.meta_mind.MetaMind.error_memory": true,
+  "mind_universe.meta_mind.MetaMind.evidence_diversity": true,
+  "mind_universe.meta_mind.MetaMind.lineage": true,
+  "mind_universe.meta_mind.MetaMind.lineage_start": true,
+  "mind_universe.meta_mind.MetaMind.lineage_step": true,
+  "mind_universe.meta_mind.MetaMind.predict": true,
+  "mind_universe.meta_mind.MetaMind.promote_by_majority": true,
+  "mind_universe.meta_mind.MetaMind.publish_gate": true,
+  "mind_universe.meta_mind.MetaMind.record_error": true,
+  "mind_universe.meta_mind.MetaMind.record_outcome": true,
+  "mind_universe.meta_mind.MetaMind.recurrence": true,
+  "mind_universe.meta_mind.MetaMind.stale_records": true,
+  "mind_universe.meta_mind.MetaMind.synthesis": true,
+  "mind_universe.meta_mind2.MetaMind2.attention": true,
+  "mind_universe.meta_mind2.MetaMind2.causal_skeptic": true,
+  "mind_universe.meta_mind2.MetaMind2.check_recommendation": true,
+  "mind_universe.meta_mind2.MetaMind2.confidence_budget": true,
+  "mind_universe.meta_mind2.MetaMind2.counterfactual_quality": true,
+  "mind_universe.meta_mind2.MetaMind2.decision_quality": true,
+  "mind_universe.meta_mind2.MetaMind2.detect_ambiguity": true,
+  "mind_universe.meta_mind2.MetaMind2.mine_assumptions": true,
+  "mind_universe.meta_mind2.MetaMind2.record_outcome": true,
+  "mind_universe.meta_mind2.MetaMind2.record_recommendation": true,
+  "mind_universe.meta_mind2.MetaMind2.route": true,
+  "mind_universe.meta_mind2.MetaMind2.scorecard": true,
+  "mind_universe.meta_mind2.MetaMind2.type_term": true,
+  "mind_universe.meta_mind3.MetaMind3.architecture_drift": true,
+  "mind_universe.meta_mind3.MetaMind3.compile_proof": true,
+  "mind_universe.meta_mind3.MetaMind3.contamination_probe": true,
+  "mind_universe.meta_mind3.MetaMind3.creative_debt": true,
+  "mind_universe.meta_mind3.MetaMind3.debt_report": true,
+  "mind_universe.meta_mind3.MetaMind3.epistemic_debt": true,
+  "mind_universe.meta_mind3.MetaMind3.invariants": true,
+  "mind_universe.meta_mind3.MetaMind3.learn": true,
+  "mind_universe.meta_mind3.MetaMind3.override_semantics": true,
+  "mind_universe.meta_mind3.MetaMind3.pay_debt": true,
+  "mind_universe.meta_mind3.MetaMind3.proof_coverage": true,
+  "mind_universe.meta_mind3.MetaMind3.regression": true,
+  "mind_universe.meta_mind3.MetaMind3.satisfy": true,
+  "mind_universe.meta_mind3.MetaMind3.truth_ceiling": true,
+  "mind_universe.ownership.GovernedStore.list_names": true,
+  "mind_universe.ownership.GovernedStore.read_json": true,
+  "mind_universe.ownership.GovernedStore.write_json": true,
+  "mind_universe.production_mind.ProductionMind.blast_radius": true,
+  "mind_universe.production_mind.ProductionMind.continuity_report": true,
+  "mind_universe.production_mind.ProductionMind.decide": true,
+  "mind_universe.production_mind.ProductionMind.decision": true,
+  "mind_universe.production_mind.ProductionMind.decisions_report": true,
+  "mind_universe.production_mind.ProductionMind.friction": true,
+  "mind_universe.production_mind.ProductionMind.frictions": true,
+  "mind_universe.production_mind.ProductionMind.impossible": true,
+  "mind_universe.production_mind.ProductionMind.observe_attribute": true,
+  "mind_universe.production_mind.ProductionMind.require": true,
+  "mind_universe.runtime_root.IsolatedRuntimeRoot.subdir": true,
+  "mind_universe.runtime_root.WriterLock.acquire": true,
+  "mind_universe.runtime_root.WriterLock.release": true,
+  "mind_universe.staging_mind.StagingMind.beat": true,
+  "mind_universe.staging_mind.StagingMind.beats": true,
+  "mind_universe.staging_mind.StagingMind.blocking": true,
+  "mind_universe.staging_mind.StagingMind.can_see": true,
+  "mind_universe.staging_mind.StagingMind.connect_zones": true,
+  "mind_universe.staging_mind.StagingMind.define_zone": true,
+  "mind_universe.staging_mind.StagingMind.distance": true,
+  "mind_universe.staging_mind.StagingMind.geography_continuity": true,
+  "mind_universe.staging_mind.StagingMind.move": true,
+  "mind_universe.staging_mind.StagingMind.performance_brief": true,
+  "mind_universe.staging_mind.StagingMind.place": true,
+  "mind_universe.staging_mind.StagingMind.set_distance": true,
+  "mind_universe.staging_mind.StagingMind.space": true,
+  "mind_universe.universe.Universe.add_alias": true,
+  "mind_universe.universe.Universe.assert_fact": true,
+  "mind_universe.universe.Universe.create_branch": true,
+  "mind_universe.universe.Universe.create_entity": true,
+  "mind_universe.universe.Universe.entity": true,
+  "mind_universe.universe.Universe.fact": true,
+  "mind_universe.universe.Universe.merge_branch": true,
+  "mind_universe.universe.Universe.record_event": true,
+  "mind_universe.universe.Universe.relate": true,
+  "mind_universe.universe.Universe.relations_of": true,
+  "mind_universe.universe.Universe.rename_entity": true,
+  "mind_universe.universe.Universe.resolve_name": true,
+  "mind_universe.universe.Universe.summary": true,
+  "mind_universe.universe.Universe.supersede_fact": true,
+  "mind_universe.universe.Universe.transition_fact": true,
+  "mind_universe.universe.Universe.world_state": true
+ },
+ "reachability": {
+  "captain_mind/__init__.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [],
+   "orphan_candidate": false
+  },
+  "captain_mind/adapters_core.py": {
+   "imported_by_product": [
+    "captain_mind.kernel",
+    "captain_mind.powers_connectors"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_universal_adapters"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/adapters_reference.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_universal_adapters"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/arena.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_capability_evolution"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/audit.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_identity_audit_restart",
+    "tests.test_mu_evidence",
+    "tests.test_mu_ingest",
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m0_firewall",
+    "tests.test_mu_m1_film_mind",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm1_meta",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_u1_universe",
+    "tests.test_mu_u2_knowledge",
+    "tests.test_mu_u3_causality",
+    "tests.test_mu_x1_cross_checks"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/authority.py": {
+   "imported_by_product": [
+    "captain_mind.contract",
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_authority_capability_brain",
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m0_firewall",
+    "tests.test_mu_m1_film_mind",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_u1_universe",
+    "tests.test_mu_u2_knowledge",
+    "tests.test_mu_u3_causality"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/brain.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_authority_capability_brain"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/capability.py": {
+   "imported_by_product": [
+    "captain_mind.contract",
+    "captain_mind.executive",
+    "captain_mind.hz_boundary",
+    "captain_mind.kernel",
+    "captain_mind.layers",
+    "captain_mind.models",
+    "captain_mind.skills"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_authority_capability_brain",
+    "tests.test_model_brain",
+    "tests.test_mu_m0_firewall",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/capability_engine.py": {
+   "imported_by_product": [
+    "captain_mind.arena",
+    "captain_mind.evolution2e",
+    "captain_mind.executive_ops",
+    "captain_mind.kernel",
+    "captain_mind.routing"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_capability_evolution"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/cognitive_labs_04b.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [],
+   "orphan_candidate": false
+  },
+  "captain_mind/cognitive_research_04b.py": {
+   "imported_by_product": [
+    "captain_mind.cognitive_labs_04b",
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_cognitive_research_04b"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/contract.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [],
+   "orphan_candidate": false
+  },
+  "captain_mind/creator.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_creator",
+    "tests.test_full_sprint"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/deep_mind_core.py": {
+   "imported_by_product": [
+    "captain_mind.cognitive_labs_04b",
+    "captain_mind.cognitive_research_04b",
+    "captain_mind.deep_mind_labs",
+    "captain_mind.deep_mind_reasoners",
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_cognitive_research_04b",
+    "tests.test_deep_mind"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/deep_mind_labs.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [],
+   "orphan_candidate": false
+  },
+  "captain_mind/deep_mind_reasoners.py": {
+   "imported_by_product": [
+    "captain_mind.cognitive_labs_04b",
+    "captain_mind.cognitive_research_04b",
+    "captain_mind.deep_mind_labs",
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_deep_mind"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/demo.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_contract_hz_demo"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/discovery.py": {
+   "imported_by_product": [
+    "captain_mind.experiment",
+    "captain_mind.invention",
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_discovery"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/evaluation.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_evaluation",
+    "tests.test_full_sprint"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/evolution2e.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_capability_evolution"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/exec_loop.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_exec_loop"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/executive.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_executive"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/executive_command.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_executive_integration"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/executive_intel.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [],
+   "orphan_candidate": false
+  },
+  "captain_mind/executive_ops.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_executive_integration"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/executive_state.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_executive_integration"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/experiment.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_discovery"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/hz_boundary.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_contract_hz_demo",
+    "tests.test_mu_m0_firewall"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/identity.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_identity_audit_restart"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/invention.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_discovery"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/kernel.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_authority_capability_brain",
+    "tests.test_capability_evolution",
+    "tests.test_cognitive_research_04b",
+    "tests.test_commander_vault",
+    "tests.test_contract_hz_demo",
+    "tests.test_creator",
+    "tests.test_deep_mind",
+    "tests.test_discovery",
+    "tests.test_evaluation",
+    "tests.test_exec_loop",
+    "tests.test_executive",
+    "tests.test_executive_integration",
+    "tests.test_executive_intel",
+    "tests.test_full_sprint",
+    "tests.test_identity_audit_restart",
+    "tests.test_memory_core",
+    "tests.test_memory_forget_integrity",
+    "tests.test_model_brain",
+    "tests.test_operational_runtime",
+    "tests.test_real_world_powers",
+    "tests.test_skills",
+    "tests.test_universal_adapters",
+    "tests.test_vault_surfaces"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/layers.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_authority_capability_brain"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/measurement.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_discovery"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/memory.py": {
+   "imported_by_product": [
+    "captain_mind.creator",
+    "captain_mind.evaluation",
+    "captain_mind.executive",
+    "captain_mind.kernel",
+    "captain_mind.memory_commands",
+    "captain_mind.models",
+    "captain_mind.skills"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_creator",
+    "tests.test_executive",
+    "tests.test_full_sprint",
+    "tests.test_memory_core",
+    "tests.test_memory_forget_integrity",
+    "tests.test_model_brain",
+    "tests.test_skills"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/memory_commands.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [],
+   "orphan_candidate": false
+  },
+  "captain_mind/mission.py": {
+   "imported_by_product": [
+    "captain_mind.executive_intel",
+    "captain_mind.kernel",
+    "captain_mind.research",
+    "captain_mind.strategy"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_executive_intel"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/models.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_model_brain"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/persistence.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m0_firewall",
+    "tests.test_mu_m1_film_mind",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_u1_universe",
+    "tests.test_mu_u2_knowledge",
+    "tests.test_mu_u3_causality"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/powers_connectors.py": {
+   "imported_by_product": [
+    "captain_mind.kernel",
+    "captain_mind.powers_labs"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_real_world_powers"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/powers_labs.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_real_world_powers"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/research.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_exec_loop"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/routing.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_capability_evolution"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/runtime_core.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_operational_runtime"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/runtime_labs.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [],
+   "orphan_candidate": false
+  },
+  "captain_mind/skills.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_full_sprint",
+    "tests.test_skills"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/strategy.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_exec_loop"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/temporal_engine.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_operational_runtime"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/vault_command.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_commander_vault"
+   ],
+   "orphan_candidate": false
+  },
+  "captain_mind/vault_rooms.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [],
+   "orphan_candidate": false
+  },
+  "captain_mind/vault_surfaces.py": {
+   "imported_by_product": [
+    "captain_mind.kernel"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [],
+   "orphan_candidate": false
+  },
+  "captain_mind/world.py": {
+   "imported_by_product": [
+    "captain_mind.kernel",
+    "captain_mind.mission"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_executive_intel"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/__init__.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [],
+   "orphan_candidate": false
+  },
+  "mind_universe/adapters_readonly.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m0_firewall",
+    "tests.test_mu_m1_film_mind",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_u1_universe",
+    "tests.test_mu_u2_knowledge",
+    "tests.test_mu_u3_causality"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/camera_mind.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/causality.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_u3_causality"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/character_mind.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_evidence",
+    "tests.test_mu_ingest",
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm1_meta",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_x1_cross_checks"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/cross_checks.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_ingest",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_x1_cross_checks"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/decision_mind.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/editorial_mind.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/epistemic.py": {
+   "imported_by_product": [
+    "mind_universe.ingest",
+    "mind_universe.meta_mind",
+    "mind_universe.meta_mind3",
+    "mind_universe.universe"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_evidence",
+    "tests.test_mu_ingest",
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m1_film_mind",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm1_meta",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_u1_universe",
+    "tests.test_mu_u2_knowledge",
+    "tests.test_mu_u3_causality",
+    "tests.test_mu_x1_cross_checks"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/evidence.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_evidence",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/film_mind.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_evidence",
+    "tests.test_mu_ingest",
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m1_film_mind",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm1_meta",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_x1_cross_checks"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/frontier_lab.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/ingest.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_evidence",
+    "tests.test_mu_ingest"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/knowledge.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_evidence",
+    "tests.test_mu_ingest",
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m1_film_mind",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm1_meta",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_u2_knowledge",
+    "tests.test_mu_u3_causality",
+    "tests.test_mu_x1_cross_checks"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/meta_mind.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_evidence",
+    "tests.test_mu_ingest",
+    "tests.test_mu_mm1_meta",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/meta_mind2.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/meta_mind3.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/ownership.py": {
+   "imported_by_product": [
+    "mind_universe.adapters_readonly",
+    "mind_universe.camera_mind",
+    "mind_universe.causality",
+    "mind_universe.character_mind",
+    "mind_universe.decision_mind",
+    "mind_universe.editorial_mind",
+    "mind_universe.epistemic",
+    "mind_universe.evidence",
+    "mind_universe.film_mind",
+    "mind_universe.frontier_lab",
+    "mind_universe.knowledge",
+    "mind_universe.meta_mind",
+    "mind_universe.meta_mind2",
+    "mind_universe.meta_mind3",
+    "mind_universe.production_mind",
+    "mind_universe.staging_mind",
+    "mind_universe.universe"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_evidence",
+    "tests.test_mu_ingest",
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m0_firewall",
+    "tests.test_mu_m1_film_mind",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm1_meta",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_u1_universe",
+    "tests.test_mu_u2_knowledge",
+    "tests.test_mu_u3_causality",
+    "tests.test_mu_x1_cross_checks"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/process_forensics.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [
+    "scripts.mu_gate"
+   ],
+   "imported_by_tests": [
+    "tests.test_mu_m0_firewall"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/production_mind.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/runtime_root.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_evidence",
+    "tests.test_mu_ingest",
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m0_firewall",
+    "tests.test_mu_m1_film_mind",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm1_meta",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_u1_universe",
+    "tests.test_mu_u2_knowledge",
+    "tests.test_mu_u3_causality",
+    "tests.test_mu_x1_cross_checks"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/staging_mind.py": {
+   "imported_by_product": [],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_system_scenario"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/target_identity.py": {
+   "imported_by_product": [
+    "mind_universe.runtime_root"
+   ],
+   "imported_by_scripts": [
+    "scripts.mu_gate"
+   ],
+   "imported_by_tests": [
+    "tests.test_mu_m0_firewall"
+   ],
+   "orphan_candidate": false
+  },
+  "mind_universe/universe.py": {
+   "imported_by_product": [
+    "mind_universe.causality",
+    "mind_universe.film_mind",
+    "mind_universe.ingest"
+   ],
+   "imported_by_scripts": [],
+   "imported_by_tests": [
+    "tests.test_mu_evidence",
+    "tests.test_mu_ingest",
+    "tests.test_mu_lab_frontier",
+    "tests.test_mu_m1_film_mind",
+    "tests.test_mu_m2_character_mind",
+    "tests.test_mu_m3_staging",
+    "tests.test_mu_m4_camera",
+    "tests.test_mu_m5_editorial",
+    "tests.test_mu_m6_production",
+    "tests.test_mu_m7_decision",
+    "tests.test_mu_mm1_meta",
+    "tests.test_mu_mm2_meta",
+    "tests.test_mu_mm3_meta",
+    "tests.test_mu_system_scenario",
+    "tests.test_mu_u1_universe",
+    "tests.test_mu_u2_knowledge",
+    "tests.test_mu_u3_causality",
+    "tests.test_mu_x1_cross_checks"
+   ],
+   "orphan_candidate": false
+  }
+ },
+ "route_grep": [],
+ "routes": "NONE (no HTTP/socket server code; verified by grep below)",
+ "state_stores": [
+  "acquisitions.json",
+  "agency.json",
+  "arc_observations.json",
+  "assemblies.json",
+  "assumptions.json",
+  "audience.json",
+  "audience_by_screen.json",
+  "audience_questions.json",
+  "authority.json",
+  "beliefs.json",
+  "blocking_moves.json",
+  "blocking_positions.json",
+  "branches.json",
+  "camera_intents.json",
+  "canon_versions.json",
+  "capabilities.json",
+  "causal_links.json",
+  "continuity_attrs.json",
+  "continuity_findings.json",
+  "contradictions.json",
+  "contrasts.json",
+  "counterfactuals.json",
+  "creative_frictions.json",
+  "creator_model.json",
+  "cue_approvals.json",
+  "decisions.json",
+  "dialogue_lines.json",
+  "distances.json",
+  "drafts.json",
+  "dream_room.json",
+  "editorial_options.json",
+  "emotional_states.json",
+  "entities.json",
+  "evaluations.json",
+  "events.json",
+  "evidence_sources.json",
+  "explanations.json",
+  "facts.json",
+  "geography_findings.json",
+  "graph_deps.json",
+  "graph_nodes.json",
+  "hard_requirements.json",
+  "idea_genealogy.json",
+  "identity.json",
+  "lab_activation.json",
+  "lab_outputs.json",
+  "lab_promotions.json",
+  "layers.json",
+  "memories.json",
+  "meta_audits.json",
+  "meta_claims.json",
+  "meta_creative_debt.json",
+  "meta_critics.json",
+  "meta_decision_quality.json",
+  "meta_dissent.json",
+  "meta_epistemic_debt.json",
+  "meta_errors.json",
+  "meta_learning_log.json",
+  "meta_lineage.json",
+  "meta_predictions.json",
+  "meta_proof_coverage.json",
+  "meta_regression.json",
+  "meta_routes.json",
+  "meta_source_versions.json",
+  "micro_beats.json",
+  "models.json",
+  "motifs.json",
+  "motivations.json",
+  "music_cues.json",
+  "plans.json",
+  "relations.json",
+  "relationship_dynamics.json",
+  "scene_purposes.json",
+  "scenes.json",
+  "secrets.json",
+  "setup_payoff.json",
+  "shots.json",
+  "skills.json",
+  "sound_elements.json",
+  "sound_links.json",
+  "subtext.json",
+  "system_inference.json",
+  "taste_memory.json",
+  "transitions.json",
+  "universe.json",
+  "unknowns.json",
+  "visual_grammar.json",
+  "world_rules.json",
+  "zones.json"
+ ],
+ "tests": {
+  "modules": 45,
+  "per_module": {
+   "tests/__init__.py": 0,
+   "tests/test_authority_capability_brain.py": 16,
+   "tests/test_capability_evolution.py": 60,
+   "tests/test_cognitive_research_04b.py": 33,
+   "tests/test_commander_vault.py": 34,
+   "tests/test_contract_hz_demo.py": 22,
+   "tests/test_creator.py": 25,
+   "tests/test_deep_mind.py": 49,
+   "tests/test_discovery.py": 41,
+   "tests/test_evaluation.py": 17,
+   "tests/test_exec_loop.py": 44,
+   "tests/test_executive.py": 16,
+   "tests/test_executive_integration.py": 47,
+   "tests/test_executive_intel.py": 42,
+   "tests/test_full_sprint.py": 10,
+   "tests/test_identity_audit_restart.py": 14,
+   "tests/test_memory_core.py": 29,
+   "tests/test_memory_forget_integrity.py": 25,
+   "tests/test_model_brain.py": 18,
+   "tests/test_mu_checkpoint_gate.py": 7,
+   "tests/test_mu_cli.py": 3,
+   "tests/test_mu_evidence.py": 5,
+   "tests/test_mu_ingest.py": 16,
+   "tests/test_mu_lab_frontier.py": 5,
+   "tests/test_mu_m0_firewall.py": 57,
+   "tests/test_mu_m1_film_mind.py": 20,
+   "tests/test_mu_m2_character_mind.py": 15,
+   "tests/test_mu_m3_staging.py": 10,
+   "tests/test_mu_m4_camera.py": 7,
+   "tests/test_mu_m5_editorial.py": 5,
+   "tests/test_mu_m6_production.py": 6,
+   "tests/test_mu_m7_decision.py": 8,
+   "tests/test_mu_mm1_meta.py": 12,
+   "tests/test_mu_mm2_meta.py": 10,
+   "tests/test_mu_mm3_meta.py": 11,
+   "tests/test_mu_system_scenario.py": 1,
+   "tests/test_mu_u1_universe.py": 33,
+   "tests/test_mu_u2_knowledge.py": 18,
+   "tests/test_mu_u3_causality.py": 17,
+   "tests/test_mu_x1_cross_checks.py": 5,
+   "tests/test_operational_runtime.py": 53,
+   "tests/test_real_world_powers.py": 34,
+   "tests/test_skills.py": 22,
+   "tests/test_universal_adapters.py": 41,
+   "tests/test_vault_surfaces.py": 15
+  },
+  "test_functions": 978
+ },
+ "truth": "OBSERVATION",
+ "wave": "A"
+}
