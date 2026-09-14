@@ -2,7 +2,7 @@
 
 Written by Claude (controlled engineering writer). Every claim below is bounded by the truth ceiling at the end.
 
-## What exists (forge branch `forge/mind-universe-01`, HEAD 03b3fb0, base captain-mind @ 3018537)
+## What exists (forge branch `forge/mind-universe-01`, HEAD 8267d59, base captain-mind @ 3018537)
 - **M0 firewall** — target identity, isolated runtime roots, ownership namespaces (captain / universe / mind / _audit),
   read-only adapters to Authority, Capability and the HZ contract (HZ answers NOT CONNECTED only), writer forensics,
   mutation harness with seven verdicts, baseline-green guard and self-test, gate, checkpoint gate, self-audit.
@@ -37,7 +37,7 @@ Written by Claude (controlled engineering writer). Every claim below is bounded 
 
 ## Numbers (measured, not estimated)
 - Battery: 964 tests (inherited 707 + 245 MU tests), green, exit-checked.
-- Declared mutants: 286 across 21 families (M0, U1-U3, M1-M7, X1-X2, MM1-MM3, LAB, SYS, ING, ANCHOR).
+- Declared mutants: 302 across 23 families (M0, U1-U3, M1-M7, X1-X2, MM1-MM3, LAB, SYS, ING, ANCHOR).
 - Defects found by the project's own machinery: MU-D1..D14 — all fixed, all recorded in the ledger,
   including one evidence-integrity incident (M1 committed red; its campaign discarded; harness now refuses red baselines).
 
@@ -58,8 +58,13 @@ Written by Claude (controlled engineering writer). Every claim below is bounded 
   MM1 source advance, live-scene seam so no engine mixes drafts. Gate 967/967 x3; delta 60/60 KILLED chained to the
   base; self-test PASS; self-audit PASS; checkpoint gate PASS (also re-run PASS from the restored tarball).
   MU-D18 (process): one commit was made on a red battery because a shell chain used ';' not '&&'; fixed and recorded.
+- EVR candidate `6eb7436` (tag mind-universe-l1-l2-evr-candidate): evidence registry — every evidence id resolves to a
+  registered source (exact versioned id or declared family with supplier/version) or is DANGLING; the auditor folds
+  DANGLING_EVIDENCE in; ingestion registers each draft version; the scenario's 32 evidence ids all resolve; the
+  self-audit requires 0 dangling. MU-D19: Layer III and draft stores were outside the auditor's sweep — fixed.
+  Gate 972/972 x3; delta 87/87 KILLED chained to the base; self-test PASS; self-audit PASS; checkpoint gate PASS.
 - Earlier checkpoints: M0 (7ceb116) and U1-M3+X1 (1b3a969), both with their own evidence.
-- Defects found and fixed by the project's own machinery: MU-D1..D18.
+- Defects found and fixed by the project's own machinery: MU-D1..D19.
 
 ## Truth ceiling (unchanged)
 HOLLYWOOD ZERO NOT CONNECTED · CAPTAIN namespace write FORBIDDEN (fingerprint-proven) · no routes exist, no route-guard
