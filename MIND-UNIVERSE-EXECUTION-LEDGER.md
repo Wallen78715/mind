@@ -68,3 +68,19 @@ Separate from CAPTAIN-MIND-EXECUTION-LEDGER.md by design: the Captain lineage is
 4. Emotional-continuity × knowledge cross-check: an emotional transition whose stated cause is a fact the
    character cannot know at that time (M2 cause + U2 state).
 These become possible only because U2, M1 and M2 now share clocks and ids; none is claimed as built.
+
+## MU-M4..M7, X1, MM1..MM3 (2026-09-13/14)
+- M4 e70e2c7 (camera/coverage/grammar/motif, 14 mutants) · M5 d2e2fcc (editorial/rhythm/sound/music, 13) ·
+  M6 9a4d303 (continuity/friction/impossible/constraints/blast radius/decisions, 15; MU-D10 derived U3
+  findings moved out of the canon namespace) · M7 b16240f (VOI/assumptions/taste/dream room/ideas/synthetic
+  audience/explanation, 16) — Layer I closed at 906 tests.
+- MM1 172c374 (§5.1-5.10, 19 mutants) · MM2 4fff031 (§5.11-5.20, 16) · MM3 3308dae (§5.21-5.30, 15) —
+  Layer II closed at 937 tests.
+- **Process incidents recorded, not hidden.** MU-D11: commit 3308dae claimed "937/937" but the battery had
+  aborted at the hygiene guard (a bare `open().read()` chain); the pipeline `battery | tail | head` masked
+  the guard's non-zero exit, so the claim was never run. Fixed in the following commit with the exit status
+  checked and 3 green runs. MU-D12: the CHARACTER_CONFUSION synthetic lens emitted entity ids in
+  nondeterministic order (caught by a repeated battery run); sorted.
+- Mutant inventory: 236 declared (MU 30, U1 31, U2 16, U3 17+1, M1 20, M2 18, M3 13, X1 6, M4 14, M5 13,
+  M6 15, M7 16, MM1 19, MM2 16, MM3 15). Campaign on candidate 1b3a969 (151 mutants) in progress;
+  later packages await their own campaign on a later candidate.
