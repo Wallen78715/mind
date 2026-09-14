@@ -11,6 +11,7 @@ Refuses (exit 3) when any of the following is false:
   * campaign.head == candidate; baseline GREEN; summary[KILLED] == total > 0 and every
     other verdict == 0; restoration flags all true
   * self-test pass on a GREEN baseline
+  * (if --self-audit) the Mind's self-audit PASSED on the candidate head
   * (if --tag) the tag resolves to the candidate
 
 Nothing here proves the software; it proves the evidence is about the tree it claims.
@@ -37,7 +38,7 @@ def _full_sha(repo, ref):
         return None
 
 
-def check(candidate, gate, campaign, self_test, repo=None, tag=None):
+def check(candidate, gate, campaign, self_test, repo=None, tag=None, self_audit=None):
     findings = []
     cand = candidate.strip()
     if repo:
@@ -95,6 +96,14 @@ def check(candidate, gate, campaign, self_test, repo=None, tag=None):
             findings.append("harness self-test baseline was not GREEN")
     except (TypeError, AttributeError) as e:
         findings.append("self-test evidence malformed: %s" % e)
+    # self-audit (optional): the Mind's own audit of its records on the representative film
+    if self_audit is not None:
+        try:
+            bind("self-audit", self_audit.get("head"))
+            if not self_audit.get("pass"):
+                findings.append("self-audit did not PASS: %s" % self_audit.get("checks"))
+        except (TypeError, AttributeError) as e:
+            findings.append("self-audit evidence malformed: %s" % e)
     # tag
     if tag and repo:
         t = _full_sha(repo, tag)
@@ -111,10 +120,12 @@ def main(argv=None):
     ap.add_argument("--self-test", required=True)
     ap.add_argument("--repo", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--self-audit", default=None, help="evidence JSON from scripts/mu_self_audit.py")
     ap.add_argument("--json", default=None)
     a = ap.parse_args(argv)
-    res = check(a.candidate, _load(a.gate), _load(a.campaign), _load(a.self_test), repo=a.repo, tag=a.tag)
-    res["evidence"] = {"gate": a.gate, "campaign": a.campaign, "self_test": a.self_test, "tag": a.tag}
+    res = check(a.candidate, _load(a.gate), _load(a.campaign), _load(a.self_test), repo=a.repo, tag=a.tag,
+                self_audit=_load(a.self_audit) if a.self_audit else None)
+    res["evidence"] = {"gate": a.gate, "campaign": a.campaign, "self_test": a.self_test, "tag": a.tag, "self_audit": a.self_audit}
     if a.json:
         with open(a.json, "w", encoding="utf-8") as f:
             json.dump(res, f, indent=1, sort_keys=True)

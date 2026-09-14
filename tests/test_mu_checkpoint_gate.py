@@ -91,6 +91,15 @@ class CheckpointGateTests(unittest.TestCase):
             self.assertEqual(rc, 3)
             self.assertIn("findings", json.load(open(out)))
 
+    def test_self_audit_evidence_is_checked_when_supplied(self):
+        g, c, s = good()
+        self.assertTrue(ckg.check(SHA, g, c, s, self_audit={"head": SHA, "pass": True})["pass"])
+        r = ckg.check(SHA, g, c, s, self_audit={"head": SHA, "pass": False, "checks": {"census_orphans": 2}})
+        self.assertFalse(r["pass"]); self.assertIn("self-audit did not PASS", r["findings"][0])
+        r = ckg.check(SHA, g, c, s, self_audit={"head": "b" * 40, "pass": True})
+        self.assertFalse(r["pass"]); self.assertIn("self-audit evidence head", r["findings"][0])
+        self.assertFalse(ckg.check(SHA, g, c, s, self_audit="garbage")["pass"])
+
     def test_real_checkpoint_evidence_binds(self):
         ev = os.path.join(REPO, "evidence")
         g = json.load(open(os.path.join(ev, "MU-U1-M3-GATE-1b3a969.json")))

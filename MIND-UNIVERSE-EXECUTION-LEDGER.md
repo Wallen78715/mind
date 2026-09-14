@@ -134,3 +134,13 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - Evidence note: this fix lands AFTER the final-campaign candidate 4b9fe8f was frozen. meta_mind3.py
   therefore needs a delta run (MM3 mutants + battery x3 + gate on the new candidate) after the full campaign
   reports; recorded here so it is not forgotten.
+
+## MU-SELF-AUDIT — the Mind audits itself before a checkpoint (2026-09-14)
+- scripts/mu_self_audit.py builds the system-scenario film in a disposable root and runs Layer II over it:
+  epistemic audit (0 non-stale findings required; the deliberate source advance must yield stale records),
+  architecture drift (0 critical), contamination probe against a second universe (0 leaks), scorecard and
+  regression invariants (recorded), census (0 orphans), audit chain, firewall breaches (0), and the
+  proof-coverage graph over THIS repository (0 islands, 0 partials). PASS on ddb948b; evidence bound to HEAD.
+- scripts/mu_checkpoint_gate.py accepts --self-audit and refuses when it did not pass or binds to another head.
+- Emergent from §093: Layer II was specified to audit Layer I's records; pointing it at the forge's own
+  repository (proof coverage) found MU-D14. The self-audit is now a standing checkpoint input.
