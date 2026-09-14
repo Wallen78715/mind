@@ -261,3 +261,7 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   dialogue classified — none can become story action or a spoken claim. 3 tests; 9 ING2 mutants (314 declared).
 - Found while writing the test: a `^` dual-dialogue marker prevented cue detection, so a dual speaker's lines
   were silently dropped (treated as action). Fixed before commit; guarded by ing2_dual_marker_lost.
+
+## ING2 CHECKPOINT — candidate 8de982b (2026-09-14)
+- Gate PASS 978/978 x3 digest 335634ac673d4502; delta (--changed-since 4b9fe8f) 99/99 KILLED on GREEN baseline (978) chained to the base
+  campaign; self-test PASS; self-audit PASS; checkpoint gate PASS. Tag mind-universe-l1-l2-ing2-candidate -> 8de982b.

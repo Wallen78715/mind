@@ -555,6 +555,56 @@
    "generated_at": 1789399080.4140346,
    "packet": "CLI \u2014 operator command line over existing engines (init/source/ingest/anchor/report/resolve)",
    "status": "CHECKPOINT \u2014 evidence fully bound (delta chained to base 4b9fe8f); not release, not audited, not HZ-integrated"
+  },
+  {
+   "candidate": {
+    "checkpoint_gate": true,
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 978
+     },
+     "changed_since": "4b9fe8f",
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 99,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 99
+    },
+    "gate": {
+     "digest": "335634ac673d4502328ab37b5d0a556caa670ae2594e2d072bca159523eca71c",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 978
+    },
+    "harness_self_test": true,
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "8de982b616eaa32582eabcf18c6fb26d9b914028",
+    "tag": "mind-universe-l1-l2-ing2-candidate"
+   },
+   "generated_at": 1789401185.7031734,
+   "packet": "ING2 \u2014 real-world Fountain elements",
+   "status": "CHECKPOINT \u2014 evidence fully bound (delta chained to base 4b9fe8f)"
   }
  ],
  "defects": {
@@ -629,7 +679,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "CHECKPOINTS: M0 \u00b7 U1-M3+X1 \u00b7 FINAL base 4b9fe8f + delta 29bd8da \u00b7 DRAFT affe1e4 \u00b7 EVR 6eb7436 \u00b7 CLI 83bef43 (all fully bound)",
+ "status": "CHECKPOINTS: M0 \u00b7 U1-M3+X1 \u00b7 FINAL base 4b9fe8f + delta 29bd8da \u00b7 DRAFT affe1e4 \u00b7 EVR 6eb7436 \u00b7 CLI 83bef43 \u00b7 ING2 8de982b (all fully bound)",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
