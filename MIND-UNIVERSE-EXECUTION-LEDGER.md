@@ -182,3 +182,20 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   against_repo and test_delta_selection_matches_git_diff need the repository's git, which disposable mutant copies
   do not have. Same class as MU-D1. The baseline-green guard (MU-D8) caught it before any verdict was credited.
   Fixed with the existing `_GIT_HERE` skip pattern; verified green (8 skips) in a copy without .git. Test-only change.
+
+## FINAL CHECKPOINT — base 4b9fe8f + delta 29bd8da (2026-09-14)
+- BASE candidate 4b9fe8f (tag mind-universe-l1-l2-candidate): gate PASS — 943/943 x3 byte-identical digest e36718fc378a1e53,
+  wrong-tree controls all REFUSED, 17 protected refs unchanged, source worktree unchanged, no other writer;
+  FULL mutation campaign 274/274 KILLED on a GREEN baseline (943 tests), 0 survived/malformed/timeout/not-applied,
+  worktree+index+HEAD+tags restored; harness self-test PASS on a GREEN baseline; checkpoint gate PASS.
+- DELTA candidate 29bd8da (tag mind-universe-l1-l2-delta-candidate): gate PASS — 965/965 x3 digest cb84627d50b90148, forge
+  clean, no other writer; DELTA campaign (--changed-since 4b9fe8f) 53/53 KILLED on a GREEN baseline (965 tests)
+  covering exactly the product files changed since the base (mind_universe/cross_checks.py, mind_universe/film_mind.py, mind_universe/ingest.py, mind_universe/meta_mind3.py); harness self-test PASS; self-audit PASS
+  (0 non-stale epistemic findings, 0 critical drift, 0 leaks, 0 islands, 0 partials, 0 orphans, chain OK,
+  0 firewall breaches); checkpoint gate PASS with the delta chained to the base campaign.
+- MU-D15 (found while finalising): git-dependent gate/harness tests failed inside mutant copies (no .git), so
+  the baseline guard correctly refused the delta stage; those tests now skip without git (8 skips in copies,
+  0 in the forge). Recorded in the 29bd8da commit.
+- Inherited 288: resumed on the frozen base candidate; supplementary evidence to follow. captain_mind/ has
+  not changed since 3018537.
+- Evidence files: evidence/MU-FINAL-*.json (9 files). Tag mind-universe-l1-l2-evidence -> this commit.

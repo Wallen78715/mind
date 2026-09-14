@@ -1,0 +1,13 @@
+{
+ "candidate": "4b9fe8f9119374735927c6d5f3abc995ee43b2a4",
+ "evidence": {
+  "base_campaign": null,
+  "campaign": "evidence/MU-FINAL-MUTATION-CAMPAIGN-4b9fe8f.json",
+  "gate": "evidence/MU-FINAL-GATE-4b9fe8f.json",
+  "self_audit": null,
+  "self_test": "evidence/MU-FINAL-HARNESS-SELF-TEST-4b9fe8f.json",
+  "tag": "mind-universe-l1-l2-candidate"
+ },
+ "findings": [],
+ "pass": true
+}

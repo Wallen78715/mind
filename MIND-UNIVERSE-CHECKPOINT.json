@@ -105,6 +105,167 @@
     "ROUTES": "NONE EXIST \u2014 no guard credit",
     "UNIVERSE_CANON": "LOCAL REAL (forge-local storage only)"
    }
+  },
+  {
+   "base_candidate": {
+    "checkpoint_gate": {
+     "findings": [],
+     "pass": true
+    },
+    "full_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 943
+     },
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 274,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 274
+    },
+    "gate": {
+     "digest": "e36718fc378a1e53f152e0fc26e2cabef52c54d5e3a185753b8fa23ea9dd2ba5",
+     "digests_identical": true,
+     "no_other_writer": true,
+     "pass": true,
+     "refs_count": 17,
+     "refs_unchanged": true,
+     "runs": 3,
+     "source_unchanged": true,
+     "tests": 943,
+     "wrong_tree_all_refused": true
+    },
+    "harness_self_test": {
+     "baseline_green": true,
+     "baseline_ran": 943,
+     "pass": true
+    },
+    "sha": "4b9fe8f9119374735927c6d5f3abc995ee43b2a4",
+    "tag": "mind-universe-l1-l2-candidate"
+   },
+   "defects_all_fixed": [
+    "MU-D1",
+    "MU-D2",
+    "MU-D3",
+    "MU-D4",
+    "MU-D5",
+    "MU-D6",
+    "MU-D7",
+    "MU-D8",
+    "MU-D9",
+    "MU-D10",
+    "MU-D11",
+    "MU-D12",
+    "MU-D13",
+    "MU-D14",
+    "MU-D15"
+   ],
+   "delta_candidate": {
+    "checkpoint_gate": {
+     "chained_to_base_campaign": true,
+     "findings": [],
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 965
+     },
+     "changed_since": "4b9fe8f",
+     "product_files_changed": [
+      "mind_universe/cross_checks.py",
+      "mind_universe/film_mind.py",
+      "mind_universe/ingest.py",
+      "mind_universe/meta_mind3.py"
+     ],
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 53,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 53
+    },
+    "gate": {
+     "digest": "cb84627d50b90148a38d0520234ad47258de8cbd115da3297baa8dcab5b436ef",
+     "digests_identical": true,
+     "forge_clean": true,
+     "no_other_writer": true,
+     "pass": true,
+     "runs": 3,
+     "tests": 965
+    },
+    "harness_self_test": {
+     "baseline_green": true,
+     "baseline_ran": 965,
+     "pass": true
+    },
+    "self_audit": {
+     "checks": {
+      "architecture_drift_critical": 0,
+      "audit_chain_ok": true,
+      "census_orphans": 0,
+      "contamination_leaks": 0,
+      "epistemic_audit_non_stale_findings": 0,
+      "firewall_breaches": 0,
+      "proof_coverage_islands": 0,
+      "proof_coverage_partial": 0,
+      "stale_records_expected_after_source_advance": 43
+     },
+     "pass": true
+    },
+    "sha": "29bd8da962a46fb5d0bfd381dcd637697f5910bc",
+    "tag": "mind-universe-l1-l2-delta-candidate"
+   },
+   "generated_at": 1789374493.7826738,
+   "inherited_288": "IN PROGRESS on the frozen base candidate 4b9fe8f (resumable JSONL); to be recorded as supplementary evidence when complete; captain_mind/ is unchanged since 3018537 (invariance argued, not proven)",
+   "mutants_declared_at_delta_candidate": 290,
+   "mutants_declared_total": 274,
+   "packet": "FINAL \u2014 UNIVERSE (U1-U3) + CINEMATIC MIND LAYER I (M1-M7, X1) + META-MIND LAYER II (MM1-MM3) + LAYER III FIREWALL (LAB) + SYSTEM SCENARIO; delta: ingestion (ING), story-time anchors, X2, MU-D14, MU-D15",
+   "status": "CHECKPOINT \u2014 evidence fully bound (not release, not audited, not HZ-integrated)",
+   "truth": {
+    "AGI": "NOT CLAIMED",
+    "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
+    "HOLLYWOOD_ZERO": "NOT CONNECTED",
+    "INDEPENDENT_AUDIT": "NOT CLAIMED",
+    "LAYER_I": "LOCAL REAL",
+    "LAYER_II": "LOCAL REAL",
+    "LAYER_III": "FIREWALL + 2 SANDBOX ENGINES; 28 slots OFF",
+    "PRODUCTION_READY": "NOT CLAIMED",
+    "REAL_SOURCE_LOADED": "NO (ingestion path built; only an original test fixture has passed through it)",
+    "ROUTES": "NONE EXIST \u2014 no guard credit",
+    "UNIVERSE_CANON": "LOCAL REAL (forge-local storage only)"
+   }
   }
  ],
  "defects": {
@@ -179,7 +340,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "CHECKPOINTS: M0 (7ceb116) \u00b7 U1-M3+X1 (1b3a969); later packages await their campaign",
+ "status": "CHECKPOINTS: M0 (7ceb116) \u00b7 U1-M3+X1 (1b3a969) \u00b7 FINAL base 4b9fe8f + delta 29bd8da (fully bound)",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
