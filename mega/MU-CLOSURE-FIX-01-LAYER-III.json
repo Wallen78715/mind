@@ -1,0 +1,587 @@
+{
+ "ACTIVE_EXPERIMENTAL_TOTAL": 0,
+ "CODE_NAMED_LAYER_III_SLOTS": [
+  "CINEMATIC_WORLD_MODEL",
+  "NARRATIVE_DYNAMICS",
+  "EMOTIONAL_FIELD",
+  "AUDIENCE_BELIEF_STATE",
+  "COMPUTATIONAL_STAGING",
+  "COMPUTATIONAL_CAMERA",
+  "PROCEDURAL_SCENE",
+  "SEMANTIC_EDITING",
+  "MONTAGE_SYNTHESIS",
+  "MULTIMODAL_SCENE",
+  "PHYSICS_AWARE",
+  "ADAPTIVE_PREVIZ",
+  "GENERATIVE_WORLD_VARIANTS"
+ ],
+ "CODE_NAMED_TOTAL": 13,
+ "CONSTITUTION_TOTAL": 48,
+ "EXPERIMENTAL_QUARANTINED_TOTAL": 2,
+ "HISTORICAL_28_CLASSIFICATION": {
+  "class": "HISTORICAL_MISCOUNT",
+  "evidence": "the figure appears only in builder prose and the programme prompt (commits: af66803 MU-MEGA-FINAL-01 EVIDENCE for product candidate 0358d58: completion gate PASS (9 floors; battery.sh + 981/981 x3 565339bc4d33d728; 316/316 mutants KILLED across base+deltas, final delta 117/117 on product-identical 085c8db; self-audit PASS 0 dangling), final census reconciled, Layer III reconciliation (13 named / 2 built of 40 sections; UNEXPLAINED_SLOT_LOSS = NO), claim census, evidence manifest, red-team handoff; 225aa49 FORGE-MU status report for the Founder (bounded by the truth ceiling)); it was builder arithmetic '30 slots, 2 built, 28 remaining' from a truncated reading of the constitution; it never existed in code, specs or registries"
+ },
+ "HISTORICAL_40_CLASSIFICATION": {
+  "NEW_CANONICAL_VALUE": 48,
+  "OLD_VALUE": 40,
+  "REASON_FOR_CORRECTION": "the earlier reconciliation listed headings through 'head -40' and read the last as the total; the machine count in MU-MEGA-FINAL-CENSUS.json already said 48 while the prose said 40 (commits: eea2551 MU-MEGA-FINAL-01 closure report)",
+  "SOURCE": "specs/FORGE-MIND-X-DIRECTIVE.md '## 6.x' headings parsed by this script",
+  "class": "STALE_CLOSURE_DENOMINATOR"
+ },
+ "HISTORICAL_PROMPT_EXPECTATION": 28,
+ "IMPLEMENTED_TOTAL": 2,
+ "LAYER_III_CONSTITUTION_SECTIONS": [
+  {
+   "id": "6.1",
+   "title": "Cinematic World Model"
+  },
+  {
+   "id": "6.2",
+   "title": "Narrative Dynamics Simulator"
+  },
+  {
+   "id": "6.3",
+   "title": "Emotional Field Simulation"
+  },
+  {
+   "id": "6.4",
+   "title": "Audience Belief-State Simulator"
+  },
+  {
+   "id": "6.5",
+   "title": "Computational Staging"
+  },
+  {
+   "id": "6.6",
+   "title": "Computational Camera"
+  },
+  {
+   "id": "6.7",
+   "title": "Procedural Scene Exploration"
+  },
+  {
+   "id": "6.8",
+   "title": "Semantic Editing Engine"
+  },
+  {
+   "id": "6.9",
+   "title": "Montage Synthesis Lab"
+  },
+  {
+   "id": "6.10",
+   "title": "Multimodal Scene Understanding"
+  },
+  {
+   "id": "6.11",
+   "title": "Physics-Aware Filmmaking Reasoner"
+  },
+  {
+   "id": "6.12",
+   "title": "Adaptive Previsualization Intelligence"
+  },
+  {
+   "id": "6.13",
+   "title": "Generative World Variants"
+  },
+  {
+   "id": "6.14",
+   "title": "Emergent Motif Discovery"
+  },
+  {
+   "id": "6.15",
+   "title": "Cinematic Analogy Engine"
+  },
+  {
+   "id": "6.16",
+   "title": "Narrative Compression / Expansion"
+  },
+  {
+   "id": "6.17",
+   "title": "Story Counterfactual Search"
+  },
+  {
+   "id": "6.18",
+   "title": "Production-Constrained Creativity Search"
+  },
+  {
+   "id": "6.19",
+   "title": "Causal Intervention Engine"
+  },
+  {
+   "id": "6.20",
+   "title": "Epistemic Simulation"
+  },
+  {
+   "id": "6.21",
+   "title": "Film Digital Twin"
+  },
+  {
+   "id": "6.22",
+   "title": "Scene Digital Twin"
+  },
+  {
+   "id": "6.23",
+   "title": "Character Cognitive Twin"
+  },
+  {
+   "id": "6.24",
+   "title": "Director Intent Twin"
+  },
+  {
+   "id": "6.25",
+   "title": "Founder Decision Twin"
+  },
+  {
+   "id": "6.26",
+   "title": "Cinematic Search over Meaning"
+  },
+  {
+   "id": "6.27",
+   "title": "Autonomous Hypothesis Generation"
+  },
+  {
+   "id": "6.28",
+   "title": "Autonomous Experiment Planner"
+  },
+  {
+   "id": "6.29",
+   "title": "Curiosity Engine"
+  },
+  {
+   "id": "6.30",
+   "title": "Meta-Creativity Search"
+  },
+  {
+   "id": "6.31",
+   "title": "Anti-Local-Maximum Engine"
+  },
+  {
+   "id": "6.32",
+   "title": "Cinematic Novelty Map"
+  },
+  {
+   "id": "6.33",
+   "title": "Emergent Capability Detector"
+  },
+  {
+   "id": "6.34",
+   "title": "Machine Self-Skeptic"
+  },
+  {
+   "id": "6.35",
+   "title": "Competing World Models"
+  },
+  {
+   "id": "6.36",
+   "title": "Research Memory"
+  },
+  {
+   "id": "6.37",
+   "title": "Cinematic Invariant Discovery"
+  },
+  {
+   "id": "6.38",
+   "title": "Computational Taste Research"
+  },
+  {
+   "id": "6.39",
+   "title": "Long-Horizon Film Planning"
+  },
+  {
+   "id": "6.40",
+   "title": "Studio-Level Swarm Intelligence"
+  },
+  {
+   "id": "6.41",
+   "title": "Predictive Coverage / Pickup Risk"
+  },
+  {
+   "id": "6.42",
+   "title": "Predictive Continuity Risk"
+  },
+  {
+   "id": "6.43",
+   "title": "Predictive Production Fragility"
+  },
+  {
+   "id": "6.44",
+   "title": "Computational Accessibility Preview"
+  },
+  {
+   "id": "6.45",
+   "title": "Localization Meaning Preservation"
+  },
+  {
+   "id": "6.46",
+   "title": "Interactive Narrative Research Hooks"
+  },
+  {
+   "id": "6.47",
+   "title": "Virtual Production Reasoning Hooks"
+  },
+  {
+   "id": "6.48",
+   "title": "HZ-X Computational Cinema Gateway"
+  }
+ ],
+ "OFF_TOTAL": 11,
+ "UNEXPLAINED_SLOT_LOSS": "NO",
+ "UNNAMED_OR_NON_RUNTIME_TOTAL": 35,
+ "generated_at": 1789417570.4175038,
+ "lab_module_commit_history": [
+  "81cc128"
+ ],
+ "mapping": [
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "CINEMATIC_WORLD_MODEL",
+   "section": "6.1",
+   "state": "OFF",
+   "title": "Cinematic World Model",
+   "title_match": true
+  },
+  {
+   "classification": "IMPLEMENTED",
+   "code_slot": "NARRATIVE_DYNAMICS",
+   "section": "6.2",
+   "state": "EXPERIMENTAL_QUARANTINED",
+   "title": "Narrative Dynamics Simulator",
+   "title_match": true
+  },
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "EMOTIONAL_FIELD",
+   "section": "6.3",
+   "state": "OFF",
+   "title": "Emotional Field Simulation",
+   "title_match": true
+  },
+  {
+   "classification": "IMPLEMENTED",
+   "code_slot": "AUDIENCE_BELIEF_STATE",
+   "section": "6.4",
+   "state": "EXPERIMENTAL_QUARANTINED",
+   "title": "Audience Belief-State Simulator",
+   "title_match": true
+  },
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "COMPUTATIONAL_STAGING",
+   "section": "6.5",
+   "state": "OFF",
+   "title": "Computational Staging",
+   "title_match": true
+  },
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "COMPUTATIONAL_CAMERA",
+   "section": "6.6",
+   "state": "OFF",
+   "title": "Computational Camera",
+   "title_match": true
+  },
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "PROCEDURAL_SCENE",
+   "section": "6.7",
+   "state": "OFF",
+   "title": "Procedural Scene Exploration",
+   "title_match": true
+  },
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "SEMANTIC_EDITING",
+   "section": "6.8",
+   "state": "OFF",
+   "title": "Semantic Editing Engine",
+   "title_match": true
+  },
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "MONTAGE_SYNTHESIS",
+   "section": "6.9",
+   "state": "OFF",
+   "title": "Montage Synthesis Lab",
+   "title_match": true
+  },
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "MULTIMODAL_SCENE",
+   "section": "6.10",
+   "state": "OFF",
+   "title": "Multimodal Scene Understanding",
+   "title_match": true
+  },
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "PHYSICS_AWARE",
+   "section": "6.11",
+   "state": "OFF",
+   "title": "Physics-Aware Filmmaking Reasoner",
+   "title_match": true
+  },
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "ADAPTIVE_PREVIZ",
+   "section": "6.12",
+   "state": "OFF",
+   "title": "Adaptive Previsualization Intelligence",
+   "title_match": true
+  },
+  {
+   "classification": "NAMED_IN_CODE",
+   "code_slot": "GENERATIVE_WORLD_VARIANTS",
+   "section": "6.13",
+   "state": "OFF",
+   "title": "Generative World Variants",
+   "title_match": true
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.14",
+   "state": null,
+   "title": "Emergent Motif Discovery"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.15",
+   "state": null,
+   "title": "Cinematic Analogy Engine"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.16",
+   "state": null,
+   "title": "Narrative Compression / Expansion"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.17",
+   "state": null,
+   "title": "Story Counterfactual Search"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.18",
+   "state": null,
+   "title": "Production-Constrained Creativity Search"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.19",
+   "state": null,
+   "title": "Causal Intervention Engine"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.20",
+   "state": null,
+   "title": "Epistemic Simulation"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.21",
+   "state": null,
+   "title": "Film Digital Twin"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.22",
+   "state": null,
+   "title": "Scene Digital Twin"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.23",
+   "state": null,
+   "title": "Character Cognitive Twin"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.24",
+   "state": null,
+   "title": "Director Intent Twin"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.25",
+   "state": null,
+   "title": "Founder Decision Twin"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.26",
+   "state": null,
+   "title": "Cinematic Search over Meaning"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.27",
+   "state": null,
+   "title": "Autonomous Hypothesis Generation"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.28",
+   "state": null,
+   "title": "Autonomous Experiment Planner"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.29",
+   "state": null,
+   "title": "Curiosity Engine"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.30",
+   "state": null,
+   "title": "Meta-Creativity Search"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.31",
+   "state": null,
+   "title": "Anti-Local-Maximum Engine"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.32",
+   "state": null,
+   "title": "Cinematic Novelty Map"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.33",
+   "state": null,
+   "title": "Emergent Capability Detector"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.34",
+   "state": null,
+   "title": "Machine Self-Skeptic"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.35",
+   "state": null,
+   "title": "Competing World Models"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.36",
+   "state": null,
+   "title": "Research Memory"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.37",
+   "state": null,
+   "title": "Cinematic Invariant Discovery"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.38",
+   "state": null,
+   "title": "Computational Taste Research"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.39",
+   "state": null,
+   "title": "Long-Horizon Film Planning"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.40",
+   "state": null,
+   "title": "Studio-Level Swarm Intelligence"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.41",
+   "state": null,
+   "title": "Predictive Coverage / Pickup Risk"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.42",
+   "state": null,
+   "title": "Predictive Continuity Risk"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.43",
+   "state": null,
+   "title": "Predictive Production Fragility"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.44",
+   "state": null,
+   "title": "Computational Accessibility Preview"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.45",
+   "state": null,
+   "title": "Localization Meaning Preservation"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.46",
+   "state": null,
+   "title": "Interactive Narrative Research Hooks"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.47",
+   "state": null,
+   "title": "Virtual Production Reasoning Hooks"
+  },
+  {
+   "classification": "NEVER_IMPLEMENTED",
+   "code_slot": null,
+   "section": "6.48",
+   "state": null,
+   "title": "HZ-X Computational Cinema Gateway"
+  }
+ ],
+ "state_note": "EXPERIMENTAL_QUARANTINED = implemented behind the firewall, default OFF, never active in production; ACTIVE = 0"
+}

@@ -1,0 +1,82 @@
+{
+ "environments": {
+  "A_CANDIDATE_CHECKOUT": {
+   "CLEAN": true,
+   "INDEX_MODIFIED_COUNT": 0,
+   "STATUS_PORCELAIN_LINE_COUNT": 0,
+   "UNTRACKED_COUNT": 0,
+   "WORKTREE_MODIFIED_COUNT": 0,
+   "environment": "A_CANDIDATE_CHECKOUT",
+   "head": "0358d5896db382a5b7cd56266de3591f33f79549",
+   "path": "/tmp/ccx-cand-3gzwb49_/cand",
+   "paths": {
+    "index": [],
+    "porcelain": [],
+    "untracked": [],
+    "worktree": []
+   },
+   "product_subtrees": {
+    "captain_mind": "ad73255ec7623b8066fa42553e9cd1ea4600d327",
+    "mind_universe": "70d3334a5576cfa8e5495bf075ef6c5225838a9c",
+    "tests": "a607409ffb0700b4d29a7ab61a4ecf3fc65f7f7a"
+   }
+  },
+  "B_FINAL_EVIDENCE_CHECKOUT": {
+   "CLEAN": false,
+   "INDEX_MODIFIED_COUNT": 0,
+   "STATE": "DIRTY_EXPECTED_OWNED (closure documents being written; stage 1)",
+   "STATUS_PORCELAIN_LINE_COUNT": 10,
+   "UNTRACKED_COUNT": 8,
+   "WORKTREE_MODIFIED_COUNT": 2,
+   "environment": "B_FINAL_EVIDENCE_CHECKOUT",
+   "head": "acc624e87472a9d23a37f4e02ac20ffe319457dc",
+   "path": "/home/claude/work/forge-mind-universe-01",
+   "paths": {
+    "index": [],
+    "porcelain": [
+     "M MIND-UNIVERSE-EXECUTION-LEDGER.md",
+     " M mega/MU-MEGA-RED-TEAM-HANDOFF.md",
+     "?? mega/MU-CLOSURE-FIX-01-CLEANLINESS.json",
+     "?? mega/MU-CLOSURE-FIX-01-CONSISTENCY-GATE.json",
+     "?? mega/MU-CLOSURE-FIX-01-IDENTITY.json",
+     "?? mega/MU-CLOSURE-FIX-01-LAYER-III.json",
+     "?? mega/MU-CLOSURE-FIX-01-RECONCILIATION.json",
+     "?? mega/MU-CLOSURE-FIX-01-SELF-AUDIT.json",
+     "?? mega/MU-MEGA-FINAL-MANIFEST.json",
+     "?? mega/MU-MEGA-FINAL-MANIFEST.sha256"
+    ],
+    "untracked": [
+     "mega/MU-CLOSURE-FIX-01-CLEANLINESS.json",
+     "mega/MU-CLOSURE-FIX-01-CONSISTENCY-GATE.json",
+     "mega/MU-CLOSURE-FIX-01-IDENTITY.json",
+     "mega/MU-CLOSURE-FIX-01-LAYER-III.json",
+     "mega/MU-CLOSURE-FIX-01-RECONCILIATION.json",
+     "mega/MU-CLOSURE-FIX-01-SELF-AUDIT.json",
+     "mega/MU-MEGA-FINAL-MANIFEST.json",
+     "mega/MU-MEGA-FINAL-MANIFEST.sha256"
+    ],
+    "worktree": [
+     "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+     "mega/MU-MEGA-RED-TEAM-HANDOFF.md"
+    ]
+   }
+  },
+  "C_CLEAN_ROOM_CHECKOUT": {
+   "CLEAN": true,
+   "INDEX_MODIFIED_COUNT": 0,
+   "STATUS_PORCELAIN_LINE_COUNT": 0,
+   "UNTRACKED_COUNT": 0,
+   "WORKTREE_MODIFIED_COUNT": 0,
+   "environment": "C_CLEAN_ROOM_CHECKOUT",
+   "head": "eea25510ab98116bf0911a2a1e5238bb5200e2ae",
+   "path": "/tmp/ccx-clean-d0zvdk2x/captain-mind",
+   "paths": {
+    "index": [],
+    "porcelain": [],
+    "untracked": [],
+    "worktree": []
+   }
+  }
+ },
+ "generated_at": 1789417571.0967586
+}

@@ -1,0 +1,106 @@
+{
+ "CANDIDATE_COMMIT": "0358d5896db382a5b7cd56266de3591f33f79549",
+ "CANDIDATE_PARENT": "085c8dbc58f61e6d20b00e9b2133df62d6dc8e9e",
+ "CANDIDATE_TAG": "mu-mega-final-01-builder-candidate",
+ "CANDIDATE_TAG_TARGET": "0358d5896db382a5b7cd56266de3591f33f79549",
+ "CANDIDATE_TREE": "194fa15d499185669a2ddfa00bcba64c2386c702",
+ "CENSUS_GENERATION_CONTEXT": "EVIDENCE_BRANCH_HEAD (acc624e87472 on forge/mind-universe-mega-final-01)",
+ "PRODUCT_SUBTREE_HASHES": {
+  "0358d5896db382a5b7cd56266de3591f33f79549": {
+   "captain_mind": "ad73255ec7623b8066fa42553e9cd1ea4600d327",
+   "mind_universe": "70d3334a5576cfa8e5495bf075ef6c5225838a9c",
+   "tests": "a607409ffb0700b4d29a7ab61a4ecf3fc65f7f7a"
+  },
+  "acc624e87472a9d23a37f4e02ac20ffe319457dc": {
+   "captain_mind": "ad73255ec7623b8066fa42553e9cd1ea4600d327",
+   "mind_universe": "70d3334a5576cfa8e5495bf075ef6c5225838a9c",
+   "tests": "a607409ffb0700b4d29a7ab61a4ecf3fc65f7f7a"
+  }
+ },
+ "PRODUCT_TREE_IDENTICAL_CANDIDATE_TO_HEAD": true,
+ "PROTECTED_PRODUCT_DRIFT": "NO",
+ "generated_at": 1789417523.407234,
+ "nodes": {
+  "CLEAN_ROOM_RECORD_COMMIT": {
+   "PRODUCT_TREE_EQUAL_CANDIDATE": "YES",
+   "branch": "forge/mind-universe-mega-final-01",
+   "commit": "370344593525ac8389aa5acce4a4beac4f84f4cd",
+   "only_assurance_or_evidence_differs": true,
+   "parent": "af668034253c11931502b1949d7b48e570a8ad70",
+   "product_paths_differing": [],
+   "product_tree_differs_from_candidate": false,
+   "subject": "MU-MEGA-FINAL-01: clean-room/archive-only restore record \u2014 gate PASS, identical tests/digest/mutation census/self-audit;",
+   "tree": "27060dcf0c2c21fd12f0979703ebf8be474d9750"
+  },
+  "CLOSURE_REPORT_COMMIT": {
+   "PRODUCT_TREE_EQUAL_CANDIDATE": "YES",
+   "branch": "forge/mind-universe-mega-final-01",
+   "commit": "eea25510ab98116bf0911a2a1e5238bb5200e2ae",
+   "only_assurance_or_evidence_differs": true,
+   "parent": "370344593525ac8389aa5acce4a4beac4f84f4cd",
+   "product_paths_differing": [],
+   "product_tree_differs_from_candidate": false,
+   "subject": "MU-MEGA-FINAL-01 closure report",
+   "tree": "867d91f67d44834b099d4307680456c62bc7219f"
+  },
+  "CURRENT_WORKING_HEAD": {
+   "branch": "forge/mind-universe-mega-final-01",
+   "commit": "acc624e87472a9d23a37f4e02ac20ffe319457dc",
+   "product_tree_differs_from_candidate": false,
+   "tree": "9430e1dfeaf1138a2280a14bda1cb49bf9ad15e6"
+  },
+  "EVIDENCE_BUNDLE_COMMIT": {
+   "PRODUCT_TREE_EQUAL_CANDIDATE": "YES",
+   "branch": "forge/mind-universe-mega-final-01",
+   "commit": "af668034253c11931502b1949d7b48e570a8ad70",
+   "only_assurance_or_evidence_differs": true,
+   "parent": "0358d5896db382a5b7cd56266de3591f33f79549",
+   "product_paths_differing": [],
+   "product_tree_differs_from_candidate": false,
+   "subject": "MU-MEGA-FINAL-01 EVIDENCE for product candidate 0358d58: completion gate PASS (9 floors; battery.sh + 981/981 x3 565339b",
+   "tree": "d6ff9d3d38b93a76d19cae8b8d022a9060ea8eff"
+  },
+  "FINAL_CLOSURE_EVIDENCE_TAG": {
+   "semantics": "immutable; created after the consistency gate passes; points at the final evidence package commit",
+   "tag": "mu-mega-final-01-evidence",
+   "target": null
+  },
+  "FORWARD_EVIDENCE_COMMIT": {
+   "PRODUCT_TREE_EQUAL_CANDIDATE": "YES",
+   "branch": "forge/mind-universe-mega-final-01",
+   "commit": "3d952a383d2bcb3de9852f29e1bfbacaf03083e3",
+   "only_assurance_or_evidence_differs": true,
+   "parent": "eea25510ab98116bf0911a2a1e5238bb5200e2ae",
+   "product_paths_differing": [],
+   "product_tree_differs_from_candidate": false,
+   "subject": "MU-CLOSURE-FIX-01: closure reconciler (closure-only tooling; identity graph, per-environment cleanliness, machine-derive",
+   "tree": "cfe1a971cfb68743afbecaaa0481d0bbfe28c67f"
+  },
+  "FORWARD_EVIDENCE_COMMIT_2": {
+   "PRODUCT_TREE_EQUAL_CANDIDATE": "YES",
+   "branch": "forge/mind-universe-mega-final-01",
+   "commit": "acc624e87472a9d23a37f4e02ac20ffe319457dc",
+   "only_assurance_or_evidence_differs": true,
+   "parent": "3d952a383d2bcb3de9852f29e1bfbacaf03083e3",
+   "product_paths_differing": [],
+   "product_tree_differs_from_candidate": false,
+   "subject": "MU-CLOSURE-FIX-01: two-stage consistency gate (stage 1 tolerates only the closure documents being written, recorded DIRT",
+   "tree": "9430e1dfeaf1138a2280a14bda1cb49bf9ad15e6"
+  },
+  "HISTORICAL_EVIDENCE_TAG": {
+   "semantics": "moving pointer used by earlier checkpoints (moved forward by convention until this programme); frozen from MU-CLOSURE-FIX-01 on; NOT the final closure tag",
+   "tag": "mind-universe-l1-l2-evidence",
+   "target": "eea25510ab98116bf0911a2a1e5238bb5200e2ae"
+  },
+  "PRODUCT_CANDIDATE": {
+   "branch": "forge/mind-universe-mega-final-01",
+   "commit": "0358d5896db382a5b7cd56266de3591f33f79549",
+   "only_assurance_or_evidence_differs": null,
+   "parent": "085c8dbc58f61e6d20b00e9b2133df62d6dc8e9e",
+   "product_tree_differs_from_candidate": false,
+   "tag": "mu-mega-final-01-builder-candidate",
+   "tree": "194fa15d499185669a2ddfa00bcba64c2386c702"
+  }
+ },
+ "programme": "MU-CLOSURE-FIX-01"
+}

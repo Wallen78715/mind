@@ -311,3 +311,16 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   battery.sh (closure defect: the gate ran unittest directly). Repaired in 0358d58 (assurance scripts only; product
   modules and tests byte-identical to 085c8db, so the 117/117 delta on 085c8db binds by product identity). Gate PASS at
   0358d58 BEFORE the tag. Candidate tag mu-mega-final-01-builder-candidate -> 0358d58. No historical tag was moved.
+
+## MU-CLOSURE-FIX-01 — closure evidence reconciliation (2026-09-14)
+- Read-only reconnaissance: CLEAN_EXPECTED (0 porcelain lines, no processes; 6 locks in /tmp were uv tooling + stale test-fixture
+  WRITER.lock files, none in the repository). Candidate tag exact (0358d58…f549). Product subtrees identical in every commit after
+  the candidate (mind_universe 70d3334…, captain_mind ad73255…, tests a607409…). PRODUCT_CHANGED = NO.
+- Corrections (forward, historical artifacts left in place and listed as SUPERSEDED in the manifest): the final census's
+  INDEX_DIRTY=13 / UNTRACKED=4 were git-status line counts taken in a dirty pre-commit working tree (DIRTY_EXPECTED_OWNED),
+  not properties of any committed checkout — replaced by per-environment cleanliness (A candidate checkout, B final evidence
+  checkout, C clean-room restore) in MU-CLOSURE-FIX-01-CLEANLINESS.json. The closure prose said 40 constitution sections;
+  the machine count is 48 (STALE_CLOSURE_DENOMINATOR: a 'head -40' listing was read as the total). '28' classified
+  HISTORICAL_MISCOUNT. Layer III: 48 sections / 13 code-named / 2 implemented (EXPERIMENTAL_QUARANTINED) / 11 OFF / 35 never named.
+- Tag governance: mind-universe-l1-l2-evidence is frozen where it stands (eea2551) and is no longer moved; the final closure
+  evidence gets its own immutable tag mu-mega-final-01-evidence after the consistency gate passes.

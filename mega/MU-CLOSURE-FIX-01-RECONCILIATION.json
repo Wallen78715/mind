@@ -1,0 +1,400 @@
+{
+ "BATTERY_COUNT": 3,
+ "BRITTLE_STRING_MATCH": "OPEN",
+ "CAPTAIN": {
+  "bare_open_calls_touching_captain_paths": [],
+  "bridge": "NONE",
+  "status": "AUTHORITATIVE NAMESPACE WRITE FORBIDDEN"
+ },
+ "CIRCULAR_POPULATION": "OPEN",
+ "CLEAN_ROOM": {
+  "archive": "captain-mind-MU-MEGA-FINAL-01-eea2551.tar.gz",
+  "archive_sha256": "6860520e49857f61b71cf1a89e3b7dadaedbf055d659c6baecfad34e7967eb0e",
+  "battery": {
+   "all_ok": true,
+   "digests": [
+    "565339bc4d33d728",
+    "565339bc4d33d728",
+    "565339bc4d33d728"
+   ],
+   "identical": true,
+   "runs": [
+    [
+     981,
+     true
+    ],
+    [
+     981,
+     true
+    ],
+    [
+     981,
+     true
+    ]
+   ]
+  },
+  "candidate_subtrees": {
+   "captain_mind": "ad73255ec7623b8066fa42553e9cd1ea4600d327",
+   "mind_universe": "70d3334a5576cfa8e5495bf075ef6c5225838a9c",
+   "tests": "a607409ffb0700b4d29a7ab61a4ecf3fc65f7f7a"
+  },
+  "candidate_tag_target_in_clean_room": "0358d5896db382a5b7cd56266de3591f33f79549",
+  "external_prerequisites": [
+   "python3 3.12",
+   "git",
+   "POSIX sh/tar/gzip",
+   "Linux /proc (writer forensics)",
+   "no network, no model provider, no HZ, no credentials"
+  ],
+  "performed": true,
+  "restored_head": "eea25510ab98116bf0911a2a1e5238bb5200e2ae",
+  "restored_tree": "867d91f67d44834b099d4307680456c62bc7219f",
+  "scope": "GIT_REPOSITORY_ARCHIVE_ONLY (not evidence-only reconstruction)"
+ },
+ "COMPLETION_MATRIX_TOTAL": 144,
+ "COMPLETION_STATUS_COUNTS": {
+  "BLOCKED_EXTERNAL": 1,
+  "DEFERRED_BY_ARCHITECTURE": 12,
+  "EXPERIMENTAL_QUARANTINED": 2,
+  "IMPLEMENTED_AND_BUILDER_VERIFIED": 81,
+  "IMPLEMENTED_WITH_LIMITATION": 46,
+  "NOT_APPLICABLE": 2
+ },
+ "DECLARED_MUTANTS": 316,
+ "DIGEST": "565339bc4d33d728",
+ "DIGEST_REPRODUCED": true,
+ "EVIDENCE_POPULATION": "evidence ids referenced by the system-scenario fixture in the declared audited derived stores (Layer I stores, meta_* stores, lab and draft stores); NOT all evidence in existence",
+ "HIDDEN_STATUS_COUNT": 0,
+ "HISTORICAL_INHERITED_288": {
+  "changed_since": null,
+  "commit": "4b9fe8f91193",
+  "declared": 288,
+  "file": "MU-FINAL-INHERITED-CAMPAIGN-4b9fe8f.json",
+  "relationship": "INHERITED",
+  "restoration": {
+   "head_unchanged": true,
+   "index_clean": true,
+   "index_restored": true,
+   "tags_unchanged": true,
+   "worktree_clean": true,
+   "worktree_restored": true
+  },
+  "verdicts": {
+   "HARNESS_ERROR": 0,
+   "INFRA_ERROR": 0,
+   "KILLED": 287,
+   "MALFORMED_MUTANT": 1,
+   "NOT_APPLIED": 0,
+   "SURVIVED": 0,
+   "TIMEOUT": 0
+  }
+ },
+ "HZ": {
+  "HZ_PRESENT": false,
+  "MU_CAUSED_HZ_CHANGE": "NO",
+  "authority": 0,
+  "connections": 0,
+  "credentials": 0,
+  "imports": 0,
+  "production_data_copied": 0,
+  "routes": 0,
+  "writes": 0
+ },
+ "MUTATION_LINEAGE": [
+  {
+   "changed_since": "4b9fe8f",
+   "commit": "83bef430b8c9",
+   "declared": 90,
+   "file": "MU-CLI-DELTA-CAMPAIGN-83bef43.json",
+   "relationship": "DELTA",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 90,
+    "MALFORMED_MUTANT": 0,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  },
+  {
+   "changed_since": "4b9fe8f",
+   "commit": "affe1e4ca3e0",
+   "declared": 60,
+   "file": "MU-DRAFT-DELTA-CAMPAIGN-affe1e4.json",
+   "relationship": "DELTA",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 60,
+    "MALFORMED_MUTANT": 0,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  },
+  {
+   "changed_since": "4b9fe8f",
+   "commit": "6eb7436228fc",
+   "declared": 87,
+   "file": "MU-EVR-DELTA-CAMPAIGN-6eb7436.json",
+   "relationship": "DELTA",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 87,
+    "MALFORMED_MUTANT": 0,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  },
+  {
+   "changed_since": "4b9fe8f",
+   "commit": "29bd8da962a4",
+   "declared": 53,
+   "file": "MU-FINAL-DELTA-CAMPAIGN-29bd8da.json",
+   "relationship": "DELTA",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 53,
+    "MALFORMED_MUTANT": 0,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  },
+  {
+   "changed_since": null,
+   "commit": "4b9fe8f91193",
+   "declared": 288,
+   "file": "MU-FINAL-INHERITED-CAMPAIGN-4b9fe8f.json",
+   "relationship": "INHERITED",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 287,
+    "MALFORMED_MUTANT": 1,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  },
+  {
+   "changed_since": null,
+   "commit": "39ac1c519b61",
+   "declared": 1,
+   "file": "MU-FINAL-INHERITED-REPAIR-39ac1c5.json",
+   "relationship": "REPAIR",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 1,
+    "MALFORMED_MUTANT": 0,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  },
+  {
+   "changed_since": null,
+   "commit": "4b9fe8f91193",
+   "declared": 274,
+   "file": "MU-FINAL-MUTATION-CAMPAIGN-4b9fe8f.json",
+   "relationship": "BASE",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 274,
+    "MALFORMED_MUTANT": 0,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  },
+  {
+   "changed_since": "4b9fe8f",
+   "commit": "8de982b616ea",
+   "declared": 99,
+   "file": "MU-ING2-DELTA-CAMPAIGN-8de982b.json",
+   "relationship": "DELTA",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 99,
+    "MALFORMED_MUTANT": 0,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  },
+  {
+   "changed_since": null,
+   "commit": "7ceb11620580",
+   "declared": 29,
+   "file": "MU-M0-MUTATION-CAMPAIGN.json",
+   "relationship": "CHECKPOINT",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 29,
+    "MALFORMED_MUTANT": 0,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  },
+  {
+   "changed_since": "4b9fe8f",
+   "commit": "085c8dbc58f6",
+   "declared": 117,
+   "file": "MU-MEGA-DELTA-CAMPAIGN-085c8db.json",
+   "relationship": "DELTA",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 117,
+    "MALFORMED_MUTANT": 0,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  },
+  {
+   "changed_since": null,
+   "commit": "1b3a969f81da",
+   "declared": 151,
+   "file": "MU-U1-M3-MUTATION-CAMPAIGN-1b3a969.json",
+   "relationship": "CHECKPOINT",
+   "restoration": {
+    "head_unchanged": true,
+    "index_clean": true,
+    "index_restored": true,
+    "tags_unchanged": true,
+    "worktree_clean": true,
+    "worktree_restored": true
+   },
+   "verdicts": {
+    "HARNESS_ERROR": 0,
+    "INFRA_ERROR": 0,
+    "KILLED": 151,
+    "MALFORMED_MUTANT": 0,
+    "NOT_APPLIED": 0,
+    "SURVIVED": 0,
+    "TIMEOUT": 0
+   }
+  }
+ ],
+ "MUTATION_LISTS": 26,
+ "REAL_SCREENPLAY": "BLOCKED_EXTERNAL / BLOCKED_INPUT (fixtures only)",
+ "REPORTING_NONDETERMINISM_CLASS": "REPORTING_NONDETERMINISM_ONLY (completion-gate 'latest checkpoint' label chosen by file mtime; affects the printed label only; product behaviour, test digest, candidate and evidence identities unaffected)",
+ "RESTORE_VERIFIED": true,
+ "SELF_AUDIT": {
+  "architecture_drift_critical": 0,
+  "audit_chain_ok": true,
+  "census_orphans": 0,
+  "contamination_leaks": 0,
+  "dangling_evidence": 0,
+  "epistemic_audit_non_stale_findings": 0,
+  "evidence_ids_checked": 32,
+  "firewall_breaches": 0,
+  "proof_coverage_islands": 0,
+  "proof_coverage_partial": 0,
+  "stale_records_expected_after_source_advance": 44
+ },
+ "SELF_AUDIT_PASS": true,
+ "TEST_COUNT": 981,
+ "UNACCOUNTED": [],
+ "VERDICT_COUNTS": {
+  "KILLED": 316
+ },
+ "WAVE_BA": {
+  "exists": "EvidenceRegistry: exact/family resolution, supplier+version, sha256 of ingested documents, dangling detection",
+  "future": "separate programme with external anchoring",
+  "missing": "a kernel-independent, lockdown-proof integrity verification path and any external anchoring",
+  "status": "DEFERRED_BY_ARCHITECTURE",
+  "why_not_required_now": "the builder candidate claims local resolution only"
+ },
+ "generated_at": 1789417571.0952497
+}

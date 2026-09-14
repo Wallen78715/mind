@@ -1,0 +1,61 @@
+{
+ "BRITTLE_STRING_MATCH_STATUS": "OPEN",
+ "CANDIDATE_CHECKOUT_CLEAN": true,
+ "CANDIDATE_SHA": "0358d5896db382a5b7cd56266de3591f33f79549",
+ "CANDIDATE_TAG": "mu-mega-final-01-builder-candidate",
+ "CANDIDATE_TAG_TARGET": "0358d5896db382a5b7cd56266de3591f33f79549",
+ "CANDIDATE_TREE": "194fa15d499185669a2ddfa00bcba64c2386c702",
+ "CAPTAIN_STATUS": "WRITE FORBIDDEN",
+ "CIRCULAR_POPULATION_STATUS": "OPEN",
+ "CLEAN_ROOM_CHECKOUT_CLEAN": true,
+ "CLEAN_ROOM_RESULT": {
+  "digest_reproduced": true,
+  "performed": true,
+  "restored_head": "eea25510ab98116bf0911a2a1e5238bb5200e2ae"
+ },
+ "COMPLETION_MATRIX_COUNTS": {
+  "BLOCKED_EXTERNAL": 1,
+  "DEFERRED_BY_ARCHITECTURE": 12,
+  "EXPERIMENTAL_QUARANTINED": 2,
+  "IMPLEMENTED_AND_BUILDER_VERIFIED": 81,
+  "IMPLEMENTED_WITH_LIMITATION": 46,
+  "NOT_APPLICABLE": 2
+ },
+ "COMPLETION_MATRIX_TOTAL": 144,
+ "DANGLING_EVIDENCE": 0,
+ "DIGEST": "565339bc4d33d728",
+ "EPISTEMIC_VIOLATIONS": 0,
+ "EVIDENCE_IDS_CHECKED": 32,
+ "FINAL_EVIDENCE_CHECKOUT_CLEAN": false,
+ "FINAL_EVIDENCE_HEAD": "TO_BE_BOUND_BY_TAG (the commit containing this manifest; identity fixed by mu-mega-final-01-evidence)",
+ "FINAL_EVIDENCE_TAG": "mu-mega-final-01-evidence",
+ "FINAL_EVIDENCE_TAG_TARGET": "created after the consistency gate; re-read and recorded in MU-CLOSURE-FIX-01-REPORT.md",
+ "HZ_STATUS": "ABSENT / UNCONNECTED; MU_CAUSED_HZ_CHANGE = NO",
+ "LAYER_III_CODE_NAMED_TOTAL": 13,
+ "LAYER_III_CONSTITUTION_TOTAL": 48,
+ "LAYER_III_IMPLEMENTED_TOTAL": 2,
+ "LAYER_III_STATE_COUNTS": {
+  "EXPERIMENTAL_QUARANTINED": 2,
+  "OFF": 11
+ },
+ "MUTANT_COUNT": 316,
+ "MUTATION_VERDICT_COUNTS": {
+  "KILLED": 316
+ },
+ "PRODUCT_TREE_HASHES_AT_CANDIDATE": {
+  "captain_mind": "ad73255ec7623b8066fa42553e9cd1ea4600d327",
+  "mind_universe": "70d3334a5576cfa8e5495bf075ef6c5225838a9c",
+  "tests": "a607409ffb0700b4d29a7ab61a4ecf3fc65f7f7a"
+ },
+ "PRODUCT_TREE_IDENTICAL_TO_HEAD": true,
+ "PROGRAMME": "MU-MEGA-FINAL-01 (closure reconciled by MU-CLOSURE-FIX-01)",
+ "REAL_SCREENPLAY_STATUS": "BLOCKED_EXTERNAL / BLOCKED_INPUT",
+ "SUPERSEDED_ARTIFACTS": [
+  "mega/MU-MEGA-FINAL-CENSUS.json (INDEX_DIRTY/UNTRACKED were git-status line counts at generation time in a dirty pre-commit working tree; superseded by MU-CLOSURE-FIX-01-CLEANLINESS.json)",
+  "mega/MU-MEGA-CLOSURE-REPORT.md (said 40 constitution sections; superseded by MU-CLOSURE-FIX-01-REPORT.md)",
+  "mega/MU-MEGA-LAYER-III-RECONCILIATION.md (prose count 40; superseded by MU-CLOSURE-FIX-01-LAYER-III.json)"
+ ],
+ "TEST_COUNT": 981,
+ "TRUTH_CEILING": "MU-MEGA-FINAL-01 BUILDER CANDIDATE \u00b7 CLOSURE EVIDENCE RECONCILED \u00b7 READY FOR INDEPENDENT RED TEAM (if the consistency gate passes); not independently audited, not production/release ready, no AGI, no HZ integration, not legally cleared, no real screenplay, not large-scale validated, concurrency not complete",
+ "WAVE_BA_STATUS": "DEFERRED_BY_ARCHITECTURE"
+}

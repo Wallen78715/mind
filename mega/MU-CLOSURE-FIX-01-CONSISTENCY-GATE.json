@@ -1,0 +1,21 @@
+{
+ "CLOSURE_CONTRADICTION_COUNT": 0,
+ "CONTRADICTIONS": [],
+ "STALE_DOCUMENTATION": [
+  {
+   "class": "STALE_DOCUMENTATION",
+   "detail": "says 40 constitution sections; canonical 48",
+   "file": "mega/MU-MEGA-CLOSURE-REPORT.md"
+  },
+  {
+   "class": "STALE_DOCUMENTATION",
+   "detail": "says 40 constitution sections; canonical 48",
+   "file": "MIND-UNIVERSE-EXECUTION-LEDGER.md"
+  }
+ ],
+ "gate": "MU_CLOSURE_CONSISTENCY_GATE",
+ "generated_at": 1789417571.096757,
+ "note": "stale documentation in superseded artifacts is classified and listed; live truth is the FIX-01 artifacts and the manifest",
+ "pass": true,
+ "programme": "MU-CLOSURE-FIX-01"
+}
