@@ -63,7 +63,14 @@ class FilmMind:
         self.store = GovernedStore(runtime_root, "MIND", self.universe_id, audit)
 
     def _load(self, k):
-        return self.store.read_json(self.FILES[k], {})
+        data = self.store.read_json(self.FILES[k], {})
+        if k == "scenes":
+            # every engine reads scenes through here: retired (superseded-draft) scenes are never mixed in
+            return {ref: sc for ref, sc in data.items() if not sc.get("retired")}
+        return data
+
+    def _load_all_scenes(self):
+        return self.store.read_json(self.FILES["scenes"], {})
 
     def _save(self, k, d):
         self.store.write_json(self.FILES[k], d)
@@ -85,6 +92,9 @@ class FilmMind:
         scenes = self._load("scenes")
         if any(s["screen_order"] == screen_order and s["branch"] == branch for s in scenes.values()):
             raise FilmMindError("screen_order %s already used on branch %s" % (screen_order, branch))
+        if scene_ref in self._load_all_scenes():
+            raise FilmMindError("scene ref %s already exists" % scene_ref)
+        scenes = self._load_all_scenes()
         scenes[scene_ref] = {"scene_ref": scene_ref, "screen_order": int(screen_order),
                              "story_time": None if story_time is None else float(story_time),
                              "characters": sorted(characters), "events": sorted(events), "provenance": provenance,
@@ -100,8 +110,37 @@ class FilmMind:
     def scene(self, scene_ref):
         s = self._load("scenes").get(scene_ref)
         if s is None:
+            if scene_ref in self._load_all_scenes():
+                raise FilmMindError("scene %s is RETIRED (superseded draft); derived records that cite it are stale" % scene_ref)
             raise FilmMindError("unknown scene %s" % scene_ref)
         return dict(s)
+
+    def retire_scenes(self, source_id, source_version, new_version, evidence_id):
+        """Retire every live scene mirrored from (source_id, source_version): the record
+        is kept under `<ref>@<version12>` with retired=True. Nothing else is touched;
+        records citing the old refs become STALE through their own provenance."""
+        if not evidence_id:
+            self._refuse(EvidenceRequired, "SCENE_RETIREMENT_EVIDENCE_REQUIRED", source_id=source_id)
+        data = self._load_all_scenes()
+        retired = []
+        for ref, sc in list(data.items()):
+            pv = sc.get("provenance") or {}
+            if sc.get("retired") or pv.get("source_id") != source_id or pv.get("source_version") != source_version:
+                continue
+            new_key = "%s@%s" % (ref, source_version[:12])
+            sc = dict(sc, retired=True, retired_at=_now(), superseded_by_version=new_version, original_ref=ref,
+                      retirement_evidence=evidence_id, truth="STALE")
+            del data[ref]
+            data[new_key] = sc
+            retired.append(ref)
+        self._save("scenes", data)
+        nodes = self._load("nodes")
+        for ref in retired:
+            nodes.pop("SCENE:" + ref, None)
+        self._save("nodes", nodes)
+        self.audit.append({"event": "SCENES_RETIRED", "universe_id": self.universe_id, "source_id": source_id,
+                           "from_version": source_version, "to_version": new_version, "count": len(retired)})
+        return {"retired": sorted(retired), "count": len(retired), "truth": "OBSERVATION"}
 
     def anchor_story_time(self, scene_ref, story_time, evidence_id, provenance, reason="", supersede=False):
         """Place a scene on the STORY clock from evidence (a source or a founder

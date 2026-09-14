@@ -996,6 +996,33 @@ X2_MUTATIONS = [
      "                _s = self.film._load(\"scenes\"); _s[cur[\"scene_ref\"]][\"story_time\"] = a + 1.0; self.film._save(\"scenes\", _s)\n                findings.append(dict(row, kind=\"HEADING_VS_ANCHOR\", truth=\"INFERENCE\", repaired=True))", "SILENT_REPAIR"),
 ]
 
+DRAFT_MUTATIONS = [
+    ("draft_identity_is_the_hash", "mind_universe/ingest.py",
+     "    return {\"source_id\": \"screenplay:\" + _slug(name), \"source_version\": h, \"kind\": \"FOUNTAIN\", \"name\": name,",
+     "    return {\"source_id\": \"fountain:\" + h[:12], \"source_version\": h, \"kind\": \"FOUNTAIN\", \"name\": name,", "IDENTITY_IS_VERSION"),
+    ("draft_retired_scenes_still_visible", "mind_universe/film_mind.py",
+     "            return {ref: sc for ref, sc in data.items() if not sc.get(\"retired\")}",
+     "            return data", "STALE_MIXED_INTO_LIVE"),
+    ("draft_old_scenes_not_retired", "mind_universe/ingest.py",
+     "            retired = self.film.retire_scenes(src[\"source_id\"], prev_version, src[\"source_version\"], ev)",
+     "            retired = {\"retired\": []}", "STALE_MIXED_INTO_LIVE"),
+    ("draft_staleness_not_advanced", "mind_universe/ingest.py",
+     "            if self.meta is not None:\n                advanced = self.meta.advance_source(src[\"source_id\"], src[\"source_version\"], ev)",
+     "            if self.meta is not None:\n                advanced = {\"skipped\": True}", "STALE_PUBLISH"),
+    ("draft_diff_hides_changes", "mind_universe/ingest.py",
+     "                (changed if sig(a) != sig(b) else unchanged).append({\"heading\": heading, \"old_index\": a[\"index\"], \"new_index\": b[\"index\"]})",
+     "                unchanged.append({\"heading\": heading, \"old_index\": a[\"index\"], \"new_index\": b[\"index\"]})", "MISSED_FINDING"),
+    ("draft_retirement_without_evidence", "mind_universe/film_mind.py",
+     "        if not evidence_id:\n            self._refuse(EvidenceRequired, \"SCENE_RETIREMENT_EVIDENCE_REQUIRED\", source_id=source_id)",
+     "        pass", "MISSING_PROVENANCE"),
+    ("draft_other_document_mixed_in", "mind_universe/ingest.py",
+     "        if other_docs:\n            self.audit.append({\"event\": \"INGEST_REFUSED\"",
+     "        if False:\n            self.audit.append({\"event\": \"INGEST_REFUSED\"", "CROSS_DOCUMENT_MIX"),
+    ("draft_retired_scene_readable", "mind_universe/film_mind.py",
+     "            if scene_ref in self._load_all_scenes():\n                raise FilmMindError(\"scene %s is RETIRED",
+     "            if False:\n                raise FilmMindError(\"scene %s is RETIRED", "STALE_MIXED_INTO_LIVE"),
+]
+
 # MU-D16: the inherited registry (scripts/test_the_tests.py) declares 4b_adversarial_injection_cleaned with
 # the replacement text un-indented, so the mutated file never compiled; the base harness read the crash as a
 # kill. The inherited definition is left untouched (captain lineage); this is the same mutation, compilable.
@@ -1314,7 +1341,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS) + list(X2_MUTATIONS) + list(INHERITED_REPAIR_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS) + list(X2_MUTATIONS) + list(INHERITED_REPAIR_MUTATIONS) + list(DRAFT_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:

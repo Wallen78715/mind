@@ -26,3 +26,18 @@ correctly answers UNKNOWN for anything that needs a story clock. Those anchors m
 
 ## Mutation families (ING_MUTATIONS, 8)
 CLOCK_COLLAPSE · ALIAS_CONFUSION · MISSING_PROVENANCE · MISCLASSIFICATION · SILENT_OMISSION · SILENT_OVERWRITE.
+
+## Addendum — draft supersession (built; closes the debt above)
+- MU-D17: document identity had been the content hash, so a second draft looked like an unrelated source and
+  staleness could not link drafts. Now `source_id = screenplay:<slug of the declared name>` (stable) and
+  `source_version = sha256(text)`.
+- Same document, new version: the old draft's live scenes are RETIRED (kept under `<ref>@<version12>`,
+  `retired: True`, truth STALE, evidence recorded, SCENES_RETIRED audited); the new draft's scenes take the live
+  refs; MM1 `advance_source` is called when the ingestor holds a MetaMind (otherwise the report says so), which
+  makes every derived record from the old draft STALE and unpublishable; a conservative scene diff (matched by
+  exact heading in order: ADDED / REMOVED / CHANGED-dialogue / unchanged) is reported; draft history is kept.
+- `FilmMind._load("scenes")` returns live scenes only, so no engine mixes a superseded draft into a derived view;
+  `_load_all_scenes()` exposes the raw table; `scene(<retired ref>)` refuses with a clear message.
+- A DIFFERENT document in the same universe is still refused (multi-document universes NOT BUILT).
+- Mutation families (DRAFT_MUTATIONS, 8): IDENTITY_IS_VERSION · STALE_MIXED_INTO_LIVE · STALE_PUBLISH ·
+  MISSED_FINDING · MISSING_PROVENANCE · CROSS_DOCUMENT_MIX.

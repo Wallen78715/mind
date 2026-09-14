@@ -211,3 +211,9 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   delta candidate 29bd8da): 1/1 KILLED on a GREEN baseline (evidence/MU-FINAL-INHERITED-REPAIR-39ac1c5.json).
 - Honest reading: the inherited suite's 288/288 at the base was 287 real kills + 1 crash miscounted as a kill.
   On this candidate the same protection is now evidenced by a real kill.
+
+## MU-DRAFT — draft supersession (2026-09-14)
+- Closes the debt recorded in MU-ING. MU-D17 (identity = hash) fixed. Old draft retired and STALE, new draft
+  live, diff reported, staleness advanced in MM1, no engine sees retired scenes (single seam in FilmMind._load).
+  13 ingestion tests; 8 DRAFT mutants. Next: delta campaign since 4b9fe8f + gate + self-test + self-audit +
+  checkpoint gate for a new delta candidate.

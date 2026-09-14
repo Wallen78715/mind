@@ -73,10 +73,13 @@ class ParserTests(unittest.TestCase):
         self.assertEqual((p["scenes"][0]["int_ext"], p["scenes"][0]["location"], p["scenes"][0]["time_of_day"]), ("FORCED", "THE VOID", None))
         self.assertEqual(p["scenes"][0]["characters"], ["ALEX"])
 
-    def test_source_identity_is_the_content_hash(self):
-        a, b = ig.source_of(SAMPLE), ig.source_of(SAMPLE + " ")
+    def test_document_identity_is_stable_and_version_is_the_hash(self):
+        """MU-D17: identity = declared name; version = content hash; a new draft is the same document."""
+        a, b = ig.source_of(SAMPLE, "The Harbour Key.fountain"), ig.source_of(SAMPLE + " ", "the-harbour-key.fountain")
+        self.assertEqual(a["source_id"], "screenplay:the-harbour-key"); self.assertEqual(a["source_id"], b["source_id"])
         self.assertNotEqual(a["source_version"], b["source_version"])
-        self.assertEqual(a["source_id"], "fountain:" + a["sha256"][:12])
+        self.assertEqual(a["version12"], a["sha256"][:12])
+        self.assertEqual(ig.source_of("x", "drafts/Untitled v3.TXT")["source_id"], "screenplay:untitled-v3")
 
 
 class IngestTests(unittest.TestCase):
@@ -94,7 +97,7 @@ class IngestTests(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def test_ingest_registers_screen_order_with_unknown_story_time(self):
-        rep = self.ing.ingest(SAMPLE, name="harbour.fountain")
+        rep = self.ing.ingest(SAMPLE, "harbour.fountain")
         self.assertEqual((rep["scenes"], rep["lines"], rep["truth"], rep["promoted"]), (3, 6, "OBSERVATION", []))
         self.assertEqual(sorted(rep["characters_created"]), ["ALEX", "MIRA", "SAM"])
         self.assertEqual(rep["locations_created"], ["HARBOUR OFFICE", "HARBOUR"])
@@ -113,16 +116,63 @@ class IngestTests(unittest.TestCase):
         brief = xc.CrossChecks(self.u, self.k, self.f, self.c).audience_lead(alex, "S2")
         self.assertEqual(brief["truth"], "UNKNOWN")
 
-    def test_same_version_is_idempotent_and_new_draft_is_refused_not_guessed(self):
-        rep = self.ing.ingest(SAMPLE)
-        rep2 = self.ing.ingest(SAMPLE)
+    def test_same_version_is_idempotent_and_other_document_is_refused(self):
+        rep = self.ing.ingest(SAMPLE, "harbour.fountain")
+        rep2 = self.ing.ingest(SAMPLE, "harbour.fountain")
         self.assertTrue(rep2["already_ingested"]); self.assertEqual(rep2["existing_scenes"], ["S1", "S2", "S3"])
         self.assertEqual(len(self.f._load("scenes")), 3)
         with self.assertRaises(ig.IngestError):
-            self.ing.ingest(SAMPLE + "\nALEX\nOne more line.\n")
+            self.ing.ingest(SAMPLE, "another-film.fountain")          # a different document: not built, not guessed
         self.assertEqual(len(self.f._load("scenes")), 3)
         self.assertEqual(len([e for e in self.audit.entries() if e["event"] == "INGEST_REFUSED"]), 1)
         self.assertEqual(sum(1 for e in self.u._load("entities").values() if e["kind"] == "CHARACTER"), 3)
+
+    def test_draft_supersession_retires_old_scenes_and_marks_derived_records_stale(self):
+        meta = mm.MetaMind(self.root.path, self.u, self.audit)
+        ing = ig.FountainIngestor(self.u, self.f, self.c, self.audit, meta=meta)
+        rep1 = ing.ingest(SAMPLE, "harbour.fountain")
+        pv = ep.make_provenance("director:notes-v1", "NOTES", "film1", "v1", "read")
+        self.f.anchor_story_time("S1", 10.0, "notes:1", pv)
+        alex = self.u.resolve_name("ALEX")["candidates"][0]
+        old_line_ids = set(self.c._load("dialogue"))
+        # draft 2: scene 1 line changed, the LATER scene removed, a new scene added at the end
+        v2 = SAMPLE.replace("Where is it?", "Where did you put it?").replace(
+            "INT. HARBOUR OFFICE - LATER\n\nThe desk lamp is off.\n\nALEX\nGive it back.\n\nTHUNDER\n",
+            "EXT. CLIFF - DAWN\n\nGulls. Nothing else.\n\nMIRA\nIt's over.\n")
+        rep2 = ing.ingest(v2, "harbour.fountain")
+        sup = rep2["supersession"]
+        self.assertEqual(sup["from_version"], rep1["source"]["source_version"]); self.assertEqual(sup["to_version"], rep2["source"]["source_version"])
+        self.assertEqual(sup["retired_scenes"], ["S1", "S2", "S3"]); self.assertTrue(sup["staleness_recorded"])
+        d = sup["diff"]
+        self.assertEqual([x["heading"] for x in d["changed"]], ["INT. HARBOUR OFFICE - NIGHT"])
+        self.assertEqual([x["heading"] for x in d["removed"]], ["INT. HARBOUR OFFICE - LATER"])
+        self.assertEqual([x["heading"] for x in d["added"]], ["EXT. CLIFF - DAWN"]); self.assertEqual(d["unchanged"], 1)
+        # live scenes are the new draft only; retired ones are kept under versioned keys
+        live = self.f._load("scenes"); self.assertEqual(sorted(live), ["S1", "S2", "S3"])
+        self.assertEqual(live["S3"]["heading"], "EXT. CLIFF - DAWN"); self.assertIsNone(live["S1"]["story_time"])
+        allsc = self.f._load_all_scenes(); old_key = "S1@" + rep1["source"]["version12"]
+        self.assertTrue(allsc[old_key]["retired"]); self.assertEqual(allsc[old_key]["story_time"], 10.0)
+        self.assertEqual(allsc[old_key]["truth"], "STALE")
+        with self.assertRaises(fm.FilmMindError):
+            self.f.scene(old_key)
+        # engines see only live scenes; old-draft lines are STALE and refused for publication
+        cc = xc.CrossChecks(self.u, self.k, self.f, self.c)
+        self.assertEqual([x["scene_ref"] for x in cc.information_load()["scenes"]], ["S1", "S2", "S3"])
+        stale = meta.stale_records()
+        self.assertGreaterEqual(stale["count"], len(old_line_ids))
+        some_old = next(iter(old_line_ids))
+        self.assertFalse(meta.publish_gate("dialogue_lines.json", some_old)["publishable"])
+        new_line = [k for k in self.c._load("dialogue") if k not in old_line_ids][0]
+        self.assertTrue(meta.publish_gate("dialogue_lines.json", new_line)["publishable"])
+        self.assertEqual(ing.draft_history("screenplay:harbour")["current_version"], rep2["source"]["source_version"])
+        self.assertEqual(len(ing.draft_history("screenplay:harbour")["history"]), 1)
+        self.assertEqual(len([e for e in self.audit.entries() if e["event"] == "SCENES_RETIRED"]), 1)
+        self.assertEqual(sum(1 for e in self.u._load("entities").values() if e["kind"] == "CHARACTER"), 3)   # resolved, not duplicated
+
+    def test_supersession_without_meta_says_so(self):
+        self.ing.ingest(SAMPLE, "harbour.fountain")
+        rep2 = self.ing.ingest(SAMPLE.replace("Where is it?", "Where?"), "harbour.fountain")
+        self.assertFalse(rep2["supersession"]["staleness_recorded"]); self.assertIn("advance_source", rep2["supersession"]["note"])
 
     def test_entities_resolved_across_universe_bible(self):
         self.u.create_entity("CHARACTER", "Alex Mercer", ep.make_provenance("bible:v1", "BIBLE", "film1", "v1", "read"), aliases=("ALEX",))

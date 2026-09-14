@@ -36,10 +36,20 @@ CUE_RE = re.compile(r"^[A-Z0-9][A-Z0-9 .'\-]*$")
 TITLE_KEYS = ("title", "credit", "author", "authors", "source", "draft date", "date", "contact", "notes", "copyright")
 
 
+def _slug(name):
+    base = name.rsplit("/", 1)[-1]
+    base = re.sub(r"\.(fountain|txt|md)$", "", base, flags=re.I)
+    slug = re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-")
+    return slug or "screenplay"
+
+
 def source_of(text, name="screenplay.fountain"):
+    """Document IDENTITY is the declared name (stable across drafts); VERSION is the
+    content hash (MU-D17: identity must not be the hash, or a new draft looks like an
+    unrelated source and staleness cannot link them)."""
     h = hashlib.sha256(text.encode("utf-8")).hexdigest()
-    return {"source_id": "fountain:" + h[:12], "source_version": h, "kind": "FOUNTAIN", "name": name,
-            "bytes": len(text.encode("utf-8")), "sha256": h}
+    return {"source_id": "screenplay:" + _slug(name), "source_version": h, "kind": "FOUNTAIN", "name": name,
+            "bytes": len(text.encode("utf-8")), "sha256": h, "version12": h[:12]}
 
 
 def parse_fountain(text):
@@ -130,11 +140,14 @@ class IngestError(Exception):
 class FountainIngestor:
     """Populates Universe/Film/Character stores from a parsed screenplay."""
 
-    def __init__(self, universe, film, character, audit):
+    DRAFTS_FILE = "drafts.json"
+
+    def __init__(self, universe, film, character, audit, meta=None):
         self.universe = universe
         self.film = film
         self.character = character
         self.audit = audit
+        self.meta = meta   # MetaMind (MM1) — when supplied, a new draft advances the source version there
 
     def _prov(self, src, derivation):
         return make_provenance(src["source_id"], "SCREENPLAY", self.universe.universe_id, src["source_version"],
@@ -149,23 +162,79 @@ class FountainIngestor:
                 seen.setdefault((pv.get("source_id"), pv.get("source_version")), []).append(sc["scene_ref"])
         return seen
 
+    def _drafts(self):
+        return self.film.store.read_json(self.DRAFTS_FILE, {})
+
+    def draft_history(self, source_id):
+        return dict(self._drafts().get(source_id, {"current_version": None, "history": []}))
+
+    @staticmethod
+    def draft_diff(old_parsed, new_parsed):
+        """Conservative scene diff between two parsed drafts: scenes matched by exact
+        heading text in order; unmatched are ADDED/REMOVED; matched with different
+        dialogue text are CHANGED. No semantic guess about *why*."""
+        def sig(sc):
+            return [(e["character"], tuple(b["text"] for b in e["block"] if b["kind"] == "DIALOGUE")) for e in sc["elements"] if e["kind"] == "CUE"]
+        old_by, new_by = {}, {}
+        for sc in old_parsed["scenes"]:
+            old_by.setdefault(sc["heading"], []).append(sc)
+        for sc in new_parsed["scenes"]:
+            new_by.setdefault(sc["heading"], []).append(sc)
+        added, removed, changed, unchanged = [], [], [], []
+        for heading in set(old_by) | set(new_by):
+            o, n = old_by.get(heading, []), new_by.get(heading, [])
+            for a, b in zip(o, n):
+                (changed if sig(a) != sig(b) else unchanged).append({"heading": heading, "old_index": a["index"], "new_index": b["index"]})
+            removed += [{"heading": heading, "old_index": a["index"]} for a in o[len(n):]]
+            added += [{"heading": heading, "new_index": b["index"]} for b in n[len(o):]]
+        return {"added": sorted(added, key=lambda x: x["new_index"]), "removed": sorted(removed, key=lambda x: x["old_index"]),
+                "changed": sorted(changed, key=lambda x: x["new_index"]), "unchanged": len(unchanged), "truth": "OBSERVATION"}
+
     def ingest(self, text, name="screenplay.fountain", scene_prefix="S"):
         src = source_of(text, name)
         seen = self.ingested_sources()
         if (src["source_id"], src["source_version"]) in seen:
             return {"source": src, "already_ingested": True, "scenes": 0, "lines": 0, "truth": "OBSERVATION",
                     "existing_scenes": sorted(seen[(src["source_id"], src["source_version"])]), "promoted": []}
-        if seen:
+        other_docs = sorted({k[0] for k in seen if k[0] != src["source_id"]})
+        if other_docs:
             self.audit.append({"event": "INGEST_REFUSED", "universe_id": self.universe.universe_id, "source": src["source_id"],
-                               "reason": "another screenplay version is already ingested; draft supersession is not built"})
-            raise IngestError("a different screenplay version is already ingested (%s); re-deriving a new draft over "
-                              "existing scenes is NOT BUILT — recorded as debt, not guessed" % sorted({k[0] for k in seen}))
+                               "reason": "a different screenplay document is already ingested; multi-document universes are not built"})
+            raise IngestError("a different screenplay document is already ingested (%s); multi-document universes are "
+                              "NOT BUILT — recorded as debt, not guessed" % other_docs)
         parsed = parse_fountain(text)
+        supersession = None
+        same_doc = [k for k in seen if k[0] == src["source_id"]]
+        if same_doc:
+            # DRAFT SUPERSESSION: same document, new version. Old scenes are retired (kept, marked STALE),
+            # the source version is advanced in the Meta-Mind when available, and a conservative diff is reported.
+            prev_version = same_doc[-1][1]
+            drafts = self._drafts()
+            hist = drafts.get(src["source_id"], {"current_version": prev_version, "history": [], "texts": {}})
+            old_text = hist.get("texts", {}).get(prev_version)
+            diff = self.draft_diff(parse_fountain(old_text), parsed) if old_text is not None else {"truth": "UNKNOWN", "note": "previous draft text not retained"}
+            ev = "ingest:%s->%s" % (prev_version[:12], src["version12"])
+            retired = self.film.retire_scenes(src["source_id"], prev_version, src["source_version"], ev)
+            advanced = None
+            if self.meta is not None:
+                advanced = self.meta.advance_source(src["source_id"], src["source_version"], ev)
+            supersession = {"from_version": prev_version, "to_version": src["source_version"], "retired_scenes": retired["retired"],
+                            "diff": diff, "staleness_recorded": advanced is not None,
+                            "note": None if advanced is not None else "no MetaMind supplied: call advance_source(%s, %s) so derived records from the old draft read STALE" % (src["source_id"], src["version12"])}
+            hist["history"].append({"from": prev_version, "to": src["source_version"], "evidence": ev, "at": time.time()})
+            hist["current_version"] = src["source_version"]
+            hist.setdefault("texts", {})[src["source_version"]] = text
+            drafts[src["source_id"]] = hist
+            self.film.store.write_json(self.DRAFTS_FILE, drafts)
+        else:
+            drafts = self._drafts()
+            drafts[src["source_id"]] = {"current_version": src["source_version"], "history": [], "texts": {src["source_version"]: text}}
+            self.film.store.write_json(self.DRAFTS_FILE, drafts)
         report = {"source": src, "scenes": 0, "characters_created": [], "characters_resolved": [],
                   "ambiguous_names": [], "locations_created": [], "lines": 0, "unparsed": parsed["unparsed"],
                   "transitions": len(parsed["transitions"]), "title_page": parsed["title_page"],
                   "story_time": "UNKNOWN for every scene (a script gives screen order, not story time)",
-                  "truth": "OBSERVATION", "promoted": []}
+                  "supersession": supersession, "truth": "OBSERVATION", "promoted": []}
         ent_by_name = {}
         loc_by_name = {}
         for sc in parsed["scenes"]:
