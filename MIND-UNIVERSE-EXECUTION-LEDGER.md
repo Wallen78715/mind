@@ -167,3 +167,11 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   CONTINUOUS/SAME ⇒ same time, LATER/NEXT DAY/… ⇒ after, EARLIER/FLASHBACK ⇒ before, checked against the
   previous scene in screen order. UNKNOWN when either scene is unanchored; CONTRADICTION reported with both
   scenes' evidence and never repaired. 2 mutants (UNKNOWN_TO_KNOWN, SILENT_REPAIR).
+
+### Session-5 handoff (exact next actions)
+1. Resume /tmp/run_final_campaign.sh (candidate 4b9fe8f, resume file /tmp/mu-final-mutants.jsonl, 47/274 done) until
+   274/274; then the inherited 288 run in the same script.
+2. Freeze HEAD; run `mu_mutation.py --changed-since 4b9fe8f` (53 mutants) with --self-test on that worktree, plus
+   `mu_gate.py --runs 3`, `mu_self_audit.py`; then `mu_checkpoint_gate.py` with all evidence; tag
+   `mind-universe-l1-l2-candidate` (4b9fe8f) / `-delta-candidate` (HEAD) / `-evidence`.
+3. Export; update the status report with the final numbers.

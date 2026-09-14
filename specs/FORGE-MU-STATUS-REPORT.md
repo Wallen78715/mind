@@ -1,8 +1,8 @@
-# FORGE-MU — STATUS REPORT FOR THE FOUNDER (2026-09-14)
+# FORGE-MU — STATUS REPORT FOR THE FOUNDER (2026-09-14, updated session 5)
 
 Written by Claude (controlled engineering writer). Every claim below is bounded by the truth ceiling at the end.
 
-## What exists (forge branch `forge/mind-universe-01`, HEAD 2ca0107, base captain-mind @ 3018537)
+## What exists (forge branch `forge/mind-universe-01`, HEAD ad70108, base captain-mind @ 3018537)
 - **M0 firewall** — target identity, isolated runtime roots, ownership namespaces (captain / universe / mind / _audit),
   read-only adapters to Authority, Capability and the HZ contract (HZ answers NOT CONNECTED only), writer forensics,
   mutation harness with seven verdicts, baseline-green guard and self-test, gate, checkpoint gate, self-audit.
@@ -30,10 +30,14 @@ Written by Claude (controlled engineering writer). Every claim below is bounded 
   time; two engines (narrative dynamics, audience belief-state) behind it; outputs structurally unable to reach
   canon, spend, providers, rights, Film DNA or production; promotion always refused.
 - **System scenario** — a six-scene film through every layer with global invariants checked.
+- **Source ingestion (ING)** — Fountain screenplays with content-hash provenance; conservative parser (UNPARSED,
+  never guessed); scenes in screen order with story time UNKNOWN; ambiguous names never resolved silently;
+  per-line evidence ids; new drafts refused as unbuilt debt. **Story-time anchoring** from evidence only, with
+  explicit supersession. **X2** heading-vs-anchor clock consistency. The path a real screenplay would take now exists.
 
 ## Numbers (measured, not estimated)
-- Battery: 952 tests (inherited 707 + 245 MU tests), green, exit-checked.
-- Declared mutants: 274 across 17 families: LAB 13, M1 20, M2 18, M3 13, M4 14, M5 13, M6 15, M7 16, MM1 19, MM2 16, MM3 15, MU 30, SYS 2, U1 31, U2 16, U3 17, X1 6.
+- Battery: 964 tests (inherited 707 + 245 MU tests), green, exit-checked.
+- Declared mutants: 286 across 21 families (M0, U1-U3, M1-M7, X1-X2, MM1-MM3, LAB, SYS, ING, ANCHOR).
 - Defects found by the project's own machinery: MU-D1..D14 — all fixed, all recorded in the ledger,
   including one evidence-integrity incident (M1 committed red; its campaign discarded; harness now refuses red baselines).
 
@@ -43,9 +47,9 @@ Written by Claude (controlled engineering writer). Every claim below is bounded 
   879/879 x3 identical digests; 151/151 mutants KILLED on a GREEN baseline; harness self-test PASS; checkpoint
   gate PASS binding all three evidence files to the candidate.
 - FINAL CAMPAIGN (candidate 4b9fe8f = everything up to the U1-M3 checkpoint commit, i.e. M4-M7, MM1-MM3, LAB,
-  SYS included): self-test PASS; 18/274 mutants recorded so far, all KILLED, resumable across sessions;
+  SYS included): self-test PASS; 47/274 mutants recorded so far, all KILLED, resumable across sessions (it dies at each session boundary and is resumed on CONTINUE);
   the inherited 288 follow in the same run. Not claimed until complete.
-- Owed after that: delta run for meta_mind3.py (MU-D14 fix landed after the freeze) and a gate on final HEAD.
+- Owed after that: a DELTA campaign (`--changed-since 4b9fe8f`, currently 53 mutants over film_mind, cross_checks, meta_mind3, ingest) plus gate, self-test and self-audit on the final HEAD; then the checkpoint gate binds all of it.
 - Self-audit PASS on ddb948b: 15/15 permanent laws have tests AND mutants; 0 islands; 0 drift; 0 leaks; 0 orphans.
 
 ## Truth ceiling (unchanged)
@@ -59,4 +63,5 @@ network) · not production-ready, not release-ready, not independently audited, 
    OFF until Layer I/II have run on a real script under HZ, because every Layer III engine would be a simulation of a
    simulation today.
 3. The one real gap the machinery cannot close from inside the sandbox: no real film source has ever been loaded.
-   The next honest step is a real screenplay through the ingestion path with provenance, which needs a Founder-supplied source.
+   The ingestion path now exists (Fountain format, content-hash provenance). It has only seen an original test script.
+   A Founder-supplied screenplay is the next honest input; until then every scene-level claim is about test fixtures.
