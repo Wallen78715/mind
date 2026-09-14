@@ -244,3 +244,8 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - Harness self-test PASS (GREEN baseline); self-audit PASS ({"architecture_drift_critical": 0, "audit_chain_ok": true, "census_orphans": 0, "contamination_leaks": 0, "dangling_evidence": 0, "epistemic_audit_non_stale_findings": 0, "evidence_ids_checked": 32, "firewall_breaches": 0, "proof_coverage_islands": 0, "proof_coverage_partial": 0, "stale_records_expected_after_source_advance": 44}).
 - Checkpoint gate PASS. Tag mind-universe-l1-l2-evr-candidate -> 6eb7436; evidence tag moved to this commit.
 - Declared mutants: 302 across 23 lists; every anchor present.
+
+## MU-CLI — OPERATOR COMMAND LINE (2026-09-14)
+- specs/MU-CLI-DIRECTIVE.md. init / source / ingest / anchor / report / resolve over existing engines; refusals
+  surface with non-zero exit; canon and CAPTAIN never touched. 3 tests; 3 CLI mutants (all reached and killed in
+  a probe). Purpose: a real screenplay can now be loaded and questioned without writing Python.

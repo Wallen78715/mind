@@ -1056,6 +1056,18 @@ EVR_MUTATIONS = [
      "        if False:\n            # the versioned document is the registered evidence source for every per-line id", "MISSING_PROVENANCE"),
 ]
 
+CLI_MUTATIONS = [
+    ("cli_refusal_reported_as_success", "scripts/mu_cli.py",
+     "        out = {\"refused\": type(e).__name__, \"detail\": str(e), \"truth\": \"UNKNOWN\"}\n        rc = 3",
+     "        out = {\"ok\": True, \"truth\": \"OBSERVATION\"}\n        rc = 0", "REFUSAL_HIDDEN"),
+    ("cli_anchor_without_resolved_evidence", "scripts/mu_cli.py",
+     "    if res[\"status\"] != \"RESOLVED\":\n        return {\"refused\": \"evidence id does not resolve; register its source first\", \"resolution\": res, \"truth\": \"UNKNOWN\"}",
+     "    if False:\n        return {\"refused\": \"evidence id does not resolve; register its source first\", \"resolution\": res, \"truth\": \"UNKNOWN\"}", "DANGLING_EVIDENCE_ACCEPTED"),
+    ("cli_ambiguous_character_picked", "scripts/mu_cli.py",
+     "    if r[\"resolution\"] == \"UNIQUE\":\n        return r[\"candidates\"][0], None",
+     "    if r[\"candidates\"]:\n        return r[\"candidates\"][0], None", "ALIAS_CONFUSION"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -1365,7 +1377,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS) + list(X2_MUTATIONS) + list(INHERITED_REPAIR_MUTATIONS) + list(EVR_MUTATIONS) + list(DRAFT_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS) + list(X2_MUTATIONS) + list(INHERITED_REPAIR_MUTATIONS) + list(EVR_MUTATIONS) + list(DRAFT_MUTATIONS) + list(CLI_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:
