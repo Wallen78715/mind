@@ -81,6 +81,6 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   the guard's non-zero exit, so the claim was never run. Fixed in the following commit with the exit status
   checked and 3 green runs. MU-D12: the CHARACTER_CONFUSION synthetic lens emitted entity ids in
   nondeterministic order (caught by a repeated battery run); sorted.
-- Mutant inventory: 236 declared (MU 30, U1 31, U2 16, U3 17+1, M1 20, M2 18, M3 13, X1 6, M4 14, M5 13,
+- Mutant inventory: 259 declared (MU 30, U1 31, U2 16, U3 18, M1 20, M2 18, M3 13, X1 6, M4 14, M5 13,
   M6 15, M7 16, MM1 19, MM2 16, MM3 15). Campaign on candidate 1b3a969 (151 mutants) in progress;
   later packages await their own campaign on a later candidate.
