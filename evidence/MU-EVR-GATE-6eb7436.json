@@ -1,0 +1,142 @@
+{
+ "battery": {
+  "all_ok": true,
+  "digests_identical": true,
+  "runs": [
+   {
+    "digest": "9faafed1256dad8e8b5192182060e20296053e74f5ec684a3d562d8673ec7b48",
+    "ok": true,
+    "ran": 972,
+    "result_lines": 942
+   },
+   {
+    "digest": "9faafed1256dad8e8b5192182060e20296053e74f5ec684a3d562d8673ec7b48",
+    "ok": true,
+    "ran": 972,
+    "result_lines": 942
+   },
+   {
+    "digest": "9faafed1256dad8e8b5192182060e20296053e74f5ec684a3d562d8673ec7b48",
+    "ok": true,
+    "ran": 972,
+    "result_lines": 942
+   }
+  ],
+  "tests": 972
+ },
+ "duration_s": 48.6,
+ "forge": {
+  "head": "6eb7436228fc89c680b2bb75c36db20177ba3f57",
+  "index_clean": true,
+  "worktree_clean": true
+ },
+ "gate": "MU-M0",
+ "identity": {
+  "branch": "forge/mind-universe-01",
+  "candidate_match": "NOT_PROVIDED",
+  "dirty_paths": 0,
+  "expected_head": null,
+  "expected_root": null,
+  "git": "AVAILABLE",
+  "head": "6eb7436228fc89c680b2bb75c36db20177ba3f57",
+  "package_under_root": true,
+  "python": "3.12.3",
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "toplevel_matches_root": true,
+  "tree": "171f16153c795fc88f27cb34e94960fe5daddf05"
+ },
+ "identity_ok": true,
+ "pass": true,
+ "refs": {
+  "after": "23a627d2bd49ada8",
+  "before": "23a627d2bd49ada8",
+  "count": 21,
+  "unchanged": true
+ },
+ "repo": "/home/claude/work/forge-mind-universe-01",
+ "source": {
+  "after": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "before": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "clean": true,
+  "root": "/home/claude/work/captain-mind",
+  "unchanged": true
+ },
+ "started_at": 1789384002.6706953,
+ "writers": {
+  "excluded": [
+   2681,
+   2683
+  ],
+  "holders": [],
+  "no_other_writer": true,
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "same_session": [
+   {
+    "cmd": "/bin/sh -c sleep 60; python3 -c \"\nimport json; d=json.load(open('/tmp/mu-evr-delta.json')); print('head',d['head'][:7],'baseline',d['baseline']['green'],d['baseline']['ran'],'summary',d['summary'],'total',d['total'],'restoration',all(d['restoration'].values())); print('product:',[f for f in d['delta']['changed_files'] if f.startswith('mind_universe/')])\" && cd /home/claude/work/forge-mind-universe-01 && ps -eo cmd --no-headers | grep -c \"[m]u_mutation\"; timeout 280 python3 scripts/mu_gate.py --runs 3 --source-root /home/claude/work/captain-mind --evidence /tmp/mu-evr-gate.json 2>&1 | tail -4",
+    "how": "cwd",
+    "pid": 2632
+   },
+   {
+    "cmd": "tail -4",
+    "how": "cwd",
+    "pid": 2682
+   }
+  ],
+  "session": 0,
+  "unknown": [
+   {
+    "cmd": "/process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --listen-vsock-port 2024 --log-vsock-port 5002",
+    "pid": 1
+   }
+  ]
+ },
+ "wrong_tree": {
+  "claim_without_git": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED an expected candidate was supplied but git is unavailable at the root; the claim cannot be proven and is refused (UNKNOWN \u2260 KNOWN)"
+   ]
+  },
+  "correct_candidate": {
+   "rc": 0,
+   "refused": false,
+   "stderr_tail": []
+  },
+  "correct_root_wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=/tmp/mu-wrongtree-f218l61l/copy_with_git, actual head=6eb7436228fc89c680b2bb75c36db20177ba3f57 root=/tmp/mu-wrongtree-f218l61l/copy_with_git"
+   ]
+  },
+  "missing_marker": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED package is not under the resolved root; refusing to trust battery results from a stray copy: /tmp/mu-wrongtree-f218l61l/copy_no_marker"
+   ]
+  },
+  "pass": true,
+  "wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=None, actual head=6eb7436228fc89c680b2bb75c36db20177ba3f57 root=/tmp/mu-wrongtree-f218l61l/copy_with_git"
+   ]
+  },
+  "wrong_root": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=None root=/home/claude/work/forge-mind-universe-01, actual head=6eb7436228fc89c680b2bb75c36db20177ba3f57 root=/tmp/mu-wrongtree-f218l61l/copy_with_git"
+   ]
+  }
+ }
+}

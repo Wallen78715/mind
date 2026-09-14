@@ -236,3 +236,11 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   the scenario declares its evidence families and the self-audit requires 0 dangling of 32 checked.
 - MU-D19: Layer III firewall stores and the draft register were outside the epistemic auditor's sweep. Fixed.
 - 6 tests; 8 EVR mutants.
+
+## EVR CHECKPOINT — candidate 6eb7436 (2026-09-14)
+- Gate PASS: 972/972 x3 byte-identical digest 9faafed1256dad8e; forge clean; refs unchanged; no other writer.
+- Delta campaign (--changed-since 4b9fe8f): 87/87 KILLED on a GREEN baseline (972) over the six product modules
+  changed since the base (mind_universe/cross_checks.py, mind_universe/evidence.py, mind_universe/film_mind.py, mind_universe/ingest.py, mind_universe/meta_mind.py, mind_universe/meta_mind3.py); chained to the base campaign (274/274) by the checkpoint gate.
+- Harness self-test PASS (GREEN baseline); self-audit PASS ({"architecture_drift_critical": 0, "audit_chain_ok": true, "census_orphans": 0, "contamination_leaks": 0, "dangling_evidence": 0, "epistemic_audit_non_stale_findings": 0, "evidence_ids_checked": 32, "firewall_breaches": 0, "proof_coverage_islands": 0, "proof_coverage_partial": 0, "stale_records_expected_after_source_advance": 44}).
+- Checkpoint gate PASS. Tag mind-universe-l1-l2-evr-candidate -> 6eb7436; evidence tag moved to this commit.
+- Declared mutants: 302 across 23 lists; every anchor present.

@@ -1,0 +1,13 @@
+{
+ "candidate": "6eb7436228fc89c680b2bb75c36db20177ba3f57",
+ "evidence": {
+  "base_campaign": "evidence/MU-FINAL-MUTATION-CAMPAIGN-4b9fe8f.json",
+  "campaign": "evidence/MU-EVR-DELTA-CAMPAIGN-6eb7436.json",
+  "gate": "evidence/MU-EVR-GATE-6eb7436.json",
+  "self_audit": "evidence/MU-EVR-SELF-AUDIT-6eb7436.json",
+  "self_test": "evidence/MU-EVR-HARNESS-SELF-TEST-6eb7436.json",
+  "tag": "mind-universe-l1-l2-evr-candidate"
+ },
+ "findings": [],
+ "pass": true
+}
