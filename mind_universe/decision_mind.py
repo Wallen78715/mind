@@ -330,7 +330,7 @@ class DecisionMind:
                 if e["kind"] == "CHARACTER":
                     for n in [e["display_name"]] + e["aliases"]:
                         names.setdefault(n, []).append(e["entity_id"])
-            out["data"] = {"shared_names": {n: ids for n, ids in names.items() if len(ids) > 1},
+            out["data"] = {"shared_names": {n: sorted(ids) for n, ids in sorted(names.items()) if len(ids) > 1},
                            "characters": sum(1 for e in self.universe._load("entities").values() if e["kind"] == "CHARACTER")}
         elif lens == "WORLD_COMPLEXITY":
             s = self.universe.summary()

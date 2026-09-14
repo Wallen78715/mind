@@ -169,7 +169,10 @@ class MetaMind3:
             if fn.startswith("test_mu_") and fn.endswith(".py"):
                 with open(os.path.join(tests_dir, fn), encoding="utf-8") as f:
                     test_text += "\n### %s\n" % fn + f.read()
-        harness_text = open(harness, encoding="utf-8").read() if os.path.exists(harness) else ""
+        harness_text = ""
+        if os.path.exists(harness):
+            with open(harness, encoding="utf-8") as f:
+                harness_text = f.read()
         rows = {}
         for law in PERMANENT_LAWS:
             toks = tokens.get(law, (law,))

@@ -156,7 +156,8 @@ class SyntheticAndExplanationTests(_Base):
         for lens in dm.SYNTHETIC_LENSES:
             r = self.d.synthetic_lens(lens)
             self.assertTrue(r["synthetic"]); self.assertEqual(r["truth"], "CREATIVE_JUDGMENT")
-        self.assertEqual(self.d.synthetic_lens("CHARACTER_CONFUSION")["data"]["shared_names"], {"Alex": [self.alex, self.u.resolve_name("Sam")["candidates"][0]]})
+        self.assertEqual(self.d.synthetic_lens("CHARACTER_CONFUSION")["data"]["shared_names"],
+                         {"Alex": sorted([self.alex, self.u.resolve_name("Sam")["candidates"][0]])})   # deterministic order (MU-D12)
         q = self.f.open_question("Who has the key?", "sc1", prov())
         self.assertEqual(self.d.synthetic_lens("ENDING_RESOLUTION")["data"]["open_at_end"], 1)
         self.f.question_event(q["question_id"], "sc2", "ANSWERED", "e", prov())
