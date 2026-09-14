@@ -318,6 +318,87 @@
     "ROUTES": "NONE EXIST \u2014 no guard credit",
     "UNIVERSE_CANON": "LOCAL REAL (forge-local storage only)"
    }
+  },
+  {
+   "candidate": {
+    "checkpoint_gate": {
+     "chained_to_base_campaign": "4b9fe8f (274/274 KILLED)",
+     "findings": [],
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 967
+     },
+     "changed_since": "4b9fe8f",
+     "product_files_changed": [
+      "mind_universe/cross_checks.py",
+      "mind_universe/film_mind.py",
+      "mind_universe/ingest.py",
+      "mind_universe/meta_mind3.py"
+     ],
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 60,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 60
+    },
+    "gate": {
+     "digest": "cfe63e56aadac402919ab8a63c9ce057ac957cd8c4a5e108a7868e71d439f4c7",
+     "digests_identical": true,
+     "forge_clean": true,
+     "no_other_writer": true,
+     "pass": true,
+     "refs_unchanged": true,
+     "runs": 3,
+     "tests": 967
+    },
+    "harness_self_test": {
+     "baseline_green": true,
+     "baseline_ran": 967,
+     "pass": true
+    },
+    "self_audit": {
+     "checks": {
+      "architecture_drift_critical": 0,
+      "audit_chain_ok": true,
+      "census_orphans": 0,
+      "contamination_leaks": 0,
+      "epistemic_audit_non_stale_findings": 0,
+      "firewall_breaches": 0,
+      "proof_coverage_islands": 0,
+      "proof_coverage_partial": 0,
+      "stale_records_expected_after_source_advance": 43
+     },
+     "pass": true
+    },
+    "sha": "affe1e4ca3e051ec9a12543c63cd36788f60b010",
+    "tag": "mind-universe-l1-l2-draft-candidate"
+   },
+   "defects_all_fixed": [
+    "MU-D17",
+    "MU-D18"
+   ],
+   "generated_at": 1789381434.1580336,
+   "packet": "DRAFT \u2014 draft supersession on the source path (MU-DRAFT; MU-D17 document identity vs version; MU-D18 process)",
+   "status": "CHECKPOINT \u2014 evidence fully bound (delta chained to base 4b9fe8f); not release, not audited, not HZ-integrated"
   }
  ],
  "defects": {
@@ -392,7 +473,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "CHECKPOINTS: M0 (7ceb116) \u00b7 U1-M3+X1 (1b3a969) \u00b7 FINAL base 4b9fe8f + delta 29bd8da (fully bound)",
+ "status": "CHECKPOINTS: M0 (7ceb116) \u00b7 U1-M3+X1 (1b3a969) \u00b7 FINAL base 4b9fe8f + delta 29bd8da \u00b7 DRAFT affe1e4 (all fully bound)",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

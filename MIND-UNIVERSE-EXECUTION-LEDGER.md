@@ -222,3 +222,10 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   commit ran despite exit=1. Fixed in the next commit (anchor replaced; per-line evidence ids now carry the
   draft version `screenplay:<doc>@<version12>#S<n>:L<k>`, which the identity change had silently dropped).
   Rule restated: commit chains must be '&&'-gated on the battery exit status.
+
+## DRAFT CHECKPOINT — candidate affe1e4 (2026-09-14)
+- Gate PASS: 967/967 x3 byte-identical digest cfe63e56aadac402; forge clean; refs unchanged; no other writer.
+- Delta campaign (--changed-since 4b9fe8f): 60/60 KILLED on a GREEN baseline (967) covering the product modules changed
+  since the base (mind_universe/cross_checks.py, mind_universe/film_mind.py, mind_universe/ingest.py, mind_universe/meta_mind3.py); chained by the checkpoint gate to the base campaign (274/274).
+- Harness self-test PASS (GREEN baseline); self-audit PASS ({"architecture_drift_critical": 0, "audit_chain_ok": true, "census_orphans": 0, "contamination_leaks": 0, "epistemic_audit_non_stale_findings": 0, "firewall_breaches": 0, "proof_coverage_islands": 0, "proof_coverage_partial": 0, "stale_records_expected_after_source_advance": 43}).
+- Checkpoint gate PASS. Tag mind-universe-l1-l2-draft-candidate -> affe1e4; evidence tag moved to this commit.
