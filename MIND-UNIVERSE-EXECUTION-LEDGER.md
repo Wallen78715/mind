@@ -97,3 +97,15 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   DECISION_PROVENANCE_REQUIRED / UNKNOWN_PROVENANCE_REQUIRED); two SYS mutants guard it.
 - Evidence-diversity expectation was wrong in the first draft of the scenario (one provenance family is
   one family); the scenario now uses script, shotlist and floorplan provenance and asserts three families.
+
+## CHECKPOINT — U1..U3 + M1..M3 + X1 at candidate 1b3a969 (2026-09-14)
+- GATE (evidence/MU-U1-M3-GATE-1b3a969.json): identity OK; wrong-tree controls all REFUSED; battery 879/879 x3
+  byte-identical digest 638ae2e28bce6169; 14 protected refs unchanged; source worktree unchanged; forge clean; no other writer.
+- MUTATION (evidence/MU-U1-M3-MUTATION-CAMPAIGN-1b3a969.json): baseline GREEN (879 tests); 151/151 KILLED,
+  0 survived / malformed / timeout / not-applied; worktree, index, HEAD and tags restored.
+- HARNESS SELF-TEST (evidence/MU-U1-M3-HARNESS-SELF-TEST-1b3a969.json): PASS on a GREEN baseline (an earlier
+  run under CPU contention produced TIMEOUT verdicts on the two full-battery controls and was correctly
+  reported as FAIL; re-run without contention).
+- Tags: mind-universe-u1-m3-candidate -> 1b3a969 (the gated/mutated tree); mind-universe-u1-m3-evidence -> this commit.
+- Not covered by this checkpoint: M4-M7, MM1-MM3, LAB, SYS (built after the candidate). Their campaign
+  (all 274 declared mutants) runs on the frozen final candidate next.

@@ -4,6 +4,109 @@
  "branch": "forge/mind-universe-01",
  "candidate": "7ceb1162058012ee963b40dc9168f916fbcae645",
  "candidate_tree": "9166693454732fa7ce935ed9550fd7d28add52e1",
+ "checkpoints": [
+  {
+   "candidate": "1b3a969f81da059f4a76da5e96150f2518db1e2c",
+   "candidate_tree": "550b43fd6ffae501f4de5c8fdcc9f32951ddfb9a",
+   "defects_fixed_since_m0": [
+    "MU-D5",
+    "MU-D6",
+    "MU-D7",
+    "MU-D8",
+    "MU-D9"
+   ],
+   "gate": {
+    "battery": {
+     "all_ok": true,
+     "digest": "638ae2e28bce616966af69c92a8afe372db091f14c9c6bd47ac0fcc0fc65b5a2",
+     "digests_identical": true,
+     "runs": 3,
+     "tests": 879
+    },
+    "forge_clean": true,
+    "identity_ok": true,
+    "no_other_writer": true,
+    "protected_refs_unchanged": true,
+    "source_worktree_unchanged": true,
+    "wrong_tree_controls_all_refused": true
+   },
+   "generated_at": 1789352038.5738764,
+   "limitations": [
+    "inherited 288 not fully re-run on this candidate (captain_mind unchanged; invariance argued, not proven)",
+    "sandbox: 1 CPU, no network"
+   ],
+   "mutation": {
+    "baseline": {
+     "errors": 0,
+     "failing": [],
+     "failures": 0,
+     "green": true,
+     "ran": 879
+    },
+    "harness_self_test": "PASS",
+    "restoration": {
+     "head_unchanged": true,
+     "index_clean": true,
+     "index_restored": true,
+     "tags_unchanged": true,
+     "worktree_clean": true,
+     "worktree_restored": true
+    },
+    "self_test_baseline": {
+     "errors": 0,
+     "failing": [],
+     "failures": 0,
+     "green": true,
+     "ran": 879
+    },
+    "summary": {
+     "HARNESS_ERROR": 0,
+     "INFRA_ERROR": 0,
+     "KILLED": 151,
+     "MALFORMED_MUTANT": 0,
+     "NOT_APPLIED": 0,
+     "SURVIVED": 0,
+     "TIMEOUT": 0
+    },
+    "total": 151
+   },
+   "packages_built_after_candidate_not_covered": [
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "MM1",
+    "MM2",
+    "MM3",
+    "LAB",
+    "SYS"
+   ],
+   "packages_covered": [
+    "M0",
+    "U1",
+    "U2",
+    "U3",
+    "M1",
+    "M2",
+    "M3",
+    "X1"
+   ],
+   "packet": "MU-U1..U3 + M1..M3 + X1 \u2014 UNIVERSE FOUNDATION AND CINEMATIC MIND LAYER I (first three packages)",
+   "status": "CHECKPOINT (not release, not audited)",
+   "truth": {
+    "AGI": "NOT CLAIMED",
+    "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
+    "EPISTEMIC_NINE_CLASSES": "LOCAL REAL",
+    "HOLLYWOOD_ZERO": "NOT CONNECTED",
+    "INDEPENDENT_AUDIT": "NOT CLAIMED",
+    "MIND_LAYER_I_M1_M3": "LOCAL REAL",
+    "NO_TELEPATHY": "LOCAL REAL",
+    "PRODUCTION_READY": "NOT CLAIMED",
+    "ROUTES": "NONE EXIST \u2014 no guard credit",
+    "UNIVERSE_CANON": "LOCAL REAL (forge-local storage only)"
+   }
+  }
+ ],
  "defects": {
   "found": [
    "MU-D1 identity tests not mutant-copy-safe",
@@ -76,7 +179,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "CHECKPOINT (not release, not audited)",
+ "status": "CHECKPOINTS: M0 (7ceb116) \u00b7 U1-M3+X1 (1b3a969); later packages await their campaign",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
