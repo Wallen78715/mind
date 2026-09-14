@@ -1,8 +1,8 @@
-# FORGE-MU — STATUS REPORT FOR THE FOUNDER (2026-09-14, updated session 5)
+# FORGE-MU — STATUS REPORT FOR THE FOUNDER (2026-09-14, FINAL CHECKPOINT)
 
 Written by Claude (controlled engineering writer). Every claim below is bounded by the truth ceiling at the end.
 
-## What exists (forge branch `forge/mind-universe-01`, HEAD ad70108, base captain-mind @ 3018537)
+## What exists (forge branch `forge/mind-universe-01`, HEAD 71980d1, base captain-mind @ 3018537)
 - **M0 firewall** — target identity, isolated runtime roots, ownership namespaces (captain / universe / mind / _audit),
   read-only adapters to Authority, Capability and the HZ contract (HZ answers NOT CONNECTED only), writer forensics,
   mutation harness with seven verdicts, baseline-green guard and self-test, gate, checkpoint gate, self-audit.
@@ -41,16 +41,20 @@ Written by Claude (controlled engineering writer). Every claim below is bounded 
 - Defects found by the project's own machinery: MU-D1..D14 — all fixed, all recorded in the ledger,
   including one evidence-integrity incident (M1 committed red; its campaign discarded; harness now refuses red baselines).
 
-## Evidence status
-- CHECKPOINT M0 (candidate 7ceb116): gate PASS, 29/29 mutants killed, self-test PASS — predates the baseline guard.
-- CHECKPOINT U1-U3 + M1-M3 + X1 (candidate 1b3a969, tags mind-universe-u1-m3-candidate / -evidence): gate PASS
-  879/879 x3 identical digests; 151/151 mutants KILLED on a GREEN baseline; harness self-test PASS; checkpoint
-  gate PASS binding all three evidence files to the candidate.
-- FINAL CAMPAIGN (candidate 4b9fe8f = everything up to the U1-M3 checkpoint commit, i.e. M4-M7, MM1-MM3, LAB,
-  SYS included): self-test PASS; 47/274 mutants recorded so far, all KILLED, resumable across sessions (it dies at each session boundary and is resumed on CONTINUE);
-  the inherited 288 follow in the same run. Not claimed until complete.
-- Owed after that: a DELTA campaign (`--changed-since 4b9fe8f`, currently 53 mutants over film_mind, cross_checks, meta_mind3, ingest) plus gate, self-test and self-audit on the final HEAD; then the checkpoint gate binds all of it.
-- Self-audit PASS on ddb948b: 15/15 permanent laws have tests AND mutants; 0 islands; 0 drift; 0 leaks; 0 orphans.
+## Evidence status — FINAL CHECKPOINT (fully bound, verified from a clean-room restore)
+- BASE candidate `4b9fe8f` (tag mind-universe-l1-l2-candidate): gate PASS 943/943 x3 identical digests; FULL campaign
+  274/274 mutants KILLED on a GREEN baseline; harness self-test PASS; checkpoint gate PASS.
+- DELTA candidate `29bd8da` (tag mind-universe-l1-l2-delta-candidate): gate PASS 965/965 x3; delta campaign 53/53
+  KILLED covering exactly the product modules changed since the base, chained to the base campaign; self-test PASS;
+  self-audit PASS (0 epistemic findings, 0 drift, 0 leaks, 0 islands, 0 orphans, chain OK, 0 firewall breaches);
+  checkpoint gate PASS.
+- INHERITED 288 on the base: 287 KILLED, 1 MALFORMED_MUTANT (MU-D16: the inherited registry drops indentation, the
+  mutant never compiled, and the base harness had counted the crash as a kill). Registry left untouched; a compilable
+  MU-side equivalent is 1/1 KILLED on 39ac1c5 (product identical to the delta candidate).
+- Evidence commit `71980d1` (tag mind-universe-l1-l2-evidence); tarball restored in a clean room: tree clean, 20 tags,
+  master still 3018537, checkpoint gates re-run PASS from the restored files.
+- Earlier checkpoints: M0 (7ceb116) and U1-M3+X1 (1b3a969), both with their own evidence.
+- Defects found and fixed by the project's own machinery: MU-D1..D16.
 
 ## Truth ceiling (unchanged)
 HOLLYWOOD ZERO NOT CONNECTED · CAPTAIN namespace write FORBIDDEN (fingerprint-proven) · no routes exist, no route-guard
