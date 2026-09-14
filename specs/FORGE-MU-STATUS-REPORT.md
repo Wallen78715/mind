@@ -2,7 +2,7 @@
 
 Written by Claude (controlled engineering writer). Every claim below is bounded by the truth ceiling at the end.
 
-## What exists (forge branch `forge/mind-universe-01`, HEAD 71980d1, base captain-mind @ 3018537)
+## What exists (forge branch `forge/mind-universe-01`, HEAD 03b3fb0, base captain-mind @ 3018537)
 - **M0 firewall** — target identity, isolated runtime roots, ownership namespaces (captain / universe / mind / _audit),
   read-only adapters to Authority, Capability and the HZ contract (HZ answers NOT CONNECTED only), writer forensics,
   mutation harness with seven verdicts, baseline-green guard and self-test, gate, checkpoint gate, self-audit.
@@ -53,8 +53,13 @@ Written by Claude (controlled engineering writer). Every claim below is bounded 
   MU-side equivalent is 1/1 KILLED on 39ac1c5 (product identical to the delta candidate).
 - Evidence commit `71980d1` (tag mind-universe-l1-l2-evidence); tarball restored in a clean room: tree clean, 20 tags,
   master still 3018537, checkpoint gates re-run PASS from the restored files.
+- DRAFT candidate `affe1e4` (tag mind-universe-l1-l2-draft-candidate): draft supersession on the source path — stable
+  document identity vs content-hash version (MU-D17), old draft retired STALE with evidence, conservative scene diff,
+  MM1 source advance, live-scene seam so no engine mixes drafts. Gate 967/967 x3; delta 60/60 KILLED chained to the
+  base; self-test PASS; self-audit PASS; checkpoint gate PASS (also re-run PASS from the restored tarball).
+  MU-D18 (process): one commit was made on a red battery because a shell chain used ';' not '&&'; fixed and recorded.
 - Earlier checkpoints: M0 (7ceb116) and U1-M3+X1 (1b3a969), both with their own evidence.
-- Defects found and fixed by the project's own machinery: MU-D1..D16.
+- Defects found and fixed by the project's own machinery: MU-D1..D18.
 
 ## Truth ceiling (unchanged)
 HOLLYWOOD ZERO NOT CONNECTED · CAPTAIN namespace write FORBIDDEN (fingerprint-proven) · no routes exist, no route-guard
