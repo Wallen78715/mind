@@ -1,0 +1,155 @@
+{
+ "BATTERIES": 3,
+ "BRANCH": "forge/mind-universe-mega-final-01",
+ "CANDIDATE_TAG": "mu-mega-final-01-builder-candidate",
+ "CANDIDATE_TAG_TARGET": "0358d5896db382a5b7cd56266de3591f33f79549",
+ "CAPABILITIES": 29,
+ "CAPTAIN": "AUTHORITATIVE NAMESPACE WRITE FORBIDDEN (GovernedStore refusal + fingerprint proofs; no bridge exists)",
+ "COMPLETION_GATE": {
+  "findings": [],
+  "head": "0358d5896db382a5b7cd56266de3591f33f79549",
+  "pass": true
+ },
+ "COMPLETION_STATUSES": {
+  "BLOCKED_EXTERNAL": 1,
+  "DEFERRED_BY_ARCHITECTURE": 12,
+  "EXPERIMENTAL_QUARANTINED": 2,
+  "IMPLEMENTED_AND_BUILDER_VERIFIED": 81,
+  "IMPLEMENTED_WITH_LIMITATION": 46,
+  "NOT_APPLICABLE": 2
+ },
+ "DECLARED_MUTANTS": 316,
+ "DIGESTS": [
+  "565339bc4d33d728",
+  "565339bc4d33d728",
+  "565339bc4d33d728"
+ ],
+ "DIGEST_STABLE": true,
+ "ENGINE_CLASSES": 154,
+ "EPISTEMIC_VIOLATIONS": 0,
+ "EVIDENCE": {
+  "DANGLING": 0,
+  "EVIDENCE_IDS_CHECKED": 32,
+  "RESOLVED": 32,
+  "STALE": 44,
+  "SUPERSEDED": "not modelled as an evidence state (Wave AZ limitation)",
+  "UNKNOWN": 0,
+  "population": "audited derived stores of the system-scenario fixture; not 'all evidence in existence'"
+ },
+ "EVIDENCE_TAG": "mind-universe-l1-l2-evidence",
+ "EVIDENCE_TAG_TARGET": "9eb1d47a6934773359a85e4a609a40512f4d18bc",
+ "FILES": {
+  "docs": 31,
+  "evidence": 37,
+  "product": 75,
+  "python": 131,
+  "scripts": 10,
+  "tests": 46,
+  "tracked": 213
+ },
+ "FLAKE_RUNS": 3,
+ "HEAD": "0358d5896db382a5b7cd56266de3591f33f79549",
+ "HZ": {
+  "MU_CAUSED_HZ_CHANGE": "NO",
+  "connections": 0,
+  "credentials": 0,
+  "imports": 0,
+  "mind_to_hz_authority": 0,
+  "present": false,
+  "production_data_copied": 0,
+  "routes": 0,
+  "writes": 0
+ },
+ "INDEX_DIRTY": 13,
+ "INHERITED_288": {
+  "head": "4b9fe8f",
+  "summary": {
+   "HARNESS_ERROR": 0,
+   "INFRA_ERROR": 0,
+   "KILLED": 287,
+   "MALFORMED_MUTANT": 1,
+   "NOT_APPLIED": 0,
+   "SURVIVED": 0,
+   "TIMEOUT": 0
+  },
+  "total": 288
+ },
+ "LAYER_III": {
+  "CANONICAL_CURRENT_POPULATION": 13,
+  "CAUSE_OF_DIFFERENCE": "The constitution (specs/FORGE-MIND-X-DIRECTIVE.md \u00a76) lists 48 Layer III sections. When the LAB firewall was built (commit 81cc128, the only commit ever touching frontier_lab.py) the code named the first 13 (6.1-6.13) as ENGINES and implemented 2 (6.2, 6.4). The figure 28 does not appear anywhere in the repository; it came from the builder's earlier status report ('30 slots, 2 built, 28 remaining'), a miscount from a truncated reading of the constitution, which the programme prompt then repeated. Nothing was ever removed: the module's git history has 1 commit(s).",
+  "IMPLEMENTED": 2,
+  "LAYER_III_CONSTITUTION_SECTIONS": 48,
+  "LAYER_III_MACHINE_DISCOVERED": 13,
+  "LAYER_III_PROMPT_EXPECTATION": 28,
+  "MISSING_IMPLEMENTED_SLOTS": 0,
+  "UNEXPLAINED_SLOT_LOSS": "NO",
+  "constitution_sections_never_named_in_code": 35,
+  "state_counts": {
+   "EXPERIMENTAL_QUARANTINED": 2,
+   "OFF": 11
+  },
+  "states": {
+   "ADAPTIVE_PREVIZ": "OFF",
+   "AUDIENCE_BELIEF_STATE": "EXPERIMENTAL_QUARANTINED",
+   "CINEMATIC_WORLD_MODEL": "OFF",
+   "COMPUTATIONAL_CAMERA": "OFF",
+   "COMPUTATIONAL_STAGING": "OFF",
+   "EMOTIONAL_FIELD": "OFF",
+   "GENERATIVE_WORLD_VARIANTS": "OFF",
+   "MONTAGE_SYNTHESIS": "OFF",
+   "MULTIMODAL_SCENE": "OFF",
+   "NARRATIVE_DYNAMICS": "EXPERIMENTAL_QUARANTINED",
+   "PHYSICS_AWARE": "OFF",
+   "PROCEDURAL_SCENE": "OFF",
+   "SEMANTIC_EDITING": "OFF"
+  }
+ },
+ "META_MUTANTS": {
+  "controls": 7,
+  "file": "MU-MEGA-HARNESS-SELF-TEST-085c8db.json",
+  "pass": true
+ },
+ "MUTATION_LISTS": 26,
+ "OPEN_PROOF_FAILURE_CLASSES": [
+  "CIRCULAR_POPULATION (mitigated by independent census cross-check; not closed)",
+  "BRITTLE_STRING_MATCH (proof-coverage token map; not closed)"
+ ],
+ "PRODUCT_CANDIDATE_SHA": "0358d5896db382a5b7cd56266de3591f33f79549",
+ "PRODUCT_MODULES": 75,
+ "PROGRAMME": "MU-MEGA-FINAL-01",
+ "PUBLIC_METHODS": 917,
+ "REAL_SCREENPLAY": "BLOCKED_EXTERNAL / BLOCKED_INPUT \u2014 only original fixtures ingested",
+ "RECONCILIATION_PROBLEMS": [],
+ "ROUTES": 0,
+ "SELF_AUDIT": {
+  "architecture_drift_critical": 0,
+  "audit_chain_ok": true,
+  "census_orphans": 0,
+  "contamination_leaks": 0,
+  "dangling_evidence": 0,
+  "epistemic_audit_non_stale_findings": 0,
+  "evidence_ids_checked": 32,
+  "firewall_breaches": 0,
+  "proof_coverage_islands": 0,
+  "proof_coverage_partial": 0,
+  "stale_records_expected_after_source_advance": 44
+ },
+ "STORES": 89,
+ "TESTS": 981,
+ "TREE": "194fa15d499185669a2ddfa00bcba64c2386c702",
+ "UNACCOUNTED": 0,
+ "UNTRACKED": 4,
+ "VERDICTS": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 316,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "VERDICT_SUM_EQUALS_DECLARED": true,
+ "WAVES": 115,
+ "generated_at": 1789406342.4006932,
+ "truth": "OBSERVATION"
+}

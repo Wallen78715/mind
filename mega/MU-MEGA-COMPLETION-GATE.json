@@ -1,6 +1,7 @@
 {
  "battery": {
   "all_ok": true,
+  "battery_sh_exit": 0,
   "digests": [
    "565339bc4d33d728",
    "565339bc4d33d728",
@@ -23,23 +24,21 @@
   ]
  },
  "census_files": {
-  "docs": 30,
+  "docs": 31,
   "evidence": 37,
   "product": 75,
-  "python": 126,
-  "scripts": 6,
-  "tests": 45,
-  "tracked": 199
+  "python": 131,
+  "scripts": 10,
+  "tests": 46,
+  "tracked": 213
  },
  "declared_mutants": 316,
- "findings": [
-  "F5 declared mutants with no recorded verdict on the lineage: 2 e.g. ['hostile_control_chars_become_structure', 'hostile_homoglyph_cue_accepted']"
- ],
- "generated_at": 1789401802.6351647,
- "head": "9eb1d47a6934773359a85e4a609a40512f4d18bc",
+ "findings": [],
+ "generated_at": 1789406325.4526715,
+ "head": "0358d5896db382a5b7cd56266de3591f33f79549",
  "latest_checkpoint_gate": "8de982b616eaa32582eabcf18c6fb26d9b914028",
- "mutants_accounted": 314,
- "pass": false,
+ "mutants_accounted": 316,
+ "pass": true,
  "self_audit": {
   "architecture_drift_critical": 0,
   "audit_chain_ok": true,

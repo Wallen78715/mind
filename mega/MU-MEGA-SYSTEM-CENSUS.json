@@ -1,7 +1,11 @@
 {
  "cli_entry_points": [
+  "scripts/mu_capabilities.py",
+  "scripts/mu_census.py",
   "scripts/mu_checkpoint_gate.py",
   "scripts/mu_cli.py",
+  "scripts/mu_completion_gate.py",
+  "scripts/mu_final_census.py",
   "scripts/mu_gate.py",
   "scripts/mu_mutation.py",
   "scripts/mu_self_audit.py",
@@ -10,6 +14,7 @@
  "documentation": [
   "CAPTAIN-MIND-EXECUTION-LEDGER.md",
   "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+  "mega/MU-MEGA-RED-TEAM-HANDOFF.md",
   "specs/CM-02G-RECONSTRUCTED-REMAINDER.md",
   "specs/CM-02H-DIRECTIVE.md",
   "specs/CM-03A-DIRECTIVE.md",
@@ -465,13 +470,13 @@
   }
  ],
  "files": {
-  "docs": 30,
+  "docs": 31,
   "evidence": 37,
   "product": 75,
-  "python": 126,
-  "scripts": 6,
-  "tests": 45,
-  "tracked": 199
+  "python": 131,
+  "scripts": 10,
+  "tests": 46,
+  "tracked": 213
  },
  "generated_artifacts": [
   "evidence/MU-CLI-CHECKPOINT-GATE-83bef43.json",
@@ -510,10 +515,19 @@
   "evidence/MU-M0-MUTATION-CAMPAIGN.json",
   "evidence/MU-U1-M3-GATE-1b3a969.json",
   "evidence/MU-U1-M3-HARNESS-SELF-TEST-1b3a969.json",
-  "evidence/MU-U1-M3-MUTATION-CAMPAIGN-1b3a969.json"
+  "evidence/MU-U1-M3-MUTATION-CAMPAIGN-1b3a969.json",
+  "mega/MU-MEGA-CAPABILITY-REGISTRY.json",
+  "mega/MU-MEGA-CLAIM-CENSUS.json",
+  "mega/MU-MEGA-COMPLETION-GATE.json",
+  "mega/MU-MEGA-COMPLETION-MATRIX.json",
+  "mega/MU-MEGA-EVIDENCE-MANIFEST.json",
+  "mega/MU-MEGA-LINEAGE.json",
+  "mega/MU-MEGA-RED-TEAM-HANDOFF.md",
+  "mega/MU-MEGA-SELF-AUDIT.json",
+  "mega/MU-MEGA-SYSTEM-CENSUS.json"
  ],
- "generated_at": 1789401751.4159539,
- "head": "9eb1d47a6934773359a85e4a609a40512f4d18bc",
+ "generated_at": 1789406342.256392,
+ "head": "0358d5896db382a5b7cd56266de3591f33f79549",
  "layer_iii": {
   "enums": {
    "ACTIVATION": [
@@ -3322,6 +3336,7 @@
    "imported_by_tests": [
     "tests.test_identity_audit_restart",
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_ingest",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m0_firewall",
@@ -3351,6 +3366,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_authority_capability_brain",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m0_firewall",
     "tests.test_mu_m1_film_mind",
@@ -3735,6 +3751,7 @@
    ],
    "imported_by_scripts": [],
    "imported_by_tests": [
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m0_firewall",
     "tests.test_mu_m1_film_mind",
@@ -3888,6 +3905,7 @@
    "imported_by_product": [],
    "imported_by_scripts": [],
    "imported_by_tests": [
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m0_firewall",
     "tests.test_mu_m1_film_mind",
@@ -3938,6 +3956,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_ingest",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m2_character_mind",
@@ -3998,6 +4017,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_ingest",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m1_film_mind",
@@ -4023,6 +4043,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_system_scenario"
    ],
    "orphan_candidate": false
@@ -4032,6 +4053,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_ingest",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m1_film_mind",
@@ -4053,6 +4075,7 @@
    "imported_by_product": [],
    "imported_by_scripts": [],
    "imported_by_tests": [
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_system_scenario"
    ],
@@ -4063,6 +4086,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_ingest"
    ],
    "orphan_candidate": false
@@ -4072,6 +4096,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_ingest",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m1_film_mind",
@@ -4096,6 +4121,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_ingest",
     "tests.test_mu_mm1_meta",
     "tests.test_mu_mm2_meta",
@@ -4146,6 +4172,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_ingest",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m0_firewall",
@@ -4193,6 +4220,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_ingest",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m0_firewall",
@@ -4249,6 +4277,7 @@
    "imported_by_scripts": [],
    "imported_by_tests": [
     "tests.test_mu_evidence",
+    "tests.test_mu_hostile_screenplay",
     "tests.test_mu_ingest",
     "tests.test_mu_lab_frontier",
     "tests.test_mu_m1_film_mind",
@@ -4364,7 +4393,7 @@
   "zones.json"
  ],
  "tests": {
-  "modules": 45,
+  "modules": 46,
   "per_module": {
    "tests/__init__.py": 0,
    "tests/test_authority_capability_brain.py": 16,
@@ -4388,6 +4417,7 @@
    "tests/test_mu_checkpoint_gate.py": 7,
    "tests/test_mu_cli.py": 3,
    "tests/test_mu_evidence.py": 5,
+   "tests/test_mu_hostile_screenplay.py": 3,
    "tests/test_mu_ingest.py": 16,
    "tests/test_mu_lab_frontier.py": 5,
    "tests/test_mu_m0_firewall.py": 57,
@@ -4412,7 +4442,7 @@
    "tests/test_universal_adapters.py": 41,
    "tests/test_vault_surfaces.py": 15
   },
-  "test_functions": 978
+  "test_functions": 981
  },
  "truth": "OBSERVATION",
  "wave": "A"

@@ -290,3 +290,24 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   have no delta verdict yet. All other floors green: battery 981/981 x3 identical digest; census stable; registry
   PASS; 69/79 stores audited (10 non-derived by design); latest checkpoint 8de982b; self-audit PASS; HZ absent; no
   routes; no forbidden status language. The delta campaign runs next; no candidate is frozen before the gate passes.
+
+## MU-MEGA-FINAL-01 — FINAL CLOSURE (2026-09-14)
+- §001 reality: CLEAN_EXPECTED at 085c8db; the delta campaign resumed from its journal (13 recorded), no restart.
+- §003-§006 delta campaign on frozen 085c8db: 117 declared = 117 KILLED + 0 other verdicts; every mutant with anchor
+  and reachability meta; RESTORE_VERIFIED = YES (worktree + index + HEAD + tags). Self-test PASS (baseline 981 GREEN).
+- §008 completion gate re-run BEFORE any tag/commit: first run REFUSED on F2 — a closure defect in the gate itself
+  (it compared evidence artefacts to themselves); repaired so F2 compares the candidate surface (product, tests,
+  engines, stores, public methods, mutants); census regenerated at 085c8db; gate PASS on all nine floors.
+- §012 Layer III reconciliation: 28 (prompt) vs 13 named / 2 built (machine) vs 40 constitution sections; cause =
+  the builder's own earlier miscount ("30 slots, 2 built, 28 remaining") repeated by the prompt; UNEXPLAINED_SLOT_LOSS = NO.
+- §026 freeze: tag mu-mega-final-01-builder-candidate -> 085c8db (product candidate). Evidence committed separately
+  (this commit), evidence tag moved per convention; product tree byte-identical to the candidate.
+- §033 final census machine-derived and reconciled (mega/MU-MEGA-FINAL-CENSUS.json).
+- Open proof-failure classes remain OPEN: CIRCULAR_POPULATION (mitigated), BRITTLE_STRING_MATCH (mitigated).
+- Wave BA: DEFERRED_BY_ARCHITECTURE (registry proves existence/resolution/hash, not lockdown-proof integrity).
+- §008/§026 correction: the first freeze tag was placed on 085c8db and REMOVED minutes later within the same closure
+  run: the completion gate, once made to run the repository's canonical battery.sh, found that 085c8db's tree fails
+  the hygiene guard (bare open().read chains in the new assurance scripts). The tooling commit 085c8db had bypassed
+  battery.sh (closure defect: the gate ran unittest directly). Repaired in 0358d58 (assurance scripts only; product
+  modules and tests byte-identical to 085c8db, so the 117/117 delta on 085c8db binds by product identity). Gate PASS at
+  0358d58 BEFORE the tag. Candidate tag mu-mega-final-01-builder-candidate -> 0358d58. No historical tag was moved.

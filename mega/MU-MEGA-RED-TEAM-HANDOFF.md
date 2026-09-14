@@ -2,9 +2,14 @@
 
 The builder must not audit itself. This package tells an independent team where to attack.
 
-## Candidate identity
-See mega/MU-MEGA-LINEAGE.json and the candidate tag `mu-mega-final-01-builder-candidate` (created only if the
-completion gate passes). Restore from the exported tarball; run `scripts/mu_completion_gate.py --runs 3`.
+## Candidate identity (exact, immutable)
+PRODUCT CANDIDATE = 0358d5896db382a5b7cd56266de3591f33f79549 (tag `mu-mega-final-01-builder-candidate`), product tree gated by scripts/mu_completion_gate.py
+(nine floors PASS) and mutated: base 274/274 (4b9fe8f) + chained deltas, final delta 117/117 KILLED on 085c8db (product tree byte-identical to 0358d58; the difference is assurance scripts only).
+EVIDENCE = the commit tagged `mind-universe-l1-l2-evidence` at handoff time (its SHA is recorded in
+mega/MU-MEGA-FINAL-CENSUS.json → EVIDENCE_TAG_TARGET after the evidence commit; the product tree of the evidence commit is
+byte-identical to the candidate's for mind_universe/, captain_mind/ and tests/).
+Restore from the exported tarball into a clean environment; run `python3 scripts/mu_completion_gate.py --runs 3`
+and `python3 scripts/mu_final_census.py --candidate 0358d58`.
 
 ## Attack surface, in priority order
 1. **CIRCULAR_POPULATION (open class).** The epistemic auditor's Layer I population is a declared list
@@ -35,3 +40,10 @@ completion gate passes). Restore from the exported tarball; run `scripts/mu_comp
 
 ## What the builder claims (see mega/MU-MEGA-CLAIM-CENSUS.json) and what it does NOT claim
 Not claimed: independent audit, release/production readiness, HZ integration, real screenplay ingestion, AGI.
+
+## Additional recommended targets (§038)
+evidence registry completeness · auditor population completeness · CIRCULAR_POPULATION · BRITTLE_STRING_MATCH ·
+character knowledge leakage · counterfactual canon contamination · experimental-to-canon promotion · Founder-authority
+spoofing · content/control separation · evidence invalidation propagation · cross-draft contamination · clean-room
+reproducibility · Layer III population completeness (13 named of 40 constitution sections; see
+mega/MU-MEGA-LAYER-III-RECONCILIATION.md).
