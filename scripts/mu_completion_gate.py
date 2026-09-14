@@ -55,8 +55,13 @@ def main(argv=None):
     a = ap.parse_args(argv)
     head = sh("git rev-parse HEAD")
     findings = []
-    # F1
+    # F1: the repository's canonical battery (hygiene guard + target-identity preamble + tests) must exit 0,
+    # then the digest runs must be green and byte-identical
+    canon = subprocess.run(["sh", os.path.join(REPO, "scripts", "battery.sh")], cwd=REPO, capture_output=True, text=True)
+    if canon.returncode != 0:
+        findings.append("F1 scripts/battery.sh exit %d: %s" % (canon.returncode, (canon.stderr or "").strip().splitlines()[:2]))
     bat = battery(a.runs)
+    bat["battery_sh_exit"] = canon.returncode
     if not (bat["all_ok"] and bat["identical"]):
         findings.append("F1 battery not green x%d with identical digests: %s" % (a.runs, bat))
     # F2 census
@@ -71,9 +76,17 @@ def main(argv=None):
     if committed is None:
         findings.append("F2 no committed census")
     else:
-        for key in ("files", "engines", "state_stores", "public_surface"):
+        # candidate surface = product modules/engines/stores/public methods/tests/mutants; evidence and
+        # mega artefacts are the evidence commit's own output and are excluded from the drift comparison
+        # (closure defect found at the first gate run: the gate compared evidence artefacts to themselves)
+        for key in ("engines", "state_stores", "public_surface", "modules"):
             if live[key] != committed[key]:
                 findings.append("F2 census drift in %s (re-run scripts/mu_census.py and commit)" % key)
+        for cat in ("product", "tests"):   # assurance scripts and evidence are the evidence commit's own surface
+            if live["files"][cat] != committed["files"][cat]:
+                findings.append("F2 census drift in files.%s %s != %s" % (cat, live["files"][cat], committed["files"][cat]))
+        if live["tests"]["test_functions"] != committed["tests"]["test_functions"]:
+            findings.append("F2 census drift in test functions")
         if live["mutation"]["declared"] != committed["mutation"]["declared"]:
             findings.append("F2 mutation inventory drift %s != %s" % (live["mutation"]["declared"], committed["mutation"]["declared"]))
     # F3 Wave BC — independent store population vs auditor list
@@ -138,7 +151,8 @@ def main(argv=None):
     # F9 status language
     rep_path = os.path.join(REPO, "specs", "FORGE-MU-STATUS-REPORT.md")
     if os.path.exists(rep_path):
-        txt = open(rep_path, encoding="utf-8").read().upper()
+        with open(rep_path, encoding="utf-8") as fh:
+            txt = fh.read().upper()
         bad = [w for w in FORBIDDEN_LANGUAGE if w in txt and ("NOT " + w) not in txt]
         if bad:
             findings.append("F9 forbidden status language: %s" % bad)
@@ -160,7 +174,8 @@ def main(argv=None):
     for f in sorted(glob.glob(os.path.join(REPO, "evidence", "*.json")) + glob.glob(os.path.join(REPO, "mega", "*.json")) + glob.glob(os.path.join(REPO, "mega", "*.md"))):
         if f.endswith("MU-MEGA-COMPLETION-GATE.json") or f.endswith("MU-MEGA-EVIDENCE-MANIFEST.json"):
             continue
-        manifest[os.path.relpath(f, REPO)] = hashlib.sha256(open(f, "rb").read()).hexdigest()
+        with open(f, "rb") as fh:
+            manifest[os.path.relpath(f, REPO)] = hashlib.sha256(fh.read()).hexdigest()
     json.dump({"head": head, "files": manifest, "count": len(manifest), "generated_at": time.time()}, open(os.path.join(REPO, "mega", "MU-MEGA-EVIDENCE-MANIFEST.json"), "w"), indent=1, sort_keys=True)
     res = {"head": head, "pass": not findings, "findings": findings, "battery": bat, "census_files": live["files"], "declared_mutants": len(declared),
            "mutants_accounted": len(declared) - len(unaccounted), "stores_discovered": len(discovered), "stores_audited": len(should_audit - set(missing)),

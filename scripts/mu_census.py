@@ -25,6 +25,11 @@ import time
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def _read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
 def tracked_files():
     out = subprocess.check_output(["git", "-C", REPO, "ls-files"], text=True).split()
     return sorted(out)
@@ -172,7 +177,7 @@ def main(argv=None):
         "mutation": {"lists": mlists, "declared": sum(v["count"] for v in mlists.values()), "inherited_registry": inherited_n},
         "reachability": reach,
         "orphan_candidates": sorted(r for r, v in reach.items() if v["orphan_candidate"]),
-        "cli_entry_points": sorted(r for r in scripts if os.access(os.path.join(REPO, r), os.X_OK) or "def main(" in open(os.path.join(REPO, r), encoding="utf-8").read()),
+        "cli_entry_points": sorted(r for r in scripts if os.access(os.path.join(REPO, r), os.X_OK) or "def main(" in _read(os.path.join(REPO, r))),
         "routes": "NONE (no HTTP/socket server code; verified by grep below)",
         "route_grep": [f for f in subprocess.run(["grep", "-rlE", "--exclude-dir=__pycache__", r"(http\.server|socketserver|flask|fastapi|listen\(|bind\(\()", os.path.join(REPO, "mind_universe"), os.path.join(REPO, "scripts")], capture_output=True, text=True).stdout.split() if not f.endswith("mu_census.py")],
         "documentation": sorted(f for f in files if f.endswith(".md")),
