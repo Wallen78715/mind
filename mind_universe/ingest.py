@@ -206,7 +206,7 @@ class FountainIngestor:
                 if cid:
                     char_ids.append(cid)
             scene_rec = self.film.register_scene(ref, sc["index"], None, self._prov(src, "scene %d heading line %d" % (sc["index"], sc["source_line"])),
-                                                 characters=char_ids)
+                                                 characters=char_ids, heading=sc["heading"])
             report["scenes"] += 1
             report.setdefault("scene_locations", {})[ref] = loc_id   # the film graph has no LOCATION node kind; recorded, not invented
             # dialogue lines

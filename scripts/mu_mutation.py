@@ -987,6 +987,15 @@ ANCHOR_MUTATIONS = [
      "        if False:", "SILENT_OVERWRITE"),
 ]
 
+X2_MUTATIONS = [
+    ("x2_unanchored_treated_as_consistent", "mind_universe/cross_checks.py",
+     "            if a is None or b is None:\n                rows.append({\"from\": prev[\"scene_ref\"], \"to\": cur[\"scene_ref\"], \"heading_relation\": relation,\n                             \"status\": \"UNKNOWN\",",
+     "            if a is None or b is None:\n                rows.append({\"from\": prev[\"scene_ref\"], \"to\": cur[\"scene_ref\"], \"heading_relation\": relation,\n                             \"status\": \"CONSISTENT\",", "UNKNOWN_TO_KNOWN"),
+    ("x2_contradiction_repaired", "mind_universe/cross_checks.py",
+     "                findings.append(dict(row, kind=\"HEADING_VS_ANCHOR\", truth=\"INFERENCE\", repaired=False))",
+     "                _s = self.film._load(\"scenes\"); _s[cur[\"scene_ref\"]][\"story_time\"] = a + 1.0; self.film._save(\"scenes\", _s)\n                findings.append(dict(row, kind=\"HEADING_VS_ANCHOR\", truth=\"INFERENCE\", repaired=True))", "SILENT_REPAIR"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
@@ -1296,7 +1305,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.self_test:
         return 0 if self_test(evidence_path=a.evidence) else 3
-    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS)
+    mutants = [] if a.inherited_only else list(MU_MUTATIONS) + list(U1_MUTATIONS) + list(U2_MUTATIONS) + list(U3_MUTATIONS) + list(M1_MUTATIONS) + list(M2_MUTATIONS) + list(M3_MUTATIONS) + list(X1_MUTATIONS) + list(M4_MUTATIONS) + list(M5_MUTATIONS) + list(M6_MUTATIONS) + list(M7_MUTATIONS) + list(MM1_MUTATIONS) + list(MM2_MUTATIONS) + list(MM3_MUTATIONS) + list(LAB_MUTATIONS) + list(SYS_MUTATIONS) + list(ING_MUTATIONS) + list(ANCHOR_MUTATIONS) + list(X2_MUTATIONS)
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
     if a.prefix:

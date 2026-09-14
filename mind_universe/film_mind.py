@@ -74,7 +74,7 @@ class FilmMind:
 
     # -- scenes (mirrored, not owned) ------------------------------------------
     def register_scene(self, scene_ref, screen_order, story_time, provenance, characters=(), events=(),
-                       branch="main"):
+                       branch="main", heading=None):
         if not provenance:
             self._refuse(EvidenceRequired, "SCENE_PROVENANCE_REQUIRED", scene_ref=scene_ref)
         for c in characters:
@@ -88,7 +88,7 @@ class FilmMind:
         scenes[scene_ref] = {"scene_ref": scene_ref, "screen_order": int(screen_order),
                              "story_time": None if story_time is None else float(story_time),
                              "characters": sorted(characters), "events": sorted(events), "provenance": provenance,
-                             "branch": branch, "truth": "OBSERVATION", "ownership": self.CANONICAL_OWNER_NOTE,
+                             "heading": heading, "branch": branch, "truth": "OBSERVATION", "ownership": self.CANONICAL_OWNER_NOTE,
                              "recorded_at": _now()}
         self._save("scenes", scenes)
         nodes = self._load("nodes")

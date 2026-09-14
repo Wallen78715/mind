@@ -76,6 +76,42 @@ class CrossChecks:
                 "truth": CAPABILITY_TRUTH if s["story_time"] is not None else "UNKNOWN",
                 "note": "flags are analysis: a lie may be intentional; an unsupported claim may be a missing path"}
 
+    # X2 — heading clock consistency (possible only now that ingestion keeps headings
+    # and anchoring puts scenes on the story clock)
+    HEADING_RELATIONS = {"CONTINUOUS": "SAME", "SAME": "SAME", "SAME TIME": "SAME", "MOMENTS LATER": "AFTER",
+                         "LATER": "AFTER", "MINUTES LATER": "AFTER", "HOURS LATER": "AFTER", "THE NEXT DAY": "AFTER",
+                         "NEXT DAY": "AFTER", "DAYS LATER": "AFTER", "WEEKS LATER": "AFTER", "YEARS LATER": "AFTER",
+                         "EARLIER": "BEFORE", "FLASHBACK": "BEFORE", "BEFORE": "BEFORE"}
+
+    def heading_clock_consistency(self, tolerance=0.0):
+        """Scene headings such as 'CONTINUOUS' / 'LATER' / 'EARLIER' imply an
+        order on the story clock relative to the previous scene in screen order.
+        Where BOTH scenes are anchored, compare; where either is UNKNOWN, say so.
+        Findings carry both scenes' evidence; nothing is repaired."""
+        scenes = sorted(self.film._load("scenes").values(), key=lambda s: s["screen_order"])
+        rows, findings = [], []
+        for prev, cur in zip(scenes, scenes[1:]):
+            heading = (cur.get("heading") or "").upper()
+            tod = heading.rsplit(" - ", 1)[1].strip() if " - " in heading else ""
+            relation = self.HEADING_RELATIONS.get(tod)
+            if relation is None:
+                continue
+            a, b = prev["story_time"], cur["story_time"]
+            if a is None or b is None:
+                rows.append({"from": prev["scene_ref"], "to": cur["scene_ref"], "heading_relation": relation,
+                             "status": "UNKNOWN", "note": "one or both scenes are not anchored on the story clock"})
+                continue
+            ok = {"SAME": abs(b - a) <= tolerance, "AFTER": b > a, "BEFORE": b < a}[relation]
+            row = {"from": prev["scene_ref"], "to": cur["scene_ref"], "heading_relation": relation,
+                   "story_times": [a, b], "status": "CONSISTENT" if ok else "CONTRADICTION",
+                   "evidence": [prev["provenance"].get("source_id"), cur["provenance"].get("source_id")]
+                   + [h["evidence_id"] for h in prev.get("story_time_history", []) + cur.get("story_time_history", [])]}
+            rows.append(row)
+            if not ok:
+                findings.append(dict(row, kind="HEADING_VS_ANCHOR", truth="INFERENCE", repaired=False))
+        return {"checked": rows, "findings": findings, "truth": CAPABILITY_TRUTH if rows else "UNKNOWN",
+                "note": "heading words are source evidence about order; anchors are evidence about time; disagreement is reported, not resolved"}
+
     def emotion_cause_check(self, character_id):
         rows = []
         for e in self.character._load("emotion").values():

@@ -169,6 +169,22 @@ class IngestTests(unittest.TestCase):
         self.assertEqual(cc.audience_lead(alex, "S3")["truth"], "UNKNOWN")
         self.assertEqual(len([e for e in self.audit.entries() if e["event"] == "STORY_TIME_ANCHORED"]), 3)
 
+    def test_heading_clock_consistency_x2(self):
+        self.ing.ingest(SAMPLE)
+        pv = ep.make_provenance("director:notes-v1", "NOTES", "film1", "v1", "read")
+        cc = xc.CrossChecks(self.u, self.k, self.f, self.c)
+        r = cc.heading_clock_consistency()
+        self.assertEqual(r["truth"], "DERIVED_VIEW")
+        self.assertEqual([x["status"] for x in r["checked"]], ["UNKNOWN", "UNKNOWN"])   # S2 CONTINUOUS, S3 LATER; nothing anchored
+        self.f.anchor_story_time("S1", 10.0, "notes:1", pv)
+        self.f.anchor_story_time("S2", 10.0, "notes:1", pv)
+        self.f.anchor_story_time("S3", 8.0, "notes:1", pv)                  # LATER anchored earlier: contradiction
+        r = cc.heading_clock_consistency()
+        self.assertEqual([x["status"] for x in r["checked"]], ["CONSISTENT", "CONTRADICTION"])
+        self.assertEqual(r["findings"][0]["kind"], "HEADING_VS_ANCHOR"); self.assertFalse(r["findings"][0]["repaired"])
+        self.assertIn("notes:1", r["findings"][0]["evidence"])
+        self.assertEqual(self.f.scene("S3")["story_time"], 8.0)              # nothing repaired
+
     def test_canon_untouched_by_ingestion_except_entities_and_audited(self):
         before = set(self.u._load("entities"))
         fp = own.fingerprint([os.path.join(self.u.store.base, "facts.json")])

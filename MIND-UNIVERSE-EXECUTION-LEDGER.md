@@ -161,3 +161,9 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   SHA and HEAD (evidence records the changed-file list); `--list` prints a selection without running.
   This is how the delta owed on meta_mind3.py / ingest.py / film_mind.py will be run on the next candidate
   after the full campaign on 4b9fe8f reports.
+
+## MU-X2 — heading-vs-anchor clock consistency (emergent, 2026-09-14)
+- Became possible only because ingestion keeps scene headings and anchoring puts scenes on the story clock.
+  CONTINUOUS/SAME ⇒ same time, LATER/NEXT DAY/… ⇒ after, EARLIER/FLASHBACK ⇒ before, checked against the
+  previous scene in screen order. UNKNOWN when either scene is unanchored; CONTRADICTION reported with both
+  scenes' evidence and never repaired. 2 mutants (UNKNOWN_TO_KNOWN, SILENT_REPAIR).
