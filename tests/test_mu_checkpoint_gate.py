@@ -100,6 +100,18 @@ class CheckpointGateTests(unittest.TestCase):
         self.assertFalse(r["pass"]); self.assertIn("self-audit evidence head", r["findings"][0])
         self.assertFalse(ckg.check(SHA, g, c, s, self_audit="garbage")["pass"])
 
+    def test_delta_campaign_must_chain_to_a_full_base_campaign(self):
+        g, c, s = good()
+        base = copy.deepcopy(c); base["head"] = "b" * 40
+        d = copy.deepcopy(c); d["delta"] = {"changed_since": "b" * 40, "changed_files": ["mind_universe/x.py"]}
+        self.assertFalse(ckg.check(SHA, g, d, s)["pass"])                                  # delta without base
+        self.assertTrue(ckg.check(SHA, g, d, s, base_campaign=base)["pass"])
+        wrong = copy.deepcopy(base); wrong["head"] = "c" * 40
+        self.assertFalse(ckg.check(SHA, g, d, s, base_campaign=wrong)["pass"])              # chain mismatch
+        red = copy.deepcopy(base); red["summary"]["KILLED"] = 4; red["summary"]["SURVIVED"] = 1
+        self.assertFalse(ckg.check(SHA, g, d, s, base_campaign=red)["pass"])                # base must itself pass
+        self.assertFalse(ckg.check(SHA, g, c, s, base_campaign=base)["pass"])               # base given for a non-delta
+
     def test_real_checkpoint_evidence_binds(self):
         ev = os.path.join(REPO, "evidence")
         g = json.load(open(os.path.join(ev, "MU-U1-M3-GATE-1b3a969.json")))

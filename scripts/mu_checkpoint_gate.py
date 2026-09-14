@@ -38,7 +38,29 @@ def _full_sha(repo, ref):
         return None
 
 
-def check(candidate, gate, campaign, self_test, repo=None, tag=None, self_audit=None):
+def _campaign_checks(name, campaign, cand, findings, bind):
+    try:
+        bind(name, campaign["head"])
+        base = campaign.get("baseline") or {}
+        if not base.get("green"):
+            findings.append("%s baseline was not GREEN (or was skipped)" % name)
+        s = campaign["summary"]
+        total = campaign["total"]
+        if total <= 0 or s.get("KILLED") != total:
+            findings.append("%s KILLED=%s of total=%s" % (name, s.get("KILLED"), total))
+        for v in VERDICTS:
+            if v != "KILLED" and s.get(v, 0) != 0:
+                findings.append("%s has %s %s verdicts" % (name, s.get(v), v))
+        r = campaign.get("restoration") or {}
+        if not r or not all(r.values()):
+            findings.append("%s restoration incomplete: %s" % (name, r))
+        if campaign.get("refused"):
+            findings.append("%s was refused: %s" % (name, campaign["refused"]))
+    except (KeyError, TypeError) as e:
+        findings.append("%s evidence malformed: %s" % (name, e))
+
+
+def check(candidate, gate, campaign, self_test, repo=None, tag=None, self_audit=None, base_campaign=None):
     findings = []
     cand = candidate.strip()
     if repo:
@@ -68,26 +90,33 @@ def check(candidate, gate, campaign, self_test, repo=None, tag=None, self_audit=
             findings.append("another writer was present during the gate")
     except (KeyError, TypeError) as e:
         findings.append("gate evidence malformed: %s" % e)
-    # campaign
-    try:
-        bind("campaign", campaign["head"])
-        base = campaign.get("baseline") or {}
-        if not base.get("green"):
-            findings.append("campaign baseline was not GREEN (or was skipped)")
-        s = campaign["summary"]
-        total = campaign["total"]
-        if total <= 0 or s.get("KILLED") != total:
-            findings.append("campaign KILLED=%s of total=%s" % (s.get("KILLED"), total))
-        for v in VERDICTS:
-            if v != "KILLED" and s.get(v, 0) != 0:
-                findings.append("campaign has %s %s verdicts" % (s.get(v), v))
-        r = campaign.get("restoration") or {}
-        if not r or not all(r.values()):
-            findings.append("campaign restoration incomplete: %s" % r)
-        if campaign.get("refused"):
-            findings.append("campaign was refused: %s" % campaign["refused"])
-    except (KeyError, TypeError) as e:
-        findings.append("campaign evidence malformed: %s" % e)
+    # campaign (full, or a DELTA chained to a full base campaign)
+    _campaign_checks("campaign", campaign, cand, findings, bind)
+    delta = campaign.get("delta") if isinstance(campaign, dict) else None
+    if delta is not None:
+        if base_campaign is None:
+            findings.append("delta campaign supplied without --base-campaign evidence")
+        else:
+            base_head = str(base_campaign.get("head") or "")
+            since = str(delta.get("changed_since") or "")
+            if not since or not (base_head == since or base_head.startswith(since) or since.startswith(base_head)):
+                findings.append("delta changed_since %s does not match base campaign head %s" % (since[:12], base_head[:12]))
+            def _bind_base(name, head):
+                if not head or not (head == base_head):
+                    findings.append("%s head %s is not the base campaign head" % (name, str(head)[:12]))
+            _campaign_checks("base campaign", base_campaign, base_head, findings, _bind_base)
+            if repo and base_head and cand:
+                try:
+                    changed = set(subprocess.check_output(["git", "-C", repo, "diff", "--name-only", base_head, cand],
+                                                          text=True, stderr=subprocess.DEVNULL).split())
+                    product = {f for f in changed if f.startswith("mind_universe/") or f.startswith("captain_mind/")}
+                    listed = set(delta.get("changed_files") or [])
+                    if not product <= listed:
+                        findings.append("delta changed-file list misses product files: %s" % sorted(product - listed))
+                except subprocess.CalledProcessError:
+                    findings.append("could not diff base %s..candidate %s" % (base_head[:12], cand[:12]))
+    elif base_campaign is not None:
+        findings.append("--base-campaign given but the campaign is not a delta")
     # self-test
     try:
         if not self_test.get("pass"):
@@ -121,11 +150,14 @@ def main(argv=None):
     ap.add_argument("--repo", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument("--tag", default=None)
     ap.add_argument("--self-audit", default=None, help="evidence JSON from scripts/mu_self_audit.py")
+    ap.add_argument("--base-campaign", default=None, help="full campaign evidence the delta campaign chains to")
     ap.add_argument("--json", default=None)
     a = ap.parse_args(argv)
     res = check(a.candidate, _load(a.gate), _load(a.campaign), _load(a.self_test), repo=a.repo, tag=a.tag,
-                self_audit=_load(a.self_audit) if a.self_audit else None)
-    res["evidence"] = {"gate": a.gate, "campaign": a.campaign, "self_test": a.self_test, "tag": a.tag, "self_audit": a.self_audit}
+                self_audit=_load(a.self_audit) if a.self_audit else None,
+                base_campaign=_load(a.base_campaign) if a.base_campaign else None)
+    res["evidence"] = {"gate": a.gate, "campaign": a.campaign, "self_test": a.self_test, "tag": a.tag,
+                       "self_audit": a.self_audit, "base_campaign": a.base_campaign}
     if a.json:
         with open(a.json, "w", encoding="utf-8") as f:
             json.dump(res, f, indent=1, sort_keys=True)
