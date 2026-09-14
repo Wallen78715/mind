@@ -249,3 +249,8 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - specs/MU-CLI-DIRECTIVE.md. init / source / ingest / anchor / report / resolve over existing engines; refusals
   surface with non-zero exit; canon and CAPTAIN never touched. 3 tests; 3 CLI mutants (all reached and killed in
   a probe). Purpose: a real screenplay can now be loaded and questioned without writing Python.
+
+## CLI CHECKPOINT — candidate 83bef43 (2026-09-14)
+- Gate PASS: 975/975 x3 digest caf29d4592d7d0ee; forge clean; no other writer. Delta campaign (--changed-since 4b9fe8f): 90/90
+  KILLED on a GREEN baseline (975), chained to the base campaign. Self-test PASS; self-audit PASS. Checkpoint gate PASS.
+  Tag mind-universe-l1-l2-cli-candidate -> 83bef43; evidence tag moved to this commit.

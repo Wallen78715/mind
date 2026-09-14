@@ -484,6 +484,77 @@
    "mutants_declared_total": 302,
    "packet": "EVR \u2014 evidence registry (evidence ids resolve or are DANGLING); MU-D19 auditor sweep covers Layer III and draft stores",
    "status": "CHECKPOINT \u2014 evidence fully bound (delta chained to base 4b9fe8f); not release, not audited, not HZ-integrated"
+  },
+  {
+   "candidate": {
+    "checkpoint_gate": {
+     "chained_to_base_campaign": "4b9fe8f (274/274 KILLED)",
+     "findings": [],
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 975
+     },
+     "changed_since": "4b9fe8f",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 90,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 90
+    },
+    "gate": {
+     "digest": "caf29d4592d7d0ee239c0a0c36a4619059f18e00c93d3ac9bdd7b51c8140a1bc",
+     "digests_identical": true,
+     "forge_clean": true,
+     "no_other_writer": true,
+     "pass": true,
+     "runs": 3,
+     "tests": 975
+    },
+    "harness_self_test": {
+     "baseline_ran": 975,
+     "pass": true
+    },
+    "self_audit": {
+     "checks": {
+      "architecture_drift_critical": 0,
+      "audit_chain_ok": true,
+      "census_orphans": 0,
+      "contamination_leaks": 0,
+      "dangling_evidence": 0,
+      "epistemic_audit_non_stale_findings": 0,
+      "evidence_ids_checked": 32,
+      "firewall_breaches": 0,
+      "proof_coverage_islands": 0,
+      "proof_coverage_partial": 0,
+      "stale_records_expected_after_source_advance": 44
+     },
+     "pass": true
+    },
+    "sha": "83bef430b8c9d73dbadf0d06c3ab86ba3b1bbaad",
+    "tag": "mind-universe-l1-l2-cli-candidate"
+   },
+   "generated_at": 1789399080.4140346,
+   "packet": "CLI \u2014 operator command line over existing engines (init/source/ingest/anchor/report/resolve)",
+   "status": "CHECKPOINT \u2014 evidence fully bound (delta chained to base 4b9fe8f); not release, not audited, not HZ-integrated"
   }
  ],
  "defects": {
@@ -558,7 +629,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "CHECKPOINTS: M0 (7ceb116) \u00b7 U1-M3+X1 (1b3a969) \u00b7 FINAL base 4b9fe8f + delta 29bd8da \u00b7 DRAFT affe1e4 \u00b7 EVR 6eb7436 (all fully bound)",
+ "status": "CHECKPOINTS: M0 \u00b7 U1-M3+X1 \u00b7 FINAL base 4b9fe8f + delta 29bd8da \u00b7 DRAFT affe1e4 \u00b7 EVR 6eb7436 \u00b7 CLI 83bef43 (all fully bound)",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

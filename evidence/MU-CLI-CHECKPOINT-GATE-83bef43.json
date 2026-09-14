@@ -1,0 +1,13 @@
+{
+ "candidate": "83bef430b8c9d73dbadf0d06c3ab86ba3b1bbaad",
+ "evidence": {
+  "base_campaign": "evidence/MU-FINAL-MUTATION-CAMPAIGN-4b9fe8f.json",
+  "campaign": "evidence/MU-CLI-DELTA-CAMPAIGN-83bef43.json",
+  "gate": "evidence/MU-CLI-GATE-83bef43.json",
+  "self_audit": "evidence/MU-CLI-SELF-AUDIT-83bef43.json",
+  "self_test": "evidence/MU-CLI-HARNESS-SELF-TEST-83bef43.json",
+  "tag": "mind-universe-l1-l2-cli-candidate"
+ },
+ "findings": [],
+ "pass": true
+}
