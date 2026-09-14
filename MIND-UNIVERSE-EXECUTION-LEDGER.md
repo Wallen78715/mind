@@ -109,3 +109,17 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - Tags: mind-universe-u1-m3-candidate -> 1b3a969 (the gated/mutated tree); mind-universe-u1-m3-evidence -> this commit.
 - Not covered by this checkpoint: M4-M7, MM1-MM3, LAB, SYS (built after the candidate). Their campaign
   (all 274 declared mutants) runs on the frozen final candidate next.
+
+## MU-CKG — CHECKPOINT GATE (2026-09-14)
+- scripts/mu_checkpoint_gate.py binds gate, mutation-campaign and self-test evidence to ONE candidate SHA
+  (and optionally a tag) and refuses (exit 3) on: head mismatch, gate FAIL, battery not green x3 with
+  identical digests, wrong-tree controls not refused, refs/source changed, another writer, campaign
+  baseline not GREEN or skipped, any non-KILLED verdict, incomplete restoration, refused campaign,
+  self-test FAIL or red baseline. tests/test_mu_checkpoint_gate.py covers every property, CLI exit codes and
+  the real U1-M3 evidence (PASS).
+- Honest consequence: the M0 checkpoint evidence (efcd8b4, candidate 7ceb116) predates the baseline-green
+  guard (MU-D8) and is REFUSED by this gate because its campaign JSON carries no baseline record. The M0
+  battery was green x3 in the gate run minutes before that campaign, but that is inference, not a recorded
+  baseline. The final campaign on 4b9fe8f re-runs every M0 mutant under the guarded harness and resolves it.
+- Tag convention from here: `<name>-candidate` -> the gated/mutated tree; `<name>-evidence` -> the evidence
+  commit. Added mind-universe-m0-candidate -> 7ceb116.
