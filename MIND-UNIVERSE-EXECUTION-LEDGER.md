@@ -324,3 +324,9 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   HISTORICAL_MISCOUNT. Layer III: 48 sections / 13 code-named / 2 implemented (EXPERIMENTAL_QUARANTINED) / 11 OFF / 35 never named.
 - Tag governance: mind-universe-l1-l2-evidence is frozen where it stands (eea2551) and is no longer moved; the final closure
   evidence gets its own immutable tag mu-mega-final-01-evidence after the consistency gate passes.
+
+## MU-PLATFORM-01 — plug-and-play surface (2026-09-15, branch forge/mind-universe-platform-01 from 0a4f302)
+- Founder-authorized new build; frozen candidate 0358d58 and evidence 0a4f302 untouched (tags not moved).
+- specs/MU-PLATFORM-DIRECTIVE.md: installable package + `mu` console command, MindPlatform façade (versioned frozen
+  surface, doctor, NOT_CONFIGURED model seam, pluggable ingestors), output contracts, bridge/HZ contracts SPECIFIED not
+  connected. 8 tests; 8 PLATFORM mutants. Truth ceiling unchanged.

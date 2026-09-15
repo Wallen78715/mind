@@ -1107,6 +1107,33 @@ HOSTILE_MUTATIONS = [
      "        if False:", "UNICODE_TRAP"),
 ]
 
+PLATFORM_MUTATIONS = [
+    ("plat_model_manufactures_output", "mind_universe/platform.py",
+     "        if self.provider is None:\n            raise ModelNotConfigured(",
+     "        if False:\n            raise ModelNotConfigured(", "FAKE_PROVIDER"),
+    ("plat_unknown_format_guessed", "mind_universe/platform.py",
+     "        f = self._ingestors.get(fmt.lower())\n        if f is None:",
+     "        f = self._ingestors.get(fmt.lower()) or self._ingestors[\"fountain\"]\n        if f is None:", "FORMAT_GUESSED"),
+    ("plat_anchor_without_resolved_evidence", "mind_universe/platform.py",
+     "        if res[\"status\"] != \"RESOLVED\":\n            return {\"refused\": \"evidence id does not resolve; register its source first\", \"resolution\": res, \"truth\": \"UNKNOWN\"}",
+     "        if False:\n            return {\"refused\": \"evidence id does not resolve; register its source first\", \"resolution\": res, \"truth\": \"UNKNOWN\"}", "DANGLING_EVIDENCE_ACCEPTED"),
+    ("plat_doctor_hides_layer_iii", "mind_universe/platform.py",
+     "            \"layer_iii\": {\"states\": states, \"active\": [e for e, s in states.items() if s not in (\"OFF\",)], \"breaches\": len(self.firewall.report()[\"breaches\"])},",
+     "            \"layer_iii\": {\"states\": {}, \"active\": [], \"breaches\": 0},", "STATE_HIDDEN"),
+    ("plat_surface_drift_unversioned", "mind_universe/platform.py",
+     "PLATFORM_API_VERSION = \"1.0.0\"",
+     "PLATFORM_API_VERSION = \"1.0.1\"", "UNVERSIONED_SURFACE"),
+    ("contract_canon_output_accepted", "mind_universe/contracts/__init__.py",
+     "        elif obj[\"truth\"] in FORBIDDEN_OUTPUT_TRUTH and name != \"scene\":",
+     "        elif False:", "DERIVED_TO_CANON"),
+    ("contract_unknown_truth_accepted", "mind_universe/contracts/__init__.py",
+     "        if obj[\"truth\"] not in TRUTH_LABELS:",
+     "        if False:", "UNKNOWN_LABEL_ACCEPTED"),
+    ("cli_entry_refusal_hidden", "mind_universe/cli_entry.py",
+     "        out = {\"refused\": type(e).__name__, \"detail\": str(e), \"truth\": \"UNKNOWN\"}; rc = 3",
+     "        out = {\"ok\": True, \"truth\": \"OBSERVATION\"}; rc = 0", "REFUSAL_HIDDEN"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
