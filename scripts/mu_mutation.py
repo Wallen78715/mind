@@ -1134,6 +1134,33 @@ PLATFORM_MUTATIONS = [
      "        out = {\"ok\": True, \"truth\": \"OBSERVATION\"}; rc = 0", "REFUSAL_HIDDEN"),
 ]
 
+SHOTLIST_MUTATIONS = [
+    ("shl_columns_guessed", "mind_universe/ingest_shotlist.py",
+     "        if not mapping or any(k not in mapping for k in REQUIRED_FIELDS):",
+     "        if False:", "FORMAT_GUESSED"),
+    ("shl_unknown_size_accepted", "mind_universe/ingest_shotlist.py",
+     "            if size not in SHOT_SIZES:\n                size, report[\"unknown_enums\"] = \"UNKNOWN\", report[\"unknown_enums\"] + 1",
+     "            if False:\n                size, report[\"unknown_enums\"] = \"UNKNOWN\", report[\"unknown_enums\"] + 1", "UNKNOWN_TO_KNOWN"),
+    ("shl_unregistered_scene_created", "mind_universe/ingest_shotlist.py",
+     "            except Exception:\n                report[\"unparsed\"].append({\"row\": n, \"reason\": \"scene %s is not registered; not created from a shot list\" % ref}); continue",
+     "            except Exception:\n                self.film.register_scene(ref, 900 + n, None, make_provenance(src[\"source_id\"], \"SHOTLIST\", self.universe.universe_id, h, \"row\"))", "SILENT_CREATION"),
+    ("shl_unknown_subject_picked", "mind_universe/ingest_shotlist.py",
+     "                    if r[\"resolution\"] == \"UNIQUE\":\n                        subjects.append(r[\"candidates\"][0])",
+     "                    if r[\"candidates\"]:\n                        subjects.append(r[\"candidates\"][0])", "ALIAS_CONFUSION"),
+    ("shl_row_evidence_not_per_row", "mind_universe/ingest_shotlist.py",
+     "            ev = \"%s@%s#R%d\" % (src[\"source_id\"], src[\"version12\"], n)",
+     "            ev = \"%s@%s\" % (src[\"source_id\"], src[\"version12\"])", "MISSING_PROVENANCE"),
+    ("bridge_write_allowed", "mind_universe/ingest_shotlist.py",
+     "    if req.get(\"write\"):\n        v.append(\"bridge requests cannot write; the Captain namespace is write-forbidden\")",
+     "    pass", "CAPTAIN_WRITE"),
+    ("bridge_response_authority", "mind_universe/ingest_shotlist.py",
+     "    if resp.get(\"authority\") != \"NONE\":\n        v.append(\"bridge responses carry no authority\")",
+     "    pass", "AUTHORITY_ESCALATION"),
+    ("hz_output_claims_connection", "mind_universe/ingest_shotlist.py",
+     "    if out.get(\"connected\"):\n        v.append(\"HZ is NOT CONNECTED; an output cannot claim a connection\")",
+     "    pass", "HZ_FAKE_CONNECTION"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [

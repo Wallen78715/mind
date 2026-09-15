@@ -40,3 +40,14 @@ AUTHORITY = NONE. The contracts module is the validation seam; `HZReadAdapter` a
 ## Mutation families (PLATFORM_MUTATIONS, 8)
 FAKE_PROVIDER · FORMAT_GUESSED · DANGLING_EVIDENCE_ACCEPTED · STATE_HIDDEN · UNVERSIONED_SURFACE · DERIVED_TO_CANON ·
 UNKNOWN_LABEL_ACCEPTED · REFUSAL_HIDDEN.
+
+## Added: production-document ingestion (Wave BH readiness) and machine-checkable bridge/HZ contracts
+- `mind_universe/ingest_shotlist.py` — CSV shot lists with a DECLARED column mapping (required: scene, label; optional:
+  size, movement, lens_mm, framing, subjects). Columns are never guessed; unmapped columns and unparseable rows are reported;
+  unknown sizes/movements become UNKNOWN and are counted; unresolvable or ambiguous subject names are reported, never picked;
+  shots are PLANNED with per-row evidence ids `shotlist:<doc>@<hash12>#R<n>`; the versioned document is registered in the
+  evidence registry; a shot list never creates scenes. Platform format name: `shotlist-csv`.
+- `validate_bridge_request/response` and `validate_hz_output` make the bridge and HZ contracts machine-checkable
+  (write refused, authority always NONE, FACT/CANON never asserted, connection never claimed). Still NOT connected.
+- Mutation families (SHOTLIST_MUTATIONS, 8): FORMAT_GUESSED · UNKNOWN_TO_KNOWN · SILENT_CREATION · ALIAS_CONFUSION ·
+  MISSING_PROVENANCE · CAPTAIN_WRITE · AUTHORITY_ESCALATION · HZ_FAKE_CONNECTION.

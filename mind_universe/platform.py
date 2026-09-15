@@ -28,7 +28,7 @@ from captain_mind.persistence import Store
 
 from . import adapters_readonly as ro, camera_mind as cam, causality as cz, character_mind as cm
 from . import cross_checks as xc, decision_mind as dm, editorial_mind as em, epistemic as ep, evidence as evr
-from . import film_mind as fm, frontier_lab as lab, ingest as ig, knowledge as kn, meta_mind as mm, meta_mind2 as mm2
+from . import film_mind as fm, frontier_lab as lab, ingest as ig, ingest_shotlist as igs, knowledge as kn, meta_mind as mm, meta_mind2 as mm2
 from . import meta_mind3 as mm3, ownership as own, production_mind as pm, runtime_root as rr, staging_mind as sm, universe as uv
 
 PLATFORM_API_VERSION = "1.0.0"
@@ -103,7 +103,8 @@ class MindPlatform:
         self.evidence = evr.EvidenceRegistry(self.root.path, self.universe, self.audit)
         self.model = ModelProviderSeam(model_provider)
         self.hz = ro.HZReadAdapter(HollywoodZeroContract(cap_audit), universe_id)   # answers NOT CONNECTED only
-        self._ingestors = {"fountain": lambda: ig.FountainIngestor(self.universe, self.film, self.character, self.audit, meta=self.meta1, evidence_registry=self.evidence)}
+        self._ingestors = {"fountain": lambda: ig.FountainIngestor(self.universe, self.film, self.character, self.audit, meta=self.meta1, evidence_registry=self.evidence),
+                           "shotlist-csv": lambda: igs.ShotlistIngestor(self.universe, self.film, self.camera, self.audit, evidence_registry=self.evidence)}
 
     # -- surface -----------------------------------------------------------------
     @staticmethod
@@ -119,11 +120,11 @@ class MindPlatform:
         self._ingestors[fmt.lower()] = factory
         return {"format": fmt.lower(), "truth": "OBSERVATION"}
 
-    def ingest(self, text, fmt="fountain", name=None):
+    def ingest(self, text, fmt="fountain", name=None, **options):
         f = self._ingestors.get(fmt.lower())
         if f is None:
             raise SourceFormatNotRegistered("no ingestor registered for %r; nothing is guessed about unknown formats" % (fmt,))
-        rep = f().ingest(text, name=name or ("source.%s" % fmt.lower()))
+        rep = f().ingest(text, name=name or ("source.%s" % fmt.lower()), **options)
         return _jsonable(rep)
 
     def register_source(self, source_id, kind, version, supplied_by, description="", family_prefix=False):
