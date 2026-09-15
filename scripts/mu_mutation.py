@@ -1204,7 +1204,10 @@ def _sha(data):
 def _module_name(rel):
     if not rel.endswith(".py"):
         return None
-    return rel[:-3].replace(os.sep, ".").replace("/", ".")
+    name = rel[:-3].replace(os.sep, ".").replace("/", ".")
+    # MU-D20: a package's __init__.py is imported as the package name, never as "<pkg>.__init__";
+    # deriving the latter made real kills in package modules read as NOT_APPLIED (unreachable)
+    return name[:-len(".__init__")] if name.endswith(".__init__") else name
 
 
 def _scrubbed_env():

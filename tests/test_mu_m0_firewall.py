@@ -640,6 +640,11 @@ class MutationHarnessTests(unittest.TestCase):
         self.assertEqual(selected, expected)
         self.assertTrue(all(m[1] in changed for m in allm if m[0] in selected))
 
+    def test_module_name_of_package_init_is_the_package(self):
+        """MU-D20: mutants in a package __init__.py must be probed under the package's import name."""
+        self.assertEqual(self.h._module_name("mind_universe/contracts/__init__.py"), "mind_universe.contracts")
+        self.assertEqual(self.h._module_name("mind_universe/epistemic.py"), "mind_universe.epistemic")
+
     def test_self_test_control_anchors_exist(self):
         for expected, (name, rel, old, new, fam) in self.h.SELF_TEST_CONTROLS:
             if name == "ctl_not_applied_anchor_missing":
