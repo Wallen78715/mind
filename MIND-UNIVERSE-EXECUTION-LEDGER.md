@@ -356,3 +356,10 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   failed and the harness never ran (no journal written); the legitimate running campaign was briefly killed and
   resumed from its journal (93 -> 172). Recorded rather than hidden.
 - Frozen MU-MEGA candidate 0358d58, evidence 0a4f302 and the independent-audit package are untouched.
+
+## MU-PLATFORM-01 — plug-and-play rehearsal (2026-09-16)
+- tests/test_mu_plug_and_play_rehearsal.py runs the README's operator flow through the console entry point exactly as
+  documented from a runtime root outside any checkout. It found a usability defect (MU-D21): the console `ingest`
+  command had no way to pass the mandatory column mapping for `shotlist-csv`, so shot lists could only be ingested from
+  Python. Fixed with `--map FIELD=COLUMN` (repeatable; malformed items refused, exit 2; columns still never guessed);
+  README corrected. 3 rehearsal tests; 1 mutant. Product change → new candidate → delta campaign follows.

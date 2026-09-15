@@ -1188,6 +1188,12 @@ HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, no
      "        _reg = self._load(); _r = _register(_reg); self._save(_reg); return _r", "CONCURRENT_REGISTRATION"),
 ]
 
+REHEARSAL_MUTATIONS = [
+    ("cli_entry_malformed_map_accepted", "mind_universe/cli_entry.py",
+     "                        if \"=\" not in item:\n                            print(json.dumps({\"refused\": \"malformed --map %r; use FIELD=COLUMN\" % item, \"truth\": \"UNKNOWN\"})); return 2",
+     "                        if \"=\" not in item:\n                            item = item + \"=\" + item", "FORMAT_GUESSED"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [

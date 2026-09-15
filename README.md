@@ -16,6 +16,7 @@ mu --root /tmp/mu-runtime --universe film1 ingest --file script.fountain        
 mu --root /tmp/mu-runtime --universe film1 source --id dir: --kind NOTES --version 1 --by director --family
 mu --root /tmp/mu-runtime --universe film1 anchor --scene S1 --time 10 --evidence dir:timeline-1
 mu --root /tmp/mu-runtime --universe film1 report --kind clock|scenes|continuity|evidence-audit|epistemic-audit|scorecard
+mu --root /tmp/mu-runtime --universe film1 ingest --file shots.csv --format shotlist-csv --map scene=Scene --map label=Shot   # tabular formats need a declared column mapping; columns are never guessed
 ```
 Python: `from mind_universe.platform import MindPlatform; P = MindPlatform("./runtime", "film1")` — same operations, JSON results, every
 result carries a truth label (`OBSERVATION`, `INFERENCE`, `CREATIVE_JUDGMENT`, `HYPOTHESIS`, `PROPOSAL`, `UNKNOWN`, `CONFLICTED`,

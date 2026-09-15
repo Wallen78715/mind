@@ -14,6 +14,8 @@ def main(argv=None):
     sub.add_parser("surface")
     sub.add_parser("doctor")
     p = sub.add_parser("ingest"); p.add_argument("--file", required=True); p.add_argument("--format", default="fountain"); p.add_argument("--name", default=None)
+    p.add_argument("--map", action="append", default=[], metavar="FIELD=COLUMN",
+                   help="declared column mapping for tabular formats (e.g. --map scene=Scene --map label=Shot); never guessed")
     p = sub.add_parser("source"); p.add_argument("--id", required=True); p.add_argument("--kind", required=True); p.add_argument("--version", required=True); p.add_argument("--by", required=True); p.add_argument("--family", action="store_true")
     p = sub.add_parser("anchor"); p.add_argument("--scene", required=True); p.add_argument("--time", required=True, type=float); p.add_argument("--evidence", required=True); p.add_argument("--supersede", action="store_true")
     p = sub.add_parser("report"); p.add_argument("--kind", required=True); p.add_argument("--character-id", default=None); p.add_argument("--scene", default=None)
@@ -31,7 +33,16 @@ def main(argv=None):
             out = P.doctor()
         elif a.cmd == "ingest":
             with open(a.file, "r", encoding="utf-8") as fh:
-                out = P.ingest(fh.read(), fmt=a.format, name=a.name)
+                options = {}
+                if a.map:
+                    mapping = {}
+                    for item in a.map:
+                        if "=" not in item:
+                            print(json.dumps({"refused": "malformed --map %r; use FIELD=COLUMN" % item, "truth": "UNKNOWN"})); return 2
+                        k, v = item.split("=", 1)
+                        mapping[k.strip()] = v.strip()
+                    options["mapping"] = mapping
+                out = P.ingest(fh.read(), fmt=a.format, name=a.name, **options)
         elif a.cmd == "source":
             out = P.register_source(a.id, a.kind, a.version, a.by, family_prefix=a.family)
         elif a.cmd == "anchor":
