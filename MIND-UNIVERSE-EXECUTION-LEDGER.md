@@ -330,3 +330,9 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - specs/MU-PLATFORM-DIRECTIVE.md: installable package + `mu` console command, MindPlatform façade (versioned frozen
   surface, doctor, NOT_CONFIGURED model seam, pluggable ingestors), output contracts, bridge/HZ contracts SPECIFIED not
   connected. 8 tests; 8 PLATFORM mutants. Truth ceiling unchanged.
+- MU-D20 (harness, found by the platform delta campaign): two mutants in mind_universe/contracts/__init__.py were
+  observed by the battery (the contract test failed as designed) but recorded NOT_APPLIED because the reachability
+  probe derived the module name '<pkg>.__init__', which is never in sys.modules. Fixed in scripts/mu_mutation.py
+  (regression test). The 133-mutant campaign on b4ee91e (131 KILLED + 2 NOT_APPLIED) is kept as
+  evidence/MU-PLATFORM-DELTA-CAMPAIGN-b4ee91e-SUPERSEDED.json; a full re-run on the fixed candidate 22db452 (product
+  tree identical to b4ee91e) is the campaign of record. Frozen MU-MEGA candidate 0358d58 and its evidence untouched.
