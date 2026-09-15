@@ -1,0 +1,93 @@
+{
+ "all_ok": true,
+ "candidate_tree_head": "b211d3ff1bb42a7159db2dbd06a485845a4b4bf4",
+ "distinct_digests": [
+  "aebacd6503b4d094"
+ ],
+ "identical": true,
+ "method": "verbose result lines (both name-form and docstring-form) + RAN/MATCHED reconciliation",
+ "note": "the earlier strict regex missed 31 docstring-form result lines; mu_gate.py's digest has the same blind spot (deterministic, but 31 test identities absent from its hash) \u2014 recorded as MU-D25",
+ "runs": [
+  {
+   "digest": "aebacd6503b4d094",
+   "matched": 1006,
+   "ok": true,
+   "run": 1,
+   "seconds": 19.4,
+   "tests": 1006
+  },
+  {
+   "digest": "aebacd6503b4d094",
+   "matched": 1006,
+   "ok": true,
+   "run": 2,
+   "seconds": 19.8,
+   "tests": 1006
+  },
+  {
+   "digest": "aebacd6503b4d094",
+   "matched": 1006,
+   "ok": true,
+   "run": 3,
+   "seconds": 19.2,
+   "tests": 1006
+  },
+  {
+   "digest": "aebacd6503b4d094",
+   "matched": 1006,
+   "ok": true,
+   "run": 4,
+   "seconds": 19.6,
+   "tests": 1006
+  },
+  {
+   "digest": "aebacd6503b4d094",
+   "matched": 1006,
+   "ok": true,
+   "run": 5,
+   "seconds": 19.5,
+   "tests": 1006
+  },
+  {
+   "digest": "aebacd6503b4d094",
+   "matched": 1006,
+   "ok": true,
+   "run": 6,
+   "seconds": 19.3,
+   "tests": 1006
+  },
+  {
+   "digest": "aebacd6503b4d094",
+   "matched": 1006,
+   "ok": true,
+   "run": 7,
+   "seconds": 19.6,
+   "tests": 1006
+  },
+  {
+   "digest": "aebacd6503b4d094",
+   "matched": 1006,
+   "ok": true,
+   "run": 8,
+   "seconds": 19.5,
+   "tests": 1006
+  },
+  {
+   "digest": "aebacd6503b4d094",
+   "matched": 1006,
+   "ok": true,
+   "run": 9,
+   "seconds": 19.7,
+   "tests": 1006
+  },
+  {
+   "digest": "aebacd6503b4d094",
+   "matched": 1006,
+   "ok": true,
+   "run": 10,
+   "seconds": 20.0,
+   "tests": 1006
+  }
+ ],
+ "truth": "OBSERVATION"
+}

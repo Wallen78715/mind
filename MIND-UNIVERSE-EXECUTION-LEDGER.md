@@ -393,3 +393,8 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   frozen tree with the repaired method: 10/10 identical, 1006/1006 matched (evidence/MU-PLATFORM-FLAKE-CAMPAIGN-b211d3f.json).
   Historical gate digests remain valid as determinism evidence over the 975 name-form identities they covered; this is
   recorded for the independent auditor alongside MU-D23.
+- Note: the MU-MEGA completion gate (scripts/mu_completion_gate.py) refuses on the platform branch for expected reasons —
+  its census/denominators are MU-MEGA's frozen ones (316 mutants vs 341 declared here), its F5 union does not exclude the
+  SUPERSEDED b4ee91e campaign file, and its HZ grep self-matches scripts/mu_closure_reconcile.py. It is MU-MEGA's closure
+  gate, not the platform programme's; platform candidates are bound by mu_gate + mu_checkpoint_gate (chained to the base
+  campaign). Making a programme-agnostic completion gate is a separate, unauthorized change and is NOT done here.
