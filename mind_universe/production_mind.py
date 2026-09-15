@@ -260,41 +260,47 @@ class ProductionMind:
             self._refuse(SourceRequired, "DECISION_PROVENANCE_REQUIRED", title=title,
                          reason="a decision is Mind knowledge; KNOWLEDGE REQUIRES PROVENANCE (MU-D13)")
         nodes = self.film._load("nodes")
-        decisions = self._load("decisions")
-        for d in depends_on:
-            if d not in nodes and d not in decisions:
-                raise ProductionMindError("unknown dependency %s" % d)
         did = _id("dec")
-        blocked_by = [d for d in depends_on if d in decisions and decisions[d]["state"] not in ("DECIDED",)]
-        decisions[did] = {"decision_id": did, "title": title, "depends_on": list(depends_on), "deadline": deadline,
-                          "reversibility": reversibility, "option_value": option_value, "regret_exposure": regret_exposure,
-                          "consequences": list(consequences), "state": "BLOCKED" if blocked_by else "OPEN",
-                          "blocked_by": blocked_by, "evidence_ids": [evidence_id] if evidence_id else [],
-                          "provenance": provenance, "decided_by": None, "truth": "PROPOSAL", "recorded_at": _now()}
-        self._save("decisions", decisions)
-        return dict(decisions[did])
+
+        def _create(decisions):
+            for d in depends_on:
+                if d not in nodes and d not in decisions:
+                    raise ProductionMindError("unknown dependency %s" % d)
+            blocked_by = [d for d in depends_on if d in decisions and decisions[d]["state"] not in ("DECIDED",)]
+            decisions[did] = {"decision_id": did, "title": title, "depends_on": list(depends_on), "deadline": deadline,
+                              "reversibility": reversibility, "option_value": option_value, "regret_exposure": regret_exposure,
+                              "consequences": list(consequences), "state": "BLOCKED" if blocked_by else "OPEN",
+                              "blocked_by": blocked_by, "evidence_ids": [evidence_id] if evidence_id else [],
+                              "provenance": provenance, "decided_by": None, "truth": "PROPOSAL", "recorded_at": _now()}
+            return dict(decisions[did])
+        # dependency/blocked state is evaluated and written under the namespace lock (no lost or double decisions)
+        return self.store.mutate(self.FILES["decisions"], _create)
 
     def decide(self, decision_id, founder_statement_id, authority_reader):
         """Deciding is a founder act: verified through the read-only Authority adapter."""
-        decisions = self._load("decisions")
-        d = decisions.get(decision_id)
-        if d is None:
-            raise ProductionMindError("unknown decision %s" % decision_id)
-        if d["blocked_by"]:
-            self._refuse(ProductionMindError, "DECISION_BLOCKED", decision_id=decision_id, blocked_by=d["blocked_by"])
         sts = authority_reader.statements()["statements"] if authority_reader is not None else []
-        if not any(s.get("id") == founder_statement_id and s.get("actor") == "EBRAHIM" for s in sts):
-            self._refuse(ProductionMindError, "DECISION_AUTHORITY_REFUSED", decision_id=decision_id,
-                         reason="only a verified founder statement decides")
-        d["state"] = "DECIDED"; d["decided_by"] = founder_statement_id; d["truth"] = "OBSERVATION"
-        # unblock dependents
-        for other in decisions.values():
-            if decision_id in other["blocked_by"]:
-                other["blocked_by"] = [b for b in other["blocked_by"] if b != decision_id]
-                if not other["blocked_by"] and other["state"] == "BLOCKED":
-                    other["state"] = "OPEN"
-        self._save("decisions", decisions)
-        return dict(d)
+        authorised = any(s.get("id") == founder_statement_id and s.get("actor") == "EBRAHIM" for s in sts)
+
+        def _decide(decisions):
+            d = decisions.get(decision_id)
+            if d is None:
+                raise ProductionMindError("unknown decision %s" % decision_id)
+            if d["state"] == "DECIDED":
+                self._refuse(ProductionMindError, "DECISION_ALREADY_DECIDED", decision_id=decision_id, decided_by=d["decided_by"])
+            if d["blocked_by"]:
+                self._refuse(ProductionMindError, "DECISION_BLOCKED", decision_id=decision_id, blocked_by=d["blocked_by"])
+            if not authorised:
+                self._refuse(ProductionMindError, "DECISION_AUTHORITY_REFUSED", decision_id=decision_id,
+                             reason="only a verified founder statement decides")
+            d["state"] = "DECIDED"; d["decided_by"] = founder_statement_id; d["truth"] = "OBSERVATION"
+            for other in decisions.values():          # unblock dependents
+                if decision_id in other["blocked_by"]:
+                    other["blocked_by"] = [b for b in other["blocked_by"] if b != decision_id]
+                    if not other["blocked_by"] and other["state"] == "BLOCKED":
+                        other["state"] = "OPEN"
+            return dict(d)
+        # check-then-act (blocked? already decided? authorised?) and the write happen under one lock: no double decision
+        return self.store.mutate(self.FILES["decisions"], _decide)
 
     def decisions_report(self, now=None):
         rows = sorted(self._load("decisions").values(), key=lambda d: d["recorded_at"])

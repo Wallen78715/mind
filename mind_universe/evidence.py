@@ -53,17 +53,18 @@ class EvidenceRegistry:
             self.audit.append({"event": "EVIDENCE_SOURCE_REFUSED", "universe_id": self.universe_id, "source_id": source_id,
                                "reason": "source_id, version and supplied_by are required"})
             raise EvidenceError("a source needs an id, a version and a supplier")
-        reg = self._load()
-        if source_id in reg and reg[source_id]["version"] != version:
-            self.audit.append({"event": "EVIDENCE_SOURCE_REFUSED", "universe_id": self.universe_id, "source_id": source_id,
-                               "reason": "already registered at version %s" % reg[source_id]["version"]})
-            raise EvidenceError("source %s is registered at version %s; register a new id for a new version"
-                                % (source_id, reg[source_id]["version"]))
-        reg[source_id] = {"source_id": source_id, "kind": kind, "version": version, "supplied_by": supplied_by,
-                          "description": description, "family_prefix": bool(family_prefix), "sha256": sha256,
-                          "truth": "OBSERVATION", "registered_at": _now()}
-        self._save(reg)
-        return dict(reg[source_id])
+        def _register(reg):
+            if source_id in reg and reg[source_id]["version"] != version:
+                self.audit.append({"event": "EVIDENCE_SOURCE_REFUSED", "universe_id": self.universe_id, "source_id": source_id,
+                                   "reason": "already registered at version %s" % reg[source_id]["version"]})
+                raise EvidenceError("source %s is registered at version %s; register a new id for a new version"
+                                    % (source_id, reg[source_id]["version"]))
+            reg[source_id] = {"source_id": source_id, "kind": kind, "version": version, "supplied_by": supplied_by,
+                              "description": description, "family_prefix": bool(family_prefix), "sha256": sha256,
+                              "truth": "OBSERVATION", "registered_at": _now()}
+            return dict(reg[source_id])
+        # check-then-act under the namespace lock: concurrent registrations never lose each other
+        return self.store.mutate(self.FILE, _register)
 
     def resolve(self, evidence_id):
         """RESOLVED (source, version, locator) or DANGLING. Longest match wins;

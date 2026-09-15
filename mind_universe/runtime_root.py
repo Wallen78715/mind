@@ -29,6 +29,18 @@ def _inside(child, parent):
     return child == parent or child.startswith(parent + os.sep)
 
 
+def _inside_git_checkout(path):
+    """True if any ancestor (including path) contains a .git entry."""
+    cur = os.path.realpath(path)
+    while True:
+        if os.path.exists(os.path.join(cur, ".git")):
+            return True
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            return False
+        cur = parent
+
+
 class IsolatedRuntimeRoot:
     """A dedicated directory for runtime state.
 
@@ -56,6 +68,9 @@ class IsolatedRuntimeRoot:
         elif _inside(path, self.source_root):
             reason = "runtime root inside the source tree would contaminate " \
                      "the candidate"
+        elif _inside_git_checkout(path):
+            reason = "runtime root inside a git checkout would contaminate " \
+                     "a repository (runtime state is never repository state)"
         if reason:
             if self.audit is not None:
                 self.audit.append({"event": "RUNTIME_ROOT_REFUSED",

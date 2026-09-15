@@ -19,6 +19,8 @@ that derived analysis did not silently mutate protected canon.
 """
 import copy
 import hashlib
+import contextlib
+import fcntl
 import json
 import os
 import re
@@ -95,18 +97,51 @@ class GovernedStore:
             return json.load(f)
 
     def write_json(self, name, data):
+        """Durable atomic write: temp file, fsync(file), rename, fsync(directory).
+        A crash at any point leaves either the old document or the new one —
+        never a partial one (TEFLON: nothing half-written sticks)."""
         p = self._target(name)
         tmp = p + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, sort_keys=True)
+            f.flush()
+            os.fsync(f.fileno())
         os.replace(tmp, p)
+        dfd = os.open(os.path.dirname(p), os.O_RDONLY)
+        try:
+            os.fsync(dfd)
+        finally:
+            os.close(dfd)
         return {"owner": self.owner, "universe_id": self.universe_id,
                 "name": name}
+
+    @contextlib.contextmanager
+    def locked(self):
+        """Exclusive per-namespace lock for read-modify-write sequences across
+        processes (registrations must not lose updates: sequentially correct
+        but concurrently wrong is wrong)."""
+        path = os.path.join(self.base, ".mutate.lock")
+        with open(path, "a+", encoding="utf-8") as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(fh, fcntl.LOCK_UN)
+
+    def mutate(self, name, fn, default=None):
+        """Atomic read-modify-write: `fn(document) -> result` runs under the
+        namespace lock; the document is re-read inside the lock so no update
+        made by another process is lost."""
+        with self.locked():
+            doc = self.read_json(name, default if default is not None else {})
+            result = fn(doc)
+            self.write_json(name, doc)
+            return result
 
     def list_names(self):
         return sorted(n for n in os.listdir(self.base)
                       if os.path.isfile(os.path.join(self.base, n))
-                      and not n.endswith(".tmp"))
+                      and not n.endswith(".tmp") and not n.startswith("."))
 
 
 # -- fingerprinting ---------------------------------------------------------

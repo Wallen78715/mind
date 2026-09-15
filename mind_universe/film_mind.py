@@ -89,23 +89,27 @@ class FilmMind:
         for e in events:
             if e not in self.universe._load("events"):
                 raise FilmMindError("unknown event %s" % e)
-        scenes = self._load("scenes")
-        if any(s["screen_order"] == screen_order and s["branch"] == branch for s in scenes.values()):
-            raise FilmMindError("screen_order %s already used on branch %s" % (screen_order, branch))
-        if scene_ref in self._load_all_scenes():
-            raise FilmMindError("scene ref %s already exists" % scene_ref)
-        scenes = self._load_all_scenes()
-        scenes[scene_ref] = {"scene_ref": scene_ref, "screen_order": int(screen_order),
-                             "story_time": None if story_time is None else float(story_time),
-                             "characters": sorted(characters), "events": sorted(events), "provenance": provenance,
-                             "heading": heading, "branch": branch, "truth": "OBSERVATION", "ownership": self.CANONICAL_OWNER_NOTE,
-                             "recorded_at": _now()}
-        self._save("scenes", scenes)
-        nodes = self._load("nodes")
-        nodes["SCENE:" + scene_ref] = {"node_id": "SCENE:" + scene_ref, "kind": "SCENE", "ref": scene_ref,
-                                       "truth": "OBSERVATION"}
-        self._save("nodes", nodes)
-        return dict(scenes[scene_ref])
+        rec = {"scene_ref": scene_ref, "screen_order": int(screen_order),
+               "story_time": None if story_time is None else float(story_time),
+               "characters": sorted(characters), "events": sorted(events), "provenance": provenance,
+               "heading": heading, "branch": branch, "truth": "OBSERVATION", "ownership": self.CANONICAL_OWNER_NOTE,
+               "recorded_at": _now()}
+
+        def _register(scenes):
+            live = {ref: sc for ref, sc in scenes.items() if not sc.get("retired")}
+            if any(s["screen_order"] == screen_order and s["branch"] == branch for s in live.values()):
+                raise FilmMindError("screen_order %s already used on branch %s" % (screen_order, branch))
+            if scene_ref in scenes:
+                raise FilmMindError("scene ref %s already exists" % scene_ref)
+            scenes[scene_ref] = rec
+            return dict(rec)
+        # uniqueness (screen order per branch, scene ref) is checked and written under the namespace lock
+        out = self.store.mutate(self.FILES["scenes"], _register)
+
+        def _node(nodes):
+            nodes["SCENE:" + scene_ref] = {"node_id": "SCENE:" + scene_ref, "kind": "SCENE", "ref": scene_ref, "truth": "OBSERVATION"}
+        self.store.mutate(self.FILES["nodes"], _node)
+        return out
 
     def scene(self, scene_ref):
         s = self._load("scenes").get(scene_ref)

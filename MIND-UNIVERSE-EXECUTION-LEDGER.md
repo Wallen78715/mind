@@ -336,3 +336,12 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   (regression test). The 133-mutant campaign on b4ee91e (131 KILLED + 2 NOT_APPLIED) is kept as
   evidence/MU-PLATFORM-DELTA-CAMPAIGN-b4ee91e-SUPERSEDED.json; a full re-run on the fixed candidate 22db452 (product
   tree identical to b4ee91e) is the campaign of record. Frozen MU-MEGA candidate 0358d58 and its evidence untouched.
+
+## MU-PLATFORM-01 — teflon hardening (2026-09-15)
+- Durable atomic store writes; per-namespace lock + atomic mutate() applied to evidence/scene/decision
+  registrations (six-process and five-process races, deterministic lock proof); double-decide refused;
+  oversized/non-str ingestion refused not truncated; runtime roots refused inside any git checkout.
+  8 HARD mutants; 7 hardening tests; 1001/1001. Three existing mutant anchors (m1 screen-order collision,
+  m6 blocked/founder checks) re-anchored to the locked code paths — same mutations, same families.
+- README's `--root ./runtime` example would now be refused inside the repository checkout; README corrected to a
+  path outside any checkout. Frozen MU-MEGA candidate and evidence untouched.

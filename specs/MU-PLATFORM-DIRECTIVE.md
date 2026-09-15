@@ -51,3 +51,20 @@ UNKNOWN_LABEL_ACCEPTED · REFUSAL_HIDDEN.
   (write refused, authority always NONE, FACT/CANON never asserted, connection never claimed). Still NOT connected.
 - Mutation families (SHOTLIST_MUTATIONS, 8): FORMAT_GUESSED · UNKNOWN_TO_KNOWN · SILENT_CREATION · ALIAS_CONFUSION ·
   MISSING_PROVENANCE · CAPTAIN_WRITE · AUTHORITY_ESCALATION · HZ_FAKE_CONNECTION.
+
+## Teflon hardening (MU-PLATFORM-01, 2026-09-15) — nothing sticks that should not
+- GovernedStore.write_json: temp file + fsync(file) + rename + fsync(dir). A crash at any point leaves the old
+  document or the new one, never a partial one (tested by simulating a crash between temp write and rename).
+- GovernedStore.locked()/mutate(): per-namespace exclusive lock for read-modify-write; the document is re-read
+  inside the lock. Applied to evidence registration, scene registration (screen-order uniqueness) and
+  decisions (create / decide). Concurrency proofs: six-process evidence registration loses nothing; five
+  processes racing one screen order → exactly one wins; deterministic lock-blocking proof. Lock/tmp artefacts
+  are never listed as stores. CONCURRENCY remains NOT COMPLETE (knowledge acquisitions, drafts and other
+  ledgers are still unlocked) — the limitation shrinks, it is not closed.
+- Decisions cannot be decided twice (DECISION_ALREADY_DECIDED); the first founder decision stands.
+- Ingestion refuses oversized (> 16 MiB) and non-str input with an audited reason — never truncated,
+  never partially ingested.
+- Runtime roots are refused inside any git checkout (repository contamination), in addition to the source
+  tree and bare shared locations.
+- Mutation families (HARD_MUTATIONS, 8): CONCURRENT_REGISTRATION · SHADOW_STORE · UNBOUNDED_INPUT ·
+  REPOSITORY_CONTAMINATION · DOUBLE_PROMOTION. Battery 1001 tests.

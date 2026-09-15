@@ -11,11 +11,11 @@ mu version                                  # {"PLATFORM_API_VERSION": "1.0.0", 
 
 ## Plug in (five commands)
 ```
-mu --root ./runtime --universe film1 doctor                                 # connection truth: Captain write FORBIDDEN, HZ NOT CONNECTED, model NOT_CONFIGURED, Layer III OFF
-mu --root ./runtime --universe film1 ingest --file script.fountain          # scenes in screen order, story time UNKNOWN, per-line evidence ids
-mu --root ./runtime --universe film1 source --id dir: --kind NOTES --version 1 --by director --family
-mu --root ./runtime --universe film1 anchor --scene S1 --time 10 --evidence dir:timeline-1
-mu --root ./runtime --universe film1 report --kind clock|scenes|continuity|evidence-audit|epistemic-audit|scorecard
+mu --root /tmp/mu-runtime --universe film1 doctor                                 # connection truth: Captain write FORBIDDEN, HZ NOT CONNECTED, model NOT_CONFIGURED, Layer III OFF
+mu --root /tmp/mu-runtime --universe film1 ingest --file script.fountain          # scenes in screen order, story time UNKNOWN, per-line evidence ids
+mu --root /tmp/mu-runtime --universe film1 source --id dir: --kind NOTES --version 1 --by director --family
+mu --root /tmp/mu-runtime --universe film1 anchor --scene S1 --time 10 --evidence dir:timeline-1
+mu --root /tmp/mu-runtime --universe film1 report --kind clock|scenes|continuity|evidence-audit|epistemic-audit|scorecard
 ```
 Python: `from mind_universe.platform import MindPlatform; P = MindPlatform("./runtime", "film1")` — same operations, JSON results, every
 result carries a truth label (`OBSERVATION`, `INFERENCE`, `CREATIVE_JUDGMENT`, `HYPOTHESIS`, `PROPOSAL`, `UNKNOWN`, `CONFLICTED`,

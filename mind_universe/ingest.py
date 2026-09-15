@@ -259,7 +259,15 @@ class FountainIngestor:
         return {"added": sorted(added, key=lambda x: x["new_index"]), "removed": sorted(removed, key=lambda x: x["old_index"]),
                 "changed": sorted(changed, key=lambda x: x["new_index"]), "unchanged": len(unchanged), "truth": "OBSERVATION"}
 
+    MAX_SOURCE_BYTES = 16 * 1024 * 1024   # hostile "extreme length": refused with a reason, never truncated or partially ingested
+
     def ingest(self, text, name="screenplay.fountain", scene_prefix="S"):
+        if not isinstance(text, str):
+            raise IngestError("screenplay text must be a str (got %s); nothing ingested" % type(text).__name__)
+        if len(text.encode("utf-8")) > self.MAX_SOURCE_BYTES:
+            self.audit.append({"event": "INGEST_REFUSED", "universe_id": self.universe.universe_id, "source": name,
+                               "reason": "oversized input (> %d bytes); refused, not truncated" % self.MAX_SOURCE_BYTES})
+            raise IngestError("oversized screenplay (> %d bytes): refused, not truncated" % self.MAX_SOURCE_BYTES)
         src = source_of(text, name)
         seen = self.ingested_sources()
         if (src["source_id"], src["source_version"]) in seen:
