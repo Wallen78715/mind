@@ -363,3 +363,7 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   command had no way to pass the mandatory column mapping for `shotlist-csv`, so shot lists could only be ingested from
   Python. Fixed with `--map FIELD=COLUMN` (repeatable; malformed items refused, exit 2; columns still never guessed);
   README corrected. 3 rehearsal tests; 1 mutant. Product change → new candidate → delta campaign follows.
+- MU-D22 (harness): `--timeout` never reached the self-test's controls (hard-coded 20 s). Once the battery grew past
+  20 s in mutant copies (1004 tests, ~22 s), three full-battery controls reported TIMEOUT and the self-test FAILED —
+  an honest FAIL for the wrong reason. Fixed: controls use the CLI budget; the hang control keeps min(timeout, 30) s.
+  Regression test added. Found while binding 77de881; candidate moves forward by this harness commit.

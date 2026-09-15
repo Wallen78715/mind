@@ -1473,7 +1473,10 @@ def self_test(timeout=20, evidence_path=None):
     print("BASELINE: %s" % ("GREEN" if base["green"] else "RED — self-test cannot be trusted"))
     rows = []
     for expected, mutant in SELF_TEST_CONTROLS:
-        r = run_mutant(mutant, timeout=timeout)
+        # MU-D22: the hang control sleeps 60s and only needs to prove the TIMEOUT verdict; every other control
+        # gets the full battery budget (the CLI's --timeout was previously ignored here: a hard-coded 20s that
+        # a 1000-test battery could no longer meet, producing false TIMEOUT verdicts and a false FAIL)
+        r = run_mutant(mutant, timeout=(min(timeout, 30) if mutant[0] == "ctl_timeout_hang_at_import" else timeout))
         got = r["verdict"]
         good = got == expected
         ok &= good
@@ -1505,7 +1508,7 @@ def main(argv=None):
                     help="delta campaign: only mutants whose target file differs between this SHA and HEAD")
     a = ap.parse_args(argv)
     if a.self_test:
-        return 0 if self_test(evidence_path=a.evidence) else 3
+        return 0 if self_test(timeout=a.timeout, evidence_path=a.evidence) else 3
     mutants = [] if a.inherited_only else [m for name in sorted(globals()) if name.endswith('_MUTATIONS') and isinstance(globals()[name], list) and name not in ('SELF_TEST_MUTATIONS',) for m in globals()[name]]
     if a.inherited or a.inherited_only:
         mutants += load_inherited()
