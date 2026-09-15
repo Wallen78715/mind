@@ -345,3 +345,14 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   m6 blocked/founder checks) re-anchored to the locked code paths — same mutations, same families.
 - README's `--root ./runtime` example would now be refused inside the repository checkout; README corrected to a
   path outside any checkout. Frozen MU-MEGA candidate and evidence untouched.
+
+## MU-PLATFORM-01 CHECKPOINT — candidate ba52b25 (2026-09-15)
+- Gate PASS 1001/1001 x3 byte-identical digest 23837ca884621283; forge clean; refs unchanged; no other writer.
+- Delta campaign (--changed-since 4b9fe8f): 172/172 KILLED on a GREEN baseline (1001), 0 in every other class, RESTORE_VERIFIED;
+  chained to the base campaign (274/274) by the checkpoint gate. The earlier 133-mutant run on b4ee91e (131 KILLED +
+  2 NOT_APPLIED, MU-D20) is retained as SUPERSEDED evidence. Harness self-test PASS; self-audit PASS (32 checked, 0 dangling).
+- Tag mind-universe-platform-01-candidate -> ba52b25; evidence commit tagged mind-universe-platform-01-evidence.
+- Process note: while resuming, a resume script whose frozen worktree path had vanished was launched; its guarded `cd`
+  failed and the harness never ran (no journal written); the legitimate running campaign was briefly killed and
+  resumed from its journal (93 -> 172). Recorded rather than hidden.
+- Frozen MU-MEGA candidate 0358d58, evidence 0a4f302 and the independent-audit package are untouched.

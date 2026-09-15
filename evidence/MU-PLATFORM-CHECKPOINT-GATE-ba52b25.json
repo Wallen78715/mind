@@ -1,0 +1,13 @@
+{
+ "candidate": "ba52b259d4cd6fbcf5cb4404be5cfabfbb463a75",
+ "evidence": {
+  "base_campaign": "evidence/MU-FINAL-MUTATION-CAMPAIGN-4b9fe8f.json",
+  "campaign": "evidence/MU-PLATFORM-DELTA-CAMPAIGN-ba52b25.json",
+  "gate": "evidence/MU-PLATFORM-GATE-ba52b25.json",
+  "self_audit": "evidence/MU-PLATFORM-SELF-AUDIT-ba52b25.json",
+  "self_test": "evidence/MU-PLATFORM-HARNESS-SELF-TEST-ba52b25.json",
+  "tag": "mind-universe-platform-01-candidate"
+ },
+ "findings": [],
+ "pass": true
+}

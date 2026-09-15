@@ -605,6 +605,69 @@
    "generated_at": 1789401185.7031734,
    "packet": "ING2 \u2014 real-world Fountain elements",
    "status": "CHECKPOINT \u2014 evidence fully bound (delta chained to base 4b9fe8f)"
+  },
+  {
+   "candidate": {
+    "branch": "forge/mind-universe-platform-01",
+    "checkpoint_gate": true,
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1001
+     },
+     "changed_since": "4b9fe8f",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 172,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "superseded_run": "evidence/MU-PLATFORM-DELTA-CAMPAIGN-b4ee91e-SUPERSEDED.json (131 KILLED + 2 NOT_APPLIED = MU-D20)",
+     "total": 172
+    },
+    "gate": {
+     "digest": "23837ca8846212839a7f890ec8cf1dff8555ead673f1a39399b3472accbbe9f6",
+     "digests_identical": true,
+     "forge_clean": true,
+     "no_other_writer": true,
+     "pass": true,
+     "tests": 1001
+    },
+    "harness_self_test": true,
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "ba52b259d4cd6fbcf5cb4404be5cfabfbb463a75",
+    "tag": "mind-universe-platform-01-candidate"
+   },
+   "frozen_mu_mega_candidate": "0358d58 untouched; evidence 0a4f302 untouched; audit package 99992cad\u2026 unchanged",
+   "generated_at": 1789512504.30856,
+   "packet": "MU-PLATFORM-01 \u2014 plug-and-play surface + shot-list ingestion + bridge/HZ contract validators + teflon hardening (MU-D20 harness fix)",
+   "status": "CHECKPOINT \u2014 evidence fully bound (delta chained to base 4b9fe8f); builder-verified; not audited; not release"
   }
  ],
  "defects": {
@@ -679,7 +742,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "CHECKPOINTS: M0 \u00b7 U1-M3+X1 \u00b7 FINAL base 4b9fe8f + delta 29bd8da \u00b7 DRAFT affe1e4 \u00b7 EVR 6eb7436 \u00b7 CLI 83bef43 \u00b7 ING2 8de982b (all fully bound)",
+ "status": "CHECKPOINTS: \u2026 \u00b7 MU-MEGA-FINAL-01 base 0358d58 (frozen, audit pack delivered) \u00b7 PLATFORM-01 ba52b25 (bound)",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
