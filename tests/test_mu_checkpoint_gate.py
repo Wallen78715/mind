@@ -17,6 +17,11 @@ _GIT_HERE = os.path.isdir(os.path.join(REPO, ".git")) or os.path.isfile(os.path.
 SHA = "a" * 40
 
 
+def _load(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def good():
     gate = {"identity": {"head": SHA}, "pass": True,
             "battery": {"all_ok": True, "digests_identical": True, "runs": [{"digest": "d"}] * 3},
@@ -78,7 +83,8 @@ class CheckpointGateTests(unittest.TestCase):
             paths = []
             for name, obj in (("g", g), ("c", c), ("s", s)):
                 p = os.path.join(tmp, name + ".json")
-                json.dump(obj, open(p, "w"))
+                with open(p, "w") as fh:
+                    json.dump(obj, fh)
                 paths.append(p)
             out = os.path.join(tmp, "out.json")
             rc = subprocess.call([sys.executable, os.path.join(REPO, "scripts", "mu_checkpoint_gate.py"),
@@ -86,12 +92,14 @@ class CheckpointGateTests(unittest.TestCase):
                                   "--repo", tmp, "--json", out], stdout=subprocess.DEVNULL)
             self.assertEqual(rc, 3)      # SHA does not resolve in an empty repo dir -> refused
             c2 = copy.deepcopy(c); c2["summary"]["KILLED"] = 0; c2["summary"]["SURVIVED"] = 5
-            json.dump(c2, open(paths[1], "w"))
+            with open(paths[1], "w") as fh:
+                json.dump(c2, fh)
             rc = subprocess.call([sys.executable, os.path.join(REPO, "scripts", "mu_checkpoint_gate.py"),
                                   "--candidate", SHA, "--gate", paths[0], "--campaign", paths[1], "--self-test", paths[2],
                                   "--repo", tmp], stdout=subprocess.DEVNULL)
             self.assertEqual(rc, 3)
-            self.assertIn("findings", json.load(open(out)))
+            with open(out) as fh:
+                self.assertIn("findings", json.load(fh))
 
     def test_self_audit_evidence_is_checked_when_supplied(self):
         g, c, s = good()
@@ -115,11 +123,31 @@ class CheckpointGateTests(unittest.TestCase):
         self.assertFalse(ckg.check(SHA, g, c, s, base_campaign=base)["pass"])               # base given for a non-delta
 
     @unittest.skipUnless(_GIT_HERE, "no git in tree under test (MU-D15: copy-safe)")
+    def test_completion_gate_digest_depends_on_test_identities(self):
+        """MU-D23: a passing battery's digest must change when the set of tests changes."""
+        import importlib.util, tempfile, textwrap
+        spec = importlib.util.spec_from_file_location("cg", os.path.join(REPO, "scripts", "mu_completion_gate.py"))
+        cg = importlib.util.module_from_spec(spec); spec.loader.exec_module(cg)
+        digests = []
+        for body in ("def test_a(self): pass", "def test_a(self): pass\n    def test_b(self): pass"):
+            with tempfile.TemporaryDirectory() as tmp:
+                os.makedirs(os.path.join(tmp, "tests"))
+                open(os.path.join(tmp, "tests", "__init__.py"), "w").close()
+                with open(os.path.join(tmp, "tests", "test_x.py"), "w") as f:
+                    f.write(textwrap.dedent("import unittest\nclass T(unittest.TestCase):\n    %s\n" % body))
+                old_repo = cg.REPO; cg.REPO = tmp
+                try:
+                    digests.append(cg.battery(1)["digests"][0])
+                finally:
+                    cg.REPO = old_repo
+        self.assertNotEqual(digests[0], digests[1])
+        self.assertNotIn("565339bc4d33d728", digests)
+
     def test_real_checkpoint_evidence_binds(self):
         ev = os.path.join(REPO, "evidence")
-        g = json.load(open(os.path.join(ev, "MU-U1-M3-GATE-1b3a969.json")))
-        c = json.load(open(os.path.join(ev, "MU-U1-M3-MUTATION-CAMPAIGN-1b3a969.json")))
-        s = json.load(open(os.path.join(ev, "MU-U1-M3-HARNESS-SELF-TEST-1b3a969.json")))
+        g = _load(os.path.join(ev, "MU-U1-M3-GATE-1b3a969.json"))
+        c = _load(os.path.join(ev, "MU-U1-M3-MUTATION-CAMPAIGN-1b3a969.json"))
+        s = _load(os.path.join(ev, "MU-U1-M3-HARNESS-SELF-TEST-1b3a969.json"))
         r = ckg.check("1b3a969", g, c, s, repo=REPO, tag="mind-universe-u1-m3-candidate")
         self.assertTrue(r["pass"], r["findings"])
 

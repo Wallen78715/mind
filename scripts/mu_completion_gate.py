@@ -39,11 +39,19 @@ def sh(cmd):
 def battery(runs=3):
     digests, counts = [], []
     for _ in range(runs):
-        p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=REPO, capture_output=True, text=True)
-        ok = p.returncode == 0 and "OK" in p.stderr.strip().splitlines()[-1]
+        # MU-D23: the battery must run VERBOSE so every test identity and outcome enters the digest; the previous
+        # non-verbose run yielded no per-test lines, so the digest degenerated to sha256("OK") = 565339bc4d33d728 for
+        # any passing battery — identical across runs by construction, not by evidence
+        p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], cwd=REPO, capture_output=True, text=True)
+        ok = p.returncode == 0 and p.stderr.strip().splitlines()[-1].startswith("OK")
         m = re.search(r"Ran (\d+) tests", p.stderr)
-        lines = sorted(l for l in p.stderr.splitlines() if l.startswith(("test_", "ERROR", "FAIL")) or " ... " in l)
-        digests.append(hashlib.sha256(("\n".join(lines) + ("OK" if ok else "FAIL")).encode()).hexdigest()[:16])
+        # strict result lines only (name (module.Class.name) ... ok|FAIL|ERROR|skipped...); a test whose output
+        # pollutes its own result line is counted as MISSING and makes the run non-creditable
+        lines = sorted(m.group(0) for m in re.finditer(r"^(\S+ \([^)]+\)) \.\.\. (ok|FAIL|ERROR|skipped.*)$", p.stderr, re.M))
+        ran = int(m.group(1)) if m else 0
+        if not lines or len(lines) != ran:
+            ok = False   # every executed test must have an intact result line
+        digests.append(hashlib.sha256(("\n".join(lines) + "\nRAN=%d MATCHED=%d\n" % (ran, len(lines)) + ("OK" if ok else "FAIL")).encode()).hexdigest()[:16])
         counts.append((int(m.group(1)) if m else 0, ok))
     return {"runs": counts, "digests": digests, "all_ok": all(c[1] for c in counts), "identical": len(set(digests)) == 1}
 

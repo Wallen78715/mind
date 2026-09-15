@@ -374,3 +374,16 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   repaired timeout plumbing (MU-D22); self-audit PASS (32 checked, 0 dangling); checkpoint gate PASS.
 - Product change since ba52b25: mind_universe/cli_entry.py only (`--map`), plus harness/test files.
 - Tag mind-universe-platform-01-rehearsal-candidate -> c30e69e; evidence tag mind-universe-platform-01-rehearsal-evidence.
+
+## MU-D23 / MU-D24 — battery digest integrity (2026-09-16, platform branch; frozen artifacts untouched)
+- MU-D23 (assurance): scripts/mu_completion_gate.py hashed a NON-verbose battery, so its digest degenerated to
+  sha256("OK")[:16] = 565339bc4d33d728 for any passing battery. The "byte-identical digest" in the frozen MU-MEGA
+  closure's F1 is therefore vacuous as a determinism proof; the determinism evidence that stands is scripts/mu_gate.py
+  (verbose, per-test lines, x3 identical at every checkpoint, reproduced in the clean room). Recorded as a builder
+  finding for the independent auditor (mega/BUILDER-FINDING-MU-D23.md); frozen evidence NOT modified.
+- Forward repair: the completion gate runs verbose, hashes strict result lines + RAN/MATCHED counts, and refuses a run
+  whose result lines do not equal the run count; regression test proves two different passing populations differ.
+- MU-D24 (test hygiene, found by the repaired digest): a ten-run flake campaign then showed 10 distinct digests — one
+  test's unclosed files emitted ResourceWarnings on stderr that interleaved with its own verbose result line (random
+  temp path). mu_gate.py's strict regex had silently dropped that polluted line (deterministic, but one test identity
+  missing from its digest). Files closed; a run now reconciles MATCHED = RAN or is not credited.
