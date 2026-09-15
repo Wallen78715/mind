@@ -387,3 +387,9 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   test's unclosed files emitted ResourceWarnings on stderr that interleaved with its own verbose result line (random
   temp path). mu_gate.py's strict regex had silently dropped that polluted line (deterministic, but one test identity
   missing from its digest). Files closed; a run now reconciles MATCHED = RAN or is not credited.
+- MU-D25 (assurance): scripts/mu_gate.py's result-line pattern only matched the name-form line, silently dropping every
+  test that has a docstring (31 of 1006) from its digest — deterministic but incomplete. Both gates now accept both
+  verbose forms and refuse a run whose matched result lines do not equal the run count. Ten-run flake campaign on the
+  frozen tree with the repaired method: 10/10 identical, 1006/1006 matched (evidence/MU-PLATFORM-FLAKE-CAMPAIGN-b211d3f.json).
+  Historical gate digests remain valid as determinism evidence over the 975 name-form identities they covered; this is
+  recorded for the independent auditor alongside MU-D23.

@@ -32,7 +32,9 @@ from mind_universe import target_identity as ti  # noqa: E402
 from mind_universe import process_forensics as pf  # noqa: E402
 
 FAKE_SHA = "0" * 40
-_RESULT_RE = re.compile(r"^(\S+ \([^)]+\)) \.\.\. (ok|FAIL|ERROR|skipped.*)$", re.M)
+# MU-D25: accept both the name-form and the docstring-form verbose result line; the earlier pattern silently
+# dropped every test that has a docstring (31 of 1006), leaving those identities out of the digest
+_RESULT_RE = re.compile(r"^.+ \.\.\. (ok|FAIL|ERROR|skipped.*)$", re.M)
 
 
 def git(path, *args):
@@ -96,8 +98,10 @@ def battery_run(repo, expected_head):
                        cwd=repo, capture_output=True, text=True, env=env)
     lines = sorted(m.group(0) for m in _RESULT_RE.finditer(r.stderr))
     ran = re.search(r"^Ran (\d+) tests", r.stderr, re.M)
-    digest = hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+    digest = hashlib.sha256(("\n".join(lines) + "\nRAN=%s MATCHED=%d" % (ran.group(1) if ran else "?", len(lines))).encode("utf-8")).hexdigest()
     ok = r.returncode == 0 and bool(re.search(r"^OK\s*$", r.stderr, re.M))
+    if not ran or len(lines) != int(ran.group(1)):
+        ok = False   # every executed test must have an intact result line (MU-D24/MU-D25)
     return {"ok": ok, "ran": int(ran.group(1)) if ran else 0, "digest": digest,
             "result_lines": len(lines), "identity": pre.stdout.strip()[:2000]}
 

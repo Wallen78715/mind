@@ -47,7 +47,9 @@ def battery(runs=3):
         m = re.search(r"Ran (\d+) tests", p.stderr)
         # strict result lines only (name (module.Class.name) ... ok|FAIL|ERROR|skipped...); a test whose output
         # pollutes its own result line is counted as MISSING and makes the run non-creditable
-        lines = sorted(m.group(0) for m in re.finditer(r"^(\S+ \([^)]+\)) \.\.\. (ok|FAIL|ERROR|skipped.*)$", p.stderr, re.M))
+        # a verbose result line is either "name (module.Class.name) ... ok" or, for tests with a docstring,
+        # "<first docstring line> ... ok" on the line after the name; both forms end with the outcome token
+        lines = sorted(m.group(0) for m in re.finditer(r"^.+ \.\.\. (ok|FAIL|ERROR|skipped.*)$", p.stderr, re.M))
         ran = int(m.group(1)) if m else 0
         if not lines or len(lines) != ran:
             ok = False   # every executed test must have an intact result line
