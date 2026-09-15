@@ -1,0 +1,13 @@
+{
+ "candidate": "c30e69efd2879ffeaed89251f03411be3f4efd8a",
+ "evidence": {
+  "base_campaign": "evidence/MU-PLATFORM-DELTA-CAMPAIGN-ba52b25.json",
+  "campaign": "evidence/MU-PLATFORM-REHEARSAL-DELTA-CAMPAIGN-c30e69e.json",
+  "gate": "evidence/MU-PLATFORM-REHEARSAL-GATE-c30e69e.json",
+  "self_audit": "evidence/MU-PLATFORM-REHEARSAL-SELF-AUDIT-c30e69e.json",
+  "self_test": "evidence/MU-PLATFORM-REHEARSAL-HARNESS-SELF-TEST-c30e69e.json",
+  "tag": "mind-universe-platform-01-rehearsal-candidate"
+ },
+ "findings": [],
+ "pass": true
+}

@@ -367,3 +367,10 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   20 s in mutant copies (1004 tests, ~22 s), three full-battery controls reported TIMEOUT and the self-test FAILED —
   an honest FAIL for the wrong reason. Fixed: controls use the CLI budget; the hang control keeps min(timeout, 30) s.
   Regression test added. Found while binding 77de881; candidate moves forward by this harness commit.
+
+## MU-PLATFORM-01 REHEARSAL CHECKPOINT — candidate c30e69e (2026-09-16)
+- Gate PASS 1005/1005 x3; delta (--changed-since ba52b25) 2/2 KILLED on a GREEN baseline, chained by the checkpoint gate to
+  the platform campaign on ba52b25 (172/172), which chains to the base 4b9fe8f (274/274); harness self-test PASS with the
+  repaired timeout plumbing (MU-D22); self-audit PASS (32 checked, 0 dangling); checkpoint gate PASS.
+- Product change since ba52b25: mind_universe/cli_entry.py only (`--map`), plus harness/test files.
+- Tag mind-universe-platform-01-rehearsal-candidate -> c30e69e; evidence tag mind-universe-platform-01-rehearsal-evidence.

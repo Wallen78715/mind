@@ -1,0 +1,106 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1005
+ },
+ "delta": {
+  "changed_files": [
+   "MIND-UNIVERSE-CHECKPOINT.json",
+   "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+   "README.md",
+   "evidence/MU-PLATFORM-CHECKPOINT-GATE-ba52b25.json",
+   "evidence/MU-PLATFORM-DELTA-CAMPAIGN-ba52b25.json",
+   "evidence/MU-PLATFORM-GATE-ba52b25.json",
+   "evidence/MU-PLATFORM-HARNESS-SELF-TEST-ba52b25.json",
+   "evidence/MU-PLATFORM-SELF-AUDIT-ba52b25.json",
+   "mind_universe/cli_entry.py",
+   "scripts/mu_mutation.py",
+   "tests/test_mu_m0_firewall.py",
+   "tests/test_mu_plug_and_play_rehearsal.py"
+  ],
+  "changed_since": "ba52b25"
+ },
+ "generated_at": 1789513956.5600965,
+ "head": "c30e69efd2879ffeaed89251f03411be3f4efd8a",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "1ab6e7c0ddd7e355",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_platform.PlatformTests.test_console_entry_point_in_process.test_console_entry_point_in_process",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_plug_and_play_rehearsal.PlugAndPlayRehearsal.test_runtime_root_inside_a_checkout_is_refused.test_runtime_root_inside_a_checkout_is_refused",
+     "test_mu_plug_and_play_rehearsal.PlugAndPlayRehearsal.test_shotlist_csv_ingest_through_console.test_shotlist_csv_ingest_through_console"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1005
+   },
+   "battery_executed": true,
+   "bytes_changed": 200,
+   "duration_s": 23.22,
+   "family": "REFUSAL_HIDDEN",
+   "file": "mind_universe/cli_entry.py",
+   "import_crash": false,
+   "mutated_sha": "d3cc241b27e5cab4",
+   "name": "cli_entry_refusal_hidden",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "8523edb41316a0fe",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_plug_and_play_rehearsal.PlugAndPlayRehearsal.test_shotlist_csv_ingest_through_console.test_shotlist_csv_ingest_through_console"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1005
+   },
+   "battery_executed": true,
+   "bytes_changed": 1119,
+   "duration_s": 22.23,
+   "family": "FORMAT_GUESSED",
+   "file": "mind_universe/cli_entry.py",
+   "import_crash": false,
+   "mutated_sha": "3425440be717d4c5",
+   "name": "cli_entry_malformed_map_accepted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/tmp/mu-frozen-reh2",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 2,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 2
+}
