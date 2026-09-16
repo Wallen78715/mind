@@ -1,0 +1,57 @@
+[
+ {
+  "check": "ingest",
+  "ok": true,
+  "detail": "scenes=4 headings=['INT. HOSPITAL ROOM - DAY', 'INT. FARMHOUSE KITCHEN - FLASHBACK', 'INT. HOSPITAL ROOM - LATER', 'INT. HOSPITAL ROOM - CONTINUOUS']"
+ },
+ {
+  "check": "screen_order_is_document_order",
+  "ok": true,
+  "detail": "[1, 2, 3, 4]"
+ },
+ {
+  "check": "story_time_starts_unknown",
+  "ok": true,
+  "detail": "no time asserted yet by ingest alone"
+ },
+ {
+  "check": "flashback_heading_recognised_as_BEFORE",
+  "ok": true,
+  "detail": "{\"from\": \"S1\", \"to\": \"S2\", \"heading_relation\": \"BEFORE\", \"story_times\": [100.0, 20.0], \"status\": \"CONSISTENT\", \"evidence\": [\"screenplay:return\", \"screenplay:return\", \"rehearsal:return\", \"rehearsal:return\"]}"
+ },
+ {
+  "check": "flashback_correctly_consistent",
+  "ok": true,
+  "detail": "S2 (t=20) is before S1 (t=100), matching its own FLASHBACK heading: CONSISTENT"
+ },
+ {
+  "check": "return_to_present_consistent",
+  "ok": true,
+  "detail": "S3 (t=100.5) is after S2/flashback (t=20), matching its own LATER heading: CONSISTENT"
+ },
+ {
+  "check": "deliberate_break_detected_not_repaired",
+  "ok": true,
+  "detail": "S4 claims CONTINUOUS with S3 but t=99.0 < S3's t=100.5: CONTRADICTION"
+ },
+ {
+  "check": "contradiction_not_silently_repaired",
+  "ok": true,
+  "detail": "anchors unchanged after the finding: S3=100.5 S4=99.0"
+ },
+ {
+  "check": "finding_carries_evidence_for_both_scenes",
+  "ok": true,
+  "detail": "[{\"from\": \"S3\", \"to\": \"S4\", \"heading_relation\": \"SAME\", \"story_times\": [100.5, 99.0], \"status\": \"CONTRADICTION\", \"evidence\": [\"screenplay:return\", \"screenplay:return\", \"rehearsal:return\", \"rehearsal:return\"], \"kind\": \"HEADING_VS_ANCHOR\", \"truth\": \"INFERENCE\", \"repaired\": false}]"
+ },
+ {
+  "check": "story_order_differs_from_screen_order",
+  "ok": true,
+  "detail": "by screen order: ['S1', 'S2', 'S3', 'S4'] | by story order: ['S2', 'S4', 'S1', 'S3']"
+ },
+ {
+  "check": "no_epistemic_violations",
+  "ok": true,
+  "detail": "{\"audit_id\": \"aud_9d62f5ee2c32\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+ }
+]

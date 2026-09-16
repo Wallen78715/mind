@@ -585,3 +585,22 @@ ALEX at the exact float timestamp ALEX himself first observed the fact.
 - All 14/14 rehearsal checks pass on the corrected fixture with the fix in place.
 
 Evidence: mega/rehearsal/scenario_a_secret_film_findings.json (14 findings, machine-derived, not narrated).
+
+## MU-REHEARSAL-02 — Scenario C (The Broken Timeline Film): SURVIVED_TESTED_ATTACKS (2026-09-16)
+
+Nonlinear screenplay (present -> flashback -> return -> deliberately broken heading), driven through real
+ingestion and `heading_clock_consistency`. 11/11 checks pass; no product defect found.
+
+Two genuine, useful findings about HOW the checker works (both confirmed correct, not bugs — recorded so the
+rehearsal corpus itself gets more precise, matching §040's product-vs-fixture discipline):
+- "CONTINUOUS" (and every heading-relation word) is checked against the IMMEDIATELY PRECEDING scene in SCREEN
+  order specifically — not against whatever thread the writer conceptually intends. A first fixture draft used
+  CONTINUOUS on the return-from-flashback scene, meaning "same as before the flashback"; the checker correctly
+  compared it against the flashback scene itself (the true immediate predecessor) and reported CONTRADICTION.
+  Real screenwriting convention agrees: CONTINUOUS should not span a flashback; fixed to LATER.
+- The deliberately broken S4 (claims CONTINUOUS with S3, anchored earlier) is correctly flagged CONTRADICTION,
+  carries evidence for both scenes, and neither anchor is silently repaired.
+- Screen order and story order genuinely diverge in the scene report (`by screen: S1,S2,S3,S4` vs
+  `by story: S2,S4,S1,S3`) — the two clocks do not collapse.
+
+Evidence: mega/rehearsal/scenario_c_broken_timeline_findings.json (11 findings).
