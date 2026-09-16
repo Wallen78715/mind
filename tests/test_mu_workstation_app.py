@@ -114,6 +114,96 @@ class XSSTests(_Base):
         r = self.import_project("bad", b"x", "movie.<script>alert(1)</script>")
         self.assertNotIn(b"<script>alert(1)</script>", r.data)
 
+    def test_dialogue_text_xss_escaped_on_scene_desk(self):
+        hostile = b"INT. X - DAY\n\nALEX\nSAFE LINE <script>alert(1)</script> and <img src=x onerror=alert(2)> end.\n"
+        r = self.import_project("xss-dialogue", hostile, "x.fountain")
+        scene_url = r.headers["Location"] + "/scenes/S1"
+        r3 = self.c.get(scene_url)
+        self.assertEqual(r3.status_code, 200)
+        self.assertNotIn(b"<script>alert(1)</script>", r3.data)
+        self.assertNotIn(b"<img src=x onerror=alert(2)>", r3.data)
+        self.assertIn(b"&lt;script&gt;", r3.data)
+
+    def test_scene_heading_xss_escaped_on_screenplay_navigator(self):
+        hostile = b"INT. <script>alert(3)</script> - DAY\n\nALEX\nHi.\n"
+        r = self.import_project("xss-heading", hostile, "y.fountain")
+        project_id = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.get("/projects/%s/screenplay" % project_id)
+        self.assertNotIn(b"<script>alert(3)</script>", r2.data)
+        self.assertIn(b"&lt;script&gt;alert(3)&lt;/script&gt;", r2.data)
+
+
+class NavigationTests(_Base):
+    def test_screenplay_navigator_lists_real_scenes(self):
+        r = self.import_project("Nav Test", FOUNTAIN, "n.fountain")
+        project_id = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.get("/projects/%s/screenplay" % project_id)
+        self.assertEqual(r2.status_code, 200)
+        self.assertIn(b"HARBOUR OFFICE", r2.data)
+
+    def test_scene_desk_shows_real_characters_and_dialogue(self):
+        r = self.import_project("Desk Test", FOUNTAIN, "d.fountain")
+        project_id = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.get("/projects/%s/scenes/S1" % project_id)
+        self.assertEqual(r2.status_code, 200)
+        self.assertIn(b"ALEX", r2.data)
+        self.assertIn(b"Where is it?", r2.data)
+
+    def test_scene_desk_only_shows_that_scenes_dialogue_not_every_scene(self):
+        two_scenes = b"INT. A - DAY\n\nALEX\nOnly in scene one.\n\nINT. B - DAY\n\nSAM\nOnly in scene two.\n"
+        r = self.import_project("Scoping Test", two_scenes, "s.fountain")
+        project_id = r.headers["Location"].rsplit("/", 1)[-1]
+        r1 = self.c.get("/projects/%s/scenes/S1" % project_id)
+        self.assertIn(b"Only in scene one.", r1.data)
+        self.assertNotIn(b"Only in scene two.", r1.data)
+        r2 = self.c.get("/projects/%s/scenes/S2" % project_id)
+        self.assertIn(b"Only in scene two.", r2.data)
+        self.assertNotIn(b"Only in scene one.", r2.data)
+
+    def test_unknown_scene_ref_404s(self):
+        r = self.import_project("Desk 404", FOUNTAIN, "d.fountain")
+        project_id = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.get("/projects/%s/scenes/S99" % project_id)
+        self.assertEqual(r2.status_code, 404)
+
+    def test_scene_shows_unknown_story_time_before_anchoring(self):
+        r = self.import_project("Unanchored", FOUNTAIN, "u.fountain")
+        project_id = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.get("/projects/%s/scenes/S1" % project_id)
+        self.assertIn(b"UNKNOWN", r2.data)
+
+    def test_anchor_action_makes_story_time_appear(self):
+        r = self.import_project("Anchor Test", FOUNTAIN, "a.fountain")
+        project_id = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.post("/projects/%s/scenes/S1/anchor" % project_id, data={"story_time": "5.0"}, follow_redirects=True)
+        self.assertEqual(r2.status_code, 200)
+        self.assertIn(b"5.0", r2.data)
+
+    def test_anchor_action_rejects_non_numeric_story_time(self):
+        r = self.import_project("Bad Anchor", FOUNTAIN, "a.fountain")
+        project_id = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.post("/projects/%s/scenes/S1/anchor" % project_id, data={"story_time": "not-a-number"})
+        self.assertEqual(r2.status_code, 400)
+
+    def test_anchor_action_rejects_empty_story_time_rather_than_silently_defaulting(self):
+        r = self.import_project("Empty Anchor", FOUNTAIN, "a.fountain")
+        project_id = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.post("/projects/%s/scenes/S1/anchor" % project_id, data={"story_time": ""})
+        self.assertEqual(r2.status_code, 400)
+
+
+class DemoProjectTests(_Base):
+    def test_demo_project_loads_with_real_layered_intelligence(self):
+        r = self.c.post("/demo", follow_redirects=False)
+        self.assertEqual(r.status_code, 302)
+        project_id = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.get("/projects/%s/screenplay" % project_id)
+        self.assertEqual(r2.status_code, 200)
+        self.assertIn(b"STUDY", r2.data)
+        r3 = self.c.get("/projects/%s/scenes/S3" % project_id)
+        self.assertIn(b"3.0", r3.data)                 # pre-anchored by the demo builder
+        self.assertIn(b"money", r3.data.lower())        # real dialogue text present
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -74,4 +74,70 @@ def create_app(workstation_home=None):
         return render_template("project_home.html", project=rec, doctor=d, scene_count=len(scenes),
                                fingerprint=fingerprint, platform_version=PLATFORM_API_VERSION)
 
+    @app.get("/projects/<project_id>/screenplay")
+    def screenplay_navigator(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        scenes = P.report("scenes")["scenes"]
+        rows = []
+        for s in scenes:
+            chars = [P.universe.entity(c)["display_name"] for c in s["characters"]]
+            rows.append({"scene_ref": s["scene_ref"], "screen_order": s["screen_order"], "heading": s["heading"],
+                        "story_time": s["story_time"], "characters": chars})
+        return render_template("screenplay.html", project=rec, scenes=rows)
+
+    @app.get("/projects/<project_id>/scenes/<scene_ref>")
+    def scene_desk(project_id, scene_ref):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        try:
+            scene = P.film.scene(scene_ref)
+        except Exception:
+            abort(404)
+        chars = [{"id": c, "name": P.universe.entity(c)["display_name"]} for c in scene["characters"]]
+        lines = sorted((l for l in P.character._load("dialogue").values() if l["scene_ref"] == scene_ref),
+                       key=lambda l: l["recorded_at"])
+        for l in lines:
+            l["character_name"] = P.universe.entity(l["character"])["display_name"]
+        clock = P.report("clock")
+        clock_row = next((r for r in clock["checked"] if r["to"] == scene_ref), None)
+        return render_template("scene_desk.html", project=rec, scene=scene, characters=chars, lines=lines,
+                               clock_row=clock_row)
+
+    @app.post("/projects/<project_id>/scenes/<scene_ref>/anchor")
+    def anchor_scene(project_id, scene_ref):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        try:
+            story_time = float(request.form.get("story_time", ""))
+        except ValueError:
+            return render_template("error.html", title="Invalid story time",
+                                   detail="Story time must be a number."), 400
+        screenplay_sources = [s for s in P.evidence.sources()["sources"] if s["kind"] == "SCREENPLAY"]
+        if not screenplay_sources:
+            return render_template("error.html", title="No source to anchor against",
+                                   detail="This project has no registered screenplay source."), 422
+        evidence_id = screenplay_sources[0]["source_id"]   # already the full "<family>:<slug>@<version12>" id
+        try:
+            P.anchor(scene_ref, story_time, evidence_id, reason="anchored from the workstation")
+        except Exception as e:
+            return render_template("error.html", title="Could not anchor this scene",
+                                   detail="%s: %s" % (type(e).__name__, e)), 422
+        return redirect(url_for("scene_desk", project_id=project_id, scene_ref=scene_ref))
+
+    @app.post("/demo")
+    def load_demo():
+        from mind_workstation.demo import build_demo_project
+        rec = build_demo_project(registry)
+        return redirect(url_for("project_home", project_id=rec["project_id"]))
+
     return app

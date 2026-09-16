@@ -75,6 +75,27 @@ def main():
             body2 = r2.read().decode()
             record("real_http_project_home_shows_derived_data", "2" in body2 and "live.fountain" in body2,
                   "project home reached over a real socket shows the real scene count and filename")
+
+        # the new increment: demo project + screenplay navigator + scene desk, over a real socket
+        req_demo = urllib.request.Request("http://127.0.0.1:%d/demo" % port, data=b"", method="POST")
+        try:
+            resp = opener.open(req_demo)
+            demo_status, demo_location = resp.status, resp.headers.get("Location")
+        except urllib.error.HTTPError as e:
+            demo_status, demo_location = e.code, e.headers.get("Location")
+        record("real_http_demo_project_loads", demo_status == 302 and bool(demo_location),
+              "status=%s location=%s" % (demo_status, demo_location))
+        if demo_location:
+            nav_url = "http://127.0.0.1:%d%s/screenplay" % (port, demo_location)
+            r3 = urllib.request.urlopen(nav_url)
+            nav_body = r3.read().decode()
+            record("real_http_screenplay_navigator_shows_real_scenes", "STUDY" in nav_body and "KITCHEN" in nav_body,
+                  "navigator reached over a real socket lists the demo's real scene headings")
+            scene_url = "http://127.0.0.1:%d%s/scenes/S3" % (port, demo_location)
+            r4 = urllib.request.urlopen(scene_url)
+            scene_body = r4.read().decode()
+            record("real_http_scene_desk_shows_real_dialogue_and_anchor", "money" in scene_body.lower() and "3.0" in scene_body,
+                  "scene desk over a real socket shows real dialogue text and the demo's pre-anchored story time")
     finally:
         proc.terminate()
         try:

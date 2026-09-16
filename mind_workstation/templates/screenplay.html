@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Screenplay — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Screenplay</h1>
+<table>
+  <tr><th>#</th><th>Heading</th><th>Characters</th><th>Story time</th></tr>
+  {% for s in scenes %}
+  <tr>
+    <td>{{ s.screen_order }}</td>
+    <td><a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=s.scene_ref) }}">{{ s.heading }}</a></td>
+    <td class="muted">{{ s.characters | join(", ") if s.characters else "—" }}</td>
+    <td>{% if s.story_time is not none %}<span class="pill ok">{{ s.story_time }}</span>{% else %}<span class="pill warn">UNKNOWN</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="muted" style="margin-top:16px">Screen order is the order scenes appear on the page. Story time is
+when they happen in the world — the two are not the same, and a scene appearing earlier does not necessarily
+happen earlier (§023). Story time stays UNKNOWN until a scene is anchored.</p>
+{% endblock %}

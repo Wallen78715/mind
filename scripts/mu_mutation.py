@@ -1234,6 +1234,12 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_non_utf8_silently_replaced", "mind_workstation/app.py",
      "                P.ingest(raw.decode(\"utf-8\", errors=\"strict\"), name=f.filename)",
      "                P.ingest(raw.decode(\"utf-8\", errors=\"replace\"), name=f.filename)", "SILENT_CORRUPTION_ACCEPTED"),
+    ("ws_scene_desk_shows_every_scenes_dialogue", "mind_workstation/app.py",
+     "        lines = sorted((l for l in P.character._load(\"dialogue\").values() if l[\"scene_ref\"] == scene_ref),",
+     "        lines = sorted((l for l in P.character._load(\"dialogue\").values() if True),", "WRONG_SCENE_SCOPE"),
+    ("ws_invalid_story_time_silently_defaulted", "mind_workstation/app.py",
+     "            story_time = float(request.form.get(\"story_time\", \"\"))",
+     "            story_time = float(request.form.get(\"story_time\", \"\") or 0)", "SILENT_BAD_INPUT_ACCEPTED"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

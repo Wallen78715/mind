@@ -35,7 +35,8 @@
 
 <h2>Explore this project</h2>
 <div class="card">
-  <p class="muted">Scene, character, knowledge, continuity, and every other surface this workstation will
-  expose next builds from here — this is the project's home, the entry point every later view returns to.</p>
+  <p><a href="{{ url_for('screenplay_navigator', project_id=project.project_id) }}">Open the Screenplay &rarr;</a></p>
+  <p class="muted">Scene, character, knowledge, audience, continuity, and every other surface this workstation
+  will expose next builds from here — this is the project's home, the entry point every later view returns to.</p>
 </div>
 {% endblock %}

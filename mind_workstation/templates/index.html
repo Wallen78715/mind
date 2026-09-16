@@ -14,6 +14,9 @@ runs entirely on this machine — nothing is uploaded anywhere.</p>
     <input type="file" id="screenplay" name="screenplay" accept=".fountain,.txt,.fdx" required>
     <button type="submit">Import</button>
   </form>
+  <p class="muted" style="margin-top:14px">No screenplay handy? <form method="post" action="{{ url_for('load_demo') }}" style="display:inline">
+    <button type="submit" style="background:transparent;border:1px solid var(--border);color:var(--text)">Load demo project</button></form>
+    &mdash; a small synthetic fixture, not Founder canon, that already has knowledge, a secret, continuity, and causality on record.</p>
 </div>
 
 <h2>Recent</h2>

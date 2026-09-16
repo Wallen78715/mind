@@ -1008,3 +1008,32 @@ slice, and the full fact pack. This is one committed, verified installment of an
 exactly as MU-MEGA and MU-REHEARSAL-02 were.
 
 Battery 1043/1043.
+
+## MU-WORKSTATION-01 — Screenplay Navigator, Scene Desk, two-clocks anchor, demo project (2026-09-16)
+
+Build order steps 7 (screenplay/scene navigation) and a slice of 23 (§023 two clocks made operable), plus §080's
+demo project requirement, delivered together since the demo needed somewhere real to be viewed.
+
+- `/projects/<id>/screenplay` — real scene list: heading, screen order, characters present, story time
+  (UNKNOWN until anchored, shown honestly per §016/§067).
+- `/projects/<id>/scenes/<ref>` — the Scene Desk: who's present, real dialogue source text, the heading-vs-
+  anchor clock-consistency check, and a form to anchor the scene's story time directly from the UI — the first
+  point where the two-clocks distinction (§023) is genuinely operable, not just displayable. An honestly-
+  labeled "what Mind hasn't been asked about yet" section for knowledge/continuity/causality, since those
+  belong to surfaces not yet built (§067: unknown is valuable, nothing is invented to fill the space).
+- `mind_workstation/demo.py` (§080): a compact, clearly-labeled synthetic demo screenplay ("THE LETTER —
+  WORKSTATION DEMO, NOT FOUNDER CANON") built using the exact same real API calls MU-REHEARSAL-02 already
+  proved correct — a world fact, real character knowledge, a secret with a reveal that respects the MU-D29
+  strict-relay-time boundary, a separate/genuinely-distinct wrong belief, continuity tracking on a moving
+  object (exercising the MU-D32 fix again), and a real evidenced causal link. "Load demo project" button added
+  to the project list.
+
+Verified: real screenplay CONTENT (dialogue text, scene headings) is now rendered for the first time in this
+programme — confirmed via direct attack that Jinja2's autoescaping holds for both (hostile dialogue text,
+hostile scene heading), not just the project name/filename metadata tested in the first slice. A scene-scoping
+correctness property (a scene's dialogue must show only that scene's lines) is explicitly attacked with a
+two-scene fixture and a dedicated mutant. The live-server proof extended to drive the demo project and
+navigator over a real socket, not just the test client. 21 tests total in the workstation suite (9 new this
+round), 5 mutants (2 new this round), all killed.
+
+Battery 1054/1054.

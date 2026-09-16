@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ scene.heading }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('screenplay_navigator', project_id=project.project_id) }}">&larr; Screenplay</a></p>
+<h1>{{ scene.heading }}</h1>
+<p class="muted">Screen order {{ scene.screen_order }}
+  {% if scene.story_time is not none %} &middot; story time <span class="pill ok">{{ scene.story_time }}</span>
+  {% else %} &middot; story time <span class="pill warn">UNKNOWN</span>{% endif %}</p>
+
+<h2>Who is present</h2>
+<div class="card">
+  {% if characters %}
+  <p>{% for c in characters %}{{ c.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% else %}
+  <p class="muted">No characters evidenced in this scene.</p>
+  {% endif %}
+</div>
+
+<h2>Source</h2>
+<div class="card">
+  {% if lines %}
+  {% for l in lines %}
+  <p><strong>{{ l.character_name }}</strong><br>{{ l.text }}</p>
+  {% endfor %}
+  {% else %}
+  <p class="muted">No dialogue lines evidenced in this scene.</p>
+  {% endif %}
+</div>
+
+<h2>Two clocks</h2>
+<div class="card">
+  {% if clock_row %}
+    <p><span class="pill {{ 'ok' if clock_row.status == 'CONSISTENT' else 'warn' }}">{{ clock_row.status }}</span>
+    heading says <strong>{{ clock_row.heading_relation }}</strong> the previous scene in screen order.</p>
+  {% else %}
+    <p class="muted">No heading-relation word (CONTINUOUS/LATER/FLASHBACK/&hellip;) to check, or not enough
+    scenes are anchored yet to compare.</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('anchor_scene', project_id=project.project_id, scene_ref=scene.scene_ref) }}" style="margin-top:12px">
+    <label for="story_time">Anchor this scene's story time</label>
+    <input type="text" id="story_time" name="story_time" placeholder="e.g. 3.0" value="{{ scene.story_time if scene.story_time is not none else '' }}">
+    <button type="submit">Anchor</button>
+  </form>
+</div>
+
+<h2>What Mind hasn't been asked about yet</h2>
+<div class="card">
+  <p class="muted">MIND DOESN'T HAVE ENOUGH EVIDENCE TO DETERMINE THIS — knowledge, audience asymmetry,
+  continuity, setup/payoff and causal connections for a scene are shown from the Character, Knowledge, and
+  Continuity surfaces, once they exist. Nothing is invented to fill this space (§067).</p>
+</div>
+{% endblock %}
