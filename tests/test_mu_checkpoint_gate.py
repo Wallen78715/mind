@@ -122,7 +122,6 @@ class CheckpointGateTests(unittest.TestCase):
         self.assertFalse(ckg.check(SHA, g, d, s, base_campaign=red)["pass"])                # base must itself pass
         self.assertFalse(ckg.check(SHA, g, c, s, base_campaign=base)["pass"])               # base given for a non-delta
 
-    @unittest.skipUnless(_GIT_HERE, "no git in tree under test (MU-D15: copy-safe)")
     def test_completion_gate_digest_depends_on_test_identities(self):
         """MU-D23: a passing battery's digest must change when the set of tests changes."""
         import importlib.util, tempfile, textwrap
@@ -143,6 +142,7 @@ class CheckpointGateTests(unittest.TestCase):
         self.assertNotEqual(digests[0], digests[1])
         self.assertNotIn("565339bc4d33d728", digests)
 
+    @unittest.skipUnless(_GIT_HERE, "no git in tree under test (MU-D15: copy-safe)")
     def test_real_checkpoint_evidence_binds(self):
         ev = os.path.join(REPO, "evidence")
         g = _load(os.path.join(ev, "MU-U1-M3-GATE-1b3a969.json"))

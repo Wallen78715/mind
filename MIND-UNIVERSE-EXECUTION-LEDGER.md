@@ -398,3 +398,11 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   SUPERSEDED b4ee91e campaign file, and its HZ grep self-matches scripts/mu_closure_reconcile.py. It is MU-MEGA's closure
   gate, not the platform programme's; platform candidates are bound by mu_gate + mu_checkpoint_gate (chained to the base
   campaign). Making a programme-agnostic completion gate is a separate, unauthorized change and is NOT done here.
+
+## Assurance-layer coverage (2026-09-16, platform branch)
+- Gate scripts now have their own battery (tests/test_mu_gate_scripts.py) under canonical module names, one shared pure
+  digest function, and 8 GATE mutants (vacuous digest, unreconciled count, vacuous pass, inverted control, unbound
+  identity, denominator game, red baseline accepted).
+- MU-D26 (test hygiene, found by the baseline-green guard): an earlier edit inserted a new test between a copy-safety
+  decorator and the git-dependent test it protected, so the wrong test was skipped in mutant copies and the campaign
+  baseline turned RED. Decorator restored to the right test. The guard did its job; no verdict was credited.
