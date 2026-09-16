@@ -1,0 +1,13 @@
+{
+ "candidate": "57acaaa577e1a8b9b22a249e5495204567f81a18",
+ "evidence": {
+  "base_campaign": "evidence/MU-REHEARSAL02I-DELTA-CAMPAIGN-fd8a555.json",
+  "campaign": "evidence/MU-REHEARSAL02D32-DELTA-CAMPAIGN-57acaaa.json",
+  "gate": "evidence/MU-REHEARSAL02D32-GATE-57acaaa.json",
+  "self_audit": "evidence/MU-REHEARSAL02D32-SELF-AUDIT-57acaaa.json",
+  "self_test": "evidence/MU-REHEARSAL02D32-HARNESS-SELF-TEST-57acaaa.json",
+  "tag": "mind-rehearsal-02d32-candidate"
+ },
+ "findings": [],
+ "pass": true
+}
