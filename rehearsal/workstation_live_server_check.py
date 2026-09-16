@@ -96,6 +96,22 @@ def main():
             scene_body = r4.read().decode()
             record("real_http_scene_desk_shows_real_dialogue_and_anchor", "money" in scene_body.lower() and "3.0" in scene_body,
                   "scene desk over a real socket shows real dialogue text and the demo's pre-anchored story time")
+
+            # character + who-knows surfaces over a real socket
+            import re as _re
+            chars_url = "http://127.0.0.1:%d%s/characters" % (port, demo_location)
+            rc = urllib.request.urlopen(chars_url)
+            chars_body = rc.read().decode()
+            record("real_http_characters_list", "ALEX" in chars_body and "SAM" in chars_body, "character list over a real socket")
+            m = _re.search(r'/characters/(ent_[a-f0-9]+)', chars_body)
+            if m:
+                cd = urllib.request.urlopen("http://127.0.0.1:%d%s/characters/%s" % (port, demo_location, m.group(1)))
+                cd_body = cd.read().decode()
+                record("real_http_knowledge_timeline", "Knowledge timeline" in cd_body, "knowledge timeline rendered over a real socket")
+            wk = urllib.request.urlopen("http://127.0.0.1:%d%s/scenes/S1/who-knows" % (port, demo_location))
+            wk_body = wk.read().decode()
+            record("real_http_who_knows_grid", "Audience" in wk_body and "dramatic irony" in wk_body.lower(),
+                  "who-knows grid over a real socket shows the audience column and irony note")
     finally:
         proc.terminate()
         try:
