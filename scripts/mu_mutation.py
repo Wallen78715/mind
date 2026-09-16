@@ -261,6 +261,9 @@ U1_MUTATIONS = [
 ]
 
 U2_MUTATIONS = [
+    ("u2_social_relay_same_instant_accepted", "mind_universe/knowledge.py",
+     "            if src[\"acquired_at\"] >= at:\n                self._refuse(TelepathyRefused, \"TELEPATHY_REFUSED\", character=character_id,\n                             from_character=from_character, source_state=src_state,\n                             reason=\"source character acquired it at the same instant; cannot have relayed it yet\")",
+     "            if False:\n                self._refuse(TelepathyRefused, \"TELEPATHY_REFUSED\", character=character_id,\n                             from_character=from_character, source_state=src_state,\n                             reason=\"source character acquired it at the same instant; cannot have relayed it yet\")", "TELEPATHY_REFUSED"),
     ("u2_system_knowledge_leaks_to_character", "mind_universe/knowledge.py",
      "        if not mine:\n            return {\"character\": character_id, \"state\": \"DOES_NOT_KNOW\", \"at\": at, \"basis\": None,",
      "        if not mine and any(self._pkey(i[\"proposition\"]) == key for i in self._load(\"system\").values()):\n            return {\"character\": character_id, \"state\": \"KNOWS\", \"at\": at, \"basis\": None, \"truth\": \"OBSERVATION\"}\n        if not mine:\n            return {\"character\": character_id, \"state\": \"DOES_NOT_KNOW\", \"at\": at, \"basis\": None,",

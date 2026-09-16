@@ -78,6 +78,20 @@ class NoTelepathyTests(_Base):
         with self.assertRaises(kn.TelepathyRefused):
             self.k.acquire(self.alex, self.p, "KNOWS", "CONVERSATION", 20, "scene:5", prov(), from_character=self.sam)
 
+    def test_relay_at_the_same_instant_the_source_acquired_it_is_refused(self):
+        """MU-REHEARSAL-02 finding: holding a proposition 'at or before' a moment licenses a QUERY at that
+        moment, not a RELAY at that same moment — a source who learns something at t cannot have told
+        anyone else about it at that identical t; some time must separate learning from relaying."""
+        self.k.acquire(self.sam, self.p, "KNOWS", "OBSERVATION", 15, "scene:4", prov())
+        with self.assertRaises(kn.TelepathyRefused):
+            self.k.acquire(self.alex, self.p, "KNOWS", "CONVERSATION", 15, "scene:4", prov(), from_character=self.sam)
+        self.assertEqual(self.k.state_of(self.alex, self.p, 15)["state"], "DOES_NOT_KNOW")
+        # strictly later: the exact same relay is legitimate
+        self.k.acquire(self.alex, self.p, "KNOWS", "CONVERSATION", 15.0001, "scene:4b", prov(), from_character=self.sam)
+        self.assertEqual(self.k.state_of(self.alex, self.p, 15.0001)["state"], "KNOWS")
+        # ordinary AT-OR-BEFORE queries (not a relay) are unaffected: Sam himself still "knows" at t=15
+        self.assertEqual(self.k.state_of(self.sam, self.p, 15)["state"], "KNOWS")
+
     def test_pathway_source_time_provenance_required(self):
         with self.assertRaises(kn.PathwayRequired):
             self.k.acquire(self.alex, self.p, "KNOWS", "TELEPATHY", 15, "s", prov())

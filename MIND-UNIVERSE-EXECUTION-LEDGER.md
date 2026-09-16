@@ -543,3 +543,45 @@ baseline exactly as designed (MU-D8). Fixed with the established `_GIT_HERE` ski
 true git-less copy: `OK (skipped=10)`, one more skip than before, confirming the fix rather than just hiding
 the symptom. No mutation campaign evidence was ever produced against the broken version — the guard did its
 job before anything false could be recorded.
+
+## MU-REHEARSAL-02 — Scenario A (The Secret Film) finds MU-D29 (2026-09-16)
+
+Programme: MU-REHEARSAL-02, "the cinematic intelligence pressure lab" (Founder + governance directive).
+Branch `forge/mind-rehearsal-02` from the actual current tip (re-derived: 00f65ee, not the directive's
+reported-but-since-superseded 70f2e9e — the branch was not developed directly on any frozen candidate).
+
+Rehearsal Scenario A (test fixture, not Founder IP): ALEX finds a letter revealing the money's real location;
+the audience sees it too; SAM is elsewhere and separately holds an old wrong belief; ALEX later tells SAM
+directly. Driven end-to-end: ingest -> evidence -> world fact -> character acquisition -> secret/reveal ->
+audience ledger -> cross-checks (audience_lead, scene_knowledge_audit) -> epistemic audit. Then attacked
+NO-TELEPATHY five distinct ways.
+
+**MU-D29 — CONFIRMED PRODUCT DEFECT, narrow scope, repaired.** `KnowledgeEngine.acquire()`'s social-pathway
+(CONVERSATION/MESSAGE) check required only that the source character held the proposition "at or before" the
+relay's story-time (reusing `state_of()`'s own `<=` semantics, which are correct for ordinary queries). This
+allowed a same-instant relay: a source who acquires a proposition at story-time T could be cited as the source
+of a CONVERSATION-pathway acquisition by someone else AT THAT IDENTICAL T — representing "telling someone"
+with zero elapsed time between learning something and relaying it, which cannot correspond to any real causal
+chain. Minimal isolated repro: two characters, one proposition, one instant; SAM successfully "hears from"
+ALEX at the exact float timestamp ALEX himself first observed the fact.
+- ROOT CAUSE: the social-pathway check asked "did the source hold it at-or-before this moment" (a query-shaped
+  question) rather than "could the source have relayed it by this moment" (a strictly-earlier question).
+- REPAIR (minimal, localized): the telepathy check now additionally requires `state_of()`'s own
+  `acquired_at` for the source to be strictly less than the relay's `at`; `state_of()`'s general `<=` query
+  semantics are untouched everywhere else (an ordinary "what does X know AT this moment" query legitimately
+  includes something just learned).
+- REGRESSION: `tests/test_mu_u2_knowledge.py::test_relay_at_the_same_instant_the_source_acquired_it_is_refused`
+  — same-instant relay refused; the identical relay one float-epsilon later is accepted (proves the fix is
+  precise, not overbroad); an ordinary at-or-before query on the source themselves is unaffected.
+- MUTATION: `u2_social_relay_same_instant_accepted` (U2_MUTATIONS) — KILLED.
+- Full battery 1027/1027 before the fix, 1028/1028 after (the one new test), confirming nothing legitimate
+  relied on the old behavior.
+- A SEPARATE non-finding, recorded for honesty: the rehearsal script's own first draft asserted SAM's *old,
+  wrong* belief about a different proposition VALUE should show up as some stance on the *correct* proposition
+  just before the reveal. It should not, and does not: propositions are value-keyed, so a character's belief
+  about "X=A" is tracked entirely separately from their (absent) stance on "X=B" until they acquire something
+  about B specifically. This is correct, precise product behavior; the rehearsal script's assertion was wrong,
+  not the product — fixed in the fixture, not in `mind_universe/`.
+- All 14/14 rehearsal checks pass on the corrected fixture with the fix in place.
+
+Evidence: mega/rehearsal/scenario_a_secret_film_findings.json (14 findings, machine-derived, not narrated).

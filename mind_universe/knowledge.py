@@ -129,11 +129,21 @@ class KnowledgeEngine:
             if from_character == character_id:
                 self._refuse(TelepathyRefused, "TELEPATHY_REFUSED", character=character_id,
                              reason="a character cannot tell themselves something they do not hold")
-            src_state = self.state_of(from_character, proposition, at, branch)["state"]
+            src = self.state_of(from_character, proposition, at, branch)
+            src_state = src["state"]
             if src_state not in HOLDING:
                 self._refuse(TelepathyRefused, "TELEPATHY_REFUSED", character=character_id,
                              from_character=from_character, source_state=src_state,
                              reason="source character does not hold the proposition at that time")
+            # MU-REHEARSAL-02 finding: holding it "at or before" this instant is not enough license for THIS
+            # relay — a source who acquired it at the identical story-time cannot yet have told anyone; some
+            # time, however small, must separate learning something from relaying it. state_of()'s own <=
+            # semantics stay correct for ordinary queries ("what does X know AT this moment" legitimately
+            # includes something just learned); only the social-pathway telepathy check needs strictness.
+            if src["acquired_at"] >= at:
+                self._refuse(TelepathyRefused, "TELEPATHY_REFUSED", character=character_id,
+                             from_character=from_character, source_state=src_state,
+                             reason="source character acquired it at the same instant; cannot have relayed it yet")
         # a fact cannot be observed before it exists in the world
         if pathway == "OBSERVATION":
             wt = self.world_truth(proposition, at, branch)
