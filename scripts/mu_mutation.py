@@ -1121,8 +1121,8 @@ PLATFORM_MUTATIONS = [
      "            \"layer_iii\": {\"states\": states, \"active\": [e for e, s in states.items() if s not in (\"OFF\",)], \"breaches\": len(self.firewall.report()[\"breaches\"])},",
      "            \"layer_iii\": {\"states\": {}, \"active\": [], \"breaches\": 0},", "STATE_HIDDEN"),
     ("plat_surface_drift_unversioned", "mind_universe/platform.py",
-     "PLATFORM_API_VERSION = \"1.1.0\"",
-     "PLATFORM_API_VERSION = \"1.1.1\"", "UNVERSIONED_SURFACE"),
+     "PLATFORM_API_VERSION = \"1.2.0\"",
+     "PLATFORM_API_VERSION = \"1.2.1\"", "UNVERSIONED_SURFACE"),
     ("contract_canon_output_accepted", "mind_universe/contracts/__init__.py",
      "        elif obj[\"truth\"] in FORBIDDEN_OUTPUT_TRUTH and name != \"scene\":",
      "        elif False:", "DERIVED_TO_CANON"),
@@ -1171,6 +1171,30 @@ BRIDGE_SURFACE_MUTATIONS = [   # the platform-façade plug surface added for the
     ("cli_validate_malformed_json_uncaught", "mind_universe/cli_entry.py",
      "        except (OSError, json.JSONDecodeError) as e:",
      "        except NameError as e:", "UNHANDLED_CRASH"),
+]
+
+FINALDRAFT_MUTATIONS = [   # a second real screenplay format, sharing the one-screenplay-per-universe seat with Fountain
+    ("fdx_dtd_not_forbidden", "mind_universe/ingest_finaldraft.py",
+     "        root = fromstring(xml_bytes, forbid_dtd=True, forbid_entities=True, forbid_external=True)",
+     "        root = fromstring(xml_bytes, forbid_dtd=False, forbid_entities=True, forbid_external=True)", "HOSTILE_XML_ACCEPTED"),
+    ("fdx_cross_format_check_bypassed", "mind_universe/ingest_finaldraft.py",
+     "        if other_docs:",
+     "        if False:", "MULTI_DOCUMENT_SILENT"),
+    ("fdx_changed_version_silently_accepted", "mind_universe/ingest_finaldraft.py",
+     "        if any(k[0] == src[\"source_id\"] for k in seen):",
+     "        if False:", "SUPERSESSION_SILENTLY_ACCEPTED"),
+    ("fdx_lowercase_cue_becomes_speaker", "mind_universe/ingest_finaldraft.py",
+     "            if not nm or not _NAME_RE.match(nm):",
+     "            if not nm:", "ALIAS_CONFUSION"),
+    ("fdx_control_chars_pass_through", "mind_universe/ingest_finaldraft.py",
+     "    return \"\" if any(unicodedata.category(ch) in (\"Cc\", \"Cf\") for ch in s) else s",
+     "    return s", "UNICODE_TRAP"),
+    ("fdx_oversized_accepted", "mind_universe/ingest_finaldraft.py",
+     "        if len(xml) > MAX_SOURCE_BYTES:",
+     "        if False:", "UNBOUNDED_INPUT"),
+    ("fdx_evidence_source_not_registered", "mind_universe/ingest_finaldraft.py",
+     "        if self.evidence_registry is not None:\n            self.evidence_registry.register_source(\"%s@%s\" % (src[\"source_id\"], src[\"version12\"]), \"SCREENPLAY\",",
+     "        if False:\n            self.evidence_registry.register_source(\"%s@%s\" % (src[\"source_id\"], src[\"version12\"]), \"SCREENPLAY\",", "MISSING_PROVENANCE"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

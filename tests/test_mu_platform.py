@@ -94,7 +94,7 @@ class PlatformTests(unittest.TestCase):
 
     def test_unknown_source_format_is_refused_and_ingestors_are_pluggable(self):
         with self.assertRaises(SourceFormatNotRegistered):
-            self.P.ingest("x", fmt="finaldraft")
+            self.P.ingest("x", fmt="celtx")
         with self.assertRaises(PlatformError):
             self.P.register_ingestor("", None)
         class Stub:
@@ -136,7 +136,7 @@ class PlatformTests(unittest.TestCase):
             fh.write(SAMPLE)
         rc, out = run("--root", root, "--universe", "u1", "ingest", "--file", f); self.assertEqual((rc, out["scenes"]), (0, 2))
         rc, out = run("--root", root, "--universe", "u1", "anchor", "--scene", "S1", "--time", "5", "--evidence", "x:1"); self.assertEqual(rc, 2)
-        rc, out = run("--root", root, "--universe", "u1", "ingest", "--file", f, "--format", "finaldraft"); self.assertEqual((rc, out["refused"]), (3, "SourceFormatNotRegistered"))
+        rc, out = run("--root", root, "--universe", "u1", "ingest", "--file", f, "--format", "celtx"); self.assertEqual((rc, out["refused"]), (3, "SourceFormatNotRegistered"))
         good = os.path.join(self.tmp, "req.json"); bad_json = os.path.join(self.tmp, "bad.json")
         with open(good, "w") as fh:
             json.dump({"request_id": "r1", "domain": "WORLD", "purpose": "p", "minimum_data": [], "epistemic_class_required": "OBSERVATION",

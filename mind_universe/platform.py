@@ -9,8 +9,9 @@ own refusals. The façade adds:
   * `doctor()` — a health report: namespaces, firewall states, evidence
     registry, Layer III states, model provider (NOT_CONFIGURED), HZ
     (NOT CONNECTED), Captain (READ-ONLY via adapters)
-  * a source-ingestor registry: Fountain is built in; other formats plug in
-    by name; nothing is guessed about formats that are not registered
+  * a source-ingestor registry: Fountain and Final Draft (FDX) are built in;
+    other formats plug in by name; nothing is guessed about formats that are
+    not registered
   * a model-provider seam that is NOT CONFIGURED by default (§508): any call
     that would need a live model answers MODEL_NOT_CONFIGURED instead of
     manufacturing output
@@ -31,10 +32,10 @@ from captain_mind.persistence import Store
 
 from . import adapters_readonly as ro, camera_mind as cam, causality as cz, character_mind as cm, contracts as ct
 from . import cross_checks as xc, decision_mind as dm, editorial_mind as em, epistemic as ep, evidence as evr
-from . import film_mind as fm, frontier_lab as lab, ingest as ig, ingest_shotlist as igs, knowledge as kn, meta_mind as mm, meta_mind2 as mm2
+from . import film_mind as fm, frontier_lab as lab, ingest as ig, ingest_finaldraft as igf, ingest_shotlist as igs, knowledge as kn, meta_mind as mm, meta_mind2 as mm2
 from . import meta_mind3 as mm3, ownership as own, production_mind as pm, runtime_root as rr, staging_mind as sm, universe as uv
 
-PLATFORM_API_VERSION = "1.1.0"   # 1.1.0: additive — bridge/HZ output contract validators exposed on the surface
+PLATFORM_API_VERSION = "1.2.0"   # 1.2.0: additive — Final Draft (FDX) built in as a second screenplay format
 PLATFORM_LAWS = ("CAPTAIN namespace write FORBIDDEN", "HOLLYWOOD ZERO NOT CONNECTED", "Layer III OFF by default; outputs LAB_SIMULATION",
                  "no model provider configured by default (MODEL_NOT_CONFIGURED, never manufactured output)",
                  "every result carries a truth label; every write goes through engine refusals",
@@ -108,6 +109,7 @@ class MindPlatform:
         self.model = ModelProviderSeam(model_provider)
         self.hz = ro.HZReadAdapter(HollywoodZeroContract(cap_audit), universe_id)   # answers NOT CONNECTED only
         self._ingestors = {"fountain": lambda: ig.FountainIngestor(self.universe, self.film, self.character, self.audit, meta=self.meta1, evidence_registry=self.evidence),
+                           "finaldraft": lambda: igf.FinalDraftIngestor(self.universe, self.film, self.character, self.audit, evidence_registry=self.evidence),
                            "shotlist-csv": lambda: igs.ShotlistIngestor(self.universe, self.film, self.camera, self.audit, evidence_registry=self.evidence)}
 
     # -- surface -----------------------------------------------------------------

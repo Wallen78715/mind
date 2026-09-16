@@ -473,3 +473,37 @@ the Captain write bridge remain correctly NOT CONNECTED / FORBIDDEN by design, n
   connect to), a live model provider (no network access in this sandbox; the `ModelProviderSeam` plug point was
   already complete and tested), the Captain write bridge (`doctor().captain.bridge == "NONE"` is the permanent
   security boundary this whole project enforces, not a pending connection).
+
+## MU-PLATFORM-01 — Final Draft (FDX) as a second built-in screenplay format (2026-09-16)
+
+Continuation of "finish as much as possible": `source.ingest` was explicitly limited to "Fountain only." Final
+Draft (.fdx) is the industry's other dominant screenplay format and is a real, well-documented, stable XML
+structure — genuinely buildable and testable without any external resource.
+
+- New module `mind_universe/ingest_finaldraft.py`: `FinalDraftIngestor`, safe XML parsing via `defusedxml`
+  (`forbid_dtd=True, forbid_entities=True, forbid_external=True` — DTDs, entity expansion, and external
+  references are all refused before a single paragraph is read), conservative structure recognition (only
+  Scene Heading / Character / Dialogue / Parenthetical paragraph types participate; Action/Transition/Shot/
+  General are content, never structure), Unicode control/format characters stripped from every text run
+  (mirrors the Fountain hostile-input discipline), character cues never guessed from anything but a plain
+  uppercase name.
+- Shares the exact "one live screenplay per universe" invariant with Fountain: `ingested_screenplay_sources()`
+  checks `provenance.source_type == "SCREENPLAY"` across ALL scenes regardless of origin, so ingesting Final
+  Draft after Fountain (or the reverse) is refused as a second document, not silently merged.
+- KNOWN LIMITATION, disclosed in the module docstring and every ingest report: draft-to-draft supersession
+  for Final Draft is NOT built (Fountain's supersession machinery is tightly coupled to its own parsed-scene
+  shape). Re-ingesting a changed version of the same FDX document is refused with an explicit message, not
+  diffed. This is an honest v1 boundary, not a silent gap.
+- Wired in as a built-in ingestor (`_ingestors["finaldraft"]`) alongside Fountain and shotlist-csv.
+  `PLATFORM_API_VERSION` 1.1.0 -> 1.2.0.
+- `defusedxml` added to `pyproject.toml` `dependencies` (was `[]`) — the "no other dependencies" README claim
+  is now honestly "one dependency"; package version bumped to 1.2.0 alongside it; reinstalled clean.
+- 9 tests (`tests/test_mu_ingest_finaldraft.py`): full pipeline, identical-bytes no-op, changed-version refusal,
+  cross-format refusal both directions, six hostile-XML classes (not well-formed, unclosed tag, wrong root, XXE
+  attempt, entity-expansion attempt, external DTD attempt) all refused with nothing partially landed, oversized/
+  non-str input, lowercase-cue-never-guessed, empty document, canon/Captain untouched.
+- 7 new mutants (`FINALDRAFT_MUTATIONS`): DTD protection removed, cross-format check bypassed, changed-version
+  silently accepted, lowercase cue becomes a speaker, control characters pass through, oversized input accepted,
+  evidence source not registered. Declared total 352 -> 359.
+- Two stale test placeholders fixed: two tests used `"finaldraft"` as their example of an UNREGISTERED format,
+  which is now real; replaced with `"celtx"` (a real format that is honestly still not built in).

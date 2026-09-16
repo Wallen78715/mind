@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mind-universe"
-version = "1.0.0"
+version = "1.2.0"
 description = "Cinematic Mind x Captain Commander Universe — governed, evidence-bound cinematic reasoning platform (builder candidate; not independently audited)"
 requires-python = ">=3.10"
 license = {text = "Proprietary — Founder: Ebrahim"}
-dependencies = []
+dependencies = ["defusedxml"]
 
 [project.scripts]
 mu = "mind_universe.cli_entry:main"
