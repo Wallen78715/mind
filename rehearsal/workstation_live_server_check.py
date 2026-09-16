@@ -109,7 +109,7 @@ def main():
                 cd_body = cd.read().decode()
                 record("real_http_knowledge_timeline", "Knowledge timeline" in cd_body, "knowledge timeline rendered over a real socket")
             wk = urllib.request.urlopen("http://127.0.0.1:%d%s/scenes/S1/who-knows" % (port, demo_location))
-            wk_body = wk.read().decode()
+            wk_body = " ".join(wk.read().decode().split())   # collapse whitespace so wrapped copy still matches
             record("real_http_who_knows_grid", "Audience" in wk_body and "dramatic irony" in wk_body.lower(),
                   "who-knows grid over a real socket shows the audience column and irony note")
     finally:
