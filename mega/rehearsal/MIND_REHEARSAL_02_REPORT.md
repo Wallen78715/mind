@@ -22,14 +22,19 @@ proven fixed. Where something was not yet tested, that is stated plainly rather 
 | Systematic sweep after MU-D31 | codebase-wide pattern search | found+fixed **MU-D32** |
 | F+G — Coverage & Sound | camera coverage/necessity, sound as information | 15/15, no defect |
 | Craft floor round 2 (adversarial) | motif/rhyme, music clearance boundary, redundancy | 18/18, no defect |
+| §027 realistic scale | 100 scenes, 200 lines, interleaved knowledge/secrets/continuity | 6/6 correctness checks pass |
 
-**148/148 rehearsal findings pass. 4 confirmed product defects found and fixed, each under full discipline**
+**154/154 rehearsal findings pass. 4 confirmed product defects found and fixed, each under full discipline**
 (isolated repro, minimal repair, regression test, mutation coverage, full battery, gate, self-audit, checkpoint
 gate, clean-room restore). Full detail: `MIND_REHEARSAL_02_FINDINGS.json`. Per-film status matrix:
 `MIND_REHEARSAL_02_SCENARIO_MATRIX.json`.
 
-**Not yet run:** the realistic-scale (90–120 scene) synthetic screenplay, a full formal disconnected-machinery
-census across every engine (two targeted sweeps were done, finding MU-D32; a complete one has not).
+This completes every scenario letter from the original directive (A/B/C/D/E/F/G/H/I) plus §027's scale test.
+**Not claimed complete:** a fully exhaustive disconnected-machinery census across every engine (two targeted
+sweeps were done, finding MU-D32, rather than one systematic pass over the whole codebase); the craft floor
+and scale testing both received real, adversarial pressure but could always receive further rounds. This
+programme reached a natural, evidence-backed stopping point — not an exhaustive one, and this report says so
+plainly rather than implying otherwise.
 
 ## The one real shape all four defects share
 
@@ -107,10 +112,12 @@ product**, in the order this rehearsal programme actually surfaced them:
    (continuity, sound, coverage, motif detection, and music rights all held across two rounds), but there is
    no single, documented, operator-facing question a writer can ask and get a composed, self-framing answer
    directly.
-3. **The whole rehearsal programme has still only tested known mechanisms with fixtures built to exercise
-   them.** Every one of the 148 findings, including the four fixed defects, came from scenarios designed
-   around a specific capability. A realistic-scale draft (90+ scenes, many characters, overlapping reveals)
-   would stress compositions no single hand-built scenario forces — that test has not yet been run.
+3. **Every result in this programme, including the realistic-scale test, is still a synthetic fixture built to
+   exercise a known mechanism, never a real screenplay.** The 100-scene rehearsal proved the machinery doesn't
+   fall over or silently misbehave at scale — including re-confirming MU-D29 and MU-D32's fixes hold well
+   beyond their original small repros — but it was still generated deterministically to hit specific checks,
+   not written the messy way a real writer works. That is the one test class this entire programme has never
+   attempted.
 
 ## Truth ceiling (unchanged)
 

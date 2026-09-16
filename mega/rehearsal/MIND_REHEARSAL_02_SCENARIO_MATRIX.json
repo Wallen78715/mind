@@ -102,6 +102,18 @@
       "EXPLANATION_TRACEABLE": "YES", "OPERATOR_ACCESSIBLE": "YES",
       "note": "deliberately adversarial follow-up to F+G, closing the confidence gap the interim report flagged"
     },
-    "realistic_scale_synthetic_screenplay": {"status": "NOT_RUN", "note": "§027's 90-120 scene, multi-character, multi-reveal scale fixture not yet built"}
+    "realistic_scale_synthetic_screenplay": {
+      "status": "RUN", "findings": "6/6 correctness checks pass; timings measured, not a certified benchmark",
+      "INGESTED": "YES — 100 scenes, 200 lines, 0 unparsed, 1.08s",
+      "EVIDENCE_BOUND": "YES", "UNIVERSE_BUILT": "YES",
+      "KNOWLEDGE_CORRECT": "YES — MU-D29's strict-relay-time boundary re-confirmed at 100-scene scale",
+      "BELIEF_CORRECT": "NOT_APPLICABLE", "AUDIENCE_STATE_CORRECT": "PARTIAL — exercised minimally (one audience_learns call), not pressure-tested at scale",
+      "CAUSALITY_CORRECT": "PARTIAL — exercised minimally (one link), not pressure-tested at scale",
+      "CONTINUITY_CORRECT": "YES — MU-D32's fix re-confirmed: a recurring prop's continuity correctly tracked across 100 scenes",
+      "SETUP_PAYOFF_USEFUL": "NOT_APPLICABLE", "CHARACTER_REASONING_USEFUL": "NOT_APPLICABLE", "CINEMATIC_ANALYSIS_USEFUL": "NOT_APPLICABLE",
+      "COUNTERFACTUAL_SAFE": "NOT_APPLICABLE",
+      "EXPLANATION_TRACEABLE": "YES", "OPERATOR_ACCESSIBLE": "YES",
+      "note": "every report query responded under 25ms at this scale, sandbox-only; a repeated identical query is byte-identical (deterministic); explicitly not a production benchmark"
+    }
   }
 }
