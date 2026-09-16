@@ -1276,6 +1276,69 @@
    "generated_at": 1789595242.5950856,
    "packet": "MU-WORKSTATION-01 \u2014 first vertical slice (project list/create/import/home) over the existing canonical engines",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release; NOT the full workstation"
+  },
+  {
+   "candidate": {
+    "branch": "mu-workstation-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-WORKSTATION-01 checkpoint a54d274",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1054
+     },
+     "changed_since": "a54d274",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 5,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 5
+    },
+    "gate": {
+     "digest": "710e7bc6bfcb7803023d96a656586b857bc15577137e704db2d80f52045f4e27",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1054
+    },
+    "harness_self_test": true,
+    "scope": "project home + screenplay navigator + scene desk + anchor + demo project. character/knowledge/audience/story/continuity/setup-payoff/director/edit/sound/counterfactual/briefing surfaces NOT YET built",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "fc2e73dce41e44330921147218601b22980bf262",
+    "tag": "mu-workstation-02-candidate"
+   },
+   "generated_at": 1789596264.6997745,
+   "packet": "MU-WORKSTATION-01 \u2014 Screenplay Navigator, Scene Desk, two-clocks anchor action, \u00a7080 demo project",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release; NOT the full workstation"
   }
  ],
  "defects": {
@@ -1350,7 +1413,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-REHEARSAL-02 complete (4 defects fixed); MU-WORKSTATION-01 first slice a54d274 (tag mu-workstation-01-candidate). Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-WORKSTATION-01 latest fc2e73d (tag mu-workstation-02-candidate). Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
