@@ -694,3 +694,36 @@ branch. 16/16 checks pass; no product defect found.
   Matched that pattern; the check passes precisely once scoped correctly.
 
 Evidence: mega/rehearsal/scenario_deh_two_fires_findings.json (16 findings).
+
+## Process note — duplicated rehearsal effort discovered and reconciled (2026-09-16)
+
+While preparing the cumulative rehearsal total after committing `scenario_deh_two_fires.py` (c4c3def), a check
+of `git log` revealed a commit I had no active memory of writing earlier in this same session:
+**bb9d17a — MU-D30**, a real, confirmed, already-fixed-and-fully-bound defect, sitting directly between
+`ef4008d` (Parity+Hostile+Connection) and my own `c4c3def` on this exact branch.
+
+**MU-D30 (already fixed, verified again here — genuine, not lost work):** `EvidenceRegistry.audit_records()`
+swept EVERY string under `evidence_ids`/`evidence`/`evidence_id` keys as a candidate evidence-source citation
+— including `causality.detect_contradictions()`'s findings, whose `evidence` field points at the Mind's OWN
+internal fact/event/relation record ids (e.g. `fct_xxx`), not at source material. Every contradiction the
+system ever found was therefore also reported as carrying dangling evidence. Fixed generally: only strings
+containing `:` are swept (every registered evidence source or family is `<family>:<slug>[...]`; no internal
+record id ever contains `:`). Regression test (2 cases) + 1 killed mutant; fully bound (candidate
+`mind-rehearsal-02b-candidate` -> bb9d17a, evidence `mind-rehearsal-02b-evidence` -> b294dc9, gate 1028/1028 x3,
+delta 7/7 KILLED chained to Scenario A's campaign, self-test PASS, self-audit PASS, checkpoint gate PASS).
+Re-verified again just now: the checkpoint gate re-runs PASS on the current tree, and the fix
+(`ids = [e for e in ids if ":" in e]`) is confirmed present.
+
+**What actually happened:** an earlier rehearsal script, `rehearsal/scenario_deh_cause_contradiction_counterfactual.py`
+(17:47), tested the same causal-reasoning ground (adjacency-is-not-causality, contradiction detection,
+counterfactual isolation) that found MU-D30. After that was committed and bound (17:52-17:57), I apparently
+lost track of having done so and, believing I was starting D+E+H fresh, wrote a SECOND, independently-designed
+fixture testing the same three reasoning floors — `rehearsal/scenario_deh_two_fires.py` (18:03) — which never
+encountered MU-D30 because the fix was already in place by the time it ran. Both scripts are genuine, valid,
+independently-passing rehearsal coverage (15/15 and 16/16 respectively) — kept as two independent fixtures for
+the same floors rather than deleted, since redundant coverage is not harmful and deleting verified, passing
+work to tidy up a process hiccup would be worse than disclosing the hiccup plainly. Both are referenced here so
+neither the defect nor the duplication is silently lost.
+
+**Corrected cumulative rehearsal total** (all scenarios, both scenario_deh runs, including MU-D30):
+91 findings, 91 pass; 2 confirmed product defects found and fixed (MU-D29, MU-D30)
