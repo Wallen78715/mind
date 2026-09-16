@@ -1,0 +1,52 @@
+[
+ {
+  "check": "ingest",
+  "ok": true,
+  "detail": "scenes=4"
+ },
+ {
+  "check": "b_mere_repetition_is_not_a_setup_finding",
+  "ok": true,
+  "detail": "S1->S2: same LOCATION value both times; continuity_report correctly finds NOTHING (repetition alone is not setup/payoff)"
+ },
+ {
+  "check": "b_lost_and_found_both_detected_as_real_changes",
+  "ok": true,
+  "detail": "[[\"MIRAS_POCKET\", \"RIVER\", \"ATTRIBUTE_CHANGE_EXPLAINED\"], [\"RIVER\", \"MIRAS_HAND\", \"ATTRIBUTE_CHANGE_EXPLAINED\"]]"
+ },
+ {
+  "check": "b_loss_explained_by_the_river_event",
+  "ok": true,
+  "detail": "{\"finding_id\": \"cfd_dcf3e18dd66a\", \"kind\": \"ATTRIBUTE_CHANGE_EXPLAINED\", \"subject\": \"ent_244a942dc95a\", \"attribute\": \"LOCATION\", \"from\": \"MIRAS_POCKET\", \"to\": \"RIVER\", \"from_scene\": \"S2\", \"to_scene\": \"S3\", \"evidence\": [\"rehearsal:locket#o2\", \"rehearsal:locket#o3\"], \"explained_by\": [\"evt_86e4c5c598e7\"], \"truth\": \"INFERENCE\", \"repaired\": false}"
+ },
+ {
+  "check": "b_recovery_explained_by_the_finding_event",
+  "ok": true,
+  "detail": "{\"finding_id\": \"cfd_438ef21f9052\", \"kind\": \"ATTRIBUTE_CHANGE_EXPLAINED\", \"subject\": \"ent_244a942dc95a\", \"attribute\": \"LOCATION\", \"from\": \"RIVER\", \"to\": \"MIRAS_HAND\", \"from_scene\": \"S3\", \"to_scene\": \"S4\", \"evidence\": [\"rehearsal:locket#o3\", \"rehearsal:locket#o4\"], \"explained_by\": [\"evt_863852a9e2a5\", \"evt_86e4c5c598e7\"], \"truth\": \"INFERENCE\", \"repaired\": false}"
+ },
+ {
+  "check": "b_real_causality_is_the_recorded_link_not_bare_adjacency",
+  "ok": true,
+  "detail": "the found->opens relation IS causal here, but ONLY because a real link was recorded with mechanism+evidence: {\"a\": \"evt_863852a9e2a5\", \"b\": \"evt_360f05607035\", \"adjacent\": true, \"causal\": true, \"truth\": \"INFERENCE\", \"note\": null}"
+ },
+ {
+  "check": "b_no_spurious_link_from_losing_to_opening",
+  "ok": true,
+  "detail": "the locket being LOST is not causally linked to the box opening (no link was ever asserted): {\"a\": \"evt_86e4c5c598e7\", \"b\": \"evt_360f05607035\", \"adjacent\": true, \"causal\": false, \"truth\": \"UNKNOWN\", \"note\": \"temporal adjacency alone is not causality\"}"
+ },
+ {
+  "check": "b_audience_does_not_know_significance_before_the_reveal",
+  "ok": true,
+  "detail": "{\"state\": \"DOES_NOT_KNOW\", \"at\": 9.0, \"basis\": [], \"ledger\": \"AUDIENCE_BELIEF\"}"
+ },
+ {
+  "check": "b_audience_learns_significance_at_the_payoff_scene",
+  "ok": true,
+  "detail": "{\"state\": \"KNOWS\", \"at\": 10.0, \"basis\": [\"aud_16c44f3c1bdb\"], \"ledger\": \"AUDIENCE_BELIEF\"}"
+ },
+ {
+  "check": "no_epistemic_violations",
+  "ok": true,
+  "detail": "{\"audit_id\": \"aud_8fc443bee049\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+ }
+]

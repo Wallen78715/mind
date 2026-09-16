@@ -804,3 +804,22 @@ another hand-crafted rehearsal film — matching the directive's own §035/§036
 machinery and duplicated concepts, not just running more scenarios.
 
 Battery 1031/1031. Declared mutants 365 -> 366.
+
+## MU-REHEARSAL-02 — Scenario B (The Object Film): 10/10 SURVIVED_TESTED_ATTACKS (2026-09-16)
+
+A locket is given to MIRA, recurs unchanged in the next scene (mundane repetition), is lost in a river, then
+found and used to open a hidden box — a real causal link, not mere adjacency. Composes continuity tracking
+(production_mind, exercising the MU-D32 fix in a third independent case beyond the isolated repro and the
+regression test), causality, and the audience ledger. 10/10 PASS; no product defect found.
+
+- Mere repetition (same LOCATION value across two scenes) correctly produces NO continuity finding —
+  "repeated object is not automatically setup/payoff" holds.
+- Both real attribute changes (lost, found) are correctly detected and correctly EXPLAINED by their
+  corresponding events — confirms MU-D32's fix generalizes beyond its own regression test.
+- The found->opens relation is correctly causal (a real link WAS recorded, with mechanism and evidence) while
+  the lost->opens relation, despite also being temporally adjacent, is correctly NOT causal (no link was ever
+  asserted) — `adjacency_is_not_causality` distinguishes them precisely, composed alongside continuity.
+- The audience ledger separately tracks when the audience learns the locket matters (at the payoff scene),
+  independent of the character-level attribute tracking.
+
+Evidence: mega/rehearsal/scenario_b_object_film_findings.json (10 findings).
