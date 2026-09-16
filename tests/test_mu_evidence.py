@@ -87,7 +87,21 @@ class RegistryTests(_Base):
         self.assertEqual(r2.audit_records(m2._iter_records())["count"], 0)
         self.assertEqual(m2.epistemic_audit(evidence_registry=r2)["count"], 0)
 
-    def test_canon_untouched(self):
+    def test_audit_ignores_internal_cross_reference_ids_not_evidence_citations(self):
+        """MU-REHEARSAL-02 finding: causality.detect_contradictions() findings carry an 'evidence' dict of
+        INTERNAL record cross-references (fact/event/relation ids, e.g. 'fct_xxx') substantiating the
+        finding — record-to-record provenance within the Mind's own graph, not a source citation. Every
+        real evidence-source id in this project contains ':' (family:slug[@version][#locator]); an internal
+        id never does. Only ':'-bearing strings should be swept as evidence-source citations."""
+        synthetic = [("contradictions.json", "ctr_1", {"kind": "INCOMPATIBLE_LOCATIONS", "evidence": {"facts": ["fct_aaa111", "fct_bbb222"]}})]
+        a = self.r.audit_records(synthetic)
+        self.assertEqual((a["checked"], a["count"], a["findings"]), (0, 0, []))
+        # a genuine evidence citation living in the SAME shape of field is still checked and still dangles
+        mixed = [("contradictions.json", "ctr_2", {"kind": "X", "evidence": {"facts": ["fct_ccc333"], "source": "sched:9"}})]
+        a = self.r.audit_records(mixed)
+        self.assertEqual((a["checked"], [f["evidence_id"] for f in a["findings"]]), (1, ["sched:9"]))
+
+
         fp = own.fingerprint([self.u.store.base])
         self.r.register_source("dir:", "NOTES", "1", "director", family_prefix=True); self.r.resolve("dir:1"); self.r.sources()
         self.r.audit_records(self.meta._iter_records())

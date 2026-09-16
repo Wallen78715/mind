@@ -1033,6 +1033,9 @@ INHERITED_REPAIR_MUTATIONS = [
 ]
 
 EVR_MUTATIONS = [
+    ("evr_internal_ids_swept_as_citations", "mind_universe/evidence.py",
+     "            ids = [e for e in ids if \":\" in e]",
+     "            pass", "MEASUREMENT_FALSE_POSITIVE"),
     ("evr_dangling_resolves", "mind_universe/evidence.py",
      "        if best is None:\n            return {\"evidence_id\": evidence_id, \"status\": \"DANGLING\", \"reason\": \"no registered source matches\"}",
      "        if best is None:\n            return {\"evidence_id\": evidence_id, \"status\": \"RESOLVED\", \"source_id\": None, \"kind\": None, \"version\": None, \"supplied_by\": None, \"locator\": evidence_id, \"family\": False, \"truth\": \"OBSERVATION\"}", "DANGLING_EVIDENCE_ACCEPTED"),

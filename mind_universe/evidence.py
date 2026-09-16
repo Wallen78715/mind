@@ -98,7 +98,14 @@ class EvidenceRegistry:
 
     def audit_records(self, records):
         """records: iterable of (store, record_id, record). Every evidence id in
-        `evidence_ids` / `evidence` / `evidence_id` fields is resolved."""
+        `evidence_ids` / `evidence` / `evidence_id` fields is resolved.
+
+        Only strings that LOOK LIKE an evidence-source citation are checked: every registered source or
+        family in this registry is created as `<family>:<slug>[@<version12>][#<locator>]` and so always
+        contains ':'. An internal record cross-reference (e.g. causality.detect_contradictions()'s
+        evidence={"facts": ["fct_xxx", ...]}, pointing at the Mind's OWN fact/event/relation records, not at
+        source material) never contains ':' and is a different kind of 'evidence' — record-to-record
+        provenance within the Mind's own graph, not a source citation — so it is not swept here."""
         findings = []
         checked = 0
         for fn, rid, rec in records:
@@ -112,6 +119,7 @@ class EvidenceRegistry:
                         ids += [x for x in vv if isinstance(x, str)] if isinstance(vv, list) else ([vv] if isinstance(vv, str) else [])
             if isinstance(rec.get("evidence_id"), str):
                 ids.append(rec["evidence_id"])
+            ids = [e for e in ids if ":" in e]
             for e in ids:
                 checked += 1
                 r = self.resolve(e)

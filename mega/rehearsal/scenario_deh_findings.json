@@ -1,0 +1,77 @@
+[
+ {
+  "check": "adjacency_alone_is_not_causal",
+  "ok": true,
+  "detail": "{\"a\": \"evt_46952e2e2fe5\", \"b\": \"evt_02aa91caa1b1\", \"adjacent\": true, \"causal\": false, \"truth\": \"UNKNOWN\", \"note\": \"temporal adjacency alone is not causality\"}"
+ },
+ {
+  "check": "link_without_evidence_mechanism_refused",
+  "ok": true,
+  "detail": "refused: causal link requires evidence_id, mechanism and provenance"
+ },
+ {
+  "check": "cause_after_effect_refused",
+  "ok": true,
+  "detail": "refused: cause (t=6.0) is after effect (t=5.0)"
+ },
+ {
+  "check": "real_causal_link_recorded_as_inference",
+  "ok": true,
+  "detail": "truth=INFERENCE"
+ },
+ {
+  "check": "real_link_now_reported_causal",
+  "ok": true,
+  "detail": "{\"a\": \"evt_b0bcfef2bc2d\", \"b\": \"evt_02aa91caa1b1\", \"adjacent\": true, \"causal\": true, \"truth\": \"INFERENCE\", \"note\": null}"
+ },
+ {
+  "check": "incompatible_locations_detected",
+  "ok": true,
+  "detail": "{'DESTROYED_THEN_USED', 'INCOMPATIBLE_LOCATIONS'}"
+ },
+ {
+  "check": "destroyed_then_used_detected",
+  "ok": true,
+  "detail": "{'DESTROYED_THEN_USED', 'INCOMPATIBLE_LOCATIONS'}"
+ },
+ {
+  "check": "contradictions_carry_evidence",
+  "ok": true,
+  "detail": "[{\"finding_id\": \"ctr_7c3e8eff9772\", \"kind\": \"INCOMPATIBLE_LOCATIONS\", \"explanation\": \"ent_084ff93225bf has location='ROOFTOP' and 'VAULT_ROOM' at overlapping times\", \"evidence\": {\"facts\": [\"fct_1cd8df89d33a\", \"fct_6b24ab969797\"]}, \"at\": null, \"branch\": \"main\", \"truth\": \"INFERENCE\", \"repaired\": false"
+ },
+ {
+  "check": "detection_itself_never_repairs",
+  "ok": true,
+  "detail": "fingerprint identical across two detection calls"
+ },
+ {
+  "check": "counterfactual_never_touches_main_content",
+  "ok": true,
+  "detail": "facts.json/events.json/relations.json fingerprint-proven unchanged"
+ },
+ {
+  "check": "branch_registration_is_the_only_expected_side_effect",
+  "ok": true,
+  "detail": "branches.json DID change (a new COUNTERFACTUAL branch entry was legitimately added \u2014 the method's own docstring says it creates one; this is correct bookkeeping, not a leak into MAIN's content)"
+ },
+ {
+  "check": "downstream_chain_correctly_propagates",
+  "ok": true,
+  "detail": "{'evt_02aa91caa1b1', 'evt_a894f8cda763'}"
+ },
+ {
+  "check": "main_still_says_unlock_occurred",
+  "ok": true,
+  "detail": "{\"event\": \"evt_02aa91caa1b1\", \"branch\": \"main\", \"occurred\": true, \"truth\": \"OBSERVATION\"}"
+ },
+ {
+  "check": "counterfactual_says_unlock_would_not_occur",
+  "ok": true,
+  "detail": "{\"event\": \"evt_02aa91caa1b1\", \"branch\": \"brn_0913ddbe5373\", \"occurred\": false, \"truth\": \"COUNTERFACTUAL\", \"via\": \"cfx_041083ccb64f\"}"
+ },
+ {
+  "check": "no_epistemic_violations",
+  "ok": true,
+  "detail": "{\"audit_id\": \"aud_6d68b2ccbaaf\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+ }
+]

@@ -624,3 +624,47 @@ negative evidence, not assumed safety.
   reading required.
 
 Evidence: mega/rehearsal/parity_hostile_connection_findings.json (35 findings).
+
+## MU-REHEARSAL-02 — Scenario D+E+H finds MU-D30 (2026-09-16)
+
+Combined causal-reasoning scenario: a power failure right before a vault unlocks (tempting false cause; the
+real cause is a separate timer), two contradictory location facts, a destroyed prop later used in an event,
+and a counterfactual removing the timer from the causal chain.
+
+Causal restraint (D), contradiction detection (E) and counterfactual isolation (H) all held correctly on
+first attempt: `adjacency_is_not_causality` correctly reports UNKNOWN for temporal adjacency alone; a causal
+link without evidence/mechanism is refused (FalseCausality); a reversed cause-after-effect link is refused;
+the real, evidence-backed link is recorded as INFERENCE; INCOMPATIBLE_LOCATIONS and DESTROYED_THEN_USED are
+both detected and never repaired (fingerprint-identical across two detection calls); MAIN's facts/events/
+relations are fingerprint-unchanged after `counterfactual_remove_event` (branches.json legitimately gains the
+new branch record — correct bookkeeping, not a leak, and the method's own docstring says as much); the
+downstream chain (unlock, alarm) is correctly marked would-not-occur ONLY on the counterfactual branch, never
+on MAIN.
+
+**MU-D30 — CONFIRMED ASSURANCE DEFECT (measurement false positive), repaired.** The epistemic audit reported
+`DANGLING_EVIDENCE` for every contradiction `detect_contradictions()` ever finds. ROOT CAUSE:
+`EvidenceRegistry.audit_records()` swept ANY string value under a field literally named `evidence` (or
+`evidence_ids`/`evidence_id`) as a candidate evidence-SOURCE citation needing registry resolution. But
+`causality._finding()`'s `evidence` field holds INTERNAL RECORD CROSS-REFERENCES (e.g.
+`{"facts": ["fct_xxx", "fct_yyy"]}`) — pointers to the Mind's OWN fact/event/relation records that
+substantiate a finding, not citations of source material. These are a different kind of "evidence" —
+record-to-record provenance within the Mind's own graph — and the registry (which registers SOURCES, not
+internal records) can never resolve them, so every contradiction ever found would show up as dangling
+evidence, forever, in any real production universe.
+- MINIMAL REPRO: two overlapping location facts, one `detect_contradictions()` call, `evidence-audit` reports
+  2 false DANGLING_EVIDENCE findings citing internal `fct_...` ids that were never meant to be evidence-source
+  citations.
+- FIX (minimal, general, not a special case for causality.py): every real evidence-source id anywhere in this
+  project is created as `family:slug[@version12][#locator]` and therefore always contains `:`; no internal
+  record id (`fct_`, `evt_`, `rel_`, `acq_`, `ctr_`, ...) ever does. `audit_records()` now only treats
+  `:`-bearing strings as candidate evidence-source citations. A genuine evidence citation living in the exact
+  same dict shape is still checked and still dangles correctly (proven by the regression test's second case).
+- Considered and rejected: renaming the `evidence` field. It is read by name in `tests/test_mu_u3_causality.py`
+  and re-exposed under the same name by `production_mind.py` (twice) — a rename would have rippled far beyond
+  the actual problem, which is sweep PRECISION, not field naming.
+- REGRESSION: `tests/test_mu_evidence.py::test_audit_ignores_internal_cross_reference_ids_not_evidence_citations`.
+- MUTATION: `evr_internal_ids_swept_as_citations` (EVR_MUTATIONS) — KILLED.
+- Full battery 1028/1028 both before recording this and after (nothing legitimate relied on the old over-broad
+  sweep); Scenario D+E+H now passes 15/15.
+
+Evidence: mega/rehearsal/scenario_deh_findings.json (15 findings).
