@@ -874,3 +874,30 @@ narrative floor across two rounds (33 total checks); confidence in this half of 
 resting on a single clean pass.
 
 Evidence: mega/rehearsal/scenario_craft_floor_round2_findings.json (18 findings).
+
+## MU-REHEARSAL-02 — §027 realistic-scale rehearsal: 6/6 correctness checks pass (2026-09-16)
+
+Programmatically generated (no hand-written prose, seeded/deterministic) a 100-scene, 8-character, 10-location
+Fountain screenplay with nonlinear headings (CONTINUOUS/LATER/FLASHBACK mixed in), ingested it through the
+real platform, then layered on interleaved knowledge states, 3 secrets with reveals spread across the runtime,
+a recurring prop tracked through 4 locations, and 2 causal-linked events. Measured, not narrated:
+
+- Ingest: 7589 bytes, 100/100 scenes, 200/200 lines, **0 unparsed**, 1.08s. Anchoring all 100 scenes: 0.48s.
+- Every report query (scenes, clock, continuity, evidence-audit, epistemic-audit, scorecard, doctor) returned
+  in under 25ms even against the populated universe. Sandbox-only figures, explicitly not a certified
+  production benchmark, but no quadratic blowup or failure at this scale.
+- **6/6 correctness checks pass**, including two that specifically re-confirm this session's own fixes at a
+  meaningfully larger scale than their original unit tests: the recurring prop's continuity is correctly
+  tracked across 100 scenes (MU-D32's fix), and Sam's knowledge state respects the strict-relay-time boundary
+  (MU-D29's fix) even in a 100-scene, multi-character universe. A repeated identical report call produces
+  byte-identical JSON (deterministic).
+- One generator bug caught and fixed before it could produce a misleading result (not a product defect): the
+  synthetic screenplay's title line was missing the blank-line separator Fountain requires before the body,
+  which silently swallowed the first scene heading into the title block. Fixed; re-verified 100/100 scenes.
+
+Evidence: mega/rehearsal/scale_rehearsal_findings.json (timings, counts, and the 6 correctness checks).
+
+This completes §027 and, with it, every scenario letter (A/B/C/D/E/F/G/H/I) and the scale-testing requirement
+from the original MU-REHEARSAL-02 directive. Not claimed complete: a fully exhaustive disconnected-machinery
+census (two targeted sweeps were done, finding MU-D32), and craft-floor/scale testing could always receive
+further rounds — this programme reached a natural, honest stopping point, not an exhaustive one.

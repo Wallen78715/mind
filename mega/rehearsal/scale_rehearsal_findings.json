@@ -1,0 +1,78 @@
+{
+ "timings": {
+  "script_bytes": 7589,
+  "ingest_seconds": 1.0821,
+  "scenes": 100,
+  "lines": 200,
+  "unparsed": 0,
+  "anchor_all_scenes_seconds": 0.478,
+  "queries": {
+   "report_scenes": {
+    "seconds": 0.00252
+   },
+   "report_clock": {
+    "seconds": 0.00144
+   },
+   "report_continuity": {
+    "seconds": 0.00885
+   },
+   "report_evidence_audit": {
+    "seconds": 0.01375
+   },
+   "report_epistemic_audit": {
+    "seconds": 0.01719
+   },
+   "report_scorecard": {
+    "seconds": 0.02122
+   },
+   "doctor": {
+    "seconds": 0.00284
+   }
+  }
+ },
+ "counts": {
+  "entities": 19,
+  "facts": 1,
+  "events": 2,
+  "scenes": 100,
+  "dialogue_lines": 200,
+  "knowledge_acquisitions": 9,
+  "secrets": 3,
+  "continuity_observations": 4,
+  "causal_links": 1,
+  "evidence_sources": 3,
+  "audit_log_entries": 133
+ },
+ "checks": [
+  {
+   "check": "recurring_prop_continuity_tracked_at_scale",
+   "ok": true,
+   "detail": "4 location observations across 100 scenes -> 3 consecutive changes found: [('OFFICE_DRAWER', 'MIRA_BAG'), ('MIRA_BAG', 'WAREHOUSE_CRATE'), ('WAREHOUSE_CRATE', 'SAM_HAND')]"
+  },
+  {
+   "check": "sam_does_not_know_truth_before_the_reveal_at_scale",
+   "ok": true,
+   "detail": "Sam's state one instant before Alex tells him, in a 100-scene universe: BELIEVES"
+  },
+  {
+   "check": "sam_knows_truth_at_and_after_the_reveal",
+   "ok": true,
+   "detail": "Sam's state at t=30.0 (the reveal): KNOWS"
+  },
+  {
+   "check": "no_dangling_evidence_at_scale",
+   "ok": true,
+   "detail": "{\"checked\": 216, \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"dangling evidence is reported, never repaired; the record keeps its class\"}"
+  },
+  {
+   "check": "no_epistemic_violations_at_scale",
+   "ok": true,
+   "detail": "{\"audit_id\": \"aud_5b7552b7310f\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+  },
+  {
+   "check": "repeated_report_call_is_deterministic",
+   "ok": true,
+   "detail": "same report called twice produces byte-identical JSON"
+  }
+ ]
+}
