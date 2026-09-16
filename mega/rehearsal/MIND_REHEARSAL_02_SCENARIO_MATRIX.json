@@ -91,6 +91,17 @@
       "COUNTERFACTUAL_SAFE": "NOT_APPLICABLE",
       "EXPLANATION_TRACEABLE": "YES", "OPERATOR_ACCESSIBLE": "YES"
     },
+    "craft_floor_round_2_adversarial": {
+      "status": "RUN", "findings": "18/18 pass, no product defect",
+      "INGESTED": "YES", "EVIDENCE_BOUND": "YES", "UNIVERSE_BUILT": "YES",
+      "KNOWLEDGE_CORRECT": "NOT_APPLICABLE", "BELIEF_CORRECT": "NOT_APPLICABLE", "AUDIENCE_STATE_CORRECT": "NOT_APPLICABLE",
+      "CAUSALITY_CORRECT": "NOT_APPLICABLE", "CONTINUITY_CORRECT": "NOT_APPLICABLE", "SETUP_PAYOFF_USEFUL": "NOT_APPLICABLE",
+      "CHARACTER_REASONING_USEFUL": "NOT_APPLICABLE",
+      "CINEMATIC_ANALYSIS_USEFUL": "YES — motif/rhyme false-positive resistance held (single occurrence never a rhyme, intentionality never assumed); the legally load-bearing TEMP-clearance boundary held under 5 simulated reviewer approvals (director/editor/producer/composer/studio exec); necessity()'s POSSIBLY_REDUNDANT verdict, untested in round 1, now confirmed correct with cross-referenced shared intent and no auto-deletion",
+      "COUNTERFACTUAL_SAFE": "NOT_APPLICABLE",
+      "EXPLANATION_TRACEABLE": "YES", "OPERATOR_ACCESSIBLE": "YES",
+      "note": "deliberately adversarial follow-up to F+G, closing the confidence gap the interim report flagged"
+    },
     "realistic_scale_synthetic_screenplay": {"status": "NOT_RUN", "note": "§027's 90-120 scene, multi-character, multi-reveal scale fixture not yet built"}
   }
 }

@@ -21,8 +21,9 @@ proven fixed. Where something was not yet tested, that is stated plainly rather 
 | Parity + Hostile + Connection | Fountain↔FDX equivalence, hostile content, bridge/HZ validators | 35/35, no defect |
 | Systematic sweep after MU-D31 | codebase-wide pattern search | found+fixed **MU-D32** |
 | F+G — Coverage & Sound | camera coverage/necessity, sound as information | 15/15, no defect |
+| Craft floor round 2 (adversarial) | motif/rhyme, music clearance boundary, redundancy | 18/18, no defect |
 
-**130/130 rehearsal findings pass. 4 confirmed product defects found and fixed, each under full discipline**
+**148/148 rehearsal findings pass. 4 confirmed product defects found and fixed, each under full discipline**
 (isolated repro, minimal repair, regression test, mutation coverage, full battery, gate, self-audit, checkpoint
 gate, clean-room restore). Full detail: `MIND_REHEARSAL_02_FINDINGS.json`. Per-film status matrix:
 `MIND_REHEARSAL_02_SCENARIO_MATRIX.json`.
@@ -77,10 +78,10 @@ Based only on what has actually been driven end-to-end so far, not on architectu
 asked the platform "does this prop's story make sense" (continuity_report) or "does what she said match what
 she knows" (says_vs_knows) would have silently gotten an empty or UNKNOWN answer on virtually EVERY real
 screenplay, because both fixed workflows are the only ones the platform's own CLI and README actually
-document. That is now fixed and independently re-verified in a third narrative (Scenario B). The
-previously-untested craft floor (Scenarios F+G) turned out to hold up correctly on first rehearsal — a
-genuinely positive result, though it was checked against far fewer adversarial angles than the narrative floor
-received, since this was its first exposure to any rehearsal at all.
+document. That is now fixed and independently re-verified in a third narrative (Scenario B). The craft floor
+(camera, editorial, music rights) received two rounds of genuinely adversarial pressure — including a
+specifically legal one: five simulated reviewer approvals of a temp music track never came close to promoting
+it to CLEARED — and held up cleanly across all 33 checks.
 
 ## Answering §051's final question, honestly, with what exists today
 
@@ -102,13 +103,14 @@ product**, in the order this rehearsal programme actually surfaced them:
    a known mechanism. A real draft, with real writer messiness, is a different and harder test the platform
    has never faced.
 2. **Setup/payoff, coverage planning, and likely other "obviously useful" filmmaker questions require manual
-   composition or manual framing today.** The underlying pieces are now confirmed correct (continuity, sound,
-   coverage all pass their first real pressure test), but there is no single, documented, operator-facing
-   question a writer can ask and get a composed, self-framing answer directly.
-3. **The craft floor's first rehearsal was necessarily narrower than the narrative floor's.** Fifteen checks
-   against camera and editorial is a real first result, not a thorough one — the narrative floor took four
-   scenarios and a systematic sweep to surface four real defects; one clean pass on the craft floor is
-   encouraging, not conclusive, until it receives comparable pressure.
+   composition or manual framing today.** The underlying pieces are now confirmed correct under real pressure
+   (continuity, sound, coverage, motif detection, and music rights all held across two rounds), but there is
+   no single, documented, operator-facing question a writer can ask and get a composed, self-framing answer
+   directly.
+3. **The whole rehearsal programme has still only tested known mechanisms with fixtures built to exercise
+   them.** Every one of the 148 findings, including the four fixed defects, came from scenarios designed
+   around a specific capability. A realistic-scale draft (90+ scenes, many characters, overlapping reveals)
+   would stress compositions no single hand-built scenario forces — that test has not yet been run.
 
 ## Truth ceiling (unchanged)
 
