@@ -1,0 +1,153 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1043
+ },
+ "delta": {
+  "changed_files": [
+   "MIND-UNIVERSE-CHECKPOINT.json",
+   "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+   "evidence/MU-REHEARSAL02D32-CHECKPOINT-GATE-57acaaa.json",
+   "evidence/MU-REHEARSAL02D32-DELTA-CAMPAIGN-57acaaa.json",
+   "evidence/MU-REHEARSAL02D32-GATE-57acaaa.json",
+   "evidence/MU-REHEARSAL02D32-HARNESS-SELF-TEST-57acaaa.json",
+   "evidence/MU-REHEARSAL02D32-SELF-AUDIT-57acaaa.json",
+   "mega/rehearsal/MIND_REHEARSAL_02_FINDINGS.json",
+   "mega/rehearsal/MIND_REHEARSAL_02_REPORT.md",
+   "mega/rehearsal/MIND_REHEARSAL_02_SCENARIO_MATRIX.json",
+   "mega/rehearsal/method_reachability_census.json",
+   "mega/rehearsal/scale_rehearsal_findings.json",
+   "mega/rehearsal/scenario_b_object_film_findings.json",
+   "mega/rehearsal/scenario_craft_floor_round2_findings.json",
+   "mega/rehearsal/scenario_fg_coverage_sound_findings.json",
+   "mega/workstation/MIND_WORKSTATION_01_ARCHITECTURE.md",
+   "mind_workstation/__init__.py",
+   "mind_workstation/app.py",
+   "mind_workstation/projects.py",
+   "mind_workstation/templates/base.html",
+   "mind_workstation/templates/error.html",
+   "mind_workstation/templates/index.html",
+   "mind_workstation/templates/project_home.html",
+   "pyproject.toml",
+   "rehearsal/method_reachability_census.py",
+   "rehearsal/scenario_b_object_film.py",
+   "rehearsal/scenario_craft_floor_round2.py",
+   "rehearsal/scenario_fg_coverage_sound.py",
+   "rehearsal/scenario_scale_rehearsal.py",
+   "rehearsal/workstation_live_server_check.py",
+   "run_local.py",
+   "scripts/mu_mutation.py",
+   "tests/test_mu_workstation_app.py"
+  ],
+  "changed_since": "57acaaa"
+ },
+ "generated_at": 1789595170.4837346,
+ "head": "a54d2746bbe95ef2fd57925011241abdda8b5558",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "a77f780c5d3ffd8c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.RefusalTests.test_unsupported_extension_refused_cleanly.test_unsupported_extension_refused_cleanly"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1043
+   },
+   "battery_executed": true,
+   "bytes_changed": 1644,
+   "duration_s": 23.91,
+   "family": "UNSUPPORTED_FORMAT_ACCEPTED",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "38d78576a42ff003",
+   "name": "ws_format_allowlist_bypassed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "0c9de13bababd50c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.RefusalTests.test_malformed_fdx_refused_by_the_real_ingestor_not_swallowed.test_malformed_fdx_refused_by_the_real_ingestor_not_swallowed",
+     "test_mu_workstation_app.RefusalTests.test_xxe_fdx_refused_by_the_canonical_ingestor_dtd_protection.test_xxe_fdx_refused_by_the_canonical_ingestor_dtd_protection"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1043
+   },
+   "battery_executed": true,
+   "bytes_changed": 910,
+   "duration_s": 24.23,
+   "family": "TRUTHFUL_ERROR_SUPPRESSED",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "e01daca77749e9c5",
+   "name": "ws_ingest_error_swallowed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e70fc9e37768b5aa",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.RefusalTests.test_non_utf8_fountain_refused_cleanly.test_non_utf8_fountain_refused_cleanly"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1043
+   },
+   "battery_executed": true,
+   "bytes_changed": 1018,
+   "duration_s": 25.18,
+   "family": "SILENT_CORRUPTION_ACCEPTED",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "70811cecbf8194ac",
+   "name": "ws_non_utf8_silently_replaced",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/tmp/mu-frozen-ws01",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 3,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 3
+}
