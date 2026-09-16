@@ -1,0 +1,13 @@
+{
+ "candidate": "332f0962bc76d10d326d64d00d3e3a53e4cd62fd",
+ "evidence": {
+  "base_campaign": null,
+  "campaign": "evidence/MU-FINAL-CLOSURE-MUTATION-CAMPAIGN-332f096.json",
+  "gate": "evidence/MU-FINAL-CLOSURE-GATE-332f096.json",
+  "self_audit": "evidence/MU-FINAL-CLOSURE-SELF-AUDIT-332f096.json",
+  "self_test": "evidence/MU-FINAL-CLOSURE-HARNESS-SELF-TEST-332f096.json",
+  "tag": "mind-final-closure-candidate"
+ },
+ "findings": [],
+ "pass": true
+}

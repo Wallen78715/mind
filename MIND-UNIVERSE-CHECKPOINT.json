@@ -668,6 +668,105 @@
    "generated_at": 1789512504.30856,
    "packet": "MU-PLATFORM-01 \u2014 plug-and-play surface + shot-list ingestion + bridge/HZ contract validators + teflon hardening (MU-D20 harness fix)",
    "status": "CHECKPOINT \u2014 evidence fully bound (delta chained to base 4b9fe8f); builder-verified; not audited; not release"
+  },
+  {
+   "candidate": {
+    "checkpoint_gate": {
+     "findings": [],
+     "pass": true
+    },
+    "full_mutation_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1013
+     },
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 349,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 349
+    },
+    "gate": {
+     "digest": "94ef483783efb4659d0a910bb3e4ca13739d7bb08a6e071a89939084341f7b6c",
+     "digests_identical": true,
+     "forge_clean": true,
+     "no_other_writer": true,
+     "pass": true,
+     "refs_unchanged": true,
+     "tests": 1013,
+     "wrong_tree_all_refused": true
+    },
+    "harness_self_test": {
+     "baseline_green": true,
+     "baseline_ran": 1013,
+     "pass": true
+    },
+    "inherited_288_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1013
+     },
+     "malformed": "4b_adversarial_injection_cleaned (inherited registry indentation defect, MU-D16, historical, not repaired in the inherited registry); compilable repair equivalent mu_inh_4b_adversarial_injection_cleaned_fixed KILLED inside the full campaign on this same candidate",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 287,
+      "MALFORMED_MUTANT": 1,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 288
+    },
+    "self_audit": {
+     "checks": {
+      "architecture_drift_critical": 0,
+      "audit_chain_ok": true,
+      "census_orphans": 0,
+      "contamination_leaks": 0,
+      "dangling_evidence": 0,
+      "epistemic_audit_non_stale_findings": 0,
+      "evidence_ids_checked": 32,
+      "firewall_breaches": 0,
+      "proof_coverage_islands": 0,
+      "proof_coverage_partial": 0,
+      "stale_records_expected_after_source_advance": 44
+     },
+     "pass": true
+    },
+    "sha": "332f0962bc76d10d326d64d00d3e3a53e4cd62fd",
+    "tag": "mind-final-closure-candidate"
+   },
+   "generated_at": 1789564462.639219,
+   "packet": "MIND FINAL CLOSURE \u2014 full (non-delta) closure campaign on the exact repository state after PRIORITY OVERRIDE 'finish Mind first'",
+   "status": "FINAL CLOSURE \u2014 evidence fully bound; builder-verified; not independently audited; not release"
   }
  ],
  "defects": {
@@ -742,7 +841,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "CHECKPOINTS: \u2026 \u00b7 MU-MEGA-FINAL-01 base 0358d58 (frozen, audit pack delivered) \u00b7 PLATFORM-01 ba52b25 (bound)",
+ "status": "FINAL: MIND CLOSED at candidate 332f096 (tag mind-final-closure-candidate); Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

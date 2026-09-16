@@ -417,3 +417,27 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
   (c30e69e → ba52b25 → 4b9fe8f). Tag mind-universe-platform-01-gatescripts-candidate -> 6c735bd.
 - Two 300-second tool limits interrupted campaign runs during this session; each run was re-executed to completion and
   the frozen worktree verified clean before re-running; no partial evidence file was used.
+
+## MIND FINAL CLOSURE — candidate 332f096 (2026-09-16)
+
+Trigger: Founder + governance PRIORITY OVERRIDE — finish the active Mind programme before any Lion Land work.
+Executed as a FULL (non-delta) closure campaign on the exact repository state at override time, rather than
+another incremental delta, since this is the closing claim.
+
+- State at override: HEAD 332f096, product tree byte-identical to the last bound candidate (6c735bd); the three
+  commits since were documentation/evidence only.
+- Gate PASS: 1013/1013 x3, digest 94ef483783efb465, wrong-tree controls all REFUSED, refs unchanged, forge clean, no other writer.
+- FULL mutation campaign (all 349 declared MU/U/M/X/MM/LAB/SYS/ING/ANCHOR/EVR/DRAFT/CLI/HOSTILE/GATE mutants):
+  **349/349 KILLED**, 0 survived/malformed/timeout/not-applied, GREEN baseline (1013 tests), full restoration.
+- Inherited 288-mutant campaign: **287 KILLED + 1 MALFORMED_MUTANT** (4b_adversarial_injection_cleaned — the
+  known MU-D16 registry-indentation defect; unchanged, since the inherited registry is Captain lineage and not
+  ours to edit). The compilable repair equivalent for the same mutation intent KILLED inside the full 349-mutant
+  campaign on this identical candidate.
+- Harness self-test PASS on a green baseline; self-audit PASS (32 evidence ids, 0 dangling, 0 epistemic
+  violations, 0 architecture-drift critical findings, 0 contamination leaks, 0 proof-coverage islands/partials,
+  0 census orphans, audit chain intact, 0 firewall breaches).
+- Checkpoint gate PASS.
+- Tag `mind-final-closure-candidate` -> 332f096 (candidate); evidence tag `mind-final-closure-evidence` (this
+  commit). Frozen MU-MEGA candidate 0358d58, its evidence 0a4f302, the platform gate-scripts candidate 6c735bd
+  and the independent-audit package remain untouched and unsuperseded by this closure — this is a later,
+  additional checkpoint on the same lineage, not a replacement for any earlier one.
