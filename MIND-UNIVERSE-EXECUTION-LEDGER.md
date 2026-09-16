@@ -409,3 +409,11 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - Self-test control update: the unreachable-module control targeted scripts/mu_gate.py, which the new gate-script battery
   now imports (so a no-op mutation there SURVIVED instead of NOT_APPLIED — the self-test correctly reported FAIL). The
   control now targets scripts/mu_closure_reconcile.py, which no test imports. Candidate re-bound after the change.
+
+## MU-PLATFORM-01 GATE-SCRIPTS CHECKPOINT — candidate 6c735bd (2026-09-16)
+- Product modules unchanged since c30e69e (delta selected 5 mutants on changed assurance files: 5/5 KILLED). GATE mutants
+  8/8 KILLED on a GREEN baseline (1013). Gate PASS 1013/1013 x3 with the repaired digest (every result line counted,
+  RAN = MATCHED). Harness self-test PASS. Self-audit PASS. Checkpoint gate PASS, chained to the rehearsal campaign
+  (c30e69e → ba52b25 → 4b9fe8f). Tag mind-universe-platform-01-gatescripts-candidate -> 6c735bd.
+- Two 300-second tool limits interrupted campaign runs during this session; each run was re-executed to completion and
+  the frozen worktree verified clean before re-running; no partial evidence file was used.

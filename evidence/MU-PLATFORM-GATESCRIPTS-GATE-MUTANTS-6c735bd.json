@@ -1,0 +1,254 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1013
+ },
+ "generated_at": 1789529121.6018848,
+ "head": "6c735bd5391ea84fb489a13b78506d78ae0814bb",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "32513c953054fc6f",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_gate_scripts.DigestTests.test_completion_gate_uses_the_same_digest.test_completion_gate_uses_the_same_digest",
+     "test_mu_gate_scripts.DigestTests.test_digest_covers_every_result_line_form.test_digest_covers_every_result_line_form",
+     "test_mu_gate_scripts.DigestTests.test_digest_depends_on_test_identities_and_outcomes.test_digest_depends_on_test_identities_and_outcomes",
+     "test_mu_gate_scripts.DigestTests.test_polluted_result_line_is_not_credited.test_polluted_result_line_is_not_credited",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 5,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 4846,
+   "duration_s": 21.13,
+   "family": "VACUOUS_DIGEST",
+   "file": "scripts/mu_gate.py",
+   "import_crash": false,
+   "mutated_sha": "1c63615290908f35",
+   "name": "gate_digest_drops_result_lines",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "3637bcce9ea0726c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_gate_scripts.DigestTests.test_digest_depends_on_test_identities_and_outcomes.test_digest_depends_on_test_identities_and_outcomes",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 4609,
+   "duration_s": 20.34,
+   "family": "VACUOUS_DIGEST",
+   "file": "scripts/mu_gate.py",
+   "import_crash": false,
+   "mutated_sha": "c979c9bece655adb",
+   "name": "gate_digest_ignores_identities",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "d386ddeb7fa8d866",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_gate_scripts.DigestTests.test_polluted_result_line_is_not_credited.test_polluted_result_line_is_not_credited",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 4657,
+   "duration_s": 20.3,
+   "family": "UNRECONCILED_COUNT",
+   "file": "scripts/mu_gate.py",
+   "import_crash": false,
+   "mutated_sha": "62d1a1b13aafe077",
+   "name": "gate_reconciliation_removed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "714350c54d6a0800",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_gate_scripts.DigestTests.test_empty_or_countless_run_is_not_credited.test_empty_or_countless_run_is_not_credited",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 4544,
+   "duration_s": 21.12,
+   "family": "VACUOUS_PASS",
+   "file": "scripts/mu_gate.py",
+   "import_crash": false,
+   "mutated_sha": "3df0f3b5c251e927",
+   "name": "gate_empty_run_credited",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "67dfd728bd6d541c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 7170,
+   "duration_s": 21.29,
+   "family": "CONTROL_INVERTED",
+   "file": "scripts/mu_gate.py",
+   "import_crash": false,
+   "mutated_sha": "65d7b00bb24ebaf5",
+   "name": "gate_identity_probe_always_refuses",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "6395197211888127",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_checkpoint_gate.CheckpointGateTests.test_each_property_is_checked.test_each_property_is_checked",
+     "test_mu_checkpoint_gate.CheckpointGateTests.test_self_audit_evidence_is_checked_when_supplied.test_self_audit_evidence_is_checked_when_supplied",
+     "test_mu_gate_scripts.CheckpointGateReachabilityTests.test_checkpoint_gate_binds_head_strictly.test_checkpoint_gate_binds_head_strictly",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 5085,
+   "duration_s": 21.25,
+   "family": "IDENTITY_UNBOUND",
+   "file": "scripts/mu_checkpoint_gate.py",
+   "import_crash": false,
+   "mutated_sha": "d67afe7d552dc280",
+   "name": "gate_ckg_bind_accepts_any_head",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9b823894e3aa510a",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_gate_scripts.CheckpointGateReachabilityTests.test_checkpoint_gate_binds_head_strictly.test_checkpoint_gate_binds_head_strictly",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 5987,
+   "duration_s": 20.61,
+   "family": "DENOMINATOR_GAME",
+   "file": "scripts/mu_checkpoint_gate.py",
+   "import_crash": false,
+   "mutated_sha": "543aacdd8815ac3f",
+   "name": "gate_ckg_extra_verdicts_ignored",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "42daed590fdf3159",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_checkpoint_gate.CheckpointGateTests.test_each_property_is_checked.test_each_property_is_checked",
+     "test_mu_gate_scripts.CheckpointGateReachabilityTests.test_checkpoint_gate_binds_head_strictly.test_checkpoint_gate_binds_head_strictly",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 6263,
+   "duration_s": 21.1,
+   "family": "RED_BASELINE_ACCEPTED",
+   "file": "scripts/mu_checkpoint_gate.py",
+   "import_crash": false,
+   "mutated_sha": "b4eefcb899e84428",
+   "name": "gate_ckg_red_baseline_accepted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/tmp/mu-frozen-gate2",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 8,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 8
+}

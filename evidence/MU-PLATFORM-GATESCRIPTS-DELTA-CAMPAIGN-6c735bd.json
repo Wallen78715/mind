@@ -1,0 +1,189 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1013
+ },
+ "delta": {
+  "changed_files": [
+   "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+   "evidence/MU-PLATFORM-FLAKE-CAMPAIGN-b211d3f.json",
+   "evidence/MU-PLATFORM-REHEARSAL-CHECKPOINT-GATE-c30e69e.json",
+   "evidence/MU-PLATFORM-REHEARSAL-DELTA-CAMPAIGN-c30e69e.json",
+   "evidence/MU-PLATFORM-REHEARSAL-GATE-c30e69e.json",
+   "evidence/MU-PLATFORM-REHEARSAL-HARNESS-SELF-TEST-c30e69e.json",
+   "evidence/MU-PLATFORM-REHEARSAL-SELF-AUDIT-c30e69e.json",
+   "evidence/MU-PLATFORM-TOOLING-GATE-011ba15.json",
+   "mega/BUILDER-FINDING-MU-D23.md",
+   "scripts/mu_completion_gate.py",
+   "scripts/mu_gate.py",
+   "scripts/mu_mutation.py",
+   "tests/test_mu_checkpoint_gate.py",
+   "tests/test_mu_gate_scripts.py"
+  ],
+  "changed_since": "c30e69e"
+ },
+ "generated_at": 1789529367.608933,
+ "head": "6c735bd5391ea84fb489a13b78506d78ae0814bb",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "32513c953054fc6f",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_gate_scripts.DigestTests.test_completion_gate_uses_the_same_digest.test_completion_gate_uses_the_same_digest",
+     "test_mu_gate_scripts.DigestTests.test_digest_covers_every_result_line_form.test_digest_covers_every_result_line_form",
+     "test_mu_gate_scripts.DigestTests.test_digest_depends_on_test_identities_and_outcomes.test_digest_depends_on_test_identities_and_outcomes",
+     "test_mu_gate_scripts.DigestTests.test_polluted_result_line_is_not_credited.test_polluted_result_line_is_not_credited",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 5,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 4846,
+   "duration_s": 21.24,
+   "family": "VACUOUS_DIGEST",
+   "file": "scripts/mu_gate.py",
+   "import_crash": false,
+   "mutated_sha": "1c63615290908f35",
+   "name": "gate_digest_drops_result_lines",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "3637bcce9ea0726c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_gate_scripts.DigestTests.test_digest_depends_on_test_identities_and_outcomes.test_digest_depends_on_test_identities_and_outcomes",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 4609,
+   "duration_s": 20.01,
+   "family": "VACUOUS_DIGEST",
+   "file": "scripts/mu_gate.py",
+   "import_crash": false,
+   "mutated_sha": "c979c9bece655adb",
+   "name": "gate_digest_ignores_identities",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "d386ddeb7fa8d866",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_gate_scripts.DigestTests.test_polluted_result_line_is_not_credited.test_polluted_result_line_is_not_credited",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 4657,
+   "duration_s": 20.16,
+   "family": "UNRECONCILED_COUNT",
+   "file": "scripts/mu_gate.py",
+   "import_crash": false,
+   "mutated_sha": "62d1a1b13aafe077",
+   "name": "gate_reconciliation_removed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "714350c54d6a0800",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_gate_scripts.DigestTests.test_empty_or_countless_run_is_not_credited.test_empty_or_countless_run_is_not_credited",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 4544,
+   "duration_s": 20.32,
+   "family": "VACUOUS_PASS",
+   "file": "scripts/mu_gate.py",
+   "import_crash": false,
+   "mutated_sha": "3df0f3b5c251e927",
+   "name": "gate_empty_run_credited",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "67dfd728bd6d541c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1013
+   },
+   "battery_executed": true,
+   "bytes_changed": 7170,
+   "duration_s": 20.27,
+   "family": "CONTROL_INVERTED",
+   "file": "scripts/mu_gate.py",
+   "import_crash": false,
+   "mutated_sha": "65d7b00bb24ebaf5",
+   "name": "gate_identity_probe_always_refuses",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/tmp/mu-frozen-gate2",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 5,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 5
+}
