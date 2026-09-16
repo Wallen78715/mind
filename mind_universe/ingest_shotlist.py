@@ -92,48 +92,6 @@ class ShotlistIngestor:
         return report
 
 
-# ---------------------------------------------------------------------------
-# Governed Knowledge Bridge + HZ future-output contracts: VALIDATION ONLY. Nothing connects.
-BRIDGE_DOMAINS = ("WORLD", "CHARACTER", "SCENE", "EVIDENCE")
-HZ_OUTPUT_KINDS = ("scene_analysis", "character_knowledge_state", "continuity_finding", "causal_graph", "creative_options",
-                   "production_observations", "evidence_bundle")
-
-
-def validate_bridge_request(req):
-    v = []
-    for k in ("request_id", "domain", "purpose", "minimum_data", "epistemic_class_required", "evidence_ids", "provenance", "authority", "expiry"):
-        if k not in req:
-            v.append("missing %s" % k)
-    if req.get("domain") not in BRIDGE_DOMAINS:
-        v.append("domain %r not in %s" % (req.get("domain"), BRIDGE_DOMAINS))
-    if req.get("authority") not in (None, "NONE") and not isinstance(req.get("authority"), str):
-        v.append("authority must be NONE or a founder statement id")
-    if req.get("write"):
-        v.append("bridge requests cannot write; the Captain namespace is write-forbidden")
-    return v
-
-
-def validate_bridge_response(resp):
-    v = []
-    for k in ("request_id", "payload", "epistemic_class", "evidence_ids", "provenance", "limitations", "authority"):
-        if k not in resp:
-            v.append("missing %s" % k)
-    if resp.get("authority") != "NONE":
-        v.append("bridge responses carry no authority")
-    if resp.get("epistemic_class") in ("FACT", "CANON"):
-        v.append("a bridge response never asserts FACT/CANON")
-    return v
-
-
-def validate_hz_output(out):
-    v = []
-    for k in ("kind", "what_it_is", "what_it_is_not", "epistemic_class", "evidence_ids", "limitations", "authority"):
-        if k not in out:
-            v.append("missing %s" % k)
-    if out.get("kind") not in HZ_OUTPUT_KINDS:
-        v.append("kind %r not in %s" % (out.get("kind"), HZ_OUTPUT_KINDS))
-    if out.get("authority") != "NONE":
-        v.append("Mind-side outputs carry no production authority")
-    if out.get("connected"):
-        v.append("HZ is NOT CONNECTED; an output cannot claim a connection")
-    return v
+# The Governed Knowledge Bridge + HZ future-output contract validators moved to
+# mind_universe/contracts/__init__.py (they validate messages, not shot lists;
+# co-located with every other contract so the platform can expose them from one place).

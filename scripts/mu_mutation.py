@@ -1121,8 +1121,8 @@ PLATFORM_MUTATIONS = [
      "            \"layer_iii\": {\"states\": states, \"active\": [e for e, s in states.items() if s not in (\"OFF\",)], \"breaches\": len(self.firewall.report()[\"breaches\"])},",
      "            \"layer_iii\": {\"states\": {}, \"active\": [], \"breaches\": 0},", "STATE_HIDDEN"),
     ("plat_surface_drift_unversioned", "mind_universe/platform.py",
-     "PLATFORM_API_VERSION = \"1.0.0\"",
-     "PLATFORM_API_VERSION = \"1.0.1\"", "UNVERSIONED_SURFACE"),
+     "PLATFORM_API_VERSION = \"1.1.0\"",
+     "PLATFORM_API_VERSION = \"1.1.1\"", "UNVERSIONED_SURFACE"),
     ("contract_canon_output_accepted", "mind_universe/contracts/__init__.py",
      "        elif obj[\"truth\"] in FORBIDDEN_OUTPUT_TRUTH and name != \"scene\":",
      "        elif False:", "DERIVED_TO_CANON"),
@@ -1150,15 +1150,27 @@ SHOTLIST_MUTATIONS = [
     ("shl_row_evidence_not_per_row", "mind_universe/ingest_shotlist.py",
      "            ev = \"%s@%s#R%d\" % (src[\"source_id\"], src[\"version12\"], n)",
      "            ev = \"%s@%s\" % (src[\"source_id\"], src[\"version12\"])", "MISSING_PROVENANCE"),
-    ("bridge_write_allowed", "mind_universe/ingest_shotlist.py",
+    ("bridge_write_allowed", "mind_universe/contracts/__init__.py",
      "    if req.get(\"write\"):\n        v.append(\"bridge requests cannot write; the Captain namespace is write-forbidden\")",
      "    pass", "CAPTAIN_WRITE"),
-    ("bridge_response_authority", "mind_universe/ingest_shotlist.py",
+    ("bridge_response_authority", "mind_universe/contracts/__init__.py",
      "    if resp.get(\"authority\") != \"NONE\":\n        v.append(\"bridge responses carry no authority\")",
      "    pass", "AUTHORITY_ESCALATION"),
-    ("hz_output_claims_connection", "mind_universe/ingest_shotlist.py",
+    ("hz_output_claims_connection", "mind_universe/contracts/__init__.py",
      "    if out.get(\"connected\"):\n        v.append(\"HZ is NOT CONNECTED; an output cannot claim a connection\")",
      "    pass", "HZ_FAKE_CONNECTION"),
+]
+
+BRIDGE_SURFACE_MUTATIONS = [   # the platform-façade plug surface added for the bridge/HZ validators
+    ("plat_bridge_wrapper_ignores_violations", "mind_universe/platform.py",
+     "    def validate_bridge_request(req):\n        v = ct.validate_bridge_request(req)\n        return {\"valid\": not v, \"violations\": v, \"truth\": \"OBSERVATION\"}",
+     "    def validate_bridge_request(req):\n        v = ct.validate_bridge_request(req)\n        return {\"valid\": True, \"violations\": v, \"truth\": \"OBSERVATION\"}", "SILENT_VALIDATION_BYPASS"),
+    ("plat_doctor_hides_bridge_contracts", "mind_universe/platform.py",
+     "\"contracts\": {\"available\": sorted(list(ct.CONTRACTS) + [\"bridge_request\", \"bridge_response\", \"hz_output\"])},",
+     "\"contracts\": {\"available\": sorted(list(ct.CONTRACTS))},", "CAPABILITY_HIDDEN"),
+    ("cli_validate_malformed_json_uncaught", "mind_universe/cli_entry.py",
+     "        except (OSError, json.JSONDecodeError) as e:",
+     "        except NameError as e:", "UNHANDLED_CRASH"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

@@ -49,19 +49,26 @@ class ShotlistTests(unittest.TestCase):
     def test_bridge_and_hz_contracts_validate_and_grant_nothing(self):
         req = {"request_id": "r1", "domain": "CHARACTER", "purpose": "knowledge state", "minimum_data": ["character_id"], "epistemic_class_required": "OBSERVATION",
                "evidence_ids": [], "provenance": {}, "authority": "NONE", "expiry": 10}
-        self.assertEqual(igs.validate_bridge_request(req), [])
-        self.assertIn("cannot write", igs.validate_bridge_request(dict(req, write=True))[0])
-        self.assertTrue(igs.validate_bridge_request(dict(req, domain="PRODUCTION")))
+        self.assertEqual(ct.validate_bridge_request(req), [])
+        self.assertIn("cannot write", ct.validate_bridge_request(dict(req, write=True))[0])
+        self.assertTrue(ct.validate_bridge_request(dict(req, domain="PRODUCTION")))
         resp = {"request_id": "r1", "payload": {}, "epistemic_class": "OBSERVATION", "evidence_ids": [], "provenance": {}, "limitations": [], "authority": "NONE"}
-        self.assertEqual(igs.validate_bridge_response(resp), [])
-        self.assertTrue(igs.validate_bridge_response(dict(resp, epistemic_class="CANON")))
-        self.assertTrue(igs.validate_bridge_response(dict(resp, authority="FOUNDER")))
+        self.assertEqual(ct.validate_bridge_response(resp), [])
+        self.assertTrue(ct.validate_bridge_response(dict(resp, epistemic_class="CANON")))
+        self.assertTrue(ct.validate_bridge_response(dict(resp, authority="FOUNDER")))
         out = {"kind": "continuity_finding", "what_it_is": "analysis", "what_it_is_not": "a production decision", "epistemic_class": "INFERENCE",
                "evidence_ids": ["x"], "limitations": ["fixture"], "authority": "NONE"}
-        self.assertEqual(igs.validate_hz_output(out), [])
-        self.assertTrue(igs.validate_hz_output(dict(out, connected=True)))
-        self.assertTrue(igs.validate_hz_output(dict(out, kind="release_decision")))
+        self.assertEqual(ct.validate_hz_output(out), [])
+        self.assertTrue(ct.validate_hz_output(dict(out, connected=True)))
+        self.assertTrue(ct.validate_hz_output(dict(out, kind="release_decision")))
         self.assertEqual(self.P.hz.status()["status"], "NOT CONNECTED")
+        # the same validators are exposed on the platform façade itself (the plug surface)
+        r = self.P.validate_bridge_request(req); self.assertEqual((r["valid"], r["violations"], r["truth"]), (True, [], "OBSERVATION"))
+        self.assertFalse(self.P.validate_bridge_request(dict(req, write=True))["valid"])
+        self.assertTrue(self.P.validate_bridge_response(resp)["valid"])
+        self.assertTrue(self.P.validate_hz_output(out)["valid"])
+        self.assertIn("bridge_request", self.P.doctor()["contracts"]["available"])
+        self.assertIn("hz_output", self.P.doctor()["contracts"]["available"])
 
 
 if __name__ == "__main__":

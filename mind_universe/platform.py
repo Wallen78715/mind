@@ -14,6 +14,9 @@ own refusals. The façade adds:
   * a model-provider seam that is NOT CONFIGURED by default (§508): any call
     that would need a live model answers MODEL_NOT_CONFIGURED instead of
     manufacturing output
+  * `validate_bridge_request` / `validate_bridge_response` / `validate_hz_output`
+    — shape+authority validators for a future governed Captain bridge or HZ
+    consumer; pure functions of the message, never a connection
   * `to_json()` on every result (truth labels preserved)
 """
 import json
@@ -26,15 +29,16 @@ from captain_mind.capability import CapabilityRegistry
 from captain_mind.hz_boundary import HollywoodZeroContract
 from captain_mind.persistence import Store
 
-from . import adapters_readonly as ro, camera_mind as cam, causality as cz, character_mind as cm
+from . import adapters_readonly as ro, camera_mind as cam, causality as cz, character_mind as cm, contracts as ct
 from . import cross_checks as xc, decision_mind as dm, editorial_mind as em, epistemic as ep, evidence as evr
 from . import film_mind as fm, frontier_lab as lab, ingest as ig, ingest_shotlist as igs, knowledge as kn, meta_mind as mm, meta_mind2 as mm2
 from . import meta_mind3 as mm3, ownership as own, production_mind as pm, runtime_root as rr, staging_mind as sm, universe as uv
 
-PLATFORM_API_VERSION = "1.0.0"
+PLATFORM_API_VERSION = "1.1.0"   # 1.1.0: additive — bridge/HZ output contract validators exposed on the surface
 PLATFORM_LAWS = ("CAPTAIN namespace write FORBIDDEN", "HOLLYWOOD ZERO NOT CONNECTED", "Layer III OFF by default; outputs LAB_SIMULATION",
                  "no model provider configured by default (MODEL_NOT_CONFIGURED, never manufactured output)",
-                 "every result carries a truth label; every write goes through engine refusals")
+                 "every result carries a truth label; every write goes through engine refusals",
+                 "bridge/HZ output validators check shape and authority only; validating a message never connects it")
 
 
 class PlatformError(Exception):
@@ -118,6 +122,25 @@ class MindPlatform:
         if not fmt or not callable(factory):
             raise PlatformError("an ingestor needs a format name and a factory")
         self._ingestors[fmt.lower()] = factory
+
+    # -- bridge / HZ output validation (§ready-for-connection) --------------------
+    # Pure shape+authority checks; no state, no network, no connection. A future governed
+    # Captain bridge or HZ consumer validates its own messages against these before relying
+    # on them. Static because validation depends only on the message, never on a runtime.
+    @staticmethod
+    def validate_bridge_request(req):
+        v = ct.validate_bridge_request(req)
+        return {"valid": not v, "violations": v, "truth": "OBSERVATION"}
+
+    @staticmethod
+    def validate_bridge_response(resp):
+        v = ct.validate_bridge_response(resp)
+        return {"valid": not v, "violations": v, "truth": "OBSERVATION"}
+
+    @staticmethod
+    def validate_hz_output(out):
+        v = ct.validate_hz_output(out)
+        return {"valid": not v, "violations": v, "truth": "OBSERVATION"}
         return {"format": fmt.lower(), "truth": "OBSERVATION"}
 
     def ingest(self, text, fmt="fountain", name=None, **options):
@@ -171,6 +194,7 @@ class MindPlatform:
             "hollywood_zero": self.hz.status(),
             "model_provider": {"state": self.model.state, "note": "deterministic capability needs no model; nothing is manufactured"},
             "layer_iii": {"states": states, "active": [e for e, s in states.items() if s not in ("OFF",)], "breaches": len(self.firewall.report()["breaches"])},
+            "contracts": {"available": sorted(list(ct.CONTRACTS) + ["bridge_request", "bridge_response", "hz_output"])},
             "evidence_registry": {"sources": len(self.evidence.sources()["sources"])},
             "audit_chain_ok": self.audit.verify_chain() == len(self.audit.entries()),
             "ingestors": sorted(self._ingestors), "truth": "OBSERVATION", "at": time.time()})

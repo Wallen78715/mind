@@ -16,7 +16,8 @@ from mind_universe.platform import MindPlatform, ModelNotConfigured, PLATFORM_AP
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLE = "Title: THE HARBOUR KEY\n\nINT. HARBOUR OFFICE - NIGHT\n\nALEX\nWhere is it?\n\nSAM\nWhere you left it.\n\nEXT. HARBOUR - CONTINUOUS\n\nMIRA\nDone?\n"
-FROZEN_OPERATIONS = ["anchor", "doctor", "ingest", "register_ingestor", "register_source", "report", "resolve_evidence", "to_json"]
+FROZEN_OPERATIONS = ["anchor", "doctor", "ingest", "register_ingestor", "register_source", "report", "resolve_evidence", "to_json",
+                     "validate_bridge_request", "validate_bridge_response", "validate_hz_output"]
 
 
 class PlatformTests(unittest.TestCase):
@@ -42,6 +43,22 @@ class PlatformTests(unittest.TestCase):
         self.assertEqual(d["layer_iii"]["active"], []); self.assertEqual(set(d["layer_iii"]["states"].values()), {"OFF"})
         self.assertEqual(d["orphans"], []); self.assertTrue(d["audit_chain_ok"])
         self.assertEqual(len(d["layer_iii"]["states"]), len(lab.ENGINES))
+        self.assertEqual(set(d["contracts"]["available"]), set(ct.CONTRACTS) | {"bridge_request", "bridge_response", "hz_output"})
+
+    def test_bridge_and_hz_validators_are_pure_and_never_connect(self):
+        req = {"request_id": "r1", "domain": "WORLD", "purpose": "p", "minimum_data": [], "epistemic_class_required": "OBSERVATION",
+               "evidence_ids": [], "provenance": {}, "authority": "NONE", "expiry": 1}
+        r = MindPlatform.validate_bridge_request(req)
+        self.assertEqual((r["valid"], r["violations"], r["truth"]), (True, [], "OBSERVATION"))
+        bad = MindPlatform.validate_bridge_request(dict(req, write=True))
+        self.assertFalse(bad["valid"]); self.assertIn("cannot write", bad["violations"][0])
+        resp = {"request_id": "r1", "payload": {}, "epistemic_class": "OBSERVATION", "evidence_ids": [], "provenance": {}, "limitations": [], "authority": "NONE"}
+        self.assertTrue(MindPlatform.validate_bridge_response(resp)["valid"])
+        self.assertFalse(MindPlatform.validate_bridge_response(dict(resp, epistemic_class="CANON"))["valid"])
+        out = {"kind": "scene_analysis", "what_it_is": "x", "what_it_is_not": "y", "epistemic_class": "INFERENCE", "evidence_ids": [], "limitations": [], "authority": "NONE"}
+        self.assertTrue(MindPlatform.validate_hz_output(out)["valid"])
+        self.assertFalse(MindPlatform.validate_hz_output(dict(out, connected=True))["valid"])
+        # called on the class itself above: no runtime root or universe instance needed to validate a message
 
     def test_model_seam_never_manufactures_output(self):
         with self.assertRaises(ModelNotConfigured):
@@ -120,6 +137,15 @@ class PlatformTests(unittest.TestCase):
         rc, out = run("--root", root, "--universe", "u1", "ingest", "--file", f); self.assertEqual((rc, out["scenes"]), (0, 2))
         rc, out = run("--root", root, "--universe", "u1", "anchor", "--scene", "S1", "--time", "5", "--evidence", "x:1"); self.assertEqual(rc, 2)
         rc, out = run("--root", root, "--universe", "u1", "ingest", "--file", f, "--format", "finaldraft"); self.assertEqual((rc, out["refused"]), (3, "SourceFormatNotRegistered"))
+        good = os.path.join(self.tmp, "req.json"); bad_json = os.path.join(self.tmp, "bad.json")
+        with open(good, "w") as fh:
+            json.dump({"request_id": "r1", "domain": "WORLD", "purpose": "p", "minimum_data": [], "epistemic_class_required": "OBSERVATION",
+                      "evidence_ids": [], "provenance": {}, "authority": "NONE", "expiry": 1}, fh)
+        with open(bad_json, "w") as fh:
+            fh.write("{not json")
+        rc, out = run("validate", "--kind", "bridge-request", "--file", good); self.assertEqual((rc, out["valid"]), (0, True))    # stateless: no --root/--universe
+        rc, out = run("validate", "--kind", "bridge-request", "--file", bad_json); self.assertEqual((rc, out["refused"]), (2, "JSONDecodeError"))
+        rc, out = run("validate", "--kind", "bridge-request", "--file", os.path.join(self.tmp, "missing.json")); self.assertEqual((rc, out["refused"]), (2, "FileNotFoundError"))
 
 
 if __name__ == "__main__":

@@ -441,3 +441,35 @@ another incremental delta, since this is the closing claim.
   commit). Frozen MU-MEGA candidate 0358d58, its evidence 0a4f302, the platform gate-scripts candidate 6c735bd
   and the independent-audit package remain untouched and unsuperseded by this closure — this is a later,
   additional checkpoint on the same lineage, not a replacement for any earlier one.
+
+## MU-PLATFORM-01 — bridge/HZ contract validators re-homed and exposed on the plug surface (2026-09-16)
+
+Trigger: Founder directive "make mind ready, do all connection possible, finish as much as possible" following
+MIND FINAL CLOSURE. Genuinely connectable work within sandbox limits (no network; HZ, a live model provider and
+the Captain write bridge remain correctly NOT CONNECTED / FORBIDDEN by design, not "unfinished").
+
+- Found: the Governed Knowledge Bridge and HZ future-output contract validators (`validate_bridge_request`,
+  `validate_bridge_response`, `validate_hz_output`) existed and were tested, but lived in
+  `mind_universe/ingest_shotlist.py` — unrelated to shot lists — and were never exposed through
+  `mind_universe/platform.py`, the module whose stated purpose is "the plug surface."
+- Relocated the three validators (+ `BRIDGE_DOMAINS`, `HZ_OUTPUT_KINDS`) to `mind_universe/contracts/__init__.py`,
+  the correct home alongside every other contract.
+- Exposed them on `MindPlatform` as stateless `@staticmethod`s so a future integrator can validate a message
+  without constructing a runtime: `validate_bridge_request`, `validate_bridge_response`, `validate_hz_output`.
+- `doctor()` now reports `"contracts": {"available": [...]}` — the plug surface is now self-describing.
+- `PLATFORM_API_VERSION` bumped 1.0.0 -> 1.1.0 (disclosed, additive; `FROZEN_OPERATIONS` in the platform test
+  updated deliberately, matching its own "any change must be deliberate" discipline).
+- Added console command `mu validate --kind bridge-request|bridge-response|hz-output --file <json>` (stateless,
+  no `--root`/`--universe` needed); malformed/missing input refused cleanly (exit 2), invalid-but-parsed message
+  reported with `valid: false` (exit 1), valid message exit 0.
+- Tests updated/added across `test_mu_ingest_shotlist.py`, `test_mu_platform.py`, `test_mu_plug_and_play_rehearsal.py`;
+  full battery caught two stale references while landing this (an old hardcoded version string in the rehearsal
+  test, a stale mutation-harness anchor for the old version line) — both fixed.
+- 3 new mutants (`BRIDGE_SURFACE_MUTATIONS`): wrapper silently reporting valid regardless of violations, doctor
+  hiding the new contracts from discovery, CLI crashing uncaught on malformed input instead of refusing cleanly.
+  3 existing mutants (`bridge_write_allowed`, `bridge_response_authority`, `hz_output_claims_connection`)
+  relocated to their new file. Declared total 349 -> 352.
+- Explicitly NOT touched, because there is nothing to finish: HZ (absent machine-wide, no service exists to
+  connect to), a live model provider (no network access in this sandbox; the `ModelProviderSeam` plug point was
+  already complete and tested), the Captain write bridge (`doctor().captain.bridge == "NONE"` is the permanent
+  security boundary this whole project enforces, not a pending connection).

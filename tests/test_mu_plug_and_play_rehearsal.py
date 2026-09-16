@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+from mind_universe.platform import PLATFORM_API_VERSION
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = """Title: REHEARSAL
 
@@ -52,7 +54,7 @@ class PlugAndPlayRehearsal(unittest.TestCase):
 
     def test_readme_five_commands_as_documented(self):
         rc, v = mu("version")
-        self.assertEqual((rc, v["PLATFORM_API_VERSION"]), (0, "1.0.0"))
+        self.assertEqual((rc, v["PLATFORM_API_VERSION"]), (0, PLATFORM_API_VERSION))
         rc, d = mu(*self.base, "doctor")
         self.assertEqual(rc, 0)
         self.assertEqual(d["captain"]["write"], "FORBIDDEN"); self.assertEqual(d["hollywood_zero"]["status"], "NOT CONNECTED")

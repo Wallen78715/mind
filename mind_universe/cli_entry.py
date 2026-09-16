@@ -13,6 +13,8 @@ def main(argv=None):
     sub.add_parser("version")
     sub.add_parser("surface")
     sub.add_parser("doctor")
+    p = sub.add_parser("validate"); p.add_argument("--kind", required=True, choices=["bridge-request", "bridge-response", "hz-output"])
+    p.add_argument("--file", required=True, help="path to a JSON file holding the message to check")
     p = sub.add_parser("ingest"); p.add_argument("--file", required=True); p.add_argument("--format", default="fountain"); p.add_argument("--name", default=None)
     p.add_argument("--map", action="append", default=[], metavar="FIELD=COLUMN",
                    help="declared column mapping for tabular formats (e.g. --map scene=Scene --map label=Shot); never guessed")
@@ -25,6 +27,16 @@ def main(argv=None):
         print(json.dumps({"PLATFORM_API_VERSION": PLATFORM_API_VERSION, "truth": "OBSERVATION"})); return 0
     if a.cmd == "surface":
         print(json.dumps(MindPlatform.surface(), indent=1, sort_keys=True)); return 0
+    if a.cmd == "validate":
+        try:
+            with open(a.file, "r", encoding="utf-8") as fh:
+                obj = json.load(fh)
+        except (OSError, json.JSONDecodeError) as e:
+            print(json.dumps({"refused": type(e).__name__, "detail": str(e), "truth": "UNKNOWN"})); return 2
+        fn = {"bridge-request": MindPlatform.validate_bridge_request, "bridge-response": MindPlatform.validate_bridge_response,
+              "hz-output": MindPlatform.validate_hz_output}[a.kind]
+        out = fn(obj)
+        print(json.dumps(out, indent=1, sort_keys=True)); return 0 if out["valid"] else 1
     if not a.root or not a.universe:
         print(json.dumps({"error": "--root and --universe are required", "truth": "UNKNOWN"})); return 2
     try:

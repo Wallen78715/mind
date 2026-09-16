@@ -6,7 +6,8 @@ production or release ready, Hollywood Zero NOT CONNECTED, no real screenplay ha
 ## Install (offline sandbox tested)
 ```
 pip install -e . --no-build-isolation      # requires Python ≥ 3.10, setuptools present; no other dependencies
-mu version                                  # {"PLATFORM_API_VERSION": "1.0.0", ...}
+mu version                                  # {"PLATFORM_API_VERSION": "1.1.0", ...}
+mu validate --kind bridge-request --file req.json   # stateless shape/authority check; never connects
 ```
 
 ## Plug in (five commands)
