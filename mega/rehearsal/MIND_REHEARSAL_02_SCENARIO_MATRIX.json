@@ -71,8 +71,26 @@
       "OPERATOR_ACCESSIBLE": "YES — doctor() lists every contract by name; the CLI validate command needs no source reading",
       "note": "hostile content stays content in BOTH formats; format parity holds on every measured invariant; the connection surface validates without ever creating connection state"
     },
-    "F_the_coverage_film": {"status": "NOT_RUN", "note": "camera/staging/editorial creative-judgment floor not yet pressure-tested this programme"},
-    "G_the_sound_film": {"status": "NOT_RUN", "note": "sound/music as information carrier not yet pressure-tested this programme"},
+    "F_the_coverage_film": {
+      "status": "RUN", "findings": "15/15 pass (combined with G), no product defect",
+      "INGESTED": "YES", "EVIDENCE_BOUND": "YES", "UNIVERSE_BUILT": "YES",
+      "KNOWLEDGE_CORRECT": "NOT_APPLICABLE", "BELIEF_CORRECT": "NOT_APPLICABLE", "AUDIENCE_STATE_CORRECT": "NOT_APPLICABLE",
+      "CAUSALITY_CORRECT": "NOT_APPLICABLE", "CONTINUITY_CORRECT": "NOT_APPLICABLE", "SETUP_PAYOFF_USEFUL": "NOT_APPLICABLE",
+      "CHARACTER_REASONING_USEFUL": "NOT_APPLICABLE",
+      "CINEMATIC_ANALYSIS_USEFUL": "YES — coverage()/necessity() correctly expose consequences (SUPPORTED/UNSUPPORTED, UNIQUE_VALUE/POSSIBLY_REDUNDANT) while every verdict stays CREATIVE_JUDGMENT; absence of declared options is UNKNOWN, never a false failure; nothing is ever auto-deleted",
+      "COUNTERFACTUAL_SAFE": "NOT_APPLICABLE",
+      "EXPLANATION_TRACEABLE": "YES — every intent/option/finding carries evidence", "OPERATOR_ACCESSIBLE": "YES"
+    },
+    "G_the_sound_film": {
+      "status": "RUN", "findings": "15/15 pass (combined with F), no product defect",
+      "INGESTED": "YES", "EVIDENCE_BOUND": "YES", "UNIVERSE_BUILT": "YES",
+      "KNOWLEDGE_CORRECT": "NOT_APPLICABLE", "BELIEF_CORRECT": "NOT_APPLICABLE", "AUDIENCE_STATE_CORRECT": "NOT_APPLICABLE",
+      "CAUSALITY_CORRECT": "NOT_APPLICABLE", "CONTINUITY_CORRECT": "NOT_APPLICABLE", "SETUP_PAYOFF_USEFUL": "NOT_APPLICABLE",
+      "CHARACTER_REASONING_USEFUL": "NOT_APPLICABLE",
+      "CINEMATIC_ANALYSIS_USEFUL": "YES — sound is a real evidence-backed element (including SILENCE as first-class, not privileged); an unlinked sound stays OBSERVATION/UNKNOWN, nothing inferred without evidence; a POV link is refused against a nonexistent character",
+      "COUNTERFACTUAL_SAFE": "NOT_APPLICABLE",
+      "EXPLANATION_TRACEABLE": "YES", "OPERATOR_ACCESSIBLE": "YES"
+    },
     "realistic_scale_synthetic_screenplay": {"status": "NOT_RUN", "note": "§027's 90-120 scene, multi-character, multi-reveal scale fixture not yet built"}
   }
 }

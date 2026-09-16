@@ -20,15 +20,15 @@ proven fixed. Where something was not yet tested, that is stated plainly rather 
 | I — The Character Film | says/knows/motive/agency as separate tracks | 14/14, found+fixed **MU-D31** |
 | Parity + Hostile + Connection | Fountain↔FDX equivalence, hostile content, bridge/HZ validators | 35/35, no defect |
 | Systematic sweep after MU-D31 | codebase-wide pattern search | found+fixed **MU-D32** |
+| F+G — Coverage & Sound | camera coverage/necessity, sound as information | 15/15, no defect |
 
-**115/115 rehearsal findings pass. 4 confirmed product defects found and fixed, each under full discipline**
+**130/130 rehearsal findings pass. 4 confirmed product defects found and fixed, each under full discipline**
 (isolated repro, minimal repair, regression test, mutation coverage, full battery, gate, self-audit, checkpoint
 gate, clean-room restore). Full detail: `MIND_REHEARSAL_02_FINDINGS.json`. Per-film status matrix:
 `MIND_REHEARSAL_02_SCENARIO_MATRIX.json`.
 
-**Not yet run:** F (Coverage/camera-staging-editorial creative judgment), G (Sound), the realistic-scale
-(90–120 scene) synthetic screenplay, a full formal disconnected-machinery census across every engine (one
-targeted sweep was done and it found MU-D32; a complete one has not).
+**Not yet run:** the realistic-scale (90–120 scene) synthetic screenplay, a full formal disconnected-machinery
+census across every engine (two targeted sweeps were done, finding MU-D32; a complete one has not).
 
 ## The one real shape all four defects share
 
@@ -64,38 +64,51 @@ Based only on what has actually been driven end-to-end so far, not on architectu
 - Setup/payoff detection genuinely works, but only by manually composing three separate calls (continuity +
   causality + audience state) — there is no single "was this a real setup" question a writer could ask today
   without knowing the internals. That composition gap is real work, not creative interpretation.
-- Everything under Layer III (staging quality, coverage, editorial rhythm, sound-as-information) remains
-  entirely unpressure-tested by this programme. Until Scenarios F and G run, no honest claim can be made about
-  whether the cinematic-craft side of the platform is production-shaped or still shallow.
+- Coverage and necessity analysis (Scenarios F+G) work correctly and honestly — SUPPORTED/UNSUPPORTED,
+  UNIQUE_VALUE/POSSIBLY_REDUNDANT, every verdict properly labeled CREATIVE_JUDGMENT — but they only answer
+  questions the caller already knows how to frame precisely (declared editorial options, declared shot
+  intents). A working editor would still need to translate "does this scene cut together" into the platform's
+  vocabulary themselves; nothing here yet infers the editorial options a scene implies.
+- Sound tracking is real and correctly conservative (nothing inferred until evidence links it), but is
+  similarly manual: nothing yet flags "this off-screen sound looks like it might carry information" on its
+  own — a human still has to notice the ring and decide to record it.
 
 **The single most consequential finding for a filmmaker specifically:** before this programme, a writer who
 asked the platform "does this prop's story make sense" (continuity_report) or "does what she said match what
 she knows" (says_vs_knows) would have silently gotten an empty or UNKNOWN answer on virtually EVERY real
 screenplay, because both fixed workflows are the only ones the platform's own CLI and README actually
-document. That is now fixed and independently re-verified in a third narrative (Scenario B).
+document. That is now fixed and independently re-verified in a third narrative (Scenario B). The
+previously-untested craft floor (Scenarios F+G) turned out to hold up correctly on first rehearsal — a
+genuinely positive result, though it was checked against far fewer adversarial angles than the narrative floor
+received, since this was its first exposure to any rehearsal at all.
 
 ## Answering §051's final question, honestly, with what exists today
 
 **If a serious screenwriter handed Mind a screenplay tomorrow:** it would correctly ingest it (Fountain or
 FDX), correctly separate screen order from story time once anchored, correctly track who knows what and when
 without ever inventing knowledge a character has no path to, correctly track prop/costume/injury continuity
-across the whole draft, correctly distinguish a real causal claim from mere scene adjacency, and correctly
-resist a hostile note embedded in the script trying to talk its way into canon, HZ, or the Captain namespace.
-It would NOT yet tell the writer anything about whether a scene is well-covered, whether an edit's rhythm
-works, or whether sound is carrying information the way the writer intends — those floors are unexercised.
+across the whole draft, correctly distinguish a real causal claim from mere scene adjacency, correctly resist
+a hostile note embedded in the script trying to talk its way into canon, HZ, or the Captain namespace, and —
+if the caller does the work of declaring intended shots and editorial options — correctly tell them whether
+their coverage plan is actually supported by what was shot, without ever dressing up an opinion as fact. It
+would NOT yet infer any of that framing on its own: nobody has yet exercised whether it can go from a raw
+scene to "here is what coverage this probably needs," only whether it can grade coverage against a plan a
+human already stated.
 
 **The three highest-value things still preventing this from being a genuinely powerful cinematic intelligence
 product**, in the order this rehearsal programme actually surfaced them:
-1. **The cinematic-craft floor (camera, staging, editorial, sound) is completely unpressure-tested.** Given
-   how much was wrong in the narrative/continuity floor before this programme touched it, an untested craft
-   floor should not be assumed sound merely because its code exists and has unit tests written the "direct
-   API" way — that is exactly the blind spot that hid MU-D31 and MU-D32.
-2. **No real screenplay has ever been run through any of this.** Every result above, including every fixed
-   defect, is proven only against synthetic fixtures built specifically to exercise a known mechanism. A real
-   draft, with real writer messiness, is a different and harder test the platform has never faced.
-3. **Setup/payoff, and likely other "obviously useful" filmmaker questions, require manual composition of
-   several low-level calls today.** The underlying pieces are correct (now that D32 is fixed), but there is no
-   single, documented, operator-facing question a writer can ask and get the composed answer directly.
+1. **No real screenplay has ever been run through any of this.** Every result above, including every fixed
+   defect and every craft-floor pass, is proven only against synthetic fixtures built specifically to exercise
+   a known mechanism. A real draft, with real writer messiness, is a different and harder test the platform
+   has never faced.
+2. **Setup/payoff, coverage planning, and likely other "obviously useful" filmmaker questions require manual
+   composition or manual framing today.** The underlying pieces are now confirmed correct (continuity, sound,
+   coverage all pass their first real pressure test), but there is no single, documented, operator-facing
+   question a writer can ask and get a composed, self-framing answer directly.
+3. **The craft floor's first rehearsal was necessarily narrower than the narrative floor's.** Fifteen checks
+   against camera and editorial is a real first result, not a thorough one — the narrative floor took four
+   scenarios and a systematic sweep to surface four real defects; one clean pass on the craft floor is
+   encouraging, not conclusive, until it receives comparable pressure.
 
 ## Truth ceiling (unchanged)
 
