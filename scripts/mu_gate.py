@@ -88,6 +88,17 @@ def wrong_tree_controls(repo):
     return out
 
 
+def digest_from_stderr(stderr):
+    """Pure digest of a verbose unittest run: every result line (name-form or docstring-form) plus RAN/MATCHED.
+    ok is False unless the run reported OK and every executed test has an intact result line."""
+    lines = sorted(m.group(0) for m in _RESULT_RE.finditer(stderr))
+    ran = re.search(r"^Ran (\d+) tests?", stderr, re.M)
+    n = int(ran.group(1)) if ran else None
+    ok = bool(re.search(r"^OK\s*", stderr, re.M)) and n is not None and len(lines) == n and n > 0
+    digest = hashlib.sha256(("\n".join(lines) + "\nRAN=%s MATCHED=%d" % (n if n is not None else "?", len(lines))).encode("utf-8")).hexdigest()
+    return {"lines": lines, "ran": n or 0, "matched": len(lines), "ok": ok, "digest": digest}
+
+
 def battery_run(repo, expected_head):
     env = scrubbed({ti.ENV_EXPECTED_HEAD: expected_head, ti.ENV_EXPECTED_ROOT: repo})
     pre = subprocess.run([sys.executable, "-m", "mind_universe.target_identity"], cwd=repo,
@@ -96,14 +107,9 @@ def battery_run(repo, expected_head):
         return {"ok": False, "reason": "identity refused", "stderr": pre.stderr[-400:]}
     r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
                        cwd=repo, capture_output=True, text=True, env=env)
-    lines = sorted(m.group(0) for m in _RESULT_RE.finditer(r.stderr))
-    ran = re.search(r"^Ran (\d+) tests", r.stderr, re.M)
-    digest = hashlib.sha256(("\n".join(lines) + "\nRAN=%s MATCHED=%d" % (ran.group(1) if ran else "?", len(lines))).encode("utf-8")).hexdigest()
-    ok = r.returncode == 0 and bool(re.search(r"^OK\s*$", r.stderr, re.M))
-    if not ran or len(lines) != int(ran.group(1)):
-        ok = False   # every executed test must have an intact result line (MU-D24/MU-D25)
-    return {"ok": ok, "ran": int(ran.group(1)) if ran else 0, "digest": digest,
-            "result_lines": len(lines), "identity": pre.stdout.strip()[:2000]}
+    d = digest_from_stderr(r.stderr)
+    return {"ok": d["ok"] and r.returncode == 0, "ran": d["ran"], "digest": d["digest"],
+            "result_lines": d["matched"], "identity": pre.stdout.strip()[:2000]}
 
 
 def main(argv=None):

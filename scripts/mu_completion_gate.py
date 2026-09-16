@@ -36,6 +36,18 @@ def sh(cmd):
     return subprocess.check_output(cmd, shell=True, text=True, cwd=REPO).strip()
 
 
+def _load_gate():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("scripts.mu_gate", os.path.join(REPO, "scripts", "mu_gate.py"))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("scripts.mu_gate", mod)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_gate = _load_gate()
+
+
 def battery(runs=3):
     digests, counts = [], []
     for _ in range(runs):
@@ -44,16 +56,10 @@ def battery(runs=3):
         # any passing battery — identical across runs by construction, not by evidence
         p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], cwd=REPO, capture_output=True, text=True)
         ok = p.returncode == 0 and p.stderr.strip().splitlines()[-1].startswith("OK")
-        m = re.search(r"Ran (\d+) tests", p.stderr)
-        # strict result lines only (name (module.Class.name) ... ok|FAIL|ERROR|skipped...); a test whose output
-        # pollutes its own result line is counted as MISSING and makes the run non-creditable
-        # a verbose result line is either "name (module.Class.name) ... ok" or, for tests with a docstring,
-        # "<first docstring line> ... ok" on the line after the name; both forms end with the outcome token
-        lines = sorted(m.group(0) for m in re.finditer(r"^.+ \.\.\. (ok|FAIL|ERROR|skipped.*)$", p.stderr, re.M))
-        ran = int(m.group(1)) if m else 0
-        if not lines or len(lines) != ran:
-            ok = False   # every executed test must have an intact result line
-        digests.append(hashlib.sha256(("\n".join(lines) + "\nRAN=%d MATCHED=%d\n" % (ran, len(lines)) + ("OK" if ok else "FAIL")).encode()).hexdigest()[:16])
+        m = re.search(r"Ran (\d+) tests?", p.stderr)
+        d = _gate.digest_from_stderr(p.stderr)      # one digest definition for both gates (MU-D23/24/25)
+        ok = ok and d["ok"]
+        digests.append(d["digest"][:16])
         counts.append((int(m.group(1)) if m else 0, ok))
     return {"runs": counts, "digests": digests, "all_ok": all(c[1] for c in counts), "identical": len(set(digests)) == 1}
 

@@ -1194,6 +1194,33 @@ REHEARSAL_MUTATIONS = [
      "                        if \"=\" not in item:\n                            item = item + \"=\" + item", "FORMAT_GUESSED"),
 ]
 
+GATE_MUTATIONS = [
+    ("gate_digest_drops_result_lines", "scripts/mu_gate.py",
+     "    lines = sorted(m.group(0) for m in _RESULT_RE.finditer(stderr))\n    ran = re.search(",
+     "    lines = []\n    ran = re.search(", "VACUOUS_DIGEST"),
+    ("gate_digest_ignores_identities", "scripts/mu_gate.py",
+     "    digest = hashlib.sha256((\"\\n\".join(lines) + \"\\nRAN=%s MATCHED=%d\" % (n if n is not None else \"?\", len(lines))).encode(\"utf-8\")).hexdigest()",
+     "    digest = hashlib.sha256((\"RAN=%s MATCHED=%d\" % (n if n is not None else \"?\", len(lines))).encode(\"utf-8\")).hexdigest()", "VACUOUS_DIGEST"),
+    ("gate_reconciliation_removed", "scripts/mu_gate.py",
+     "    ok = bool(re.search(r\"^OK\\s*\", stderr, re.M)) and n is not None and len(lines) == n and n > 0",
+     "    ok = bool(re.search(r\"^OK\\s*\", stderr, re.M)) and n is not None and n > 0", "UNRECONCILED_COUNT"),
+    ("gate_empty_run_credited", "scripts/mu_gate.py",
+     "and n is not None and len(lines) == n and n > 0",
+     "and n is not None and len(lines) == n", "VACUOUS_PASS"),
+    ("gate_identity_probe_always_refuses", "scripts/mu_gate.py",
+     "    return {\"rc\": r.returncode, \"refused\": \"TARGET_IDENTITY_REFUSED\" in r.stderr,",
+     "    return {\"rc\": r.returncode, \"refused\": True,", "CONTROL_INVERTED"),
+    ("gate_ckg_bind_accepts_any_head", "scripts/mu_checkpoint_gate.py",
+     "        if not head or not (head == cand or (len(cand) >= 7 and head.startswith(cand))):",
+     "        if False:", "IDENTITY_UNBOUND"),
+    ("gate_ckg_extra_verdicts_ignored", "scripts/mu_checkpoint_gate.py",
+     "            if v != \"KILLED\" and s.get(v, 0) != 0:",
+     "            if False:", "DENOMINATOR_GAME"),
+    ("gate_ckg_red_baseline_accepted", "scripts/mu_checkpoint_gate.py",
+     "        if not base.get(\"green\"):\n            findings.append(\"%s baseline was not GREEN (or was skipped)\" % name)",
+     "        if False:\n            findings.append(\"%s baseline was not GREEN (or was skipped)\" % name)", "RED_BASELINE_ACCEPTED"),
+]
+
 # Self-test controls: (expected verdict, mutant). Proves the harness can
 # emit each verdict for the right reason (§11.5 meta-evidence).
 SELF_TEST_CONTROLS = [
