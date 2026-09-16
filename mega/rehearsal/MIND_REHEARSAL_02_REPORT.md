@@ -123,6 +123,33 @@ product**, in the order this rehearsal programme actually surfaced them:
    not written the messy way a real writer works. That is the one test class this entire programme has never
    attempted.
 
+## The operator-surface boundary — a precise finding, not previously stated this clearly
+
+Every capability this whole rehearsal programme demonstrated — knowledge and belief tracking, secrets and
+reveals, causal links, continuity attributes, motive and agency, camera coverage, sound, music clearance —
+was reached by constructing a `MindPlatform` object in Python and calling its engine attributes
+(`P.knowledge`, `P.causality`, `P.character`, `P.camera`, `P.editorial`, `P.production`, and five more)
+directly. **None of it is reachable through the `mu` command-line tool, and none of it is on
+`MindPlatform`'s own façade.**
+
+The façade discloses 11 operations (`version, surface, doctor, validate, ingest, source, anchor, report,
+resolve, register_ingestor, to_json`) and honestly lists all 18 engines it wires together in `surface()`'s
+own output — nothing is hidden. But disclosing an engine's name is not the same as making it operable: none
+of the 18 engines' own methods are wrapped by the façade or exposed as CLI flags. A curious operator running
+`mu surface` would correctly learn that a `causality` engine exists; they would learn nothing about `link()`,
+`detect_contradictions()`, or how to call either, without reading `mind_universe/causality.py` directly.
+
+This is very likely intentional, not an oversight — the façade's own docstring frames it as deliberately
+"small" and "versioned," which is a defensible safety posture: `ingest`/`anchor`/`report`/`resolve` are the
+provenance-and-evidence-critical operations, and keeping the reviewable surface narrow limits what an
+un-reviewed caller can do. But the practical consequence, stated plainly for whoever makes the next product
+decision here: **today, getting any of this program's real value requires a developer writing Python against
+the engines directly. A screenwriter or continuity supervisor with no engineering background could not reach
+any of it through the tool as currently exposed** — not `mu`, not the README's five-command flow, nothing.
+Whether to grow the façade/CLI to cover more of this, and how much, is a scope decision outside a rehearsal
+programme's remit; this finding exists so that decision can be made with the actual boundary stated exactly,
+not assumed.
+
 ## Truth ceiling (unchanged)
 
 SANDBOX_LOCAL · BUILDER_VERIFIED · NOT INDEPENDENTLY AUDITED · NOT PRODUCTION/RELEASE READY · HZ NOT CONNECTED ·

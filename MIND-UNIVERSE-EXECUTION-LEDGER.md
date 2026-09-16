@@ -943,3 +943,23 @@ a duplication bug (two different things sharing one field name):
 
 Both checked and resolved clean — real negative evidence, not silence. This closes out the duplicated-concepts
 angle of §036 to the extent it was practical to check without descending into speculative what-ifs.
+
+## MU-REHEARSAL-02 — operator-surface boundary precisely characterized (2026-09-16)
+
+Every rehearsal script in this whole programme reached 11 of the platform's 18 disclosed engines
+(`P.knowledge`, `P.causality`, `P.character`, `P.camera`, `P.editorial`, `P.production`, `P.film`,
+`P.universe`, `P.cross`, `P.evidence`, `P.audit`) by direct Python attribute access. None of this is reachable
+through the `mu` CLI (9 commands total) or `MindPlatform`'s own façade (11 operations, confirmed via
+`MindPlatform.surface()`). `surface()` honestly lists all 18 engines by name — nothing is concealed — but
+naming an engine is not the same as making its methods operable without reading its source.
+
+This is very likely an intentional safety posture (a small, versioned, reviewable operator surface covering
+only the provenance-critical operations), not an oversight, and this session does not change it. Documented
+precisely, with exact counts, in `MIND_REHEARSAL_02_REPORT.md` as a new section, so that whoever makes the
+next product decision about growing the CLI/façade has the actual boundary stated exactly rather than assumed.
+No product code changed — this is a characterization of existing, working, intentional design, not a defect.
+
+One authoring slip caught and fixed immediately: the first edit to the report accidentally deleted the "Truth
+ceiling" heading while inserting this new section before it (the section's own content survived; only the
+heading line was lost in the replace). Caught by re-viewing the file's section list right after editing;
+restored before committing.
