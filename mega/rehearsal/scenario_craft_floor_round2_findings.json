@@ -1,0 +1,92 @@
+[
+ {
+  "check": "craft2_single_occurrence_never_a_rhyme",
+  "ok": true,
+  "detail": "one occurrence stays below the min_occurrences=2 threshold: []"
+ },
+ {
+  "check": "craft2_two_occurrences_correctly_found",
+  "ok": true,
+  "detail": "{\"kind\": \"COLOR\", \"element\": \"red\", \"occurrences\": [{\"scene_ref\": \"S1\", \"shot_id\": null, \"evidence\": [\"rehearsal:chase#m1\"]}, {\"scene_ref\": \"S2\", \"shot_id\": null, \"evidence\": [\"rehearsal:chase#m2\"]}],"
+ },
+ {
+  "check": "craft2_intentionality_unknown_without_evidence",
+  "ok": true,
+  "detail": "two real recurrences, but nothing declares them INTENTIONAL yet \u2014 a coincidence stays a coincidence: UNKNOWN"
+ },
+ {
+  "check": "craft2_intent_on_nonexistent_motif_refused",
+  "ok": true,
+  "detail": "refused: CameraMindError"
+ },
+ {
+  "check": "craft2_intentionality_becomes_intended_only_with_real_evidence",
+  "ok": true,
+  "detail": "INTENDED"
+ },
+ {
+  "check": "craft2_unrelated_motif_unaffected_by_other_intent_assertion",
+  "ok": true,
+  "detail": "asserting intent on 'red' must not retroactively promote the unrelated solo occurrence into a rhyme"
+ },
+ {
+  "check": "craft2_cue_starts_temp",
+  "ok": true,
+  "detail": "TEMP"
+ },
+ {
+  "check": "craft2_five_approvals_never_promote_clearance",
+  "ok": true,
+  "detail": "5 enthusiastic approvals recorded; clearance is still TEMP: TEMP"
+ },
+ {
+  "check": "craft2_temp_love_bias_correctly_flagged",
+  "ok": true,
+  "detail": "['TEMP_LOVE_BIAS_RISK', 'NOT_CLEARED']"
+ },
+ {
+  "check": "craft2_not_usable_as_final_while_temp",
+  "ok": true,
+  "detail": "{'cue_id': 'cue_522b5316f131', 'scene_ref': 'S1', 'label': 'chase-theme-v1', 'functions': ['RHYTHM', 'TENSION'], 'theme': None, 'clearance': 'TEMP', 'approvals': 5, 'flags': ['TEMP_LOVE_BIAS_RISK', 'NOT_CLEARED'], 'usable_as_final': False, 'truth': 'OBSERVATION'}"
+ },
+ {
+  "check": "craft2_clearance_without_evidence_refused",
+  "ok": true,
+  "detail": "refused: CLEARANCE_EVIDENCE_REQUIRED: {'cue_id': 'cue_522b5316f131', 'reason': 'TEMP \u2260 CLEARED; clearance needs a rights document'}"
+ },
+ {
+  "check": "craft2_failed_clearance_attempt_left_no_trace",
+  "ok": true,
+  "detail": "TEMP"
+ },
+ {
+  "check": "craft2_real_rights_document_does_clear_it",
+  "ok": true,
+  "detail": "{\"cue_id\": \"cue_522b5316f131\", \"scene_ref\": \"S1\", \"label\": \"chase-theme-v1\", \"functions\": [\"RHYTHM\", \"TENSION\"], \"theme\": null, \"clearance\": \"CLEARED\", \"approvals\": 5, \"flags\": [], \"usable_as_final\": true, \"truth\": \"OBSERVATION\"}"
+ },
+ {
+  "check": "craft2_not_cleared_flag_gone_once_cleared",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "craft2_identical_intent_shots_both_possibly_redundant",
+  "ok": true,
+  "detail": "{\"sht_f12c4c05e820\": \"POSSIBLY_REDUNDANT\", \"sht_7b218c94078b\": \"POSSIBLY_REDUNDANT\"}"
+ },
+ {
+  "check": "craft2_redundant_shots_not_auto_deleted",
+  "ok": true,
+  "detail": "flagged for human judgment, nothing removed"
+ },
+ {
+  "check": "craft2_shared_intent_correctly_cross_referenced",
+  "ok": true,
+  "detail": "[[\"EMOTIONAL_RELATION\", \"ent_d8e4ac1702a0\"]]"
+ },
+ {
+  "check": "no_epistemic_violations",
+  "ok": true,
+  "detail": "{\"audit_id\": \"aud_05f47e9e8a6d\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+ }
+]

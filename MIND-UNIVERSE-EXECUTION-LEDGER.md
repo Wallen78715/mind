@@ -849,3 +849,28 @@ vocabulary (PLOT/CHARACTER/RELATIONSHIP/REVEAL/WORLD/SETUP/PAYOFF/...), not free
 a prose description and was correctly refused. Fixed to use "REVEAL".
 
 Evidence: mega/rehearsal/scenario_fg_coverage_sound_findings.json (15 findings).
+
+## MU-REHEARSAL-02 — Craft floor round 2, deliberately adversarial: 18/18 SURVIVED_TESTED_ATTACKS (2026-09-16)
+
+Round 1 (F+G) was the craft floor's first exposure to any rehearsal at all and was explicitly flagged in the
+interim report as "encouraging, not conclusive" — narrower pressure than the narrative floor received before
+it yielded four confirmed defects. This round targets exactly the three edges round 1 left untested:
+
+- **Motif/rhyme false positives:** a single occurrence never surfaces as a "rhyme" (stays below
+  min_occurrences=2); two genuine recurrences ARE found, but intentionality stays UNKNOWN — a coincidence
+  stays a coincidence — until a director's note asserts it, and that assertion does not retroactively sweep up
+  an unrelated single occurrence.
+- **The clearance boundary — the single most legally load-bearing law on the whole craft floor:** a TEMP music
+  cue was approved FIVE times by five different reviewers (director, editor, producer, composer, studio exec)
+  simulating real "temp-love" pressure — clearance correctly stayed TEMP throughout, `TEMP_LOVE_BIAS_RISK` was
+  correctly flagged, and `usable_as_final` stayed False. An attempt to clear it with empty evidence was
+  refused with no trace left behind. Only a real rights-document evidence id actually cleared it.
+- **`necessity()`'s POSSIBLY_REDUNDANT verdict**, declared in the code but never actually triggered in round 1:
+  two shots given the identical evidenced intent both correctly resolve to POSSIBLY_REDUNDANT, cross-reference
+  each other in `shared`, and neither is auto-deleted — flagged for human judgment, exactly as documented.
+
+18/18 pass, no product defect. The craft floor has now received comparably serious adversarial pressure to the
+narrative floor across two rounds (33 total checks); confidence in this half of the platform is no longer
+resting on a single clean pass.
+
+Evidence: mega/rehearsal/scenario_craft_floor_round2_findings.json (18 findings).
