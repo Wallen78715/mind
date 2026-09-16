@@ -1,0 +1,13 @@
+{
+ "candidate": "00f65ee93573692014231a749872f0a63966a25d",
+ "evidence": {
+  "base_campaign": "evidence/MU-FDX-DELTA-CAMPAIGN-70f2e9e.json",
+  "campaign": "evidence/MU-HOUSEKEEPING-DELTA-CAMPAIGN-00f65ee.json",
+  "gate": "evidence/MU-HOUSEKEEPING-GATE-00f65ee.json",
+  "self_audit": "evidence/MU-HOUSEKEEPING-SELF-AUDIT-00f65ee.json",
+  "self_test": "evidence/MU-HOUSEKEEPING-HARNESS-SELF-TEST-00f65ee.json",
+  "tag": "mind-housekeeping-candidate"
+ },
+ "findings": [],
+ "pass": true
+}

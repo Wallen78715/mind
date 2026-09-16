@@ -891,6 +891,67 @@
    "generated_at": 1789575843.7266145,
    "packet": "MIND FINAL DRAFT (FDX) \u2014 second built-in screenplay format, safe XML, shares one-screenplay-per-universe with Fountain",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release"
+  },
+  {
+   "candidate": {
+    "checkpoint_gate": {
+     "chained_to": "MIND FINAL DRAFT 70f2e9e",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1027
+     },
+     "changed_since": "70f2e9e",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 2,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 2
+    },
+    "gate": {
+     "digest": "3ad88b0de9bff4c5f8256c46161b477819196ab034b3ab2e17b9d96ab86370f9",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1027
+    },
+    "harness_self_test": true,
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "00f65ee93573692014231a749872f0a63966a25d",
+    "tag": "mind-housekeeping-candidate"
+   },
+   "generated_at": 1789578116.3221164,
+   "packet": "MIND HOUSEKEEPING \u2014 rehearsal-test doc coverage, README/overview accuracy, census false-positive fixed, MU-D28 copy-safety self-catch",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release"
   }
  ],
  "defects": {
@@ -965,7 +1026,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED at 332f096; connection-surface 038a6bc; Final Draft (FDX) format 70f2e9e (tag mind-finaldraft-candidate). Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; connection-surface 038a6bc; FDX 70f2e9e; housekeeping 00f65ee (tag mind-housekeeping-candidate). MU-REHEARSAL-02 starting next. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

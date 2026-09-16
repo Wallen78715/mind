@@ -1,0 +1,105 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1027
+ },
+ "delta": {
+  "changed_files": [
+   "MIND-UNIVERSE-CHECKPOINT.json",
+   "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+   "PROJEKT-OVERSIKT.md",
+   "README.md",
+   "evidence/MU-FDX-CHECKPOINT-GATE-70f2e9e.json",
+   "evidence/MU-FDX-DELTA-CAMPAIGN-70f2e9e.json",
+   "evidence/MU-FDX-GATE-70f2e9e.json",
+   "evidence/MU-FDX-HARNESS-SELF-TEST-70f2e9e.json",
+   "evidence/MU-FDX-SELF-AUDIT-70f2e9e.json",
+   "scripts/mu_census.py",
+   "scripts/mu_mutation.py",
+   "tests/test_mu_census.py",
+   "tests/test_mu_plug_and_play_rehearsal.py"
+  ],
+  "changed_since": "70f2e9e"
+ },
+ "generated_at": 1789577987.017884,
+ "head": "00f65ee93573692014231a749872f0a63966a25d",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "3e0428e5b88eabde",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_census.CensusOrphanHeuristicTests.test_dynamically_invoked_module_is_not_a_false_positive.test_dynamically_invoked_module_is_not_a_false_positive",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1027
+   },
+   "battery_executed": true,
+   "bytes_changed": 5175,
+   "duration_s": 26.51,
+   "family": "MEASUREMENT_FALSE_POSITIVE",
+   "file": "scripts/mu_census.py",
+   "import_crash": false,
+   "mutated_sha": "476e226323b8b5c5",
+   "name": "census_dynamic_reachability_disabled",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e69795afd85d0786",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_census.CensusOrphanHeuristicTests.test_dynamically_invoked_module_is_not_a_false_positive.test_dynamically_invoked_module_is_not_a_false_positive",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1027
+   },
+   "battery_executed": true,
+   "bytes_changed": 4592,
+   "duration_s": 23.16,
+   "family": "MEASUREMENT_FALSE_POSITIVE",
+   "file": "scripts/mu_census.py",
+   "import_crash": false,
+   "mutated_sha": "8e47e7f205568811",
+   "name": "census_orphan_ignores_dynamic_evidence",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/tmp/mu-frozen-hk2",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 2,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 2
+}
