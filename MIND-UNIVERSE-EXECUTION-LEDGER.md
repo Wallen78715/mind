@@ -531,3 +531,15 @@ structure — genuinely buildable and testable without any external resource.
   tests` and crashed on its deliberately-fake `from mind_universe import used` line; moved to an isolated
   `tempfile.mkdtemp()` location outside the repository entirely before landing.
 - Declared mutants 359 -> 361. Battery 1027/1027 (canonical `scripts/battery.sh`, hygiene guard included).
+
+## MU-D28 — copy-safety regression caught by the harness's own self-test (2026-09-16)
+
+The just-committed `tests/test_mu_census.py` had one test (`test_real_repo_cli_entry_is_not_an_orphan`) call
+`mu_census.tracked_files()` directly, which shells out to `git ls-files`. This works in the live forge but
+raises in the `.git`-less copies every mutation campaign runs in — the exact MU-D15 class of defect. The
+harness's own baseline-green guard caught it immediately: the self-test launched for the housekeeping
+candidate (e4ba5a8) reported `baseline: False` before running a single mutant, refusing to proceed on a red
+baseline exactly as designed (MU-D8). Fixed with the established `_GIT_HERE` skip guard. Re-verified in a
+true git-less copy: `OK (skipped=10)`, one more skip than before, confirming the fix rather than just hiding
+the symptom. No mutation campaign evidence was ever produced against the broken version — the guard did its
+job before anything false could be recorded.

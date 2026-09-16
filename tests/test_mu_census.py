@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_GIT_HERE = os.path.isdir(os.path.join(REPO, ".git")) or os.path.isfile(os.path.join(REPO, ".git"))   # MU-D15: copy-safe
 spec = importlib.util.spec_from_file_location("scripts.mu_census", os.path.join(REPO, "scripts", "mu_census.py"))
 mu_census = importlib.util.module_from_spec(spec)
 sys.modules["scripts.mu_census"] = mu_census
@@ -50,6 +51,7 @@ class CensusOrphanHeuristicTests(unittest.TestCase):
         self.assertEqual(r["mind_universe/dynamic_only.py"]["dynamically_referenced_in"], ["test_fixture.py"])
         self.assertEqual(r["mind_universe/dynamic_only.py"]["imported_by_tests"], [])   # reachable, but NOT via static import
 
+    @unittest.skipUnless(_GIT_HERE, "no git in tree under test (MU-D15: copy-safe)")
     def test_real_repo_cli_entry_is_not_an_orphan(self):
         """Pins the actual defect found: mind_universe/cli_entry.py is exercised only via subprocess -m and
         importlib dynamic loading in the real test suite, and must not be miscounted as dead code."""
