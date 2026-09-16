@@ -502,6 +502,9 @@ M2_STALENESS_MUTATIONS = [   # MU-REHEARSAL-02 finding: story_time must be resol
     ("m2_emotional_continuity_trusts_stale_snapshot", "mind_universe/character_mind.py",
      "        live_time = {e[\"emotion_id\"]: self.film.scene(e[\"scene_ref\"])[\"story_time\"] for e in rows}",
      "        live_time = {e[\"emotion_id\"]: e[\"story_time\"] for e in rows}", "STALE_DERIVED_STATE"),
+    ("pm_continuity_report_trusts_stale_snapshot", "mind_universe/production_mind.py",
+     "            t = live_time.get(a[\"scene_ref\"], self.film.scene(a[\"scene_ref\"])[\"story_time\"])",
+     "            t = live_time.get(a[\"scene_ref\"], a[\"story_time\"])", "STALE_DERIVED_STATE"),
 ]
 
 M3_MUTATIONS = [

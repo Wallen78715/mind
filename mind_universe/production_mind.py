@@ -112,17 +112,28 @@ class ProductionMind:
         """Every continuity finding the Mind can support, each with evidence. Never repairs."""
         findings = []
         # 1 tracked attributes: same subject, consecutive story-time scenes, value changes without an intervening event
-        attrs = [a for a in self._load("continuity").values() if a["story_time"] is not None]
+        # MU-REHEARSAL-02 finding (same class as MU-D31): observe_attribute() snapshots story_time at record
+        # time, which is always None on the ONLY supported ingest-then-anchor workflow. Resolve live from the
+        # scene instead of trusting the stored snapshot, so an attribute change is found however long after
+        # (and however correctly) its scenes were anchored.
+        live_time = {}
+        attrs = []
+        for a in self._load("continuity").values():
+            t = live_time.get(a["scene_ref"], self.film.scene(a["scene_ref"])["story_time"])
+            live_time[a["scene_ref"]] = t
+            if t is not None:
+                attrs.append(a)
         by = {}
         for a in attrs:
             by.setdefault((a["subject"], a["attribute"]), []).append(a)
         events = [e for e in self.universe._load("events").values()]
         for (subj, attr), rows in by.items():
-            rows.sort(key=lambda r: (r["story_time"], r["screen_order"]))
+            rows.sort(key=lambda r: (live_time[r["scene_ref"]], r["screen_order"]))
             for x, y in zip(rows, rows[1:]):
                 if x["value"] != y["value"]:
+                    xt, yt = live_time[x["scene_ref"]], live_time[y["scene_ref"]]
                     between = [e for e in events if subj in e["participants"] and e["event_time"] is not None
-                               and x["story_time"] <= e["event_time"] <= y["story_time"]]
+                               and xt <= e["event_time"] <= yt]
                     findings.append({"finding_id": _id("cfd"), "kind": "ATTRIBUTE_CHANGE_" + ("EXPLAINED" if between else "UNEXPLAINED"),
                                      "subject": subj, "attribute": attr, "from": x["value"], "to": y["value"],
                                      "from_scene": x["scene_ref"], "to_scene": y["scene_ref"],

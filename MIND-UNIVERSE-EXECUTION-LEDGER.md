@@ -775,3 +775,32 @@ correctly resolves to DOES_NOT_KNOWS + world-disagreement -> POSSIBLE_LIE_OR_ERR
 system distinguishes "asserted something with no supporting acquisition" from "genuinely, sincerely believed
 something false," which are different claims about a character's interior state. Fixture-only; no product code
 touched; the already-frozen candidate fd8a555 (which carries the real MU-D31 fix) is unaffected.
+
+## MU-D32 — systematic sweep finds the same staleness class in production_mind.py's flagship continuity report (2026-09-16)
+
+After fixing MU-D31 (character_mind.py), rather than writing another single-purpose rehearsal film, swept the
+whole codebase for the same pattern (`grep` for scene-derived story_time captured into a stored record) before
+continuing. Found and confirmed one more real occurrence, ruled out one false positive:
+
+**MU-D32 — CONFIRMED PRODUCT DEFECT, repaired.** `ProductionMind.observe_attribute()` (the Continuity
+Detective, §4.28 — object/prop location, costume, injury tracking) snapshots its scene's `story_time` at
+record time, exactly like the MU-D31 pattern. `continuity_report()` — the platform's FLAGSHIP continuity
+feature, directly exposed as `P.report("continuity")` and demonstrated in the README's own five-command
+operator flow — filtered out every attribute observation whose snapshot was `None`, which is EVERY observation
+recorded through the only supported ingest-then-anchor workflow, forever, regardless of correct anchoring
+afterward. Isolated repro: a key observed in a drawer, then a pocket, across two scenes, both anchored
+correctly AFTER the observations — `continuity_report()` returned zero findings. This means the platform's
+advertised, CLI-demonstrated attribute-continuity detection has been silently non-functional for any normally-
+ingested screenplay. Fixed with the same proven pattern: resolve story_time live from `FilmMind.scene()` at
+report time. Isolated repro re-run after the fix: correctly finds `ATTRIBUTE_CHANGE_UNEXPLAINED` (drawer ->
+pocket). 1 regression test, 1 mutant (`pm_continuity_report_trusts_stale_snapshot`).
+
+**Ruled out (checked, not a defect):** `cross_checks.py`'s `scene_knowledge_audit()` reads `self.film.scene(
+scene_ref)` fresh on every call — already a live lookup, not a stored snapshot. No fix needed.
+
+This is the second real defect a systematic sweep found beyond what individual scenario design surfaced
+(after MU-D30), reinforcing that pattern-sweeping after a confirmed defect is at least as valuable as writing
+another hand-crafted rehearsal film — matching the directive's own §035/§036 emphasis on finding disconnected
+machinery and duplicated concepts, not just running more scenarios.
+
+Battery 1031/1031. Declared mutants 365 -> 366.

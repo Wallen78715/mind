@@ -78,6 +78,25 @@ class ContinuityTests(_Base):
         own.assert_unchanged(fp, own.fingerprint([self.u.store.base]), "canon")
         self.assertEqual(self.p.observe_attribute(self.alex, "sc3", "COSTUME", "red coat", "cont:5", prov())["truth"], "OBSERVATION")
 
+    def test_attribute_change_found_when_anchored_after_observation_not_before(self):
+        """MU-REHEARSAL-02 finding (same class as MU-D31): the ONLY supported operator workflow is ingest,
+        THEN anchor — every scene is unanchored at the moment observe_attribute() runs. continuity_report()
+        must resolve each observation's story_time LIVE from its scene, not from a snapshot frozen at record
+        time, or every normally-ingested screenplay's attribute-continuity detection would silently find
+        nothing at all."""
+        self.f.register_scene("sc9", 9, None, prov(), characters=[self.alex])    # unanchored, like real ingest
+        self.f.register_scene("sc10", 10, None, prov(), characters=[self.alex])
+        self.p.observe_attribute(self.key, "sc9", "LOCATION", "drawer", "cont:9", prov())
+        self.p.observe_attribute(self.key, "sc10", "LOCATION", "pocket", "cont:10", prov())
+        before = self.p.continuity_report()
+        self.assertEqual([f for f in before["findings"] if f["subject"] == self.key], [])
+        self.f.anchor_story_time("sc9", 30.0, "a9", prov())                       # anchored AFTER both observations
+        self.f.anchor_story_time("sc10", 31.0, "a10", prov())
+        after = self.p.continuity_report()
+        key_findings = [f for f in after["findings"] if f["subject"] == self.key]
+        self.assertEqual(len(key_findings), 1)
+        self.assertEqual((key_findings[0]["from"], key_findings[0]["to"]), ("drawer", "pocket"))
+
     def test_report_folds_world_geography_and_dialogue(self):
         self.k.acquire(self.alex, self.prop, "KNOWS", "DOCUMENT", 5, "prophecy", prov())   # before the fact exists (t=10)
         house = self.u.create_entity("BUILDING", "House", prov())["entity_id"]
