@@ -1,0 +1,68 @@
+{
+  "programme": "MU-REHEARSAL-02",
+  "generated_from": "repository-derived, not narrated",
+  "candidate_at_generation": "57acaaa",
+  "findings": [
+    {
+      "id": "MU-D29",
+      "title": "NO-TELEPATHY: same-instant social-pathway relay accepted",
+      "severity": "MEDIUM",
+      "scope": "NARROW — requires a source and a relay acquisition at the exact same float story-time",
+      "found_by": "Scenario A (The Secret Film)",
+      "root_cause": "acquire()'s SOCIAL_PATHWAYS check asked whether the source held the proposition AT-OR-BEFORE the relay's story-time (state_of()'s own correct <= semantics, reused for a check that needed strict <), so a source who acquired a proposition at story-time T could be cited as the source of someone else's CONVERSATION-pathway acquisition at that identical T.",
+      "repro": "two characters, one proposition, one instant; SAM successfully \"hears from\" ALEX at the exact timestamp ALEX himself first observed the fact",
+      "repair": "the relay check now additionally requires the source's OWN acquisition to be strictly earlier than the relay time; state_of()'s general query semantics are unchanged everywhere else",
+      "regression_test": "tests/test_mu_u2_knowledge.py::test_relay_at_the_same_instant_the_source_acquired_it_is_refused",
+      "mutant": "U2_MUTATIONS: u2_social_relay_same_instant_accepted",
+      "disposition": "FIXED, bound, checkpoint mind-rehearsal-02-candidate (e21bfa1)"
+    },
+    {
+      "id": "MU-D30",
+      "title": "Evidence registry mis-swept internal record cross-references as dangling source citations",
+      "severity": "MEDIUM — false-positive integrity signal, not a data-corruption risk",
+      "scope": "GENERAL — every causality.detect_contradictions() finding, in every universe",
+      "found_by": "an earlier version of the causal-reasoning scenario (D+E+H)",
+      "root_cause": "EvidenceRegistry.audit_records() swept every string under evidence_ids/evidence/evidence_id keys as a candidate source citation, including causality.detect_contradictions()'s findings, whose 'evidence' field points at the Mind's OWN fact/event record ids, not at source material.",
+      "repro": "any real contradiction found by detect_contradictions() was also reported as carrying dangling evidence",
+      "repair": "only strings containing ':' are swept — every real evidence source/family is <family>:<slug>[...]; no internal record id ever contains one",
+      "regression_test": "tests/test_mu_evidence.py (2 cases)",
+      "mutant": "1 killed mutant on the ':' filter",
+      "disposition": "FIXED, bound, checkpoint mind-rehearsal-02b-candidate (bb9d17a)"
+    },
+    {
+      "id": "MU-D31",
+      "title": "says_vs_knows() and emotional_continuity() trusted a story_time snapshot frozen at record time",
+      "severity": "HIGH — the affected features were effectively unusable through the only supported operator workflow",
+      "scope": "SYSTEMIC pattern, confirmed at 2 of 3 candidate sites",
+      "found_by": "Scenario I (The Character Film)",
+      "root_cause": "record_line() and emotional_state() snapshot their scene's story_time INTO the dialogue/emotion record at the moment of recording. The only supported workflow (ingest, THEN anchor) always records while the scene is still unanchored, so the snapshot is permanently None and is never refreshed when the scene is anchored afterward, however long after or however correctly.",
+      "repro": "a line/emotional-state recorded before its scene is anchored stays permanently unreadable by story time, even after correct anchoring",
+      "repair": "resolve story_time LIVE from FilmMind.scene() at query time instead of trusting the stored snapshot, at both confirmed sites",
+      "checked_not_fixed": "observe()'s arc-dimension snapshot has the same shape but is genuinely unconsumed anywhere in the codebase — dead data, not a functional defect",
+      "regression_tests": "tests/test_mu_m2_character_mind.py: test_says_vs_knows_resolves_story_time_live_..., test_story_time_resolved_live_not_from_a_stale_recording_snapshot",
+      "mutants": "M2_STALENESS_MUTATIONS: m2_says_vs_knows_trusts_stale_snapshot, m2_emotional_continuity_trusts_stale_snapshot",
+      "disposition": "FIXED, bound, checkpoint mind-rehearsal-02i-candidate (fd8a555)"
+    },
+    {
+      "id": "MU-D32",
+      "title": "continuity_report() (the platform's flagship, CLI-demonstrated continuity feature) had the same staleness class",
+      "severity": "HIGH — a documented, README-demonstrated capability was silently non-functional",
+      "scope": "the entire attribute-change detection branch of continuity_report()",
+      "found_by": "a systematic codebase sweep for the same pattern after MU-D31, not by scenario design",
+      "root_cause": "identical to MU-D31, in ProductionMind.observe_attribute()/continuity_report()",
+      "repro": "a key observed moving drawer -> pocket across two correctly-anchored scenes produced zero continuity findings",
+      "repair": "same pattern: resolve story_time live from FilmMind.scene() at report time",
+      "checked_not_a_defect": "cross_checks.py's scene_knowledge_audit() already calls film.scene() fresh on every invocation — ruled out",
+      "regression_test": "tests/test_mu_m6_production.py::test_attribute_change_found_when_anchored_after_observation_not_before",
+      "mutant": "M2_STALENESS_MUTATIONS: pm_continuity_report_trusts_stale_snapshot",
+      "disposition": "FIXED, bound, checkpoint mind-rehearsal-02d32-candidate (57acaaa)",
+      "re_verified": "exercised again, cleanly, by Scenario B (The Object Film) in a third independent narrative case"
+    }
+  ],
+  "process_note": "one confirmed process error, disclosed in the ledger: MU-D30's scenario was accidentally duplicated (a second, independent D+E+H fixture was written after context of the first was lost mid-session). Both fixtures are valid and were kept; no defect or evidence was lost, only authoring effort was duplicated.",
+  "candidates_checked_and_ruled_out": [
+    "arc-dimension story_time snapshot in observe() — genuinely unconsumed anywhere",
+    "cross_checks.scene_knowledge_audit() — already a live scene lookup"
+  ],
+  "summary": {"total_findings_across_all_scenarios": 115, "pass": 115, "confirmed_product_defects": 4, "all_fixed": true}
+}

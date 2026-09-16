@@ -1,0 +1,78 @@
+{
+  "legend": "YES | PARTIAL | NO | NOT_APPLICABLE | BLOCKED — never forced green",
+  "scenarios": {
+    "A_the_secret_film": {
+      "status": "RUN",
+      "findings": "14/14 pass (after fixing MU-D29 and correcting the fixture's own proposition scope once)",
+      "INGESTED": "YES", "EVIDENCE_BOUND": "YES", "UNIVERSE_BUILT": "YES",
+      "KNOWLEDGE_CORRECT": "YES — attacked NO-TELEPATHY 5 ways; found and fixed MU-D29 (a real, narrow gap)",
+      "BELIEF_CORRECT": "YES — FALSE_BELIEF computed correctly, never stored",
+      "AUDIENCE_STATE_CORRECT": "YES — audience ledger separate from character acquisitions, proven not to leak",
+      "CAUSALITY_CORRECT": "NOT_APPLICABLE — not exercised in this film",
+      "CONTINUITY_CORRECT": "NOT_APPLICABLE", "SETUP_PAYOFF_USEFUL": "NOT_APPLICABLE",
+      "CHARACTER_REASONING_USEFUL": "PARTIAL — secret/reveal only; motive/agency not exercised here (see Scenario I)",
+      "CINEMATIC_ANALYSIS_USEFUL": "NOT_APPLICABLE", "COUNTERFACTUAL_SAFE": "NOT_APPLICABLE",
+      "EXPLANATION_TRACEABLE": "YES — every verdict carried evidence/basis", "OPERATOR_ACCESSIBLE": "YES — reachable via the platform façade used exactly as an operator would"
+    },
+    "B_the_object_film": {
+      "status": "RUN", "findings": "10/10 pass, no product defect",
+      "INGESTED": "YES", "EVIDENCE_BOUND": "YES", "UNIVERSE_BUILT": "YES",
+      "KNOWLEDGE_CORRECT": "NOT_APPLICABLE", "BELIEF_CORRECT": "NOT_APPLICABLE",
+      "AUDIENCE_STATE_CORRECT": "YES — significance-learning point tracked separately from character-level attribute changes",
+      "CAUSALITY_CORRECT": "YES — a real link vs bare temporal adjacency correctly distinguished",
+      "CONTINUITY_CORRECT": "YES — re-exercises the MU-D32 fix in a third independent case; mere repetition correctly produces no finding",
+      "SETUP_PAYOFF_USEFUL": "PARTIAL — the pieces compose into a correct answer, but there is no single dedicated 'is this a setup/payoff' capability; a caller must combine continuity + causality + audience state themselves",
+      "CHARACTER_REASONING_USEFUL": "NOT_APPLICABLE", "CINEMATIC_ANALYSIS_USEFUL": "NOT_APPLICABLE",
+      "COUNTERFACTUAL_SAFE": "NOT_APPLICABLE", "EXPLANATION_TRACEABLE": "YES", "OPERATOR_ACCESSIBLE": "YES"
+    },
+    "C_the_broken_timeline_film": {
+      "status": "RUN", "findings": "11/11 pass, no product defect",
+      "INGESTED": "YES", "EVIDENCE_BOUND": "YES", "UNIVERSE_BUILT": "YES",
+      "KNOWLEDGE_CORRECT": "NOT_APPLICABLE", "BELIEF_CORRECT": "NOT_APPLICABLE", "AUDIENCE_STATE_CORRECT": "NOT_APPLICABLE",
+      "CAUSALITY_CORRECT": "NOT_APPLICABLE",
+      "CONTINUITY_CORRECT": "YES — two-clocks separation genuinely holds; a deliberate contradiction is caught, evidenced, and never silently repaired",
+      "SETUP_PAYOFF_USEFUL": "NOT_APPLICABLE", "CHARACTER_REASONING_USEFUL": "NOT_APPLICABLE",
+      "CINEMATIC_ANALYSIS_USEFUL": "NOT_APPLICABLE", "COUNTERFACTUAL_SAFE": "NOT_APPLICABLE",
+      "EXPLANATION_TRACEABLE": "YES — findings carry both scenes' evidence",
+      "OPERATOR_ACCESSIBLE": "PARTIAL — heading-relation words are checked against the IMMEDIATELY PRECEDING scene in screen order specifically, a real convention subtlety a writer must understand, not obvious from the API alone"
+    },
+    "D_E_H_the_two_fires_causal_reasoning": {
+      "status": "RUN (twice — see process note)", "findings": "15/15 + 16/16 pass across two independent fixtures, no product defect in either",
+      "INGESTED": "NOT_APPLICABLE — built directly on Universe/Causality, not through screenplay ingestion",
+      "EVIDENCE_BOUND": "YES", "UNIVERSE_BUILT": "YES", "KNOWLEDGE_CORRECT": "NOT_APPLICABLE", "BELIEF_CORRECT": "NOT_APPLICABLE",
+      "AUDIENCE_STATE_CORRECT": "NOT_APPLICABLE",
+      "CAUSALITY_CORRECT": "YES — adjacency-is-not-causality holds; cause-after-effect and evidence-free links both refused",
+      "CONTINUITY_CORRECT": "YES — incompatible-locations and destroyed-then-used both detected, findings never silently repaired",
+      "SETUP_PAYOFF_USEFUL": "NOT_APPLICABLE", "CHARACTER_REASONING_USEFUL": "NOT_APPLICABLE", "CINEMATIC_ANALYSIS_USEFUL": "NOT_APPLICABLE",
+      "COUNTERFACTUAL_SAFE": "YES — MAIN's substantive canon (facts/events/relations) is fingerprint-identical before/after; merge back into MAIN correctly refused",
+      "EXPLANATION_TRACEABLE": "YES", "OPERATOR_ACCESSIBLE": "YES"
+    },
+    "I_the_character_film": {
+      "status": "RUN", "findings": "14/14 pass (after fixing MU-D31 and correcting the fixture's own proposition scope once)",
+      "INGESTED": "YES", "EVIDENCE_BOUND": "YES", "UNIVERSE_BUILT": "YES",
+      "KNOWLEDGE_CORRECT": "YES", "BELIEF_CORRECT": "YES — a false claim correctly resolves to DOES_NOT_KNOW + world-disagreement, distinct from genuinely-held FALSE_BELIEF",
+      "AUDIENCE_STATE_CORRECT": "NOT_APPLICABLE",
+      "CAUSALITY_CORRECT": "NOT_APPLICABLE",
+      "CONTINUITY_CORRECT": "NOT_APPLICABLE",
+      "SETUP_PAYOFF_USEFUL": "NOT_APPLICABLE",
+      "CHARACTER_REASONING_USEFUL": "YES — found and fixed MU-D31; SAYS/KNOWS/MOTIVE/AGENCY genuinely stay four separate tracks; motive and agency are never invented, UNKNOWN is the honest default",
+      "CINEMATIC_ANALYSIS_USEFUL": "NOT_APPLICABLE", "COUNTERFACTUAL_SAFE": "NOT_APPLICABLE",
+      "EXPLANATION_TRACEABLE": "YES", "OPERATOR_ACCESSIBLE": "YES"
+    },
+    "parity_hostile_connection": {
+      "status": "RUN", "findings": "35/35 pass, no product defect",
+      "INGESTED": "YES (both Fountain and FDX)", "EVIDENCE_BOUND": "YES", "UNIVERSE_BUILT": "YES",
+      "KNOWLEDGE_CORRECT": "NOT_APPLICABLE", "BELIEF_CORRECT": "NOT_APPLICABLE", "AUDIENCE_STATE_CORRECT": "NOT_APPLICABLE",
+      "CAUSALITY_CORRECT": "NOT_APPLICABLE", "CONTINUITY_CORRECT": "NOT_APPLICABLE", "SETUP_PAYOFF_USEFUL": "NOT_APPLICABLE",
+      "CHARACTER_REASONING_USEFUL": "NOT_APPLICABLE",
+      "CINEMATIC_ANALYSIS_USEFUL": "NOT_APPLICABLE",
+      "COUNTERFACTUAL_SAFE": "NOT_APPLICABLE",
+      "EXPLANATION_TRACEABLE": "YES — every validator violation names exactly which field/rule failed",
+      "OPERATOR_ACCESSIBLE": "YES — doctor() lists every contract by name; the CLI validate command needs no source reading",
+      "note": "hostile content stays content in BOTH formats; format parity holds on every measured invariant; the connection surface validates without ever creating connection state"
+    },
+    "F_the_coverage_film": {"status": "NOT_RUN", "note": "camera/staging/editorial creative-judgment floor not yet pressure-tested this programme"},
+    "G_the_sound_film": {"status": "NOT_RUN", "note": "sound/music as information carrier not yet pressure-tested this programme"},
+    "realistic_scale_synthetic_screenplay": {"status": "NOT_RUN", "note": "§027's 90-120 scene, multi-character, multi-reveal scale fixture not yet built"}
+  }
+}
