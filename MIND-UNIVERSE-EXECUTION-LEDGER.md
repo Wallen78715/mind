@@ -963,3 +963,48 @@ One authoring slip caught and fixed immediately: the first edit to the report ac
 ceiling" heading while inserting this new section before it (the section's own content survived; only the
 heading line was lost in the replace). Caught by re-viewing the file's section list right after editing;
 restored before committing.
+
+## MU-WORKSTATION-01 — first vertical slice: project creation, import, project home (2026-09-16)
+
+Programme: MU-WORKSTATION-01, "the cinematic director desk" (Founder + governance directive), triggered
+directly by MU-REHEARSAL-02's own operator-surface-boundary finding. Branch `mu-workstation-01` from the
+actual current tip (re-derived: 7c2c603, not the directive's reported-but-since-superseded 70f2e9e).
+
+Architecture decision (documented in mega/workstation/MIND_WORKSTATION_01_ARCHITECTURE.md): a local Flask
+application (already installed in this environment, not a speculative new dependency), server-rendered Jinja2
+HTML with autoescape on, Werkzeug dev server bound to 127.0.0.1 only. No new persistence layer invented:
+"projects" are bookkeeping (id/name/format) over MindPlatform's own already-durable per-universe runtime root.
+
+Built (build order steps 1-6 of §092's 31): the workstation branch, the architecture decision, the project
+registry (mind_workstation/projects.py), the Flask app (mind_workstation/app.py) with three routes — project
+list, import (using ONLY the canonical Fountain/FDX ingestors, never a new parser), and project home showing
+real derived metadata (scene count, source fingerprint, platform version, honest Captain/HZ/model connection
+status) — and templates in a dark, calm, professional style per §051.
+
+Verified for real, not assumed:
+- 12 regression tests (tests/test_mu_workstation_app.py): happy path (Fountain and FDX import, real persisted
+  project list across a second app instance), refusals (unsupported extension, no file, malformed FDX shown
+  with its real exception type, XXE-bearing FDX refused by the canonical ingestor's DTD protection, non-UTF-8
+  content refused), and XSS resistance (hostile project name, hostile filename, hostile extension — all
+  confirmed escaped in rendered HTML, never raw).
+- A genuine live-server proof (rehearsal/workstation_live_server_check.py): starts run_local.py as a real
+  subprocess, confirms the literal `host="127.0.0.1"` bind in source, and drives a hand-built raw HTTP
+  multipart request against a real socket (not Flask's test client) through the full ingest -> redirect ->
+  project-home flow. 5/5 pass.
+- 3 new mutants (WORKSTATION_MUTATIONS): format-allowlist bypass, truthful-error-message suppression, silent
+  non-UTF-8 corruption acceptance — probed directly, 3/3 KILLED, harness confirmed to correctly target the new
+  mind_workstation/ package location.
+- One test-authoring bug in my own new suite caught and fixed before it could mislead: a hostile-filename XSS
+  test assumed the upload would proceed normally, but Werkzeug's own multipart parser refuses a filename with
+  an unescaped quote character before the route code ever runs (a stronger defense-in-depth than assumed, not
+  a defect) — fixed the test's expectation to match the real, safe, observed behavior.
+- `flask` declared as a real pyproject.toml dependency (alongside `defusedxml`); `mind_workstation*` added to
+  the packaged-modules include list with its templates as package data.
+
+Explicitly NOT yet built (honest, not implied otherwise): everything past project home in §092's build order —
+scene/character/knowledge/audience/story/continuity/setup-payoff/director/edit/sound/counterfactual/briefing
+surfaces, search, the full filmmaker journeys, the mutation/security/performance passes beyond this first
+slice, and the full fact pack. This is one committed, verified installment of an inherently multi-turn build,
+exactly as MU-MEGA and MU-REHEARSAL-02 were.
+
+Battery 1043/1043.

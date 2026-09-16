@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block content %}
+<h1>{{ project.name }}</h1>
+<p class="muted"><a href="{{ url_for('index') }}">&larr; All projects</a></p>
+
+<div class="grid">
+  <div class="stat"><div class="label">Source file</div><div class="value">{{ project.source_filename }}</div></div>
+  <div class="stat"><div class="label">Format</div><div class="value">{{ project.format }}</div></div>
+  <div class="stat"><div class="label">Scenes</div><div class="value">{{ scene_count }}</div></div>
+  <div class="stat"><div class="label">Platform</div><div class="value">{{ platform_version }}</div></div>
+</div>
+
+<h2>Source &amp; evidence</h2>
+<div class="card">
+  {% if fingerprint %}
+  <p><span class="pill ok">SOURCE FACT</span> this project's screenplay is fingerprinted
+  (<code>{{ fingerprint[:16] }}&hellip;</code>) — every derived answer traces back to this exact file.</p>
+  {% else %}
+  <p class="muted">No source fingerprint on record.</p>
+  {% endif %}
+</div>
+
+<h2>What's connected</h2>
+<div class="card">
+  <table>
+    <tr><td>Captain namespace write</td><td><span class="pill off">{{ doctor.captain.write }}</span></td></tr>
+    <tr><td>Hollywood Zero</td><td><span class="pill off">{{ doctor.hollywood_zero.status }}</span></td></tr>
+    <tr><td>Natural-language model</td><td><span class="pill {{ 'ok' if doctor.model_provider.state == 'CONFIGURED' else 'off' }}">{{ doctor.model_provider.state }}</span></td></tr>
+  </table>
+  <p class="muted" style="margin-top:10px">MIND's deterministic, evidence-backed analysis below does not need a
+  language model to be useful — everything on this page and every "why" this project can answer comes from the
+  screenplay and the engines, not from generated text.</p>
+</div>
+
+<h2>Explore this project</h2>
+<div class="card">
+  <p class="muted">Scene, character, knowledge, continuity, and every other surface this workstation will
+  expose next builds from here — this is the project's home, the entry point every later view returns to.</p>
+</div>
+{% endblock %}

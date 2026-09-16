@@ -8,10 +8,13 @@ version = "1.2.0"
 description = "Cinematic Mind x Captain Commander Universe — governed, evidence-bound cinematic reasoning platform (builder candidate; not independently audited)"
 requires-python = ">=3.10"
 license = {text = "Proprietary — Founder: Ebrahim"}
-dependencies = ["defusedxml"]
+dependencies = ["defusedxml", "flask"]
 
 [project.scripts]
 mu = "mind_universe.cli_entry:main"
 
 [tool.setuptools.packages.find]
-include = ["mind_universe*", "captain_mind*"]
+include = ["mind_universe*", "captain_mind*", "mind_workstation*"]
+
+[tool.setuptools.package-data]
+mind_workstation = ["templates/*.html", "static/*"]

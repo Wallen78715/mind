@@ -1224,6 +1224,18 @@ CENSUS_MUTATIONS = [   # the census tool's own reachability heuristic (MU-D20-ad
      "\"orphan_candidate\": not by and not rel.endswith(\"__init__.py\")}", "MEASUREMENT_FALSE_POSITIVE"),
 ]
 
+WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security-relevant checks
+    ("ws_format_allowlist_bypassed", "mind_workstation/app.py",
+     "        fmt = SUPPORTED_FORMATS.get(ext)",
+     "        fmt = SUPPORTED_FORMATS.get(ext, \"fountain\")", "UNSUPPORTED_FORMAT_ACCEPTED"),
+    ("ws_ingest_error_swallowed", "mind_workstation/app.py",
+     "        except Exception as e:   # the canonical ingestor's own refusal, shown truthfully — never \"something went wrong\"\n            return render_template(\"error.html\", title=\"Import refused\", detail=\"%s: %s\" % (type(e).__name__, e)), 422",
+     "        except Exception as e:\n            return render_template(\"error.html\", title=\"Import refused\", detail=\"something went wrong\"), 422", "TRUTHFUL_ERROR_SUPPRESSED"),
+    ("ws_non_utf8_silently_replaced", "mind_workstation/app.py",
+     "                P.ingest(raw.decode(\"utf-8\", errors=\"strict\"), name=f.filename)",
+     "                P.ingest(raw.decode(\"utf-8\", errors=\"replace\"), name=f.filename)", "SILENT_CORRUPTION_ACCEPTED"),
+]
+
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout
     ("hard_store_lock_removed", "mind_universe/ownership.py",
      "            fcntl.flock(fh, fcntl.LOCK_EX)\n            try:\n                yield",

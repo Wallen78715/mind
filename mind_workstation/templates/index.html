@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<h1>Projects</h1>
+<p class="muted">Platform {{ platform_version }} &middot; Fountain and Final Draft (.fdx) supported &middot;
+runs entirely on this machine — nothing is uploaded anywhere.</p>
+
+<div class="card">
+  <h2 style="margin-top:0">Import a screenplay</h2>
+  <form method="post" action="{{ url_for('projects_new') }}" enctype="multipart/form-data">
+    <label for="name">Project name</label>
+    <input type="text" id="name" name="name" placeholder="Untitled">
+    <label for="screenplay">Screenplay file</label>
+    <input type="file" id="screenplay" name="screenplay" accept=".fountain,.txt,.fdx" required>
+    <button type="submit">Import</button>
+  </form>
+</div>
+
+<h2>Recent</h2>
+{% if projects %}
+<table>
+  <tr><th>Name</th><th>Format</th><th>Source file</th></tr>
+  {% for p in projects %}
+  <tr>
+    <td><a href="{{ url_for('project_home', project_id=p.project_id) }}">{{ p.name }}</a></td>
+    <td>{{ p.format }}</td>
+    <td>{{ p.source_filename }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">No projects yet. Import a screenplay above to begin.</p>
+{% endif %}
+{% endblock %}
