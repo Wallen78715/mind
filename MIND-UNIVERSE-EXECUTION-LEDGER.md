@@ -507,3 +507,27 @@ structure — genuinely buildable and testable without any external resource.
   evidence source not registered. Declared total 352 -> 359.
 - Two stale test placeholders fixed: two tests used `"finaldraft"` as their example of an UNREGISTERED format,
   which is now real; replaced with `"celtx"` (a real format that is honestly still not built in).
+
+## Housekeeping pass — docs, rehearsal coverage, census false-positive (2026-09-16)
+
+- README's install block gained two new lines (FDX ingest, `mu validate`) in prior commits but the rehearsal
+  test (which exists precisely to prove README commands actually work as written) didn't yet cover them.
+  Added `test_install_block_finaldraft_and_validate_as_documented`, passed first run.
+- README's "Where things are" section still named the MU-MEGA-only candidate/tags and "MU-D1..D19"; corrected
+  to the current lineage tip and MU-D1..D26.
+- MU-D27-class finding (census tool, not product): `scripts/mu_census.py`'s orphan heuristic flagged
+  `mind_universe/cli_entry.py` as an orphan candidate — a false positive. It is genuinely exercised only via
+  `subprocess -m mind_universe.cli_entry` and `importlib.util.spec_from_file_location`, neither of which
+  produces an `ast.Import` node the static import-graph can see — the same class of blind spot as MU-D20 in the
+  mutation harness's reachability probe, this time in the census tool. Fixed: `compute_reachability()` (a new,
+  independently unit-testable function extracted from `main()`) now also recognises a module's dotted name
+  appearing as a quoted string literal in a test file as dynamic-invocation evidence, recorded explicitly as
+  `dynamically_referenced_in` rather than silently assumed. 3 new tests (`tests/test_mu_census.py`, including a
+  synthetic negative control proving a genuine orphan is still flagged, and a positive pin on the real
+  `cli_entry.py` defect); 2 new mutants (`CENSUS_MUTATIONS`). This is the FIRST test/mutation coverage
+  `mu_census.py` has ever had.
+- One authoring bug caught before it could break anything: the census fixture test's synthetic module,
+  originally placed under the real `tests/` directory, would have been auto-imported by `unittest discover -s
+  tests` and crashed on its deliberately-fake `from mind_universe import used` line; moved to an isolated
+  `tempfile.mkdtemp()` location outside the repository entirely before landing.
+- Declared mutants 359 -> 361. Battery 1027/1027 (canonical `scripts/battery.sh`, hygiene guard included).

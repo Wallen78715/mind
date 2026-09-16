@@ -27,13 +27,27 @@ okänt förblir okänt · innehåll blir aldrig auktoritet · grundaren förblir
 | Roll | SHA | Tagg |
 |---|---|---|
 | Oförändrad bas (Captain) | `3018537` | `master` |
-| **MU-MEGA-FINAL-01 byggkandidat (fryst)** | `0358d5896db382a5b7cd56266de3591f33f79549` | `mu-mega-final-01-builder-candidate` |
+| **MU-MEGA-FINAL-01 byggkandidat (fryst, oberoende granskningsbar)** | `0358d5896db382a5b7cd56266de3591f33f79549` | `mu-mega-final-01-builder-candidate` |
 | MU-MEGA bevispaket | `0a4f30281de47d99649cc1b5b9ae44f4055dcd75` | `mu-mega-final-01-evidence` |
-| **Plattformskandidat (senaste bundna)** | `6c735bd` | `mind-universe-platform-01-gatescripts-candidate` |
-| Plattformens bevis | `fa508f4` | `mind-universe-platform-01-gatescripts-evidence` |
+| MIND FINAL CLOSURE (349/349 mutanter, full ej-delta-kampanj) | `332f096` | `mind-final-closure-candidate` |
+| Anslutningsyta (bridge/HZ-validatorer flyttade och exponerade) | `038a6bc` | `mind-connection-surface-candidate` |
+| **Senaste bundna kandidat — Final Draft (FDX) som andra manusformat** | `70f2e9e` | `mind-finaldraft-candidate` |
 | Oberoende granskningspaket | sha256 `99992cadcb555980019a4cd1249eacdbc0a2cbe95b137931204fe58c0a777698` | — |
 
-32 taggar totalt, 3 forge-grenar, historien är aldrig omskriven.
+38 taggar totalt (växer i takt med varje bundet checkpoint), 3 forge-grenar, historien är aldrig omskriven. Varje
+kandidat ovanför MU-MEGA är en senare, tillagd checkpoint på samma linje — ingen tidigare kandidat är ersatt eller
+skriven över.
+
+### Vad som hänt sedan MU-MEGA frystes
+Efter grundarens direktiv "gör Mind redo, koppla allt möjligt, slutför så mycket som möjligt":
+- **MIND FINAL CLOSURE** — full (ej delta) mutationskampanj om 349/349 dödade på exakt den kandidat som stängdes.
+- **Anslutningsyta** — Captain-bridge- och HZ-utdatavalidatorer (fanns men låg fel och exponerades aldrig) flyttade
+  till `mind_universe/contracts/` och blottlagda på plattformsytan (`validate_bridge_request/response/hz_output`,
+  `mu validate`-kommando, `doctor()` självbeskriver nu tillgängliga kontrakt).
+- **Final Draft (FDX)** — andra riktiga manusformatet, säker XML-parsning (defusedxml, DTD/entiteter/externa
+  referenser alla förbjudna), delar "ett levande manus per universum"-regeln med Fountain.
+- Allt ovan: full batteri-, mutations-, själv-revisions- och checkpoint-grind-disciplin varje gång, rent rum
+  verifierat efter varje steg.
 
 ---
 

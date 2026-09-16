@@ -33,5 +33,5 @@ result carries a truth label (`OBSERVATION`, `INFERENCE`, `CREATIVE_JUDGMENT`, `
 
 ## Where things are
 `mind_universe/` engines · `tests/` batteries · `scripts/` gates and the mutation harness · `specs/` directives · `evidence/`, `mega/`
-bound evidence of the frozen candidate `0358d58` (tags `mu-mega-final-01-builder-candidate`, `mu-mega-final-01-evidence`) ·
-`MIND-UNIVERSE-EXECUTION-LEDGER.md` the full history including every defect found (MU-D1..D19).
+bound evidence · `MIND-UNIVERSE-EXECUTION-LEDGER.md` the full history including every defect found (MU-D1..D26) ·
+`MIND-UNIVERSE-CHECKPOINT.json` every bound checkpoint machine-readable, current lineage tip `mind-finaldraft-candidate`.

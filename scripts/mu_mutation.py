@@ -1197,6 +1197,15 @@ FINALDRAFT_MUTATIONS = [   # a second real screenplay format, sharing the one-sc
      "        if False:\n            self.evidence_registry.register_source(\"%s@%s\" % (src[\"source_id\"], src[\"version12\"]), \"SCREENPLAY\",", "MISSING_PROVENANCE"),
 ]
 
+CENSUS_MUTATIONS = [   # the census tool's own reachability heuristic (MU-D20-adjacent false-positive fix)
+    ("census_dynamic_reachability_disabled", "scripts/mu_census.py",
+     "        dyn_in = []\n        for t in tests:\n            with open(os.path.join(repo, t), encoding=\"utf-8\") as fh:\n                if needle in fh.read():\n                    dyn_in.append(t)\n        dyn_in.sort()",
+     "        dyn_in = []", "MEASUREMENT_FALSE_POSITIVE"),
+    ("census_orphan_ignores_dynamic_evidence", "scripts/mu_census.py",
+     "\"orphan_candidate\": not by and not dyn_in and not rel.endswith(\"__init__.py\")}",
+     "\"orphan_candidate\": not by and not rel.endswith(\"__init__.py\")}", "MEASUREMENT_FALSE_POSITIVE"),
+]
+
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout
     ("hard_store_lock_removed", "mind_universe/ownership.py",
      "            fcntl.flock(fh, fcntl.LOCK_EX)\n            try:\n                yield",

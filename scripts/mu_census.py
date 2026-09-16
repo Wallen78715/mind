@@ -125,6 +125,32 @@ def import_graph(modules):
     return graph
 
 
+def compute_reachability(product, tests, imported_by, repo):
+    """For each product module: who imports it (by category), and whether its dotted module name is
+    referenced as a quoted string literal in a test file — evidence of dynamic invocation (subprocess
+    `-m <dotted.module>`, `importlib.util.spec_from_file_location`), neither of which produces an ast.Import
+    node, so static analysis alone would miscount such a module as dead (MU-D20 was exactly this class of
+    false negative in a sibling tool: the harness's reachability probe). Honest and hedged either way: the
+    field stays named "candidate", and the evidence for NOT flagging one is recorded, not just assumed."""
+    reach = {}
+    for rel in product:
+        mn = module_name(rel)
+        by = imported_by.get(mn, set())
+        needle = '"%s"' % mn
+        dyn_in = []
+        for t in tests:
+            with open(os.path.join(repo, t), encoding="utf-8") as fh:
+                if needle in fh.read():
+                    dyn_in.append(t)
+        dyn_in.sort()
+        reach[rel] = {"imported_by_tests": sorted(b for b in by if b.startswith("tests.")),
+                      "imported_by_product": sorted(b for b in by if not b.startswith("tests.") and not b.startswith("scripts.")),
+                      "imported_by_scripts": sorted(b for b in by if b.startswith("scripts.")),
+                      "dynamically_referenced_in": dyn_in,
+                      "orphan_candidate": not by and not dyn_in and not rel.endswith("__init__.py")}
+    return reach
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", default=None)
@@ -140,14 +166,7 @@ def main(argv=None):
     product = [r for r in py if r.startswith("mind_universe/") or r.startswith("captain_mind/")]
     tests = [r for r in py if r.startswith("tests/")]
     scripts = [r for r in py if r.startswith("scripts/")]
-    reach = {}
-    for rel in product:
-        mn = module_name(rel)
-        by = imported_by.get(mn, set())
-        reach[rel] = {"imported_by_tests": sorted(b for b in by if b.startswith("tests.")),
-                      "imported_by_product": sorted(b for b in by if not b.startswith("tests.") and not b.startswith("scripts.")),
-                      "imported_by_scripts": sorted(b for b in by if b.startswith("scripts.")),
-                      "orphan_candidate": not by and not rel.endswith("__init__.py")}
+    reach = compute_reachability(product, tests, imported_by, REPO)
     # Layer III slots and firewall states discovered from the lab module's enum
     lab = modules.get("mind_universe/frontier_lab.py", {})
     stores = sorted({s for m in modules.values() for s in m.get("stores", [])})

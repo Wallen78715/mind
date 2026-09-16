@@ -99,6 +99,22 @@ class PlugAndPlayRehearsal(unittest.TestCase):
         self.assertNotEqual(rc, 0)
         self.assertFalse(os.path.exists(inside))
 
+    def test_install_block_finaldraft_and_validate_as_documented(self):
+        """The two lines the install block added for FDX + bridge validation, rehearsed exactly as written."""
+        fdx = os.path.join(self.tmp, "script.fdx")
+        with open(fdx, "w") as f:
+            f.write('<FinalDraft><Content><Paragraph Type="Scene Heading"><Text>INT. X - DAY</Text></Paragraph>'
+                    '<Paragraph Type="Character"><Text>ALEX</Text></Paragraph>'
+                    '<Paragraph Type="Dialogue"><Text>Hello.</Text></Paragraph></Content></FinalDraft>')
+        rc, r = mu(*self.base, "ingest", "--file", fdx, "--format", "finaldraft")
+        self.assertEqual((rc, r["scenes"], r["lines"]), (0, 1, 1))
+        req = os.path.join(self.tmp, "req.json")
+        with open(req, "w") as f:
+            json.dump({"request_id": "r1", "domain": "WORLD", "purpose": "p", "minimum_data": [], "epistemic_class_required": "OBSERVATION",
+                      "evidence_ids": [], "provenance": {}, "authority": "NONE", "expiry": 1}, f)
+        rc, r = mu("validate", "--kind", "bridge-request", "--file", req)                        # stateless: no --root/--universe
+        self.assertEqual((rc, r["valid"], r["violations"]), (0, True, []))
+
 
 if __name__ == "__main__":
     unittest.main()
