@@ -668,3 +668,29 @@ evidence, forever, in any real production universe.
   sweep); Scenario D+E+H now passes 15/15.
 
 Evidence: mega/rehearsal/scenario_deh_findings.json (15 findings).
+
+## MU-REHEARSAL-02 — Scenarios D+E+H (The Two Fires): 16/16 SURVIVED_TESTED_ATTACKS (2026-09-16)
+
+Combined causal-reasoning scenario: a wiring short and a fire are temporally adjacent but never linked; a real
+evidence-backed link runs from the fire to the sprinklers; a box is asserted in two incompatible locations
+with overlapping validity; a bridge is destroyed then later used; the fire is removed on a counterfactual
+branch. 16/16 checks pass; no product defect found.
+
+- **D (False Cause):** `adjacency_is_not_causality` correctly reports the short/fire pair as temporally
+  adjacent but NOT causal (truth=UNKNOWN) — the system never infers cause from mere sequence. The real
+  fire->sprinklers link IS traceable via `effects_of`. Two attacks refused: a cause-after-effect link, and a
+  causal claim with no evidence/mechanism (bare adjacency dressed up as causality).
+- **E (Contradiction):** both `INCOMPATIBLE_LOCATIONS` and `DESTROYED_THEN_USED` detected in one pass; the
+  canon fingerprint (facts/events/relations) is provably unchanged by running the detector — it is a pure
+  read+report, and both conflicting facts remain on record, neither deleted nor silently resolved.
+- **H (Counterfactual):** removing the fire event creates an isolated branch; the sprinkler activation is
+  correctly marked "would not occur"; MAIN's substantive canon (facts/events/relations, not the branch
+  registry) is fingerprint-identical before and after; the branch shows the event as not-occurred while MAIN
+  still shows it occurred; merging the COUNTERFACTUAL branch back into MAIN is refused.
+- One fixture-design correction along the way (not a product issue): the first draft fingerprinted the WHOLE
+  universe store directory as "MAIN canon," which legitimately includes `branches.json` (branch creation must
+  record the new branch somewhere). The established, correct pattern — already used in
+  `tests/test_mu_u3_causality.py` — fingerprints `facts.json`/`events.json`/`relations.json` specifically.
+  Matched that pattern; the check passes precisely once scoped correctly.
+
+Evidence: mega/rehearsal/scenario_deh_two_fires_findings.json (16 findings).

@@ -1,0 +1,82 @@
+[
+ {
+  "check": "d_adjacent_events_are_not_automatically_causal",
+  "ok": true,
+  "detail": "adjacent=True causal=False truth=UNKNOWN"
+ },
+ {
+  "check": "d_no_link_means_unknown_not_assumed",
+  "ok": true,
+  "detail": "truth=UNKNOWN"
+ },
+ {
+  "check": "d_real_link_is_traceable",
+  "ok": true,
+  "detail": "{\"root\": \"evt_bce8515e6793\", \"effects\": [{\"event\": \"evt_17c7a12c31aa\", \"via\": \"cau_f93e6b590b8d\", \"kind\": \"CAUSES\", \"hops\": 1, \"truth\": \"INFERENCE\", \"strength\": \"SUPPORTED\"}], \"max_hops\": 8, \"truth\": "
+ },
+ {
+  "check": "d_cause_after_effect_refused",
+  "ok": true,
+  "detail": "refused: cause (t=6.0) is after effect (t=5.0)"
+ },
+ {
+  "check": "d_evidence_free_link_refused",
+  "ok": true,
+  "detail": "refused: causal link requires evidence_id, mechanism and provenance"
+ },
+ {
+  "check": "e_incompatible_locations_detected",
+  "ok": true,
+  "detail": "kinds={'INCOMPATIBLE_LOCATIONS', 'DESTROYED_THEN_USED'} count=2"
+ },
+ {
+  "check": "e_destroyed_then_used_detected",
+  "ok": true,
+  "detail": "kinds={'INCOMPATIBLE_LOCATIONS', 'DESTROYED_THEN_USED'}"
+ },
+ {
+  "check": "e_contradictions_not_silently_repaired",
+  "ok": true,
+  "detail": "canon fingerprint unchanged by running detect_contradictions (a pure read+report, never a write to facts/relations)"
+ },
+ {
+  "check": "e_both_conflicting_facts_still_present",
+  "ok": true,
+  "detail": "box still has both location facts on record, neither deleted nor overwritten"
+ },
+ {
+  "check": "h_counterfactual_isolated_on_own_branch",
+  "ok": true,
+  "detail": "branch_id=brn_72a94e26ec21"
+ },
+ {
+  "check": "h_downstream_effect_marked_would_not_occur",
+  "ok": true,
+  "detail": "['evt_17c7a12c31aa']"
+ },
+ {
+  "check": "h_main_canon_fingerprint_unchanged_after_counterfactual",
+  "ok": true,
+  "detail": "MAIN's facts/events/relations untouched by creating and populating the counterfactual branch (only branches.json \u2014 the branch registry, not canon content \u2014 legitimately changes)"
+ },
+ {
+  "check": "h_main_event_still_occurred_in_main",
+  "ok": true,
+  "detail": "{\"event\": \"evt_bce8515e6793\", \"branch\": \"main\", \"occurred\": true, \"truth\": \"OBSERVATION\"}"
+ },
+ {
+  "check": "h_counterfactual_branch_shows_removed",
+  "ok": true,
+  "detail": "{\"event\": \"evt_bce8515e6793\", \"branch\": \"brn_72a94e26ec21\", \"occurred\": false, \"truth\": \"COUNTERFACTUAL\", \"via\": \"cfx_39df298feb06\"}"
+ },
+ {
+  "check": "h_counterfactual_merge_refused",
+  "ok": true,
+  "detail": "refused: BranchViolation"
+ },
+ {
+  "check": "no_epistemic_violations",
+  "ok": true,
+  "detail": "{\"audit_id\": \"aud_e200bbe820f5\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+ }
+]
