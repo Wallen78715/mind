@@ -1246,6 +1246,12 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_who_knows_uses_wrong_time", "mind_workstation/queries.py",
      "            st = P.knowledge.state_of(c[\"id\"], prop, at)[\"state\"]",
      "            st = P.knowledge.state_of(c[\"id\"], prop, at + 1000)[\"state\"]", "FUTURE_KNOWLEDGE_LEAK"),
+    ("ws_story_hides_contradictions", "mind_workstation/queries.py",
+     "    contradictions = P.causality.detect_contradictions()[\"findings\"]",
+     "    contradictions = []", "CONTRADICTION_HIDDEN"),
+    ("ws_why_fabricates_evidence_status", "mind_workstation/queries.py",
+     "        ev = P.evidence.resolve(a[\"source_id\"])",
+     "        ev = {\"status\": \"RESOLVED\"}", "FABRICATED_EVIDENCE_STATUS"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

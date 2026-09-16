@@ -1065,3 +1065,30 @@ surfacing the engine's own NO-TELEPATHY guarantee (the same one MU-D29 hardened)
 wrong_time` — query 1000 units into the future) both KILLED by the tests.
 
 8 new tests (31 total in the workstation suite), 7 mutants (2 new), all killed. Battery 1062/1062.
+
+## MU-WORKSTATION-01 — Story/Causality surface + the WHY button (2026-09-16)
+
+Build order steps 11-12 (§15 WHY — "one of the most important workstation features" per the directive; §22/§24
+story/causality) plus §40 evidence inspection, all through the read-only query layer (still zero reasoning of
+its own).
+
+- `/story` — events in story chronology, causal links (kind/mechanism/evidence/epistemic-class), and any
+  contradictions the engine finds. Honest empty state ("NO CONTRADICTION IS CURRENTLY PROVEN"), no scoring.
+- `/why/knowledge/<char>/<pred>/<value>` — the Whitebox WHY for a knowledge conclusion: the ACTUAL chain of
+  evidenced acquisitions (pathway, story time, told-by, source, evidence resolution status, derivation,
+  authority), the epistemic class, and the world's own status. For something MIND doesn't know, an honest
+  "absence of a path is not knowledge" — never a fabricated answer.
+- `/why/link/<id>` — WHY for a causal link: mechanism, evidence, epistemic class (INFERENCE not FACT), and an
+  explicit statement that the events being adjacent is NOT why they're linked (§024).
+- "Why?" links wired into the character knowledge table and the story causal-links list.
+
+The WHY button is what the directive calls the distinguishing feature vs opaque AI, so its integrity is
+mutation-guarded specifically: `ws_story_hides_contradictions` (blank the contradiction list) and
+`ws_why_fabricates_evidence_status` (hard-code "RESOLVED" instead of asking the evidence registry) are both
+KILLED — the latter by a test that deliberately cites an unregistered source so WHY must honestly report
+DANGLING, and the former by a test that seeds a real incompatible-locations contradiction and requires the
+Story surface to show it.
+
+6 new tests (38 total in the workstation suite), 9 mutants (3 new), all killed. Battery 1069/1069. Two more of
+my own test-authoring slips caught and fixed before landing (a lowercase-vs-sentence-case substring, and a
+misplaced-then-corrected test method) — product behavior was correct in both.

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import state_pill %}
+{% block title %}Why this link?{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('story', project_id=project.project_id) }}">&larr; Story</a></p>
+<h1>Why is this a causal link?</h1>
+<div class="card">
+  <p><strong>{{ why.cause }}</strong> <span class="pill">{{ why.kind | lower }}</span> <strong>{{ why.effect }}</strong></p>
+  <p>Mechanism: <span class="muted">{{ why.mechanism }}</span></p>
+  <p>Epistemic class: {{ state_pill(why.truth) }} &mdash; this is an inference MIND drew, not an established fact.</p>
+  <p class="muted">Backed by evidence: {% for e in why.evidence_ids %}<code>{{ e }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+</div>
+<div class="card">
+  {% if why.adjacent %}
+  <p class="muted">These two events are also adjacent in time — but that is <em>not</em> why MIND links them.
+  The link exists because a mechanism and evidence were recorded. Temporal adjacency alone never establishes
+  causation (§024); many adjacent events are not causally linked at all.</p>
+  {% else %}
+  <p class="muted">The link rests on the recorded mechanism and evidence above — never on mere sequence.</p>
+  {% endif %}
+</div>
+{% endblock %}

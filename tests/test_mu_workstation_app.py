@@ -288,3 +288,99 @@ class CharacterKnowledgeSurfaceTests(_Base):
         # confirming no raw script tag appears anywhere on a character page built from the demo
         r = self.c.get("/projects/%s/characters/%s" % (self.pid, self._alex_id()))
         self.assertNotIn(b"<script>", r.data)
+
+
+class StoryAndWhyTests(_Base):
+    def setUp(self):
+        super().setUp()
+        r = self.c.post("/demo", follow_redirects=False)
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+
+    def test_story_shows_events_links_and_honest_no_contradiction(self):
+        r = self.c.get("/projects/%s/story" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        body = r.data.decode().lower()
+        self.assertIn("finds the letter", body)
+        self.assertIn("enables", body)
+        self.assertIn("no contradiction is currently proven", body)   # honest empty state, not silence
+
+    def test_why_link_explains_mechanism_and_that_adjacency_is_not_why(self):
+        import re
+        rs = self.c.get("/projects/%s/story" % self.pid)
+        link_id = re.search(rb'/why/link/(cau_[a-f0-9]+)', rs.data).group(1).decode()
+        r = self.c.get("/projects/%s/why/link/%s" % (self.pid, link_id))
+        self.assertEqual(r.status_code, 200)
+        body = r.data.decode().lower()
+        self.assertIn("mechanism", body)
+        self.assertIn("inference", body)                              # epistemic class, not "fact"
+        self.assertTrue("not" in body and "why mind links them" in body or "adjacency alone never" in body)
+
+    def test_why_link_unknown_404s(self):
+        r = self.c.get("/projects/%s/why/link/cau_doesnotexist" % self.pid)
+        self.assertEqual(r.status_code, 404)
+
+    def test_why_knowledge_shows_real_derivation_chain_not_generated_text(self):
+        import re
+        rc = self.c.get("/projects/%s/characters" % self.pid)
+        alex = re.search(rb'/characters/(ent_[a-f0-9]+)', rc.data).group(1).decode()
+        rcd = self.c.get("/projects/%s/characters/%s" % (self.pid, alex))
+        why_url = re.search(r'/why/knowledge/[^"]+', rcd.data.decode()).group(0)
+        r = self.c.get("/projects/%s%s" % (self.pid, why_url))
+        self.assertEqual(r.status_code, 200)
+        body = r.data.decode().lower()
+        self.assertIn("observation", body)                            # the real pathway
+        self.assertIn("resolved", body)                               # evidence resolved
+        self.assertIn("not a generated explanation", body)             # the Whitebox promise, stated
+
+    def test_why_knowledge_for_unknown_gives_honest_unknown_not_fabrication(self):
+        import re
+        rc = self.c.get("/projects/%s/characters" % self.pid)
+        alex = re.search(rb'/characters/(ent_[a-f0-9]+)', rc.data).group(1).decode()
+        r = self.c.get("/projects/%s/why/knowledge/%s/NO_SUCH_PRED/NOPE" % (self.pid, alex))
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"bsence of a path is not knowledge", r.data)   # case-insensitive on the leading A
+
+    def test_why_knowledge_reports_dangling_evidence_honestly_not_faked_resolved(self):
+        """If an acquisition cites evidence that doesn't resolve, WHY must say DANGLING, not fabricate RESOLVED.
+        Guards ws_why_fabricates_evidence_status."""
+        import io
+        from mind_universe.platform import MindPlatform
+        from mind_universe.epistemic import make_provenance
+        from mind_workstation.projects import ProjectRegistry
+        # build a tiny project where a character acquires knowledge citing an UNREGISTERED source
+        r = self.import_project("dangling", b"INT. X - DAY\n\nALEX\nHi.\n", "d.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        alex = P.universe.resolve_name("ALEX")["candidates"][0]
+        pv = make_provenance("unregistered:src", "NOTES", rec["project_id"], "1", "d")
+        prop = P.knowledge.proposition(alex, "SECRET_FACT", "TRUE")
+        P.universe.assert_fact(alex, "SECRET_FACT", "TRUE", pv, valid_from=1.0)
+        # cite an evidence id whose source was never registered -> resolve() returns DANGLING
+        P.knowledge.acquire(alex, prop, "KNOWS", "OBSERVATION", 1.0, "unregistered:src#x", pv)
+        r2 = self.c.get("/projects/%s/why/knowledge/%s/SECRET_FACT/TRUE" % (pid, alex))
+        self.assertEqual(r2.status_code, 200)
+        self.assertIn(b"dangling", r2.data.lower())         # honest, not faked to "resolved"
+
+
+class StorySurfaceContradictionTests(_Base):
+    def test_story_surfaces_a_real_contradiction_not_hides_it(self):
+        """Guards ws_story_hides_contradictions: a project with a genuine contradiction must show it."""
+        import io
+        from mind_universe.platform import MindPlatform
+        from mind_universe.epistemic import make_provenance
+        from mind_workstation.projects import ProjectRegistry
+        r = self.import_project("contra", b"INT. X - DAY\n\nALEX\nHi.\n", "c.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        pv = make_provenance("contra:src", "NOTES", rec["project_id"], "1", "d")
+        box = P.universe.create_entity("OBJECT", "Box", pv)["entity_id"]
+        # incompatible locations at overlapping validity -> a real INCOMPATIBLE_LOCATIONS contradiction
+        P.universe.assert_fact(box, "location", "DRAWER", pv, valid_from=1.0, valid_to=10.0)
+        P.universe.assert_fact(box, "location", "POCKET", pv, valid_from=3.0, valid_to=8.0)
+        r2 = self.c.get("/projects/%s/story" % pid)
+        self.assertEqual(r2.status_code, 200)
+        body = r2.data.decode().lower()
+        self.assertIn("incompatible", body)
+        self.assertNotIn("no contradiction is currently proven", body)

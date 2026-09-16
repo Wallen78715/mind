@@ -125,3 +125,78 @@ def object_catalogue(P):
     out = [{"id": eid, "name": e["display_name"], "kind": e["kind"]}
            for eid, e in ents.items() if eid in tracked and not e["retired"]]
     return sorted(out, key=lambda o: o["name"])
+
+
+def _entity_name(P, eid):
+    try:
+        return P.universe.entity(eid)["display_name"]
+    except Exception:
+        return eid
+
+
+def story_overview(P):
+    """§22/§24: events in story chronology, the causal links between them (with kind/mechanism/evidence/truth),
+    and any contradictions the engine finds. No scoring (§022). Every value from a real engine call."""
+    events = sorted(P.universe._load("events").values(), key=lambda e: (e["event_time"] is None, e["event_time"] or 0))
+    ev_rows = [{"event_id": e["event_id"], "description": e["description"], "event_time": e["event_time"],
+                "participants": [_entity_name(P, p) for p in e["participants"]]} for e in events]
+    links = []
+    for l in P.causality._load("links").values():
+        links.append({"link_id": l["link_id"], "kind": l["kind"],
+                      "cause": next((e["description"] for e in events if e["event_id"] == l["cause"]), l["cause"]),
+                      "effect": next((e["description"] for e in events if e["event_id"] == l["effect"]), l["effect"]),
+                      "mechanism": l["mechanism"], "truth": l["truth"], "evidence_ids": l["evidence_ids"]})
+    contradictions = P.causality.detect_contradictions()["findings"]
+    return {"events": ev_rows, "links": links, "contradictions": contradictions}
+
+
+def why_knowledge(P, character_id, predicate, value):
+    """§15/§40: explain why MIND holds that a character reaches a state about a proposition. Traces the actual
+    acquisition record: pathway, story time, source, provenance, and the evidence it resolves to. This is the
+    Whitebox feature — the explanation is the real derivation, not a generated justification."""
+    prop = None
+    for a in P.knowledge._load("acquisitions").values():
+        if a["character"] == character_id and a["proposition"]["predicate"] == predicate and a["proposition"]["value"] == value:
+            prop = a["proposition"]
+            break
+    if prop is None:
+        return {"found": False, "character": _entity_name(P, character_id), "predicate": predicate, "value": value}
+    # the latest anchored moment, to report the resolved state
+    scenes = P.report("scenes")["scenes"]
+    anchored = [s["story_time"] for s in scenes if s["story_time"] is not None]
+    at = max(anchored) if anchored else 0.0
+    st = P.knowledge.state_of(character_id, prop, at)
+    # gather this character's acquisition steps for this proposition, in story order
+    steps = []
+    for a in sorted((a for a in P.knowledge._load("acquisitions").values()
+                     if a["character"] == character_id and P.knowledge._pkey(a["proposition"]) == P.knowledge._pkey(prop)),
+                    key=lambda a: a["at"]):
+        ev = P.evidence.resolve(a["source_id"])
+        steps.append({"state": a["state"], "pathway": a["pathway"], "at": a["at"],
+                      "from_character": _entity_name(P, a["from_character"]) if a["from_character"] else None,
+                      "source_id": a["source_id"], "evidence_status": ev["status"],
+                      "derivation": a["provenance"].get("derivation"), "authority": a["provenance"].get("authority_level")})
+    return {"found": True, "character": _entity_name(P, character_id), "proposition": _resolve_prop(P, prop),
+            "current_state": st["state"], "current_truth": st["truth"], "steps": steps,
+            "world": P.knowledge.world_truth(prop, at)}
+
+
+def event_catalogue(P):
+    return [{"event_id": e["event_id"], "description": e["description"]} for e in
+            sorted(P.universe._load("events").values(), key=lambda e: (e["event_time"] is None, e["event_time"] or 0))]
+
+
+def why_causal_link(P, link_id):
+    """§15/§24: explain a causal link — its kind, mechanism, the evidence backing it, and its epistemic class
+    (INFERENCE, not FACT). Also states plainly that the two events being adjacent is NOT why they're linked."""
+    l = P.causality._load("links").get(link_id)
+    if l is None:
+        return {"found": False}
+    events = P.universe._load("events")
+    cause, effect = events.get(l["cause"]), events.get(l["effect"])
+    adj = P.causality.adjacency_is_not_causality(l["cause"], l["effect"]) if cause and effect else None
+    return {"found": True, "kind": l["kind"], "mechanism": l["mechanism"], "truth": l["truth"],
+            "evidence_ids": l["evidence_ids"],
+            "cause": cause["description"] if cause else l["cause"], "effect": effect["description"] if effect else l["effect"],
+            "adjacent": adj["adjacent"] if adj else None}
+

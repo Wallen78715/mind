@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import state_pill %}
+{% block title %}Story — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Story</h1>
+
+<h2>Events, in story order</h2>
+<div class="card">
+  {% if story.events %}
+  {% for e in story.events %}
+  <p style="margin:6px 0">{% if e.event_time is not none %}<span class="pill ok">{{ e.event_time }}</span>{% else %}<span class="pill warn">unplaced</span>{% endif %}
+    {{ e.description }} {% if e.participants %}<span class="muted">&mdash; {{ e.participants | join(", ") }}</span>{% endif %}</p>
+  {% endfor %}
+  {% else %}<p class="muted">No events recorded for this project.</p>{% endif %}
+</div>
+
+<h2>Causal links</h2>
+<div class="card">
+  {% if story.links %}
+  {% for l in story.links %}
+  <p style="margin:8px 0">
+    <strong>{{ l.cause }}</strong> <span class="pill">{{ l.kind | lower }}</span> <strong>{{ l.effect }}</strong><br>
+    <span class="muted">{{ l.mechanism }}</span> &middot; {{ state_pill(l.truth) }}
+    &middot; <a href="{{ url_for('why_link', project_id=project.project_id, link_id=l.link_id) }}">Why?</a>
+  </p>
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">A link is only shown where real evidence and a mechanism were
+  recorded. Two events happening one after another is <em>not</em> by itself a causal link (§024).</p>
+  {% else %}<p class="muted">No causal links recorded — MIND does not infer causation from sequence alone.</p>{% endif %}
+</div>
+
+<h2>Contradictions</h2>
+<div class="card">
+  {% if story.contradictions %}
+  {% for c in story.contradictions %}
+  <p style="margin:6px 0"><span class="pill warn">{{ c.kind | replace("_", " ") | lower }}</span> {{ c.explanation }}</p>
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">MIND reports contradictions; it never silently repairs them.</p>
+  {% else %}
+  <p class="muted">NO CONTRADICTION IS CURRENTLY PROVEN in this project.</p>
+  {% endif %}
+</div>
+{% endblock %}

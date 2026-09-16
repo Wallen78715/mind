@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import state_pill, prop_text %}
+{% block title %}Why?{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('characters', project_id=project.project_id) }}">&larr; Characters</a></p>
+<h1>Why does MIND believe this?</h1>
+
+{% if not why.found %}
+<div class="card">
+  <p class="muted">MIND has no recorded acquisition for {{ why.character }} about {{ why.predicate | lower | replace("_"," ") }} =
+  {{ why.value | lower | replace("_"," ") }}. Absence of a path is not knowledge — this is an honest "unknown",
+  not a claim.</p>
+</div>
+{% else %}
+<div class="card">
+  <p><strong>{{ why.character }}</strong>: {{ prop_text(why.proposition) }} &mdash; currently {{ state_pill(why.current_state) }}</p>
+  <p class="muted">Epistemic class: <strong>{{ why.current_truth | lower }}</strong>. The world's own status for
+  this fact is <strong>{{ why.world.status | lower }}</strong>.</p>
+</div>
+
+<h2>How MIND reached this</h2>
+<div class="card">
+  {% for s in why.steps %}
+  <p style="margin:8px 0">
+    <span class="pill">{{ s.pathway | lower }}</span>
+    reaches state <strong>{{ s.state | lower }}</strong> at story time {{ s.at }}
+    {% if s.from_character %}<span class="muted">(told by {{ s.from_character }})</span>{% endif %}<br>
+    <span class="muted">source <code>{{ s.source_id }}</code> &middot; evidence {{ s.evidence_status | lower }}
+    &middot; {{ s.derivation }} &middot; authority {{ s.authority | lower }}</span>
+  </p>
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">This is the actual chain of evidenced acquisitions MIND recorded —
+  not a generated explanation. A character reaches a state only through an authorised pathway from a real
+  source, never because the audience or another character knows it.</p>
+</div>
+{% endif %}
+{% endblock %}

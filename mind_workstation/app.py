@@ -202,4 +202,36 @@ def create_app(workstation_home=None):
             abort(404)
         return render_template("object_trace.html", project=rec, trace=q.object_appearances(P, entity_id))
 
+    # ---- story / causality / WHY (§15, §22, §24, §40) ----
+    @app.get("/projects/<project_id>/story")
+    def story(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        return render_template("story.html", project=rec, story=q.story_overview(P))
+
+    @app.get("/projects/<project_id>/why/knowledge/<character_id>/<predicate>/<value>")
+    def why_knowledge(project_id, character_id, predicate, value):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        result = q.why_knowledge(P, character_id, predicate, value)
+        return render_template("why_knowledge.html", project=rec, why=result)
+
+    @app.get("/projects/<project_id>/why/link/<link_id>")
+    def why_link(project_id, link_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        result = q.why_causal_link(P, link_id)
+        if not result["found"]:
+            abort(404)
+        return render_template("why_link.html", project=rec, why=result)
+
     return app

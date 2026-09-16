@@ -18,9 +18,10 @@
 <div class="card">
   {% if profile.knowledge_at_latest %}
   <table>
-    <tr><th>About</th><th>State (latest)</th></tr>
+    <tr><th>About</th><th>State (latest)</th><th></th></tr>
     {% for k in profile.knowledge_at_latest %}
-    <tr><td>{{ prop_text(k.proposition) }}</td><td>{{ state_pill(k.state) }}</td></tr>
+    <tr><td>{{ prop_text(k.proposition) }}</td><td>{{ state_pill(k.state) }}</td>
+      <td><a href="{{ url_for('why_knowledge', project_id=project.project_id, character_id=profile.id, predicate=k.proposition.predicate, value=k.proposition.value) }}">Why?</a></td></tr>
     {% endfor %}
   </table>
   <p class="muted" style="margin-top:10px">A character knows only what they have an evidenced path to. This is
