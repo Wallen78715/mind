@@ -727,3 +727,34 @@ neither the defect nor the duplication is silently lost.
 
 **Corrected cumulative rehearsal total** (all scenarios, both scenario_deh runs, including MU-D30):
 91 findings, 91 pass; 2 confirmed product defects found and fixed (MU-D29, MU-D30)
+
+## MU-REHEARSAL-02 — Scenario I (The Character Film) finds MU-D31 (2026-09-16)
+
+MIRA claims on screen she's never been to the harbor while a world fact + her own OBSERVATION acquisition say
+otherwise; she then walks there anyway for an explicitly stated, evidenced reason unrelated to the claim.
+Drove SAYS (dialogue) / KNOWS (U2) / MOTIVE / AGENCY as four tracks through the real pipeline.
+
+**MU-D31 — CONFIRMED PRODUCT DEFECT, systemic pattern, repaired at both confirmed sites.**
+`CharacterMind.record_line()` and `emotional_state()` snapshot their scene's `story_time` into the dialogue/
+emotion record AT THE MOMENT OF RECORDING. The ONLY supported operator workflow — ingest, THEN anchor (every
+README example, every ingestor, the whole platform CLI) — always records dialogue and emotional-state
+observations while their scene is still unanchored. The snapshot is therefore permanently `None` and is NEVER
+refreshed when the scene is anchored afterward, regardless of how long after or how correctly the anchor is
+done. Two confirmed, reproduced consumers:
+- `says_vs_knows()` always returned `UNKNOWN`/"scene story time unknown" for any line from a normally-ingested
+  screenplay, even after its scene was correctly anchored — the feature was effectively unusable through the
+  real pipeline.
+- `emotional_continuity()` permanently listed such scenes under `unplaced_scenes` and excluded them from
+  story-ordered transitions, for the same reason.
+- A third occurrence (`observe()`'s arc-dimension snapshot) was checked and found to be dead data — nothing
+  reads it anywhere in the codebase — so it was left alone; fixing genuinely unconsumed data isn't a confirmed
+  defect.
+
+REPAIR (minimal, same pattern at both confirmed sites): resolve story_time LIVE from `self.film.scene(...)`
+at query time instead of trusting the record's own stored snapshot. `FilmMind.scene()` always reflects the
+CURRENT anchor state. 2 regression tests (one per site, each proving UNKNOWN-before/correct-after anchoring),
+2 mutants (`M2_STALENESS_MUTATIONS`). Two pre-existing mutants whose exact anchor text this touched
+(`m2_story_order_collapsed_to_screen`, `m2_unplaced_scenes_hidden`, `m2_says_vs_knows_ignores_u2`) had their
+anchors updated to the new live-lookup variable names, preserving each mutant's original attack intent exactly.
+
+Evidence: mega/rehearsal/scenario_i_character_film_findings.json (14 findings, 14 pass after the fix).

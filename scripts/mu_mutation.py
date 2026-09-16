@@ -479,20 +479,29 @@ M2_MUTATIONS = [
      "                and r[\"dimension\"] == \"POWER\" and r[\"screen_order\"] <= s[\"screen_order\"]]",
      "                and r[\"dimension\"] == \"POWER\"]", "FUTURE_LEAK"),
     ("m2_says_vs_knows_ignores_u2", "mind_universe/character_mind.py",
-     "        st = self.knowledge.state_of(line[\"character\"], proposition_claimed, line[\"story_time\"])[\"state\"]",
+     "        st = self.knowledge.state_of(line[\"character\"], proposition_claimed, scene_story_time)[\"state\"]",
      "        st = \"KNOWS\"", "KNOWLEDGE_CONTAMINATION"),
     ("m2_transition_always_supported", "mind_universe/character_mind.py",
      "            supported = a[\"state\"] == b[\"state\"] or bool(b[\"cause\"])",
      "            supported = True", "EMOTION_INVENTED"),
     ("m2_story_order_collapsed_to_screen", "mind_universe/character_mind.py",
-     "        placed = sorted((e for e in rows if e[\"story_time\"] is not None), key=lambda e: (e[\"story_time\"], e[\"screen_order\"]))",
-     "        placed = sorted((e for e in rows if e[\"story_time\"] is not None), key=lambda e: e[\"screen_order\"])", "CLOCK_COLLAPSE"),
+     "        placed = sorted((e for e in rows if live_time[e[\"emotion_id\"]] is not None), key=lambda e: (live_time[e[\"emotion_id\"]], e[\"screen_order\"]))",
+     "        placed = sorted((e for e in rows if live_time[e[\"emotion_id\"]] is not None), key=lambda e: e[\"screen_order\"])", "CLOCK_COLLAPSE"),
     ("m2_unplaced_scenes_hidden", "mind_universe/character_mind.py",
-     "        unplaced = [e[\"scene_ref\"] for e in rows if e[\"story_time\"] is None]",
+     "        unplaced = [e[\"scene_ref\"] for e in rows if live_time[e[\"emotion_id\"]] is None]",
      "        unplaced = []", "SILENT_OMISSION"),
     ("m2_self_relationship_allowed", "mind_universe/character_mind.py",
      "        if a == b:\n            raise CharacterMindError(\"a relationship needs two characters\")",
      "        pass", "MALFORMED_INPUT"),
+]
+
+M2_STALENESS_MUTATIONS = [   # MU-REHEARSAL-02 finding: story_time must be resolved live, never trusted as a stale snapshot
+    ("m2_says_vs_knows_trusts_stale_snapshot", "mind_universe/character_mind.py",
+     "        scene_story_time = self.film.scene(line[\"scene_ref\"])[\"story_time\"]",
+     "        scene_story_time = line[\"story_time\"]", "STALE_DERIVED_STATE"),
+    ("m2_emotional_continuity_trusts_stale_snapshot", "mind_universe/character_mind.py",
+     "        live_time = {e[\"emotion_id\"]: self.film.scene(e[\"scene_ref\"])[\"story_time\"] for e in rows}",
+     "        live_time = {e[\"emotion_id\"]: e[\"story_time\"] for e in rows}", "STALE_DERIVED_STATE"),
 ]
 
 M3_MUTATIONS = [

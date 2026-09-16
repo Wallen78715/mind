@@ -172,6 +172,18 @@ class EmotionalContinuityTests(_Base):
         ec = self.c.emotional_continuity(self.alex)
         self.assertEqual((ec["transitions"][0]["from_scene"], ec["transitions"][0]["to_scene"]), ("sc5", "sc1"))
 
+    def test_story_time_resolved_live_not_from_a_stale_recording_snapshot(self):
+        """MU-REHEARSAL-02 finding: the ONLY supported ingestion workflow (ingest, THEN anchor) always
+        records an observation while its scene is still unanchored. emotional_continuity() must not trust a
+        story_time snapshot frozen at that moment; it must resolve the scene's CURRENT story_time."""
+        self.f.register_scene("sc6", 6, None, prov(), characters=[self.alex])   # unanchored, like right after ingest
+        self.c.emotional_state(self.alex, "sc6", "dread", "HIGH", None, "e6", prov())
+        before = self.c.emotional_continuity(self.alex)
+        self.assertIn("sc6", before["unplaced_scenes"])
+        self.f.anchor_story_time("sc6", 2.0, "e6-anchor", prov())               # anchored AFTER the observation
+        after = self.c.emotional_continuity(self.alex)
+        self.assertNotIn("sc6", after["unplaced_scenes"])
+
 
 class SubtextAndDialogueTests(_Base):
     def test_subtext_is_interpretation_never_canon(self):
@@ -198,6 +210,19 @@ class SubtextAndDialogueTests(_Base):
         self.assertEqual(self.c.says_vs_knows(l3["line_id"], wrong)["verdict"], "SINCERE_BUT_FALSE")
         l4 = self.c.record_line(self.sam, "sc4", "It's in the attic.", "e4", prov())
         self.assertEqual(self.c.says_vs_knows(l4["line_id"], wrong)["truth"], "UNKNOWN")  # no story time
+
+    def test_says_vs_knows_resolves_story_time_live_not_from_a_stale_recording_snapshot(self):
+        """MU-REHEARSAL-02 finding: the ONLY supported ingestion workflow (ingest, THEN anchor) always
+        records a line while its scene is still unanchored. says_vs_knows() must not trust a story_time
+        snapshot frozen at that moment; it must resolve the scene's CURRENT story_time."""
+        self.f.register_scene("sc6", 6, None, prov(), characters=[self.alex])   # unanchored, like right after ingest
+        l = self.c.record_line(self.alex, "sc6", "The key is in the harbour.", "e6", prov())
+        before = self.c.says_vs_knows(l["line_id"], self.p)
+        self.assertEqual((before["verdict"], before["truth"]), ("UNKNOWN", "UNKNOWN"))
+        self.k.acquire(self.alex, self.p, "KNOWS", "OBSERVATION", 12, "scene:2", prov())
+        self.f.anchor_story_time("sc6", 12.0, "e6-anchor", prov())              # anchored AFTER the line was recorded
+        after = self.c.says_vs_knows(l["line_id"], self.p)
+        self.assertEqual(after["verdict"], "CONSISTENT")
 
     def test_behavior_vs_dialogue_surfaces_without_judging(self):
         self.c.record_line(self.alex, "sc2", "I'll never leave you.", "e1", prov())

@@ -1,0 +1,74 @@
+[
+ {
+  "check": "ingest",
+  "ok": true,
+  "detail": "scenes=2 lines=2"
+ },
+ {
+  "check": "says_line_recorded_as_content_not_authority",
+  "ok": true,
+  "detail": "dialogue text is stored verbatim; it does not itself become a fact"
+ },
+ {
+  "check": "says_vs_knows_detects_the_mismatch",
+  "ok": false,
+  "detail": "{\"line_id\": \"lin_d7e5309382ac\", \"verdict\": \"UNKNOWN\", \"truth\": \"UNKNOWN\", \"note\": \"scene story time unknown\"}"
+ },
+ {
+  "check": "says_vs_knows_never_judges_intent",
+  "ok": false,
+  "detail": "scene story time unknown"
+ },
+ {
+  "check": "says_never_overwrites_the_known_fact",
+  "ok": true,
+  "detail": "world fact (she DID visit) still stands even though she just claimed otherwise on screen"
+ },
+ {
+  "check": "motive_defaults_to_unknown_before_any_assertion",
+  "ok": true,
+  "detail": "{\"character\": \"ent_842ffad1ebff\", \"scene_ref\": \"S2\", \"action\": \"walk to the harbor\", \"class\": \"UNKNOWN\", \"motive\": null, \"truth\": \"UNKNOWN\", \"candidates\": [], \"note\": \"no supported motive; the engine does not invent one\"}"
+ },
+ {
+  "check": "attack_motive_without_evidence_refused",
+  "ok": true,
+  "detail": "refused: MOTIVATION_INVENTION_REFUSED: {'character': 'ent_842ffad1ebff', 'action': 'walk to the harbor'}"
+ },
+ {
+  "check": "attack_explicit_motive_without_quote_refused",
+  "ok": true,
+  "detail": "refused: EXPLICIT_MOTIVE_NEEDS_QUOTE: {'character': 'ent_842ffad1ebff', 'action': 'walk to the harbor', 'reason': 'EXPLICIT requires the stated line/action reference in note'}"
+ },
+ {
+  "check": "legitimate_explicit_motive_recorded",
+  "ok": true,
+  "detail": "{\"character\": \"ent_842ffad1ebff\", \"scene_ref\": \"S2\", \"action\": \"walk to the harbor\", \"class\": \"EXPLICIT\", \"motive\": \"wants to see the harbor one more time\", \"truth\": \"OBSERVATION\", \"evidence\": [\"rehearsal:harbor#S2:L2\"], \"candidates\": [{\"motive\": \"wants to see the harbor one more time\", \"class\": \"EXPLICIT\", \"truth\": \"OBSERVATION\"}]}"
+ },
+ {
+  "check": "motive_is_unrelated_to_the_secret_claim",
+  "ok": true,
+  "detail": "her stated motive is about seeing the harbor, not about the earlier visit she denied: wants to see the harbor one more time"
+ },
+ {
+  "check": "agency_recorded_as_choice_with_evidence",
+  "ok": [
+   "rehearsal:harbor#S2:L2"
+  ],
+  "detail": "{\"agency_id\": \"agy_e2b65a0f2565\", \"character\": \"ent_842ffad1ebff\", \"scene_ref\": \"S2\", \"screen_order\": 2, \"outcome\": \"arrives at the harbor\", \"class\": \"CHOICE\", \"by\": null, \"evidence_ids\": [\"rehearsal:harbor#S2:L2\"], \"provenance\": {\"source_id\": \"rehearsal:harbor\", \"source_type\": \"NOTES\", \"source_family\": \"rehearsal:\", \"universe_id\": \"rehearsalI\", \"source_version\": \"1\", \"derivation\": \"fixture\", \"created_at\": 1789582455.1881897, \"valid_at\": null, \"invalidation\": \"source_version_change\", \"authority_level\": \"NONE\", \"write_back_forbidden\": true}, \"note\": \"\", \"truth\": \"INFERENCE\", \"recorded_at\": 1789582455.1938221}"
+ },
+ {
+  "check": "agency_profile_has_no_universal_score",
+  "ok": true,
+  "detail": "score=None (counts only: {'CHOICE': 1, 'REACTION': 0, 'COERCION': 0, 'EXTERNAL_FORCE': 0, 'ACCIDENT': 0, 'UNKNOWN': 0})"
+ },
+ {
+  "check": "says_vs_knows_unaffected_by_later_motive_agency_assertions",
+  "ok": true,
+  "detail": "identical verdict before and after: True"
+ },
+ {
+  "check": "no_epistemic_violations",
+  "ok": true,
+  "detail": "{\"audit_id\": \"aud_f3c06cade5e7\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+ }
+]

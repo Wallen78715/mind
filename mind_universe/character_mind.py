@@ -279,8 +279,11 @@ class CharacterMind:
         whether the previous state supports the current one (structured, no
         scalar), and staleness against current source versions."""
         rows = [e for e in self._load("emotion").values() if e["character"] == character_id]
-        placed = sorted((e for e in rows if e["story_time"] is not None), key=lambda e: (e["story_time"], e["screen_order"]))
-        unplaced = [e["scene_ref"] for e in rows if e["story_time"] is None]
+        # MU-REHEARSAL-02 finding: same staleness class as says_vs_knows — emotional_state() snapshots story_time
+        # at record time, which is always None on the ONLY supported ingest-then-anchor path. Resolve live.
+        live_time = {e["emotion_id"]: self.film.scene(e["scene_ref"])["story_time"] for e in rows}
+        placed = sorted((e for e in rows if live_time[e["emotion_id"]] is not None), key=lambda e: (live_time[e["emotion_id"]], e["screen_order"]))
+        unplaced = [e["scene_ref"] for e in rows if live_time[e["emotion_id"]] is None]
         out = {"character": character_id, "transitions": [], "unplaced_scenes": unplaced, "stale": [],
                "truth": "DERIVED_VIEW" if rows else "UNKNOWN", "scalar": None}
         for a, b in zip(placed, placed[1:]):
@@ -342,10 +345,15 @@ class CharacterMind:
         line = self._load("dialogue").get(line_id)
         if line is None:
             raise CharacterMindError("unknown line %s" % line_id)
-        if line["story_time"] is None:
+        # MU-REHEARSAL-02 finding: a dialogue line's story_time was snapshotted at record_line() time and
+        # never refreshed — the ONLY supported ingestion path (ingest, THEN anchor) always records lines
+        # while their scene is still unanchored, so this read used to see a permanently stale None even
+        # after the scene was correctly anchored. Resolve it LIVE from the scene instead.
+        scene_story_time = self.film.scene(line["scene_ref"])["story_time"]
+        if scene_story_time is None:
             return {"line_id": line_id, "verdict": "UNKNOWN", "truth": "UNKNOWN", "note": "scene story time unknown"}
-        st = self.knowledge.state_of(line["character"], proposition_claimed, line["story_time"])["state"]
-        world = self.knowledge.world_truth(proposition_claimed, line["story_time"])
+        st = self.knowledge.state_of(line["character"], proposition_claimed, scene_story_time)["state"]
+        world = self.knowledge.world_truth(proposition_claimed, scene_story_time)
         if st in ("KNOWS", "BELIEVES"):
             verdict = "CONSISTENT"
         elif st == "FALSE_BELIEF":
