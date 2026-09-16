@@ -925,3 +925,21 @@ census answers "is anything totally orphaned" (no); end-to-end rehearsal through
 actually found all four confirmed defects, and remains the higher-value signal.
 
 Evidence: mega/rehearsal/method_reachability_census.json.
+
+## MU-REHEARSAL-02 — §036 duplicated-concepts spot-check (2026-09-16)
+
+Targeted the two most plausible candidates from the directive's own list, given MU-D30 was itself essentially
+a duplication bug (two different things sharing one field name):
+
+- **Two causal-relation vocabularies?** `universe.relate()`'s RELATION_KINDS (LOCATED_IN, OWNS, CREATED,
+  DESTROYED, ...) and `causality.link()`'s CAUSAL_KINDS (CAUSES, ENABLES, PREVENTS, ...) share zero overlapping
+  values and serve genuinely different claims (structural/spatial fact vs. evidence-and-mechanism-gated causal
+  claim). No bypass: nothing in RELATION_KINDS lets a caller assert causation without going through
+  `causality.link()`'s protections. Clean.
+- **A second path to assert character knowledge outside the knowledge engine?** Every "KNOWS"/"BELIEVES"/
+  "FALSE_BELIEF" reference outside `knowledge.py` is a READ comparing against `state_of()`'s own return value
+  (says_vs_knows, audience-lead, dramatic-irony detection) or belongs to the separately-and-correctly-isolated
+  AUDIENCE_BELIEF ledger in film_mind.py. No second write path exists. Clean.
+
+Both checked and resolved clean — real negative evidence, not silence. This closes out the duplicated-concepts
+angle of §036 to the extent it was practical to check without descending into speculative what-ifs.
