@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import state_pill, prop_text %}
+{% block title %}Who knows what — {{ scene_ref }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=scene_ref) }}">&larr; Scene {{ scene_ref }}</a></p>
+<h1>Who knows what</h1>
+
+{% if result.unanchored %}
+<div class="card">
+  <p class="muted">This scene has no anchored story time, so MIND can't place any character's knowledge at this
+  moment. Anchor the scene's story time first, from the Scene page.</p>
+</div>
+{% elif not result.rows %}
+<div class="card"><p class="muted">No tracked knowledge in this project yet.</p></div>
+{% else %}
+<p class="muted">At story time {{ result.at }}. Each state is computed only from what was learned at or before
+this moment — a later reveal never leaks backward.</p>
+<div class="card" style="overflow-x:auto">
+<table>
+  <tr><th>About</th><th>World</th><th>Audience</th>
+    {% for c in result.rows[0].characters %}<th>{{ c.character }}</th>{% endfor %}</tr>
+  {% for row in result.rows %}
+  <tr>
+    <td>{{ prop_text(row.proposition) }}</td>
+    <td>{{ state_pill(row.world) }}</td>
+    <td>{{ state_pill(row.audience) }}</td>
+    {% for c in row.characters %}<td>{{ state_pill(c.state) }}</td>{% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+</div>
+<p class="muted" style="margin-top:12px">Where the audience column is ahead of a character's, that is dramatic
+irony: the audience knows something a character does not, at this exact moment.</p>
+{% endif %}
+{% endblock %}

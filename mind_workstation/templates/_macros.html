@@ -1,0 +1,17 @@
+{# §016/§066 — exact, meaning-preserving map from the engine's canonical states to filmmaker-facing language.
+   Never changes meaning; only rephrases. The underlying label is shown too so nothing is hidden. #}
+{% macro state_pill(state) %}
+  {%- if state == "KNOWS" -%}<span class="pill ok">knows</span>
+  {%- elif state == "BELIEVES" -%}<span class="pill">believes</span>
+  {%- elif state == "SUSPECTS" -%}<span class="pill">suspects</span>
+  {%- elif state == "FALSE_BELIEF" -%}<span class="pill warn">falsely believes</span>
+  {%- elif state == "DOES_NOT_KNOW" -%}<span class="pill off">doesn't know</span>
+  {%- elif state == "KNOWN" -%}<span class="pill ok">established</span>
+  {%- elif state == "NOT_YET" -%}<span class="pill off">not yet true</span>
+  {%- elif state == "UNKNOWN" -%}<span class="pill off">unknown</span>
+  {%- elif state is none -%}<span class="pill off">—</span>
+  {%- else -%}<span class="pill">{{ state | lower }}</span>
+  {%- endif -%}
+{% endmacro %}
+
+{% macro prop_text(prop) %}{{ prop.subject_name if prop.subject_name is defined else prop.subject }}: {{ prop.predicate | lower | replace("_", " ") }} = {{ prop.value | lower | replace("_", " ") }}{% endmacro %}

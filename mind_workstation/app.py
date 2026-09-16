@@ -140,4 +140,66 @@ def create_app(workstation_home=None):
         rec = build_demo_project(registry)
         return redirect(url_for("project_home", project_id=rec["project_id"]))
 
+    # ---- character / knowledge / audience surfaces (§017–§021, §026, §037) ----
+    from mind_workstation import queries as q
+
+    @app.get("/projects/<project_id>/characters")
+    def characters(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        return render_template("characters.html", project=rec, characters=q.character_catalogue(P))
+
+    @app.get("/projects/<project_id>/characters/<character_id>")
+    def character_detail(project_id, character_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        try:
+            P.universe.entity(character_id)
+        except Exception:
+            abort(404)
+        profile = q.character_profile(P, character_id)
+        timeline = q.knowledge_timeline(P, character_id)
+        return render_template("character_detail.html", project=rec, profile=profile, timeline=timeline)
+
+    @app.get("/projects/<project_id>/scenes/<scene_ref>/who-knows")
+    def who_knows(project_id, scene_ref):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        try:
+            P.film.scene(scene_ref)
+        except Exception:
+            abort(404)
+        return render_template("who_knows.html", project=rec, scene_ref=scene_ref, result=q.who_knows_what(P, scene_ref))
+
+    @app.get("/projects/<project_id>/objects")
+    def objects(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        return render_template("objects.html", project=rec, objects=q.object_catalogue(P))
+
+    @app.get("/projects/<project_id>/objects/<entity_id>")
+    def object_trace(project_id, entity_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        try:
+            P.universe.entity(entity_id)
+        except Exception:
+            abort(404)
+        return render_template("object_trace.html", project=rec, trace=q.object_appearances(P, entity_id))
+
     return app

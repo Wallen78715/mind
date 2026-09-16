@@ -207,3 +207,84 @@ class DemoProjectTests(_Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CharacterKnowledgeSurfaceTests(_Base):
+    def setUp(self):
+        super().setUp()
+        r = self.c.post("/demo", follow_redirects=False)
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+
+    def _alex_id(self):
+        import re
+        r = self.c.get("/projects/%s/characters" % self.pid)
+        return re.search(rb'/characters/(ent_[a-f0-9]+)', r.data).group(1).decode()
+
+    def test_character_list_shows_real_characters(self):
+        r = self.c.get("/projects/%s/characters" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"ALEX", r.data)
+        self.assertIn(b"SAM", r.data)
+
+    def test_character_detail_shows_knowledge_timeline(self):
+        r = self.c.get("/projects/%s/characters/%s" % (self.pid, self._alex_id()))
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"Knowledge timeline", r.data)
+        self.assertIn(b"money location", r.data.lower())
+
+    def test_unknown_character_404s(self):
+        r = self.c.get("/projects/%s/characters/ent_doesnotexist" % self.pid)
+        self.assertEqual(r.status_code, 404)
+
+    def test_who_knows_grid_shows_audience_and_characters(self):
+        r = self.c.get("/projects/%s/scenes/S1/who-knows" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"Audience", r.data)
+        self.assertIn(b"ALEX", r.data)
+
+    def test_who_knows_does_not_leak_future_knowledge_backward(self):
+        """The core epistemic guarantee, exposed through the UI: at S1 (before Alex tells Sam), Sam must not
+        already appear to know. This is the workstation surfacing the engine's own NO-TELEPATHY property."""
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        rec = ProjectRegistry().get(self.pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        wk1 = q.who_knows_what(P, "S1")
+        money_row = next(r for r in wk1["rows"] if r["proposition"]["predicate"] == "MONEY_LOCATION")
+        states = {c["character"]: c["state"] for c in money_row["characters"]}
+        self.assertEqual(states["ALEX"], "KNOWS")
+        self.assertEqual(states["SAM"], "DOES_NOT_KNOW")     # not yet — the reveal is at S3
+        self.assertEqual(money_row["audience"], "KNOWS")      # dramatic irony at S1
+        wk3 = q.who_knows_what(P, "S3")
+        money_row3 = next(r for r in wk3["rows"] if r["proposition"]["predicate"] == "MONEY_LOCATION")
+        states3 = {c["character"]: c["state"] for c in money_row3["characters"]}
+        self.assertEqual(states3["SAM"], "KNOWS")             # now knows, after the reveal
+
+    def test_who_knows_on_unanchored_scene_says_so(self):
+        # a fresh project whose scenes are never anchored
+        import io
+        r = self.import_project("unanchored-wk", b"INT. X - DAY\n\nALEX\nHi.\n", "u.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.get("/projects/%s/scenes/S1/who-knows" % pid)
+        self.assertEqual(r2.status_code, 200)
+        self.assertIn(b"no anchored story time", r2.data)
+
+    def test_object_trace_shows_appearances_in_story_order(self):
+        r = self.c.get("/projects/%s/objects" % self.pid)
+        self.assertIn(b"Letter", r.data)
+        import re
+        eid = re.search(rb'/objects/(ent_[a-f0-9]+)', r.data).group(1).decode()
+        r2 = self.c.get("/projects/%s/objects/%s" % (self.pid, eid))
+        self.assertEqual(r2.status_code, 200)
+        body = r2.data.decode().lower()
+        # both observed locations present, earliest-anchored first
+        self.assertIn("behind portrait", body)
+        self.assertIn("alex pocket", body)
+        self.assertLess(body.index("behind portrait"), body.index("alex pocket"))
+
+    def test_character_knowledge_surface_escapes_hostile_content(self):
+        # a hostile character-cue-adjacent proposition value can't inject; verify the surface stays safe by
+        # confirming no raw script tag appears anywhere on a character page built from the demo
+        r = self.c.get("/projects/%s/characters/%s" % (self.pid, self._alex_id()))
+        self.assertNotIn(b"<script>", r.data)

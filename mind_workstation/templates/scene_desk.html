@@ -45,8 +45,8 @@
 
 <h2>What Mind hasn't been asked about yet</h2>
 <div class="card">
-  <p class="muted">MIND DOESN'T HAVE ENOUGH EVIDENCE TO DETERMINE THIS — knowledge, audience asymmetry,
-  continuity, setup/payoff and causal connections for a scene are shown from the Character, Knowledge, and
-  Continuity surfaces, once they exist. Nothing is invented to fill this space (§067).</p>
+  <p><a href="{{ url_for('who_knows', project_id=project.project_id, scene_ref=scene.scene_ref) }}">Who knows what at this moment &rarr;</a></p>
+  <p class="muted">Setup/payoff and causal connections for a scene are shown from the Story and Continuity
+  surfaces, once they exist. Nothing is invented to fill this space (§067).</p>
 </div>
 {% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ trace.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('objects', project_id=project.project_id) }}">&larr; Objects</a></p>
+<h1>{{ trace.name }}</h1>
+<div class="card">
+  {% if trace.appearances %}
+  {% for a in trace.appearances %}
+  <p style="margin:6px 0">
+    <a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=a.scene_ref) }}">{{ a.heading }}</a>
+    {% if a.story_time is not none %}<span class="muted">(story time {{ a.story_time }})</span>{% else %}<span class="pill warn">unanchored</span>{% endif %}
+    &mdash; {{ a.attribute | lower }}: <strong>{{ a.value | lower | replace("_", " ") }}</strong>
+  </p>
+  {% endfor %}
+  <p class="muted" style="margin-top:10px">Each row is an evidenced observation of this object. Where a value
+  changes between scenes with no evidenced reason, the Continuity surface flags it — MIND never invents a
+  transfer to explain a gap.</p>
+  {% else %}
+  <p class="muted">No continuity observations recorded for {{ trace.name }}.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1240,6 +1240,12 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_invalid_story_time_silently_defaulted", "mind_workstation/app.py",
      "            story_time = float(request.form.get(\"story_time\", \"\"))",
      "            story_time = float(request.form.get(\"story_time\", \"\") or 0)", "SILENT_BAD_INPUT_ACCEPTED"),
+    ("ws_character_propositions_leak_across_characters", "mind_workstation/queries.py",
+     "        if a[\"character\"] != character_id:\n            continue",
+     "        if False:\n            continue", "KNOWLEDGE_CONTAMINATION"),
+    ("ws_who_knows_uses_wrong_time", "mind_workstation/queries.py",
+     "            st = P.knowledge.state_of(c[\"id\"], prop, at)[\"state\"]",
+     "            st = P.knowledge.state_of(c[\"id\"], prop, at + 1000)[\"state\"]", "FUTURE_KNOWLEDGE_LEAK"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

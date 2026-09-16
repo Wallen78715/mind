@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Objects — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Objects &amp; props</h1>
+{% if objects %}
+<div class="grid">
+  {% for o in objects %}
+  <div class="stat"><a href="{{ url_for('object_trace', project_id=project.project_id, entity_id=o.id) }}">{{ o.name }}</a>
+    <div class="label">{{ o.kind }}</div></div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">No objects with tracked continuity yet.</p>
+{% endif %}
+{% endblock %}

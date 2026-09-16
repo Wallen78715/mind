@@ -1037,3 +1037,31 @@ navigator over a real socket, not just the test client. 21 tests total in the wo
 round), 5 mutants (2 new this round), all killed.
 
 Battery 1054/1054.
+
+## MU-WORKSTATION-01 — Character Mind, Knowledge Timeline, Who-Knows-What, object trace (2026-09-16)
+
+Build order steps 8-10 (§017 character, §018 knowledge timeline, §019 who-knows-what) plus §026/§037 object
+trace — the directive's explicitly-named flagship differentiators.
+
+Architectural key: added `mind_workstation/queries.py`, a READ-ONLY query layer that composes existing engine
+calls into filmmaker-facing answers and holds ZERO reasoning of its own (§004). Every value it returns comes
+from a real engine method (state_of, world_truth, audience_knows, the continuity store); the templates stay
+thin. This is the piece that keeps the workstation "a window into MIND, not a second MIND."
+
+Surfaces built:
+- `/characters` and `/characters/<id>` — appearances, current knowledge/belief state (from state_of, never
+  inferred), and the §018 Knowledge Timeline showing only the moments a character's state actually CHANGES
+  ("learns X here"), in story order.
+- `/scenes/<ref>/who-knows` — the §019 grid: every character, the audience, and the world, at a scene's story
+  time. Human-readable state language via a macro with an exact meaning-preserving map to the engine's
+  canonical states (§016/§066).
+- `/objects` and `/objects/<id>` — the §026 "red suitcase" continuity trace, in story order.
+
+The single most important property, tested and mutation-guarded: **the who-knows grid does not leak future
+knowledge backward.** At the demo's S1 (before Alex tells Sam), the grid shows Alex KNOWS + audience KNOWS +
+Sam DOES_NOT_KNOW (genuine dramatic irony); at S3 (after the reveal) Sam KNOWS. This is the workstation
+surfacing the engine's own NO-TELEPATHY guarantee (the same one MU-D29 hardened). Two dedicated mutants
+(`ws_character_propositions_leak_across_characters` — collapse the per-character filter; `ws_who_knows_uses_
+wrong_time` — query 1000 units into the future) both KILLED by the tests.
+
+8 new tests (31 total in the workstation suite), 7 mutants (2 new), all killed. Battery 1062/1062.

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Characters — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Characters</h1>
+{% if characters %}
+<div class="grid">
+  {% for c in characters %}
+  <div class="stat"><a href="{{ url_for('character_detail', project_id=project.project_id, character_id=c.id) }}">{{ c.name }}</a></div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">No characters evidenced in this screenplay yet.</p>
+{% endif %}
+{% endblock %}

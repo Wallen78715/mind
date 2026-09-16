@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import state_pill, prop_text %}
+{% block title %}{{ profile.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('characters', project_id=project.project_id) }}">&larr; Characters</a></p>
+<h1>{{ profile.name }}</h1>
+
+<h2>Appears in</h2>
+<div class="card">
+  {% if profile.appears_in %}
+  {% for a in profile.appears_in %}
+  <p style="margin:4px 0"><a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=a.scene_ref) }}">{{ a.heading }}</a></p>
+  {% endfor %}
+  {% else %}<p class="muted">No evidenced appearances.</p>{% endif %}
+</div>
+
+<h2>What {{ profile.name }} knows &amp; believes</h2>
+<div class="card">
+  {% if profile.knowledge_at_latest %}
+  <table>
+    <tr><th>About</th><th>State (latest)</th></tr>
+    {% for k in profile.knowledge_at_latest %}
+    <tr><td>{{ prop_text(k.proposition) }}</td><td>{{ state_pill(k.state) }}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="muted" style="margin-top:10px">A character knows only what they have an evidenced path to. This is
+  read from the knowledge engine, never inferred — nothing another character or the audience knows leaks in.</p>
+  {% else %}
+  <p class="muted">MIND has no recorded knowledge for {{ profile.name }} yet.</p>
+  {% endif %}
+</div>
+
+<h2>Knowledge timeline</h2>
+<div class="card">
+  {% if timeline.transitions %}
+  {% for t in timeline.transitions %}
+  <p style="margin:6px 0">
+    <a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=t.scene_ref) }}">{{ t.heading }}</a>
+    <span class="muted">(story time {{ t.story_time }})</span> &mdash;
+    {{ prop_text(t.proposition) }}: {{ state_pill(t.from_state) }} &rarr; {{ state_pill(t.to_state) }}
+  </p>
+  {% endfor %}
+  <p class="muted" style="margin-top:10px">Only moments where {{ profile.name }}'s knowledge actually changes
+  are shown, in story order. Scenes without an anchored story time can't be placed on this timeline.</p>
+  {% else %}
+  <p class="muted">No knowledge changes are evidenced for {{ profile.name }} across the anchored scenes.</p>
+  {% endif %}
+</div>
+{% endblock %}
