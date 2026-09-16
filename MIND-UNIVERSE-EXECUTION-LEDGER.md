@@ -901,3 +901,27 @@ This completes §027 and, with it, every scenario letter (A/B/C/D/E/F/G/H/I) and
 from the original MU-REHEARSAL-02 directive. Not claimed complete: a fully exhaustive disconnected-machinery
 census (two targeted sweeps were done, finding MU-D32), and craft-floor/scale testing could always receive
 further rounds — this programme reached a natural, honest stopping point, not an exhaustive one.
+
+## MU-REHEARSAL-02 — §035 method-level disconnected-machinery census (2026-09-16)
+
+The interim reports flagged the disconnected-machinery investigation as not yet exhaustive: two targeted
+sweeps had found MU-D30 and MU-D32, but nothing had systematically checked every engine at once. This does
+that at the method level (mu_census.py already covers the module level): every public method across all 20
+engine files, checked against whether the test suite calls it at all.
+
+**223 public engine methods. 3 candidates with zero direct test call-sites. All 3 resolved as false
+positives** of the simple heuristic (a literal `.method(` string match can't see indirect calls):
+`FilmMind.retire_scenes` and `FountainIngestor.{ingested_sources,draft_diff}` are all called internally by
+`FountainIngestor.ingest()`'s own draft-supersession branch, which has two dedicated tests exercising it
+directly (`test_mu_ingest.py::test_draft_supersession_retires_old_scenes_and_marks_derived_records_stale`,
+`test_supersession_without_meta_says_so`). **Conclusion: 223/223 reachable, zero genuine orphans.**
+
+**Honest caveat, stated plainly rather than oversold:** this is a call-site-EXISTENCE check. It proves nothing
+is silently unreachable; it says nothing about whether a reachable method behaves correctly under realistic
+operator sequencing. MU-D31 and MU-D32 were both methods that tests DID call — just never in the real
+ingest-then-anchor order — so this exact census, run before either defect was found, would have shown them as
+"reachable" and told the builder nothing was wrong. The two signals are complementary, not substitutes: this
+census answers "is anything totally orphaned" (no); end-to-end rehearsal through the real pipeline is what
+actually found all four confirmed defects, and remains the higher-value signal.
+
+Evidence: mega/rehearsal/method_reachability_census.json.

@@ -1,0 +1,24 @@
+{
+ "total_public_engine_methods": 223,
+ "zero_direct_test_callsite_candidates": [
+  {
+   "file": "mind_universe/film_mind.py",
+   "method": "FilmMind.retire_scenes"
+  },
+  {
+   "file": "mind_universe/ingest.py",
+   "method": "FountainIngestor.ingested_sources"
+  },
+  {
+   "file": "mind_universe/ingest.py",
+   "method": "FountainIngestor.draft_diff"
+  }
+ ],
+ "resolution": {
+  "FilmMind.retire_scenes": "FALSE POSITIVE \u2014 called internally by FountainIngestor.ingest()'s supersession branch; exercised by tests/test_mu_ingest.py::test_draft_supersession_retires_old_scenes_and_marks_derived_records_stale and test_supersession_without_meta_says_so",
+  "FountainIngestor.ingested_sources": "FALSE POSITIVE \u2014 called at the top of every single ingest() call; trivially exercised by every ingestion test in the suite",
+  "FountainIngestor.draft_diff": "FALSE POSITIVE \u2014 called internally by the same supersession branch as retire_scenes, same test coverage"
+ },
+ "conclusion": "223/223 public engine methods are reachable; zero genuine orphans found",
+ "caveat": "this is a CALL-SITE-EXISTENCE check only \u2014 it proves a method is exercised by SOMETHING, not that it is exercised under realistic operator sequencing. MU-D31 and MU-D32 were both methods that WERE called by tests, just never with the real ingest-then-anchor ordering; this census cannot detect that class of defect by construction. It narrows 'is anything totally unreachable' (answer: no) but says nothing about 'does everything behave correctly under real workflow ordering' (answered only by end-to-end rehearsal through the actual pipeline, which is what found MU-D29/30/31/32)."
+}
