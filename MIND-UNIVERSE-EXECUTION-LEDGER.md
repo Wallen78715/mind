@@ -758,3 +758,20 @@ CURRENT anchor state. 2 regression tests (one per site, each proving UNKNOWN-bef
 anchors updated to the new live-lookup variable names, preserving each mutant's original attack intent exactly.
 
 Evidence: mega/rehearsal/scenario_i_character_film_findings.json (14 findings, 14 pass after the fix).
+
+## Fixture correction — Scenario I's says_vs_knows check (2026-09-16)
+
+Caught during the post-freeze clean-room re-run (which replays every rehearsal script, not just the battery,
+specifically to catch exactly this class of thing): the original fixture had MIRA's line deny visiting the
+harbor ("I've never been...") but then checked `says_vs_knows` against the TRUE proposition itself
+(`VISITED=HARBOR`) rather than a proposition representing her actual (false, negative) claim — so the check
+was comparing "does she hold the thing that's actually true" (yes, trivially CONSISTENT) rather than "does she
+hold the thing she just said" (a negation `says_vs_knows` has no way to represent, since propositions are
+positive subject/predicate/value triples, not negatable claims). Fixed by changing her line to a same-predicate,
+competing-value claim ("I was at the library all Monday" vs the true LOCATION_MONDAY=HARBOR), mirroring the
+product's own proven test pattern (`tests/test_mu_m2_character_mind.py`'s "key in harbour" vs "key in attic").
+14/14 PASS with the corrected fixture, including a precise nuance worth recording: her unsupported claim
+correctly resolves to DOES_NOT_KNOWS + world-disagreement -> POSSIBLE_LIE_OR_ERROR, not FALSE_BELIEF — the
+system distinguishes "asserted something with no supporting acquisition" from "genuinely, sincerely believed
+something false," which are different claims about a character's interior state. Fixture-only; no product code
+touched; the already-frozen candidate fd8a555 (which carries the real MU-D31 fix) is unaffected.

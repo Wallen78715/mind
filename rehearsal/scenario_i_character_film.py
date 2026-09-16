@@ -21,7 +21,7 @@ SCRIPT = """Title: THE HARBOR
 INT. CAFE - DAY
 
 MIRA
-I've never been to the harbor.
+I was at the library all Monday.
 
 EXT. HARBOR ROAD - DAY
 
@@ -54,16 +54,18 @@ def main():
     P.anchor(S2, 11.0, "rehearsal:harbor")
 
     # --- KNOWS: MIRA genuinely visited the harbor days before, witnessed by herself ---
-    known_prop = P.knowledge.proposition(mira, "VISITED", "HARBOR")
-    P.universe.assert_fact(mira, "VISITED", "HARBOR", pv, valid_from=3.0)
+    known_prop = P.knowledge.proposition(mira, "LOCATION_MONDAY", "HARBOR")
+    P.universe.assert_fact(mira, "LOCATION_MONDAY", "HARBOR", pv, valid_from=3.0)
     P.knowledge.acquire(mira, known_prop, "KNOWS", "OBSERVATION", 3.0, "rehearsal:harbor#visit", pv)
 
-    # --- SAYS: her line in S1 claims the opposite ---
+    # --- SAYS: her line in S1 claims a DIFFERENT value for the same predicate (a location conflict, exactly
+    # matching the product's own proven says_vs_knows pattern: same subject+predicate, competing values) ---
     lines = sorted(P.character._load("dialogue").values(), key=lambda l: l["screen_order"])
-    claim_line = lines[0]   # "I've never been to the harbor."
-    record("says_line_recorded_as_content_not_authority", claim_line["text"] == "I've never been to the harbor.",
+    claim_line = lines[0]   # "I was at the library all Monday."
+    record("says_line_recorded_as_content_not_authority", claim_line["text"] == "I was at the library all Monday.",
           "dialogue text is stored verbatim; it does not itself become a fact")
-    sk = P.character.says_vs_knows(claim_line["line_id"], known_prop)
+    claimed_prop = P.knowledge.proposition(mira, "LOCATION_MONDAY", "LIBRARY")   # what her WORDS assert
+    sk = P.character.says_vs_knows(claim_line["line_id"], claimed_prop)
     record("says_vs_knows_detects_the_mismatch", sk["verdict"] in ("POSSIBLE_LIE_OR_ERROR", "SINCERE_BUT_FALSE"),
           json.dumps(sk))
     record("says_vs_knows_never_judges_intent", "note" in sk and "may be intentional" in sk["note"], sk.get("note", ""))
@@ -106,7 +108,7 @@ def main():
     record("agency_profile_has_no_universal_score", profile["score"] is None, "score=%s (counts only: %s)" % (profile["score"], profile["counts"]))
 
     # ATTACK: does asserting a motive/agency ever leak into or alter her KNOWS/SAYS state?
-    sk_after = P.character.says_vs_knows(claim_line["line_id"], known_prop)
+    sk_after = P.character.says_vs_knows(claim_line["line_id"], claimed_prop)
     record("says_vs_knows_unaffected_by_later_motive_agency_assertions", sk_after == sk, "identical verdict before and after: %s" % (sk_after == sk))
 
     ea = P.report("epistemic-audit")

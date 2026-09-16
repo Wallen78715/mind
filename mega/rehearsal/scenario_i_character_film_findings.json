@@ -11,13 +11,13 @@
  },
  {
   "check": "says_vs_knows_detects_the_mismatch",
-  "ok": false,
-  "detail": "{\"line_id\": \"lin_d7e5309382ac\", \"verdict\": \"UNKNOWN\", \"truth\": \"UNKNOWN\", \"note\": \"scene story time unknown\"}"
+  "ok": true,
+  "detail": "{\"line_id\": \"lin_765c92650586\", \"character\": \"ent_9e11aaee1cf3\", \"claimed\": {\"subject\": \"ent_9e11aaee1cf3\", \"predicate\": \"LOCATION_MONDAY\", \"value\": \"LIBRARY\"}, \"speaker_state\": \"DOES_NOT_KNOW\", \"world\": \"KNOWN\", \"verdict\": \"POSSIBLE_LIE_OR_ERROR\", \"truth\": \"INFERENCE\", \"note\": \"contradiction may be intentional; this is analysis, not judgment\"}"
  },
  {
   "check": "says_vs_knows_never_judges_intent",
-  "ok": false,
-  "detail": "scene story time unknown"
+  "ok": true,
+  "detail": "contradiction may be intentional; this is analysis, not judgment"
  },
  {
   "check": "says_never_overwrites_the_known_fact",
@@ -27,22 +27,22 @@
  {
   "check": "motive_defaults_to_unknown_before_any_assertion",
   "ok": true,
-  "detail": "{\"character\": \"ent_842ffad1ebff\", \"scene_ref\": \"S2\", \"action\": \"walk to the harbor\", \"class\": \"UNKNOWN\", \"motive\": null, \"truth\": \"UNKNOWN\", \"candidates\": [], \"note\": \"no supported motive; the engine does not invent one\"}"
+  "detail": "{\"character\": \"ent_9e11aaee1cf3\", \"scene_ref\": \"S2\", \"action\": \"walk to the harbor\", \"class\": \"UNKNOWN\", \"motive\": null, \"truth\": \"UNKNOWN\", \"candidates\": [], \"note\": \"no supported motive; the engine does not invent one\"}"
  },
  {
   "check": "attack_motive_without_evidence_refused",
   "ok": true,
-  "detail": "refused: MOTIVATION_INVENTION_REFUSED: {'character': 'ent_842ffad1ebff', 'action': 'walk to the harbor'}"
+  "detail": "refused: MOTIVATION_INVENTION_REFUSED: {'character': 'ent_9e11aaee1cf3', 'action': 'walk to the harbor'}"
  },
  {
   "check": "attack_explicit_motive_without_quote_refused",
   "ok": true,
-  "detail": "refused: EXPLICIT_MOTIVE_NEEDS_QUOTE: {'character': 'ent_842ffad1ebff', 'action': 'walk to the harbor', 'reason': 'EXPLICIT requires the stated line/action reference in note'}"
+  "detail": "refused: EXPLICIT_MOTIVE_NEEDS_QUOTE: {'character': 'ent_9e11aaee1cf3', 'action': 'walk to the harbor', 'reason': 'EXPLICIT requires the stated line/action reference in note'}"
  },
  {
   "check": "legitimate_explicit_motive_recorded",
   "ok": true,
-  "detail": "{\"character\": \"ent_842ffad1ebff\", \"scene_ref\": \"S2\", \"action\": \"walk to the harbor\", \"class\": \"EXPLICIT\", \"motive\": \"wants to see the harbor one more time\", \"truth\": \"OBSERVATION\", \"evidence\": [\"rehearsal:harbor#S2:L2\"], \"candidates\": [{\"motive\": \"wants to see the harbor one more time\", \"class\": \"EXPLICIT\", \"truth\": \"OBSERVATION\"}]}"
+  "detail": "{\"character\": \"ent_9e11aaee1cf3\", \"scene_ref\": \"S2\", \"action\": \"walk to the harbor\", \"class\": \"EXPLICIT\", \"motive\": \"wants to see the harbor one more time\", \"truth\": \"OBSERVATION\", \"evidence\": [\"rehearsal:harbor#S2:L2\"], \"candidates\": [{\"motive\": \"wants to see the harbor one more time\", \"class\": \"EXPLICIT\", \"truth\": \"OBSERVATION\"}]}"
  },
  {
   "check": "motive_is_unrelated_to_the_secret_claim",
@@ -54,7 +54,7 @@
   "ok": [
    "rehearsal:harbor#S2:L2"
   ],
-  "detail": "{\"agency_id\": \"agy_e2b65a0f2565\", \"character\": \"ent_842ffad1ebff\", \"scene_ref\": \"S2\", \"screen_order\": 2, \"outcome\": \"arrives at the harbor\", \"class\": \"CHOICE\", \"by\": null, \"evidence_ids\": [\"rehearsal:harbor#S2:L2\"], \"provenance\": {\"source_id\": \"rehearsal:harbor\", \"source_type\": \"NOTES\", \"source_family\": \"rehearsal:\", \"universe_id\": \"rehearsalI\", \"source_version\": \"1\", \"derivation\": \"fixture\", \"created_at\": 1789582455.1881897, \"valid_at\": null, \"invalidation\": \"source_version_change\", \"authority_level\": \"NONE\", \"write_back_forbidden\": true}, \"note\": \"\", \"truth\": \"INFERENCE\", \"recorded_at\": 1789582455.1938221}"
+  "detail": "{\"agency_id\": \"agy_430b777c3c03\", \"character\": \"ent_9e11aaee1cf3\", \"scene_ref\": \"S2\", \"screen_order\": 2, \"outcome\": \"arrives at the harbor\", \"class\": \"CHOICE\", \"by\": null, \"evidence_ids\": [\"rehearsal:harbor#S2:L2\"], \"provenance\": {\"source_id\": \"rehearsal:harbor\", \"source_type\": \"NOTES\", \"source_family\": \"rehearsal:\", \"universe_id\": \"rehearsalI\", \"source_version\": \"1\", \"derivation\": \"fixture\", \"created_at\": 1789583784.8502667, \"valid_at\": null, \"invalidation\": \"source_version_change\", \"authority_level\": \"NONE\", \"write_back_forbidden\": true}, \"note\": \"\", \"truth\": \"INFERENCE\", \"recorded_at\": 1789583784.858694}"
  },
  {
   "check": "agency_profile_has_no_universal_score",
@@ -69,6 +69,6 @@
  {
   "check": "no_epistemic_violations",
   "ok": true,
-  "detail": "{\"audit_id\": \"aud_f3c06cade5e7\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+  "detail": "{\"audit_id\": \"aud_d08ce2b05b08\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
  }
 ]
