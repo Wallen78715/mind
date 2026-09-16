@@ -30,11 +30,15 @@ gate, clean-room restore). Full detail: `MIND_REHEARSAL_02_FINDINGS.json`. Per-f
 `MIND_REHEARSAL_02_SCENARIO_MATRIX.json`.
 
 This completes every scenario letter from the original directive (A/B/C/D/E/F/G/H/I) plus §027's scale test.
-**Not claimed complete:** a fully exhaustive disconnected-machinery census across every engine (two targeted
-sweeps were done, finding MU-D32, rather than one systematic pass over the whole codebase); the craft floor
-and scale testing both received real, adversarial pressure but could always receive further rounds. This
-programme reached a natural, evidence-backed stopping point — not an exhaustive one, and this report says so
-plainly rather than implying otherwise.
+**Now addressed since the last version of this report:** a systematic method-level disconnected-machinery
+census (§035) — 223 public engine methods checked, 223/223 reachable, zero genuine orphans, with an honest
+caveat that this proves reachability only, not correctness under real operator sequencing (the class of bug
+that produced MU-D31/D32, which this kind of census cannot detect by construction — end-to-end rehearsal
+through the real pipeline remains the higher-value signal for that).
+
+**Still not claimed complete:** real-screenplay testing — every result in this entire programme, including
+every fixed defect, rests on synthetic fixtures built to exercise known mechanisms; no real screenplay has
+ever been supplied or ingested.
 
 ## The one real shape all four defects share
 
