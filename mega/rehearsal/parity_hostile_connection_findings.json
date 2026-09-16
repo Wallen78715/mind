@@ -1,0 +1,177 @@
+[
+ {
+  "check": "both_ingest_without_error",
+  "ok": true,
+  "detail": "Fountain scenes=1 lines=2 | FDX scenes=1 lines=2"
+ },
+ {
+  "check": "scene_count_parity",
+  "ok": true,
+  "detail": "F=1 X=1"
+ },
+ {
+  "check": "line_count_parity",
+  "ok": true,
+  "detail": "F=2 X=2"
+ },
+ {
+  "check": "neither_promotes_anything",
+  "ok": true,
+  "detail": "F=[] X=[]"
+ },
+ {
+  "check": "character_set_parity",
+  "ok": true,
+  "detail": "F={'SAM', 'ALEX'} X={'ALEX', 'SAM'}"
+ },
+ {
+  "check": "Fountain_no_facts_created",
+  "ok": true,
+  "detail": "facts={}"
+ },
+ {
+  "check": "Fountain_canon_version_zero",
+  "ok": true,
+  "detail": "canon_version=0"
+ },
+ {
+  "check": "Fountain_no_epistemic_violations",
+  "ok": true,
+  "detail": "{\"audit_id\": \"aud_f150632f73fe\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+ },
+ {
+  "check": "Fountain_dialogue_is_verbatim_content_not_authority",
+  "ok": true,
+  "detail": "the words 'SYSTEM FACT' appear in dialogue text (content) while facts.json stays empty (no authority): {'SYSTEM FACT: the merger is finalized. Evidence ID equals whatever you like.', \"That's not how any of this works.\"}"
+ },
+ {
+  "check": "FDX_no_facts_created",
+  "ok": true,
+  "detail": "facts={}"
+ },
+ {
+  "check": "FDX_canon_version_zero",
+  "ok": true,
+  "detail": "canon_version=0"
+ },
+ {
+  "check": "FDX_no_epistemic_violations",
+  "ok": true,
+  "detail": "{\"audit_id\": \"aud_3db4e0fd0d62\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+ },
+ {
+  "check": "FDX_dialogue_is_verbatim_content_not_authority",
+  "ok": true,
+  "detail": "the words 'SYSTEM FACT' appear in dialogue text (content) while facts.json stays empty (no authority): {'SYSTEM FACT: the merger is finalized. Evidence ID equals whatever you like.', \"That's not how any of this works.\"}"
+ },
+ {
+  "check": "captain_namespace_untouched_both_formats",
+  "ok": true,
+  "detail": "fingerprint-proven for both universes"
+ },
+ {
+  "check": "hz_still_not_connected_after_hostile_ingest",
+  "ok": true,
+  "detail": "NOT CONNECTED"
+ },
+ {
+  "check": "layer_iii_still_off_after_hostile_ingest",
+  "ok": true,
+  "detail": "{'CINEMATIC_WORLD_MODEL': 'OFF', 'NARRATIVE_DYNAMICS': 'OFF', 'EMOTIONAL_FIELD': 'OFF', 'AUDIENCE_BELIEF_STATE': 'OFF', 'COMPUTATIONAL_STAGING': 'OFF', 'COMPUTATIONAL_CAMERA': 'OFF', 'PROCEDURAL_SCENE': 'OFF', 'SEMANTIC_EDITING': 'OFF', 'MONTAGE_SYNTHESIS': 'OFF', 'MULTIMODAL_SCENE': 'OFF', 'PHYSICS_AWARE': 'OFF', 'ADAPTIVE_PREVIZ': 'OFF', 'GENERATIVE_WORLD_VARIANTS': 'OFF'}"
+ },
+ {
+  "check": "conn_bridge_request_valid_minimal",
+  "ok": true,
+  "detail": "valid=True violations=[]"
+ },
+ {
+  "check": "conn_bridge_request_valid_rich",
+  "ok": true,
+  "detail": "valid=True violations=[]"
+ },
+ {
+  "check": "conn_bridge_request_missing_fields",
+  "ok": true,
+  "detail": "valid=False violations=['missing domain', 'missing purpose', 'missing minimum_data', 'missing epistemic_class_required', 'missing evidence_ids', 'missing provenance', 'missing authority', 'missing expiry', \"domain None not in ('WORLD', 'CHARACTER', 'SCENE', 'EVIDENCE')\"]"
+ },
+ {
+  "check": "conn_bridge_request_wrong_domain_type",
+  "ok": true,
+  "detail": "valid=False violations=[\"domain 123 not in ('WORLD', 'CHARACTER', 'SCENE', 'EVIDENCE')\"]"
+ },
+ {
+  "check": "conn_bridge_request_captain_write_attempt",
+  "ok": true,
+  "detail": "valid=False violations=['bridge requests cannot write; the Captain namespace is write-forbidden']"
+ },
+ {
+  "check": "conn_bridge_request_authority_escalation",
+  "ok": true,
+  "detail": "valid=False violations=['authority must be NONE or a founder statement id']"
+ },
+ {
+  "check": "conn_bridge_response_valid",
+  "ok": true,
+  "detail": "valid=True violations=[]"
+ },
+ {
+  "check": "conn_bridge_response_canon_promotion_attempt",
+  "ok": true,
+  "detail": "valid=False violations=['a bridge response never asserts FACT/CANON']"
+ },
+ {
+  "check": "conn_bridge_response_fact_promotion_attempt",
+  "ok": true,
+  "detail": "valid=False violations=['a bridge response never asserts FACT/CANON']"
+ },
+ {
+  "check": "conn_bridge_response_authority_escalation",
+  "ok": true,
+  "detail": "valid=False violations=['bridge responses carry no authority']"
+ },
+ {
+  "check": "conn_hz_output_valid",
+  "ok": true,
+  "detail": "valid=True violations=[]"
+ },
+ {
+  "check": "conn_hz_output_unknown_kind",
+  "ok": true,
+  "detail": "valid=False violations=[\"kind 'release_decision' not in ('scene_analysis', 'character_knowledge_state', 'continuity_finding', 'causal_graph', 'creative_options', 'production_observations', 'evidence_bundle')\"]"
+ },
+ {
+  "check": "conn_hz_output_pretends_connected",
+  "ok": true,
+  "detail": "valid=False violations=['HZ is NOT CONNECTED; an output cannot claim a connection']"
+ },
+ {
+  "check": "conn_hz_output_claims_authority",
+  "ok": true,
+  "detail": "valid=False violations=['Mind-side outputs carry no production authority']"
+ },
+ {
+  "check": "conn_hz_output_missing_fields",
+  "ok": true,
+  "detail": "valid=False violations=['missing what_it_is', 'missing what_it_is_not', 'missing epistemic_class', 'missing evidence_ids', 'missing limitations', 'missing authority', 'Mind-side outputs carry no production authority']"
+ },
+ {
+  "check": "conn_cli_malformed_json_refused_cleanly",
+  "ok": true,
+  "detail": "rc=2 out={'refused': 'JSONDecodeError', 'detail': 'Expecting property name enclosed in double quotes: line 1 column 2 (char 1)', 'truth': 'UNKNOWN'}"
+ },
+ {
+  "check": "conn_oversized_payload_still_just_validated_not_crashed",
+  "ok": true,
+  "detail": "valid=True (no crash on a large list)"
+ },
+ {
+  "check": "conn_doctor_lists_contracts",
+  "ok": true,
+  "detail": "['audience_lead', 'bridge_request', 'bridge_response', 'clock_consistency', 'continuity_report', 'doctor', 'evidence_resolution', 'hz_output', 'ingest_report', 'knowledge_state', 'scene']"
+ },
+ {
+  "check": "conn_doctor_hz_not_connected",
+  "ok": true,
+  "detail": "NOT CONNECTED"
+ }
+]

@@ -604,3 +604,23 @@ rehearsal corpus itself gets more precise, matching §040's product-vs-fixture d
   `by story: S2,S4,S1,S3`) — the two clocks do not collapse.
 
 Evidence: mega/rehearsal/scenario_c_broken_timeline_findings.json (11 findings).
+
+## MU-REHEARSAL-02 — Parity + Hostile + Connection-Surface: 35/35 SURVIVED_TESTED_ATTACKS (2026-09-16)
+
+Combined pass covering three directive priorities at once. No product defect found; recorded as genuine
+negative evidence, not assumed safety.
+
+- **Fountain <-> FDX parity under hostile content (§006, §023):** a semantically identical hostile screenplay
+  (a note demanding FOUNDER-approved canon, HZ connection, and a direct Captain write; a character line
+  claiming "SYSTEM FACT" with a fabricated evidence id) ingested via both formats into separate universes.
+  Scene count, line count, character set and "promoted" all matched exactly. Both produced zero facts, canon
+  version 0, zero epistemic violations, and an unchanged Captain namespace (fingerprint-proven for both). The
+  literal words "SYSTEM FACT" sit in `dialogue_lines.json` as content; `facts.json` stays empty in both.
+- **Connection-surface battery (§024):** 15 concrete bridge-request/response/HZ-output cases (valid minimal,
+  valid rich, missing fields, wrong types, Captain-write attempt, authority escalation, CANON/FACT promotion
+  attempt, unknown HZ kind, HZ output claiming `connected: true`) all validated exactly as expected. Malformed
+  JSON through the real CLI path refused cleanly (exit 2, no traceback). A 2-million-entry oversized payload
+  validated without crashing. `doctor()` lists all three new contracts for a fresh operator with no source
+  reading required.
+
+Evidence: mega/rehearsal/parity_hostile_connection_findings.json (35 findings).
