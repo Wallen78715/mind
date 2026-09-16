@@ -767,6 +767,69 @@
    "generated_at": 1789564462.639219,
    "packet": "MIND FINAL CLOSURE \u2014 full (non-delta) closure campaign on the exact repository state after PRIORITY OVERRIDE 'finish Mind first'",
    "status": "FINAL CLOSURE \u2014 evidence fully bound; builder-verified; not independently audited; not release"
+  },
+  {
+   "candidate": {
+    "checkpoint_gate": {
+     "chained_to": "MIND FINAL CLOSURE 332f096 (349/349)",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1014
+     },
+     "changed_since": "332f096",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 20,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 20
+    },
+    "gate": {
+     "digest": "3b2d4d0f0f238e63a025ae500f5deda14d45adcfed82b918dfdf4f425455c343",
+     "digests_identical": true,
+     "forge_clean": true,
+     "no_other_writer": true,
+     "pass": true,
+     "tests": 1014
+    },
+    "harness_self_test": true,
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "038a6bc12171ef50115841f2dd7be647a852ddb4",
+    "tag": "mind-connection-surface-candidate"
+   },
+   "generated_at": 1789573252.2257519,
+   "packet": "MIND CONNECTION SURFACE \u2014 bridge/HZ contract validators re-homed and exposed on the platform plug surface",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release"
   }
  ],
  "defects": {
@@ -841,7 +904,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED at candidate 332f096 (tag mind-final-closure-candidate); Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED at 332f096; connection-surface follow-up bound at 038a6bc (tag mind-connection-surface-candidate). Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

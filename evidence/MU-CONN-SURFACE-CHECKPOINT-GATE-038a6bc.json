@@ -1,0 +1,13 @@
+{
+ "candidate": "038a6bc12171ef50115841f2dd7be647a852ddb4",
+ "evidence": {
+  "base_campaign": "evidence/MU-FINAL-CLOSURE-MUTATION-CAMPAIGN-332f096.json",
+  "campaign": "evidence/MU-CONN-SURFACE-DELTA-CAMPAIGN-038a6bc.json",
+  "gate": "evidence/MU-CONN-SURFACE-GATE-038a6bc.json",
+  "self_audit": "evidence/MU-CONN-SURFACE-SELF-AUDIT-038a6bc.json",
+  "self_test": "evidence/MU-CONN-SURFACE-HARNESS-SELF-TEST-038a6bc.json",
+  "tag": "mind-connection-surface-candidate"
+ },
+ "findings": [],
+ "pass": true
+}
