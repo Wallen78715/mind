@@ -823,3 +823,29 @@ regression test), causality, and the audience ledger. 10/10 PASS; no product def
   independent of the character-level attribute tracking.
 
 Evidence: mega/rehearsal/scenario_b_object_film_findings.json (10 findings).
+
+## MU-REHEARSAL-02 — Scenarios F+G (Coverage + Sound): 15/15 SURVIVED_TESTED_ATTACKS (2026-09-16)
+
+First rehearsal coverage of camera_mind and editorial_mind — previously entirely unpressure-tested this
+programme, flagged as the #1 gap in the interim report. An argument scene shot three ways (master + two
+singles); one editorial option fully covered, a second needing an unshot insert; a phone rings off-screen and
+is later linked to a character's POV and story function. 15/15 pass; no product defect found.
+
+- Every camera intent (`intend()`) and necessity verdict correctly carries `truth: CREATIVE_JUDGMENT` — never
+  OBSERVATION or FACT. A shot claiming to serve a scene purpose nothing evidences is refused.
+- `coverage()` correctly reports SUPPORTED for the fully-shot option and UNSUPPORTED for the one needing
+  material that was never shot — and, critically, a scene with NO declared editorial options returns `UNKNOWN`
+  with an explicit "conventional coverage is not a law to measure against" note, never a false judgment from
+  absence.
+- `necessity()` correctly assigns UNIQUE_VALUE to shots with distinct evidenced intent, never auto-deletes
+  anything (`deleted: []` always), and stays CREATIVE_JUDGMENT throughout.
+- An unlinked sound element stays `OBSERVATION`/`function: UNKNOWN` — nothing about its story function is
+  inferred until real evidence links it. A POV link is correctly refused against a character that does not
+  exist. SILENCE is tracked as a first-class, evidence-backed sound kind, not auto-inferred or privileged.
+- Unknown sound kinds and unknown link types both refused cleanly.
+
+One fixture correction along the way (not a product issue): `assert_purpose()` takes a value from a controlled
+vocabulary (PLOT/CHARACTER/RELATIONSHIP/REVEAL/WORLD/SETUP/PAYOFF/...), not free text; the first draft passed
+a prose description and was correctly refused. Fixed to use "REVEAL".
+
+Evidence: mega/rehearsal/scenario_fg_coverage_sound_findings.json (15 findings).

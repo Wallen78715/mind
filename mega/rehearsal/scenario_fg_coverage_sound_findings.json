@@ -1,0 +1,77 @@
+[
+ {
+  "check": "f_camera_intent_is_always_creative_judgment",
+  "ok": true,
+  "detail": "no camera intent ever claims OBSERVATION or FACT"
+ },
+ {
+  "check": "f_intent_for_unasserted_purpose_refused",
+  "ok": true,
+  "detail": "refused: CAMERA_INTENT_PURPOSE_NOT_ASSERTED: {'shot_id': 'sht_12eab23e0ee0', 'purpose': 'an unasserted purpose', 'reason': 'a shot cannot serve a scene purpose that no evidence asserts for the scene'}"
+ },
+ {
+  "check": "f_fully_covered_option_supported",
+  "ok": true,
+  "detail": "{\"option_id\": \"edo_9b35af9ed67b\", \"description\": \"cut between master and singles\", \"needs\": [{\"need\": {\"size\": \"WS\"}, \"supported_by\": [\"sht_12eab23e0ee0\"], \"status\": \"SUPPORTED\"}, {\"need\": {\"size\": \"C"
+ },
+ {
+  "check": "f_missing_material_option_unsupported",
+  "ok": true,
+  "detail": "{\"option_id\": \"edo_9491a3613261\", \"description\": \"insert on the ringing phone\", \"needs\": [{\"need\": {\"size\": \"INSERT\"}, \"supported_by\": [], \"status\": \"UNSUPPORTED\"}], \"status\": \"UNSUPPORTED\"}"
+ },
+ {
+  "check": "f_no_declared_options_is_unknown_not_a_failure",
+  "ok": true,
+  "detail": "conventional coverage is not a law to measure against when nothing was declared: {\"scene_ref\": \"S1\", \"material\": \"AVAILABLE\", \"options\": [], \"truth\": \"UNKNOWN\", \"note\": \"no intended editorial options declared; conventional coverage is not a law to measure against\"}"
+ },
+ {
+  "check": "f_shot_with_unique_intent_is_unique_value",
+  "ok": true,
+  "detail": "{\"sht_12eab23e0ee0\": \"UNIQUE_VALUE\", \"sht_c42ce82f2b20\": \"UNIQUE_VALUE\", \"sht_2b4091a572b0\": \"UNIQUE_VALUE\"}"
+ },
+ {
+  "check": "f_necessity_never_deletes_anything",
+  "ok": true,
+  "detail": "analysis only, matches the platform's own documented law"
+ },
+ {
+  "check": "f_necessity_truth_is_creative_judgment_when_evidenced",
+  "ok": true,
+  "detail": "[[\"sht_12eab23e0ee0\", \"CREATIVE_JUDGMENT\"], [\"sht_c42ce82f2b20\", \"CREATIVE_JUDGMENT\"], [\"sht_2b4091a572b0\", \"CREATIVE_JUDGMENT\"]]"
+ },
+ {
+  "check": "g_unlinked_sound_stays_observation_not_inferred",
+  "ok": true,
+  "detail": "nothing about the ring's STORY FUNCTION is inferred until evidence links it: {\"sound_id\": \"snd_376987cf877c\", \"kind\": \"EFFECT\", \"description\": \"a phone rings, somewhere down the hall\", \"links\": [], \"truth\": \"OBSERVATION\", \"function\": \"UNKNOWN\"}"
+ },
+ {
+  "check": "g_pov_link_to_nonexistent_character_refused",
+  "ok": true,
+  "detail": "refused: UnknownEntity"
+ },
+ {
+  "check": "g_linked_sound_becomes_creative_judgment_and_linked",
+  "ok": true,
+  "detail": "{\"sound_id\": \"snd_376987cf877c\", \"kind\": \"EFFECT\", \"description\": \"a phone rings, somewhere down the hall\", \"links\": [{\"evidence_ids\": [\"rehearsal:argument#link1\"], \"link\": \"STORY_FUNCTION\", \"link_id\": \"sll_426524b8e433\", \"provenance\": {\"authority_level\": \"NONE\", \"created_at\": 1789588675.9762774, \"derivation\": \"fixture\", \"invalidation\": \"source_version_change\", \"source_family\": \"rehearsal:\", \"source_id\": \"rehearsal:argument\", \"source_type\": \"NOTES\", \"source_version\": \"1\", \"universe_id\": \"rehearsalFG\", \"valid_at\": null, \"write_back_forbidden\": true}, \"recorded_at\": 1789588675.9985824, \"sound_id\": \"snd_376987cf877c\", \"target\": \"foreshadows Sam's unfinished confession\", \"truth\": \"CREATIVE_JUDGMENT\"}], \"truth\": \"CREATIVE_JUDGMENT\", \"function\": \"LINKED\"}"
+ },
+ {
+  "check": "g_silence_is_a_real_evidenced_element_not_special_cased",
+  "ok": true,
+  "detail": "{\"sound_id\": \"snd_6e4e44ae9717\", \"scene_ref\": \"S1\", \"screen_order\": 1, \"kind\": \"SILENCE\", \"description\": \"the argument stops; nothing is said for a long moment\", \"evidence_ids\": [\"rehearsal:argument#snd2\"], \"provenance\": {\"source_id\": \"rehearsal:argument\", \"source_type\": \"NOTES\", \"source_family\": \"rehearsal:\", \"universe_id\": \"rehearsalFG\", \"source_version\": \"1\", \"derivation\": \"fixture\", \"created_at\": 1789588675.9762774, \"valid_at\": null, \"invalidation\": \"source_version_change\", \"authority_level\": \"NONE\", \"write_back_forbidden\": true}, \"truth\": \"OBSERVATION\", \"recorded_at\": 1789588675.999752}"
+ },
+ {
+  "check": "g_unknown_sound_kind_refused",
+  "ok": true,
+  "detail": "refused: unknown sound kind 'MUSIC_VIBE'"
+ },
+ {
+  "check": "g_unknown_sound_link_kind_refused",
+  "ok": true,
+  "detail": "refused: unknown sound link 'VIBES'"
+ },
+ {
+  "check": "no_epistemic_violations",
+  "ok": true,
+  "detail": "{\"audit_id\": \"aud_bfe76500cfdc\", \"findings\": [], \"count\": 0, \"truth\": \"DERIVED_VIEW\", \"note\": \"audit only; records are never modified\"}"
+ }
+]
