@@ -112,6 +112,18 @@ def main():
             wk_body = " ".join(wk.read().decode().split())   # collapse whitespace so wrapped copy still matches
             record("real_http_who_knows_grid", "Audience" in wk_body and "dramatic irony" in wk_body.lower(),
                   "who-knows grid over a real socket shows the audience column and irony note")
+
+            # story + WHY over a real socket
+            st = urllib.request.urlopen("http://127.0.0.1:%d%s/story" % (port, demo_location))
+            st_body = st.read().decode()
+            record("real_http_story_surface", "enables" in st_body.lower() and "finds the letter" in st_body.lower(),
+                  "story surface over a real socket shows events and the causal link")
+            wl = _re.search(r'/why/link/(cau_[a-f0-9]+)', st_body)
+            if wl:
+                wlr = urllib.request.urlopen("http://127.0.0.1:%d%s/why/link/%s" % (port, demo_location, wl.group(1)))
+                wl_body = " ".join(wlr.read().decode().split())
+                record("real_http_why_button", "mechanism" in wl_body.lower() and "inference" in wl_body.lower(),
+                      "WHY button over a real socket shows the mechanism and epistemic class")
     finally:
         proc.terminate()
         try:
