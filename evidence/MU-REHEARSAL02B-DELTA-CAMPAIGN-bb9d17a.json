@@ -1,0 +1,248 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1028
+ },
+ "delta": {
+  "changed_files": [
+   "MIND-UNIVERSE-CHECKPOINT.json",
+   "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+   "evidence/MU-REHEARSAL02-CHECKPOINT-GATE-e21bfa1.json",
+   "evidence/MU-REHEARSAL02-DELTA-CAMPAIGN-e21bfa1.json",
+   "evidence/MU-REHEARSAL02-GATE-e21bfa1.json",
+   "evidence/MU-REHEARSAL02-HARNESS-SELF-TEST-e21bfa1.json",
+   "evidence/MU-REHEARSAL02-SELF-AUDIT-e21bfa1.json",
+   "mega/rehearsal/parity_hostile_connection_findings.json",
+   "mega/rehearsal/scenario_c_broken_timeline_findings.json",
+   "mega/rehearsal/scenario_deh_findings.json",
+   "mind_universe/evidence.py",
+   "rehearsal/scenario_c_broken_timeline.py",
+   "rehearsal/scenario_deh_cause_contradiction_counterfactual.py",
+   "rehearsal/scenario_parity_hostile_connection.py",
+   "scripts/mu_mutation.py",
+   "tests/test_mu_evidence.py"
+  ],
+  "changed_since": "e21bfa1"
+ },
+ "generated_at": 1789581456.4383404,
+ "head": "bb9d17a0efccf63f6c79e08537a6ebc4b99fa6cd",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "df6d3975b921f698",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_evidence.RegistryTests.test_audit_ignores_internal_cross_reference_ids_not_evidence_citations.test_audit_ignores_internal_cross_reference_ids_not_evidence_citations",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1028
+   },
+   "battery_executed": true,
+   "bytes_changed": 618,
+   "duration_s": 24.23,
+   "family": "MEASUREMENT_FALSE_POSITIVE",
+   "file": "mind_universe/evidence.py",
+   "import_crash": false,
+   "mutated_sha": "088cb34cba3cc7b1",
+   "name": "evr_internal_ids_swept_as_citations",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "b247277746f3d4e6",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_platform.PlatformTests.test_ingest_anchor_report_pipeline_with_contracts.test_ingest_anchor_report_pipeline_with_contracts",
+     "test_mu_cli.CliTests.test_end_to_end_operator_flow.test_end_to_end_operator_flow",
+     "test_mu_cli.CliTests.test_subprocess_exit_codes.test_subprocess_exit_codes",
+     "test_mu_evidence.RegistryTests.test_audit_finds_dangling_evidence_and_repairs_nothing.test_audit_finds_dangling_evidence_and_repairs_nothing",
+     "test_mu_evidence.RegistryTests.test_audit_ignores_internal_cross_reference_ids_not_evidence_citations.test_audit_ignores_internal_cross_reference_ids_not_evidence_citations"
+    ],
+    "failures": 9,
+    "ok": false,
+    "ran": 1028
+   },
+   "battery_executed": true,
+   "bytes_changed": 2469,
+   "duration_s": 22.65,
+   "family": "DANGLING_EVIDENCE_ACCEPTED",
+   "file": "mind_universe/evidence.py",
+   "import_crash": false,
+   "mutated_sha": "b4c4542528af18a7",
+   "name": "evr_dangling_resolves",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "006899d60d7de461",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_evidence.RegistryTests.test_resolution_exact_family_locator_and_dangling.test_resolution_exact_family_locator_and_dangling",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1028
+   },
+   "battery_executed": true,
+   "bytes_changed": 2734,
+   "duration_s": 22.62,
+   "family": "DANGLING_EVIDENCE_ACCEPTED",
+   "file": "mind_universe/evidence.py",
+   "import_crash": false,
+   "mutated_sha": "da2d8f0d9bbdca79",
+   "name": "evr_family_prefix_is_evidence",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "a6977e175120d7c0",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_evidence.RegistryTests.test_register_needs_kind_version_supplier_and_refuses_version_overwrite.test_register_needs_kind_version_supplier_and_refuses_version_overwrite",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1028
+   },
+   "battery_executed": true,
+   "bytes_changed": 4195,
+   "duration_s": 23.0,
+   "family": "SILENT_OVERWRITE",
+   "file": "mind_universe/evidence.py",
+   "import_crash": false,
+   "mutated_sha": "3748ff8246bb0922",
+   "name": "evr_version_overwrite_allowed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "8101f1df047d672e",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_evidence.RegistryTests.test_register_needs_kind_version_supplier_and_refuses_version_overwrite.test_register_needs_kind_version_supplier_and_refuses_version_overwrite",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1028
+   },
+   "battery_executed": true,
+   "bytes_changed": 4536,
+   "duration_s": 23.39,
+   "family": "MISSING_PROVENANCE",
+   "file": "mind_universe/evidence.py",
+   "import_crash": false,
+   "mutated_sha": "e0b0e44c479ccbd3",
+   "name": "evr_supplier_optional",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "699ff1ee527a0898",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_evidence.RegistryTests.test_audit_finds_dangling_evidence_and_repairs_nothing.test_audit_finds_dangling_evidence_and_repairs_nothing",
+     "test_mu_evidence.RegistryTests.test_audit_ignores_internal_cross_reference_ids_not_evidence_citations.test_audit_ignores_internal_cross_reference_ids_not_evidence_citations",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_system_scenario.EndToEndScenario.test_whole_film_through_every_layer.test_whole_film_through_every_layer"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1028
+   },
+   "battery_executed": true,
+   "bytes_changed": 515,
+   "duration_s": 22.66,
+   "family": "MISSED_FINDING",
+   "file": "mind_universe/evidence.py",
+   "import_crash": false,
+   "mutated_sha": "f083996e7fd5e0d1",
+   "name": "evr_audit_hides_dangling",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "f20febbd51435c2c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_hardening.ConcurrencyTests.test_concurrent_evidence_registrations_lose_nothing.test_concurrent_evidence_registrations_lose_nothing",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1028
+   },
+   "battery_executed": true,
+   "bytes_changed": 3346,
+   "duration_s": 22.69,
+   "family": "CONCURRENT_REGISTRATION",
+   "file": "mind_universe/evidence.py",
+   "import_crash": false,
+   "mutated_sha": "ffc17d3bae4bdaa6",
+   "name": "hard_evidence_registration_unlocked",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/tmp/mu-frozen-r02b",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 7,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 7
+}
