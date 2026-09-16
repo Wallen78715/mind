@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}What-If Lab — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>What-If Lab</h1>
+<p class="muted">Explore a change without touching your story. Each what-if runs in an isolated branch —
+your canonical project is never modified. You can always return to it.</p>
+
+<div class="card">
+  <h2 style="margin-top:0">What if an event never happened?</h2>
+  {% if events %}
+  <form method="post" action="{{ url_for('what_if_create', project_id=project.project_id) }}">
+    <label for="event_id">Remove this event</label>
+    <select id="event_id" name="event_id" style="width:100%;padding:9px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--text)">
+      {% for e in events %}<option value="{{ e.event_id }}">{{ e.description }}{% if e.event_time is not none %} (t={{ e.event_time }}){% endif %}</option>{% endfor %}
+    </select>
+    <button type="submit">Run what-if</button>
+  </form>
+  {% else %}
+  <p class="muted">No events recorded to explore yet.</p>
+  {% endif %}
+</div>
+
+{% if counterfactuals %}
+<h2>Existing what-ifs</h2>
+<div class="card">
+  {% for cf in counterfactuals %}
+  <p style="margin:6px 0"><a href="{{ url_for('counterfactual_detail', project_id=project.project_id, cf_id=cf.cf_id) }}">What if: {{ cf.removed }} never happened</a></p>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

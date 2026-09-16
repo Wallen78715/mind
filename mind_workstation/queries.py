@@ -200,3 +200,45 @@ def why_causal_link(P, link_id):
             "cause": cause["description"] if cause else l["cause"], "effect": effect["description"] if effect else l["effect"],
             "adjacent": adj["adjacent"] if adj else None}
 
+
+def removable_events(P):
+    """Events on MAIN that a what-if can remove (counterfactuals branch from MAIN events)."""
+    return [{"event_id": e["event_id"], "description": e["description"], "event_time": e["event_time"]}
+            for e in sorted((e for e in P.universe._load("events").values() if e.get("branch", "main") == "main"),
+                            key=lambda e: (e["event_time"] is None, e["event_time"] or 0))]
+
+
+def counterfactual_view(P, cf_id):
+    """§34: read a recorded counterfactual and show original vs branch: the removed event, what would-not-occur
+    downstream, and — critically — PROOF that MAIN is untouched (each affected event still 'occurred' on MAIN).
+    Every value from event_occurred(), the engine's own branch-aware read."""
+    cf = P.causality._load("counterfactuals").get(cf_id)
+    if cf is None:
+        return {"found": False}
+    events = P.universe._load("events")
+    def desc(eid):
+        return events[eid]["description"] if eid in events else eid
+    removed = {"event_id": cf["removed_event"], "description": desc(cf["removed_event"])}
+    downstream = []
+    for eid in cf["would_not_occur"]:
+        main = P.causality.event_occurred(eid, branch="main")
+        branch = P.causality.event_occurred(eid, branch=cf["branch_id"])
+        downstream.append({"description": desc(eid), "occurs_on_main": main["occurred"],
+                           "occurs_on_branch": branch["occurred"]})
+    removed_main = P.causality.event_occurred(cf["removed_event"], branch="main")
+    removed_branch = P.causality.event_occurred(cf["removed_event"], branch=cf["branch_id"])
+    return {"found": True, "cf_id": cf_id, "reason": cf["reason"], "branch_id": cf["branch_id"], "removed": removed,
+            "removed_occurs_on_main": removed_main["occurred"], "removed_occurs_on_branch": removed_branch["occurred"],
+            "downstream": downstream}
+
+
+def list_counterfactuals(P):
+    events = P.universe._load("events")
+    out = []
+    for cf in P.causality._load("counterfactuals").values():
+        rid = cf["removed_event"]
+        out.append({"cf_id": cf["cf_id"], "reason": cf["reason"],
+                    "removed": events[rid]["description"] if rid in events else rid})
+    return out
+
+

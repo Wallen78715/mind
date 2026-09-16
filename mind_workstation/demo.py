@@ -62,9 +62,17 @@ def build_demo_project(registry):
     P.production.observe_attribute(letter, s1, "LOCATION", "BEHIND_PORTRAIT", "demo:letter#o1", pv)
     P.production.observe_attribute(letter, s3, "LOCATION", "ALEX_POCKET", "demo:letter#o2", pv)
 
-    # causality: finding the letter is what leads Alex to tell Sam (a real, evidenced link — not adjacency)
+    # causality: finding the letter is what leads Alex to tell Sam (a real, evidenced link)
     found = P.universe.record_event("Alex finds the letter", 1.0, pv, participants=[alex, letter])
     tells = P.universe.record_event("Alex tells Sam about the money", 3.0, pv, participants=[alex, sam])
-    P.causality.link(found["event_id"], tells["event_id"], "ENABLES", "the letter is what Alex has to tell Sam about",
+    P.causality.link(found["event_id"], tells["event_id"], "CAUSES", "finding the letter is what makes Alex decide to tell Sam",
                      "demo:letter#mechanism", pv)
+    # a second downstream step, so a what-if that removes the finding shows a real chain of consequences
+    reconcile = P.universe.record_event("Alex and Sam reconcile", 4.0, pv, participants=[alex, sam])
+    P.causality.link(tells["event_id"], reconcile["event_id"], "CAUSES", "the truth is what lets them reconcile",
+                     "demo:letter#mechanism2", pv)
+    # an ENABLES link too, so the Story surface shows more than one kind of causal relationship
+    search = P.universe.record_event("Sam searches the house", 2.0, pv, participants=[sam])
+    P.causality.link(found["event_id"], search["event_id"], "ENABLES", "the letter is what gives Sam a place to look",
+                     "demo:letter#mechanism3", pv)
     return rec

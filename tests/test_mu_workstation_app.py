@@ -384,3 +384,80 @@ class StorySurfaceContradictionTests(_Base):
         body = r2.data.decode().lower()
         self.assertIn("incompatible", body)
         self.assertNotIn("no contradiction is currently proven", body)
+
+
+class WhatIfLabTests(_Base):
+    def setUp(self):
+        super().setUp()
+        r = self.c.post("/demo", follow_redirects=False)
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+
+    def _finds_letter_event(self):
+        import re
+        r = self.c.get("/projects/%s/what-if" % self.pid)
+        return re.search(rb'<option value="(evt_[a-f0-9]+)">Alex finds the letter', r.data).group(1).decode()
+
+    def _canon_files(self):
+        import os
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        rec = ProjectRegistry().get(self.pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        return [os.path.join(P.universe.store.base, n) for n in ("facts.json", "events.json", "relations.json")]
+
+    def test_what_if_lab_lists_removable_events(self):
+        r = self.c.get("/projects/%s/what-if" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"finds the letter", r.data)
+
+    def test_running_a_what_if_leaves_canon_byte_identical(self):
+        """The defining safety property of the whole What-If Lab, exposed through the UI: creating a
+        counterfactual must not change one byte of MAIN canon."""
+        from mind_universe import ownership as own
+        canon = self._canon_files()
+        before = own.fingerprint(canon)
+        eid = self._finds_letter_event()
+        r = self.c.post("/projects/%s/what-if" % self.pid, data={"event_id": eid}, follow_redirects=False)
+        self.assertEqual(r.status_code, 302)
+        after = own.fingerprint(canon)
+        self.assertEqual(before, after)   # not "close" — identical
+
+    def test_counterfactual_view_shows_branch_banner_downstream_and_canon_safe(self):
+        eid = self._finds_letter_event()
+        r = self.c.post("/projects/%s/what-if" % self.pid, data={"event_id": eid}, follow_redirects=False)
+        r2 = self.c.get(r.headers["Location"])
+        self.assertEqual(r2.status_code, 200)
+        body = r2.data.decode()
+        self.assertIn("COUNTERFACTUAL BRANCH", body)
+        self.assertIn("Return to canon", body)
+        self.assertIn("would not happen", body.lower())        # a real downstream effect
+        self.assertIn("your canon is safe", body.lower())
+
+    def test_counterfactual_view_proves_downstream_still_happens_on_main(self):
+        """The branch says an event 'would not happen', but the SAME view must show it still happens on canon —
+        the two clocks of canon vs branch, never confused."""
+        eid = self._finds_letter_event()
+        r = self.c.post("/projects/%s/what-if" % self.pid, data={"event_id": eid}, follow_redirects=False)
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        rec = ProjectRegistry().get(self.pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        cf_id = r.headers["Location"].rsplit("/", 1)[-1]
+        view = q.counterfactual_view(P, cf_id)
+        self.assertTrue(view["downstream"])
+        for d in view["downstream"]:
+            self.assertTrue(d["occurs_on_main"])      # still true on canon
+            self.assertFalse(d["occurs_on_branch"])   # not in the what-if
+
+    def test_removing_nonexistent_event_refused_cleanly(self):
+        r = self.c.post("/projects/%s/what-if" % self.pid, data={"event_id": "evt_nope"})
+        self.assertEqual(r.status_code, 422)
+
+    def test_unknown_counterfactual_404s(self):
+        r = self.c.get("/projects/%s/what-if/cfx_nope" % self.pid)
+        self.assertEqual(r.status_code, 404)
+
+    def test_what_if_surface_escapes_hostile_content(self):
+        r = self.c.get("/projects/%s/what-if" % self.pid)
+        self.assertNotIn(b"<script>", r.data)

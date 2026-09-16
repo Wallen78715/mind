@@ -1092,3 +1092,35 @@ Story surface to show it.
 6 new tests (38 total in the workstation suite), 9 mutants (3 new), all killed. Battery 1069/1069. Two more of
 my own test-authoring slips caught and fixed before landing (a lowercase-vs-sentence-case substring, and a
 misplaced-then-corrected test method) — product behavior was correct in both.
+
+## MU-WORKSTATION-01 — What-If Lab (§33/§34), isolated counterfactuals (2026-09-16)
+
+Build order steps 18 (§33 what-if) and its §34 experience — the directive's other explicitly-named flagship,
+and the surface with the strongest safety requirement (a POST that creates state, whose whole point is that it
+must NOT touch canon). Uses the same counterfactual machinery MU-REHEARSAL-02 verified deeply.
+
+- `/what-if` — pick a MAIN event to remove; lists existing what-ifs. `POST /what-if` creates an isolated
+  counterfactual branch via the engine's counterfactual_remove_event.
+- `/what-if/<cf_id>` — §34 experience: an unmistakable COUNTERFACTUAL BRANCH banner, the changed assumption,
+  the downstream chain (each event shown as still-happens-on-canon vs would-not-happen-in-branch), an explicit
+  "your canon is safe" section, and a clear "Return to canon" control (§53: canon/branch distinction never
+  relies on subtle colour alone).
+
+The defining safety property is enforced at TWO layers and tested/mutation-guarded:
+1. The route itself fingerprints MAIN canon (facts/events/relations) before and after creating the
+   counterfactual and REFUSES (500, honest error) if they ever differ — belt-and-braces over the engine's own
+   guarantee. A dedicated test asserts the fingerprint is byte-identical (not "close") across a real what-if
+   through the HTTP layer.
+2. The counterfactual view reads each event's status on canon and on the branch SEPARATELY (event_occurred
+   per branch). Mutant `ws_counterfactual_confuses_branch_with_main` (read the branch twice instead of
+   canon+branch) is KILLED by a test requiring every downstream event to show occurs_on_main=True while
+   occurs_on_branch=False — the "your canon is safe" claim cannot be faked.
+
+Demo enriched: the causal link was ENABLES-only (which counterfactual traversal correctly does NOT follow, so
+a what-if showed no downstream — accurate but undemonstrative). Added a real CAUSES chain (finds letter ->
+tells Sam -> reconcile) plus a separate ENABLES link, so the What-If Lab now shows a genuine chain of
+consequences while the Story surface still shows more than one kind of causal relationship. One of my own test
+assertions (expecting downstream effects from the ENABLES-only demo) was wrong, not the product — the product
+correctly followed only CAUSES/REQUIRES; fixed by strengthening the demo, not by weakening the engine.
+
+7 new tests (45 total in the workstation suite), 10 mutants (1 new), all killed. Battery 1076/1076.

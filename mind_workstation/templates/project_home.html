@@ -39,7 +39,8 @@
   <p><a href="{{ url_for('characters', project_id=project.project_id) }}">Characters &amp; knowledge &rarr;</a></p>
   <p><a href="{{ url_for('story', project_id=project.project_id) }}">Story &amp; causality &rarr;</a></p>
   <p><a href="{{ url_for('objects', project_id=project.project_id) }}">Objects &amp; continuity &rarr;</a></p>
-  <p class="muted">Audience, setup/payoff, director, edit, sound, what-if and briefing surfaces build from
+  <p><a href="{{ url_for('what_if', project_id=project.project_id) }}">What-If Lab &rarr;</a></p>
+  <p class="muted">Audience, setup/payoff, director, edit, sound and briefing surfaces build from
   here next — this is the project's home, the entry point every later view returns to.</p>
 </div>
 {% endblock %}

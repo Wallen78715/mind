@@ -234,4 +234,53 @@ def create_app(workstation_home=None):
             abort(404)
         return render_template("why_link.html", project=rec, why=result)
 
+    # ---- What-If Lab (§33/§34) — isolated counterfactuals, MAIN canon never mutated ----
+    @app.get("/projects/<project_id>/what-if")
+    def what_if(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        return render_template("what_if.html", project=rec, events=q.removable_events(P),
+                               counterfactuals=q.list_counterfactuals(P))
+
+    @app.post("/projects/<project_id>/what-if")
+    def what_if_create(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        event_id = request.form.get("event_id", "")
+        # canon fingerprint BEFORE, so we can prove MAIN's facts/events/relations are untouched afterward
+        from mind_universe import ownership as own
+        import os as _os
+        canon_files = [_os.path.join(P.universe.store.base, n) for n in ("facts.json", "events.json", "relations.json")]
+        before = own.fingerprint(canon_files)
+        try:
+            cf = P.causality.counterfactual_remove_event(event_id, reason="explored from the workstation what-if lab")
+        except Exception as e:
+            return render_template("error.html", title="Could not run this what-if",
+                                   detail="%s: %s" % (type(e).__name__, e)), 422
+        after = own.fingerprint(canon_files)
+        if before != after:
+            # this must never happen; if it ever did, refuse to pretend canon was safe
+            return render_template("error.html", title="Canon safety check failed",
+                                   detail="A what-if unexpectedly changed MAIN canon. This has been refused; "
+                                          "please report it. The counterfactual was not accepted as safe."), 500
+        return redirect(url_for("counterfactual_detail", project_id=project_id, cf_id=cf["cf_id"]))
+
+    @app.get("/projects/<project_id>/what-if/<cf_id>")
+    def counterfactual_detail(project_id, cf_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        result = q.counterfactual_view(P, cf_id)
+        if not result["found"]:
+            abort(404)
+        return render_template("counterfactual.html", project=rec, cf=result)
+
     return app

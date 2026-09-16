@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}What-if branch{% endblock %}
+{% block content %}
+<div class="card" style="border-color:var(--warn);background:#241f16">
+  <p style="margin:0"><span class="pill warn">COUNTERFACTUAL BRANCH</span> You are looking at a what-if, not
+  your canonical story. Nothing here has changed your project.</p>
+  <p style="margin:8px 0 0"><a href="{{ url_for('what_if', project_id=project.project_id) }}">&larr; Return to canon</a></p>
+</div>
+
+<h1>What if: {{ cf.removed.description }} never happened?</h1>
+
+<h2>The changed assumption</h2>
+<div class="card">
+  <p><strong>{{ cf.removed.description }}</strong> is removed in this branch.</p>
+  <p class="muted">On your canonical story it still happens
+    ({% if cf.removed_occurs_on_main %}<span class="pill ok">occurs</span>{% else %}<span class="pill off">does not occur</span>{% endif %}).
+    In this branch it does not
+    ({% if cf.removed_occurs_on_branch %}<span class="pill ok">occurs</span>{% else %}<span class="pill off">does not occur</span>{% endif %}).</p>
+</div>
+
+<h2>What this changes downstream</h2>
+<div class="card">
+  {% if cf.downstream %}
+  <table>
+    <tr><th>Event</th><th>In your story</th><th>In this what-if</th></tr>
+    {% for d in cf.downstream %}
+    <tr><td>{{ d.description }}</td>
+      <td>{% if d.occurs_on_main %}<span class="pill ok">still happens</span>{% else %}<span class="pill off">—</span>{% endif %}</td>
+      <td>{% if d.occurs_on_branch %}<span class="pill ok">happens</span>{% else %}<span class="pill warn">would not happen</span>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">MIND finds no downstream events that causally depend on the removed event.</p>
+  {% endif %}
+</div>
+
+<h2>Your canon is safe</h2>
+<div class="card">
+  <p class="muted">Every event above still happens in your canonical story — this what-if only exists in its own
+  isolated branch. MIND proved this by reading each event's status on your canonical timeline directly; the
+  branch cannot and did not change it.</p>
+</div>
+{% endblock %}
