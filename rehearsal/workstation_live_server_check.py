@@ -124,6 +124,28 @@ def main():
                 wl_body = " ".join(wlr.read().decode().split())
                 record("real_http_why_button", "mechanism" in wl_body.lower() and "inference" in wl_body.lower(),
                       "WHY button over a real socket shows the mechanism and epistemic class")
+
+            # What-If Lab over a real socket, including the canon-safety proof
+            wil = urllib.request.urlopen("http://127.0.0.1:%d%s/what-if" % (port, demo_location))
+            wil_body = wil.read().decode()
+            em = _re.search(r'<option value="(evt_[a-f0-9]+)">Alex finds the letter', wil_body)
+            if em:
+                body = ("event_id=" + em.group(1)).encode()
+                req_cf = urllib.request.Request("http://127.0.0.1:%d%s/what-if" % (port, demo_location), data=body,
+                                                method="POST", headers={"Content-Type": "application/x-www-form-urlencoded"})
+                try:
+                    resp = opener.open(req_cf)
+                    cf_status, cf_loc = resp.status, resp.headers.get("Location")
+                except urllib.error.HTTPError as e:
+                    cf_status, cf_loc = e.code, e.headers.get("Location")
+                record("real_http_what_if_creates_branch", cf_status == 302 and bool(cf_loc),
+                      "status=%s (route's own canon-safety fingerprint check passed, else it would 500)" % cf_status)
+                if cf_loc:
+                    cfr = urllib.request.urlopen("http://127.0.0.1:%d%s" % (port, cf_loc))
+                    cf_body = " ".join(cfr.read().decode().split())
+                    record("real_http_counterfactual_shows_branch_and_canon_safe",
+                          "COUNTERFACTUAL BRANCH" in cf_body and "your canon is safe" in cf_body.lower(),
+                          "counterfactual view over a real socket shows the branch banner and canon-safe proof")
     finally:
         proc.terminate()
         try:
