@@ -1,0 +1,109 @@
+{
+ "programme": "MIND-REALITY-001",
+ "phase": "1 START-STATE RECONNAISSANCE + 3 REAL SOURCE GATE",
+ "generated_at_utc": "2026-09-16",
+ "derivation": "every value below was re-derived from the repository and the running environment; nothing was accepted from the programme prompt",
+
+ "repository": {
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "branch": "forge/mind-universe-platform-01",
+  "HEAD": "08d62608f7bbfa86514560b02046ce9a76bf5792",
+  "tree": "203b1d594a0407f4913ded4c5dbfe8d2a3815427",
+  "status_porcelain_lines": 0,
+  "worktree_modified": 0,
+  "index_modified": 0,
+  "untracked": 0,
+  "classification": "CLEAN_EXPECTED"
+ },
+
+ "base": {
+  "captain_mind_master": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+  "unmodified": true
+ },
+
+ "protected_identities": {
+  "mu-mega-final-01-builder-candidate": "0358d5896db382a5b7cd56266de3591f33f79549",
+  "mu-mega-final-01-evidence": "0a4f30281de47d99649cc1b5b9ae44f4055dcd75",
+  "mind-universe-platform-01-gatescripts-candidate": "6c735bd5391ea84fb489a13b78506d78ae0814bb",
+  "mind-universe-platform-01-gatescripts-evidence": "fa508f4f860f120693b0ee3ad236d0a23aa29a93",
+  "mind-universe-l1-l2-evidence": "eea25510ab98116bf0911a2a1e5238bb5200e2ae",
+  "tags_total": 32,
+  "historical_tags_moved": "NO"
+ },
+
+ "frozen_candidate_fingerprint": {
+  "commit": "0358d5896db382a5b7cd56266de3591f33f79549",
+  "mind_universe": "70d3334a5576cfa8e5495bf075ef6c5225838a9c",
+  "captain_mind": "ad73255ec7623b8066fa42553e9cd1ea4600d327",
+  "tests": "a607409ffb0700b4d29a7ab61a4ecf3fc65f7f7a",
+  "intact": true
+ },
+
+ "writers_and_worktrees": {
+  "mutation_or_script_processes": 0,
+  "note": "an earlier grep counted its own shell pipeline; a direct process listing shows none running",
+  "worktrees": [
+   {"path": "/home/claude/work/captain-mind", "head": "3018537", "role": "unmodified base"},
+   {"path": "/home/claude/work/forge-mind-universe-01", "head": "08d6260", "role": "live forge (this branch)"},
+   {"path": "/tmp/mu-frozen-gate2", "head": "6c735bd", "role": "frozen gate-scripts candidate used for the last campaign; clean"}
+  ],
+  "unexplained_writer": "NONE",
+  "ownership_conflict": "NONE"
+ },
+
+ "populations_now": {
+  "tests": 1013,
+  "declared_mutants": 349,
+  "product_modules": 27,
+  "test_modules": 50,
+  "specs": 29,
+  "evidence_files": 58
+ },
+
+ "assurance_status_carried_forward": {
+  "last_bound_checkpoint": "mind-universe-platform-01-gatescripts-candidate 6c735bd (gate 1013/1013 x3 with RAN=MATCHED digest, delta 5/5 + GATE 8/8 KILLED, harness self-test PASS, self-audit PASS, checkpoint gate PASS, clean-room re-run PASS)",
+  "open_proof_failure_classes": ["CIRCULAR_POPULATION (OPEN)", "BRITTLE_STRING_MATCH (OPEN)"],
+  "wave_ba": "DEFERRED_BY_ARCHITECTURE",
+  "independent_audit": "NOT PERFORMED — package delivered (sha256 99992cadcb555980019a4cd1249eacdbc0a2cbe95b137931204fe58c0a777698); the builder attempted and stopped at RED_TEAM_BLOCKED_INDEPENDENCE",
+  "builder_findings_disclosed": ["MU-D23 vacuous completion-gate digest (frozen closure evidence affected; frozen artifacts NOT modified)", "MU-D25 missing docstring-form result lines in historical digests"]
+ },
+
+ "real_source_gate": {
+  "requirement": "a REAL Founder-supplied screenplay (Fountain preferred) is the primary activation boundary",
+  "search_performed": [
+   "/mnt/user-data/uploads (all files listed)",
+   "recursive search of /mnt and /home/claude (depth 4) for *.fountain, *.fdx, *.celtx, *screenplay*, *script*.pdf, excluding the builder's own repositories"
+  ],
+  "files_present_in_uploads": [
+   {"name": "HZ_CINEMATIC_MIND_SUPER_MEGA_FORGE_PROMPT.docx", "kind": "programme directive (the constitution)", "is_screenplay": false},
+   {"name": "captain-mind-FULL-TRANSFER-3018537_tar__1_.gz", "kind": "the Captain repository transfer", "is_screenplay": false}
+  ],
+  "real_screenplay_found": false,
+  "synthetic_substitutes_available_but_REFUSED": [
+   "tests/test_mu_ingest.py SAMPLE ('THE HARBOUR KEY') — builder-authored fixture",
+   "tests/test_mu_hostile_screenplay.py HOSTILE — builder-authored adversarial fixture",
+   "tests/test_mu_plug_and_play_rehearsal.py SCRIPT — builder-authored rehearsal fixture"
+  ],
+  "VERDICT": "AWAITING_FOUNDER_SOURCE"
+ },
+
+ "required_to_proceed": {
+  "minimum": "one real screenplay authored or licensed by the Founder, uploaded as a file (.fountain preferred; plain text in Fountain layout is accepted). Any other format (Final Draft .fdx, PDF, Word) would first need a format decision — the ingestor implements Fountain and a declared-mapping CSV shot list only, and it must not guess a format.",
+  "supplier_metadata_needed_for_provenance": ["declared supplier (who provided it)", "draft/version label as the Founder names it", "whether a second genuine draft will follow (for the supersession test in §23)"],
+  "policy_decision_needed_before_any_commit": "§36 source-distribution policy. The screenplay must NOT enter git history, evidence bundles, test fixtures or the independent-audit package without the Founder's explicit instruction. Default if unstated: the source stays outside the repository; only its SHA-256, byte size, structural counts and line-level evidence identifiers are recorded. I will not decide rights policy on the Founder's behalf.",
+  "optional_later_sources": ["shot list (CSV with declared column mapping)", "treatment", "character bible", "story/world bible", "director notes", "production notes", "floor plans", "continuity log", "revision drafts"]
+ },
+
+ "what_is_ready_and_waiting": {
+  "ingestion_path": "mind_universe/ingest.py — Fountain parser with content-hash provenance, conservative UNPARSED reporting, per-line evidence ids, draft supersession",
+  "operator_path": "mu doctor | source | ingest | anchor | report | resolve (console entry, JSON output with truth labels)",
+  "epistemic_substrate": "nine classes with an explicit transition table; derived records can never be FACT/CANON",
+  "clocks": "screen order from source order; story time UNKNOWN until evidence anchors it; heading-vs-anchor consistency check",
+  "knowledge": "NO TELEPATHY engine with per-character acquisition paths and computed false belief",
+  "analysis_layers": "M1 film graph, M2 character, M3 staging, M4 camera, M5 editorial, M6 continuity/production, M7 decision support, X1/X2 cross-engine, Meta-Mind Layer II",
+  "adversarial_controls": "hostile-screenplay battery (injection, fake founder approval, fake canon/FACT, Layer III and HZ commands, Unicode traps, duplicate headings, nested notes) already green against the real ingestion path",
+  "not_exercised_yet": "all of the above against REAL creative material"
+ },
+
+ "programme_state": "STOPPED AT §3 — AWAITING_FOUNDER_SOURCE. No synthetic screenplay was substituted. No programme output beyond this start-state record was produced, because every later section (§6 onward) depends on real ingested material."
+}
