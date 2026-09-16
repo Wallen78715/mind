@@ -1,0 +1,13 @@
+{
+ "candidate": "70f2e9e25743f817863b4148a49ee36df5f563cf",
+ "evidence": {
+  "base_campaign": "evidence/MU-CONN-SURFACE-DELTA-CAMPAIGN-038a6bc.json",
+  "campaign": "evidence/MU-FDX-DELTA-CAMPAIGN-70f2e9e.json",
+  "gate": "evidence/MU-FDX-GATE-70f2e9e.json",
+  "self_audit": "evidence/MU-FDX-SELF-AUDIT-70f2e9e.json",
+  "self_test": "evidence/MU-FDX-HARNESS-SELF-TEST-70f2e9e.json",
+  "tag": "mind-finaldraft-candidate"
+ },
+ "findings": [],
+ "pass": true
+}
