@@ -1239,7 +1239,9 @@ SELF_TEST_CONTROLS = [
                           "CONTROL")),
     ("NOT_APPLIED", ("ctl_not_applied_anchor_missing", "mind_universe/ownership.py",
                      "THIS ANCHOR DOES NOT EXIST 0xDEADBEEF", "x", "CONTROL")),
-    ("NOT_APPLIED", ("ctl_not_applied_unreachable_module", "scripts/mu_gate.py",
+    # scripts/mu_gate.py became reachable once the gate scripts gained their own battery (tests/test_mu_gate_scripts.py);
+    # the unreachable-module control now targets the closure reconciler, which no test imports
+    ("NOT_APPLIED", ("ctl_not_applied_unreachable_module", "scripts/mu_closure_reconcile.py",
                      "import argparse", "import argparse  # unreachable by battery", "CONTROL")),
     ("TIMEOUT", ("ctl_timeout_hang_at_import", "mind_universe/ownership.py",
                  "MU_WRITABLE_OWNERS = (\"UNIVERSE\", \"MIND\")",

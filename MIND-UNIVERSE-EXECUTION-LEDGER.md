@@ -406,3 +406,6 @@ These become possible only because U2, M1 and M2 now share clocks and ids; none 
 - MU-D26 (test hygiene, found by the baseline-green guard): an earlier edit inserted a new test between a copy-safety
   decorator and the git-dependent test it protected, so the wrong test was skipped in mutant copies and the campaign
   baseline turned RED. Decorator restored to the right test. The guard did its job; no verdict was credited.
+- Self-test control update: the unreachable-module control targeted scripts/mu_gate.py, which the new gate-script battery
+  now imports (so a no-op mutation there SURVIVED instead of NOT_APPLIED — the self-test correctly reported FAIL). The
+  control now targets scripts/mu_closure_reconcile.py, which no test imports. Candidate re-bound after the change.
