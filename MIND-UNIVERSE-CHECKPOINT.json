@@ -1843,6 +1843,69 @@
    "generated_at": 1789613198.6822286,
    "packet": "MU-WORKSTATION-01 CONTINUATION \u2014 Setup/Payoff Desk + composition (Scene Desk hub) + cross-surface security",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release; NOT the full workstation"
+  },
+  {
+   "candidate": {
+    "branch": "mu-workstation-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-WORKSTATION-10 checkpoint 3f0c918",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1122
+     },
+     "changed_since": "3f0c918",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 16,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 16
+    },
+    "gate": {
+     "digest": "6e14496032437d8658eea68e88dfb68ee802bdd1d195c32c91046a3f0201c3f5",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1122
+    },
+    "harness_self_test": true,
+    "scope": "adds Story Thread view \u2014 the top gap the composition report flagged, now closed. Natural-language layer (MU-MODEL-01) remains the main future item",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "21d4ba1e138d0476e8a876ce6844cb4c3c857258",
+    "tag": "mu-workstation-11-candidate"
+   },
+   "generated_at": 1789614522.975719,
+   "packet": "MU-WORKSTATION-01 CONTINUATION \u2014 Story Thread / Reveal-Trace view (one fact across every system, over FilmMind.trace())",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release; NOT the full workstation"
   }
  ],
  "defects": {
@@ -1917,7 +1980,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-WORKSTATION latest 3f0c918 (tag mu-workstation-10-candidate). Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-WORKSTATION latest 21d4ba1 (tag mu-workstation-11-candidate). Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

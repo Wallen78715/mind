@@ -1,0 +1,142 @@
+{
+ "battery": {
+  "all_ok": true,
+  "digests_identical": true,
+  "runs": [
+   {
+    "digest": "6e14496032437d8658eea68e88dfb68ee802bdd1d195c32c91046a3f0201c3f5",
+    "ok": true,
+    "ran": 1122,
+    "result_lines": 1122
+   },
+   {
+    "digest": "6e14496032437d8658eea68e88dfb68ee802bdd1d195c32c91046a3f0201c3f5",
+    "ok": true,
+    "ran": 1122,
+    "result_lines": 1122
+   },
+   {
+    "digest": "6e14496032437d8658eea68e88dfb68ee802bdd1d195c32c91046a3f0201c3f5",
+    "ok": true,
+    "ran": 1122,
+    "result_lines": 1122
+   }
+  ],
+  "tests": 1122
+ },
+ "duration_s": 80.9,
+ "forge": {
+  "head": "21d4ba1e138d0476e8a876ce6844cb4c3c857258",
+  "index_clean": true,
+  "worktree_clean": true
+ },
+ "gate": "MU-M0",
+ "identity": {
+  "branch": "mu-workstation-01",
+  "candidate_match": "NOT_PROVIDED",
+  "dirty_paths": 0,
+  "expected_head": null,
+  "expected_root": null,
+  "git": "AVAILABLE",
+  "head": "21d4ba1e138d0476e8a876ce6844cb4c3c857258",
+  "package_under_root": true,
+  "python": "3.12.3",
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "toplevel_matches_root": true,
+  "tree": "445e0f566b4dfb1f291ff6cb1e06abf833c90925"
+ },
+ "identity_ok": true,
+ "pass": true,
+ "refs": {
+  "after": "54a68da1fb4c0165",
+  "before": "54a68da1fb4c0165",
+  "count": 68,
+  "unchanged": true
+ },
+ "repo": "/home/claude/work/forge-mind-universe-01",
+ "source": {
+  "after": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "before": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "clean": true,
+  "root": "/home/claude/work/captain-mind",
+  "unchanged": true
+ },
+ "started_at": 1789614414.6300967,
+ "writers": {
+  "excluded": [
+   1983,
+   1985
+  ],
+  "holders": [],
+  "no_other_writer": true,
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "same_session": [
+   {
+    "cmd": "/bin/sh -c cd /home/claude/work/forge-mind-universe-01 && timeout 290 python3 scripts/mu_gate.py --runs 3 --source-root /home/claude/work/captain-mind --evidence /tmp/mu-ws11-gate.json 2>&1 | tail -2",
+    "how": "cwd",
+    "pid": 1982
+   },
+   {
+    "cmd": "tail -2",
+    "how": "cwd",
+    "pid": 1984
+   }
+  ],
+  "session": 0,
+  "unknown": [
+   {
+    "cmd": "/process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --listen-vsock-port 2024 --log-vsock-port 5002",
+    "pid": 1
+   }
+  ]
+ },
+ "wrong_tree": {
+  "claim_without_git": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED an expected candidate was supplied but git is unavailable at the root; the claim cannot be proven and is refused (UNKNOWN \u2260 KNOWN)"
+   ]
+  },
+  "correct_candidate": {
+   "rc": 0,
+   "refused": false,
+   "stderr_tail": []
+  },
+  "correct_root_wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=/tmp/mu-wrongtree-qnakzvzi/copy_with_git, actual head=21d4ba1e138d0476e8a876ce6844cb4c3c857258 root=/tmp/mu-wrongtree-qnakzvzi/copy_with_git"
+   ]
+  },
+  "missing_marker": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED package is not under the resolved root; refusing to trust battery results from a stray copy: /tmp/mu-wrongtree-qnakzvzi/copy_no_marker"
+   ]
+  },
+  "pass": true,
+  "wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=None, actual head=21d4ba1e138d0476e8a876ce6844cb4c3c857258 root=/tmp/mu-wrongtree-qnakzvzi/copy_with_git"
+   ]
+  },
+  "wrong_root": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=None root=/home/claude/work/forge-mind-universe-01, actual head=21d4ba1e138d0476e8a876ce6844cb4c3c857258 root=/tmp/mu-wrongtree-qnakzvzi/copy_with_git"
+   ]
+  }
+ }
+}
