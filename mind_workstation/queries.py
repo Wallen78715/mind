@@ -322,5 +322,32 @@ def search(P, term):
     return {"term": term, "results": results}
 
 
+def director_view(P, scene_ref):
+    """§29/§30: staging/camera consequences for a scene — NEVER 'best shot'. Shows what visual coverage the
+    scene's declared editorial options need and whether shot material supports them; which shots carry unique
+    dramatic intent vs are possibly redundant; and information-visibility (who can see whom). Every verdict
+    from a real engine call and correctly labelled CREATIVE_JUDGMENT/UNKNOWN where the engine says so."""
+    scene = P.film.scene(scene_ref)
+    chars = [{"id": c, "name": _entity_name(P, c)} for c in scene["characters"]]
+    shots = [{"label": sh["label"], "size": sh["size"], "movement": sh["movement"],
+              "subjects": [_entity_name(P, s) for s in sh["subjects"]], "material": sh["material"]}
+             for sh in P.camera.shots_of(scene_ref)]
+    coverage = P.camera.coverage(scene_ref, material="AVAILABLE")
+    necessity = P.camera.necessity(scene_ref)
+    nec_rows = [{"label": n["label"], "verdict": n["verdict"], "truth": n["truth"]} for n in necessity["shots"]]
+    # information visibility: can each ordered pair of present characters see each other?
+    visibility = []
+    for a in chars:
+        for b in chars:
+            if a["id"] >= b["id"]:
+                continue
+            v = P.staging.can_see(a["id"], b["id"], scene_ref)
+            visibility.append({"a": a["name"], "b": b["name"], "visible": v["visible"], "note": v["note"]})
+    return {"scene_ref": scene_ref, "heading": scene["heading"], "characters": chars, "shots": shots,
+            "coverage": coverage, "necessity": nec_rows, "visibility": visibility,
+            "coverage_unknown": coverage["truth"] == "UNKNOWN"}
+
+
+
 
 

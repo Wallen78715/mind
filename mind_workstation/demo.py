@@ -76,4 +76,21 @@ def build_demo_project(registry):
     search = P.universe.record_event("Sam searches the house", 2.0, pv, participants=[sam])
     P.causality.link(found["event_id"], search["event_id"], "ENABLES", "the letter is what gives Sam a place to look",
                      "demo:letter#mechanism3", pv)
+
+    # --- staging + camera for the Director Desk (§29/§30): scene 1 is shot three ways, in one room ---
+    study = P.universe.create_entity("LOCATION", "The Study", pv)["entity_id"]
+    P.staging.define_zone(study, "desk", "demo:letter#z1", pv)
+    P.staging.place(alex, s1, study, "desk", "demo:letter#p1", pv)          # Alex at the desk in S1
+    master = P.camera.shot(s1, "1A", "WS", "STATIC", [alex], "demo:letter#sh1", pv, material="AVAILABLE")
+    cu = P.camera.shot(s1, "1B", "CU", "STATIC", [alex], "demo:letter#sh2", pv, material="AVAILABLE")
+    insert = P.camera.shot(s1, "1C", "INSERT", "STATIC", [letter], "demo:letter#sh3", pv, material="AVAILABLE")
+    P.film.assert_purpose(s1, "REVEAL", "demo:letter#purpose", pv)
+    P.camera.intend(master["shot_id"], "SCENE_PURPOSE", "REVEAL", "demo:letter#i1", pv)
+    P.camera.intend(cu["shot_id"], "EMOTIONAL_RELATION", alex, "demo:letter#i2", pv)
+    P.camera.intend(insert["shot_id"], "AUDIENCE_INFORMATION", "the letter's contents", "demo:letter#i3", pv)
+    # a declared editorial option that IS covered, and one that needs an unshot medium of Sam
+    P.camera.editorial_option(s1, "reveal on the master then punch to the insert",
+                              [{"size": "WS"}, {"size": "INSERT"}], "demo:letter#op1", pv)
+    P.camera.editorial_option(s1, "cut to Sam's reaction",
+                              [{"subject": sam, "size": "MCU"}], "demo:letter#op2", pv)
     return rec

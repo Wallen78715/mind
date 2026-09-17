@@ -312,17 +312,29 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         term = request.args.get("q", "")
         result = q.search(P, term)
-        # attach the right detail URL per result type
         for r in result["results"]:
             if r["type"] == "character":
                 r["url"] = url_for("character_detail", project_id=project_id, character_id=r["id"])
             elif r["type"] == "scene":
                 r["url"] = url_for("scene_desk", project_id=project_id, scene_ref=r["id"])
             elif r["type"] == "entity":
-                # objects with continuity get a trace page; otherwise no dedicated page yet
                 r["url"] = url_for("object_trace", project_id=project_id, entity_id=r["id"])
             else:
                 r["url"] = None
         return render_template("search.html", project=rec, term=term, results=result["results"])
+
+    # ---- Director Desk (§29/§30) — consequences, never "best shot" ----
+    @app.get("/projects/<project_id>/scenes/<scene_ref>/director")
+    def director_desk(project_id, scene_ref):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        try:
+            P.film.scene(scene_ref)
+        except Exception:
+            abort(404)
+        return render_template("director.html", project=rec, scene_ref=scene_ref, director=q.director_view(P, scene_ref))
 
     return app

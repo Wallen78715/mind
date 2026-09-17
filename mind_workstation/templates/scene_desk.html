@@ -46,7 +46,8 @@
 <h2>What Mind hasn't been asked about yet</h2>
 <div class="card">
   <p><a href="{{ url_for('who_knows', project_id=project.project_id, scene_ref=scene.scene_ref) }}">Who knows what at this moment &rarr;</a></p>
+  <p><a href="{{ url_for('director_desk', project_id=project.project_id, scene_ref=scene.scene_ref) }}">Director Desk (coverage, visibility) &rarr;</a></p>
   <p class="muted">Setup/payoff and causal connections for a scene are shown from the Story and Continuity
-  surfaces, once they exist. Nothing is invented to fill this space (§067).</p>
+  surfaces. Nothing is invented to fill this space (§067).</p>
 </div>
 {% endblock %}

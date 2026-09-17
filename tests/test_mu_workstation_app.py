@@ -563,3 +563,56 @@ class SearchTests(_Base):
         upper = self.c.get("/projects/%s/search?q=ALEX" % self.pid).data
         self.assertIn(b"ALEX", lower)
         self.assertIn(b"ALEX", upper)
+
+
+class DirectorDeskTests(_Base):
+    def setUp(self):
+        super().setUp()
+        r = self.c.post("/demo", follow_redirects=False)
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+
+    def test_director_desk_shows_shots_and_never_says_best_shot(self):
+        r = self.c.get("/projects/%s/scenes/S1/director" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        body = r.data.decode()
+        self.assertIn("1A", body); self.assertIn("1B", body); self.assertIn("1C", body)
+        self.assertIn("leaves the creative call", body.lower())   # consequences, not "best shot"
+
+    def test_director_desk_coverage_supported_and_unsupported(self):
+        r = self.c.get("/projects/%s/scenes/S1/director" % self.pid)
+        body = r.data.decode().lower()
+        self.assertIn("supported", body)          # op1 (WS+INSERT both shot)
+        self.assertIn("not supported", body)      # op2 (Sam MCU never shot)
+
+    def test_director_desk_necessity_and_visibility(self):
+        r = self.c.get("/projects/%s/scenes/S1/director" % self.pid)
+        body = r.data.decode().lower()
+        self.assertIn("unique dramatic intent", body)
+        self.assertIn("who can see whom", body)
+
+    def test_director_desk_no_options_is_honest_unknown_not_a_failure(self):
+        r = self.c.get("/projects/%s/scenes/S2/director" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        body = " ".join(r.data.decode().split()).lower()   # collapse wrapped whitespace
+        self.assertIn("nothing to measure coverage against", body)
+
+    def test_director_desk_unknown_scene_404s(self):
+        r = self.c.get("/projects/%s/scenes/S99/director" % self.pid)
+        self.assertEqual(r.status_code, 404)
+
+    def test_director_desk_escapes_hostile_content(self):
+        r = self.c.get("/projects/%s/scenes/S1/director" % self.pid)
+        self.assertNotIn(b"<script>", r.data)
+
+    def test_director_camera_verdicts_are_creative_judgment_not_fact(self):
+        """The engine labels shot intents CREATIVE_JUDGMENT; the Director Desk must not present them as fact.
+        Guards against the surface upgrading epistemic class."""
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        rec = ProjectRegistry().get(self.pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        dv = q.director_view(P, "S1")
+        for n in dv["necessity"]:
+            if n["verdict"] != "NO_EVIDENCED_INTENTION":
+                self.assertEqual(n["truth"], "CREATIVE_JUDGMENT")

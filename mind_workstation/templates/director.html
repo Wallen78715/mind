@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "_macros.html" import state_pill %}
+{% block title %}Director Desk — {{ director.heading }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=scene_ref) }}">&larr; Scene</a></p>
+<h1>Director Desk</h1>
+<p class="muted">{{ director.heading }}. MIND does not tell you the "best" shot — it shows consequences and
+options, and leaves the creative call to you.</p>
+
+<h2>Shots on record</h2>
+<div class="card">
+  {% if director.shots %}
+  <table>
+    <tr><th>Shot</th><th>Size</th><th>Move</th><th>On</th><th>Material</th></tr>
+    {% for s in director.shots %}
+    <tr><td>{{ s.label }}</td><td>{{ s.size }}</td><td>{{ s.movement | lower }}</td>
+      <td class="muted">{{ s.subjects | join(", ") if s.subjects else "—" }}</td><td>{{ s.material | lower }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No shots recorded for this scene.</p>{% endif %}
+</div>
+
+<h2>Does the coverage support the intended edit?</h2>
+<div class="card">
+  {% if director.coverage_unknown %}
+  <p class="muted">No editorial options are declared for this scene, so there is nothing to measure coverage
+  against. Conventional coverage is not a law MIND imposes.</p>
+  {% else %}
+  {% for o in director.coverage.options %}
+  <p style="margin:6px 0">
+    {% if o.status == "SUPPORTED" %}<span class="pill ok">supported</span>{% else %}<span class="pill warn">not supported</span>{% endif %}
+    {{ o.description }}
+    {% if o.status != "SUPPORTED" %}<br><span class="muted">needs material that isn't shot: {% for n in o.needs %}{% if n.status == "UNSUPPORTED" %}{{ n.need }}{% endif %}{% endfor %}</span>{% endif %}
+  </p>
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">Measured only against the edits you've declared, and only against
+  material that actually exists — a planned shot is not an available one.</p>
+  {% endif %}
+</div>
+
+<h2>Which shots carry unique intent?</h2>
+<div class="card">
+  {% if director.necessity %}
+  {% for n in director.necessity %}
+  <p style="margin:6px 0">{{ n.label }} &mdash;
+    {% if n.verdict == "UNIQUE_VALUE" %}<span class="pill ok">unique dramatic intent</span>
+    {% elif n.verdict == "POSSIBLY_REDUNDANT" %}<span class="pill warn">possibly redundant</span>
+    {% else %}<span class="pill off">{{ n.verdict | replace("_", " ") | lower }}</span>{% endif %}</p>
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">"Possibly redundant" means two shots carry the same evidenced intent —
+  it may be intentional. MIND flags it for your judgment; it never deletes anything.</p>
+  {% else %}<p class="muted">No shot intentions recorded to analyse.</p>{% endif %}
+</div>
+
+<h2>Who can see whom?</h2>
+<div class="card">
+  {% if director.visibility %}
+  {% for v in director.visibility %}
+  <p style="margin:6px 0">{{ v.a }} &amp; {{ v.b }}:
+    {% if v.visible is true %}<span class="pill ok">can see each other</span>
+    {% elif v.visible is false %}<span class="pill off">cannot</span>
+    {% else %}<span class="pill off">unknown</span>{% endif %}
+    <span class="muted">({{ v.note }})</span></p>
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">Visibility matters for what a reveal can show and when. MIND only
+  claims it where staging evidence supports it — otherwise it says unknown.</p>
+  {% else %}<p class="muted">Fewer than two placed characters, or no staging evidence, in this scene.</p>{% endif %}
+</div>
+{% endblock %}

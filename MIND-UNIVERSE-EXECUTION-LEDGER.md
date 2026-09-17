@@ -1203,3 +1203,28 @@ Re-derived engine reachability (§58): the method-level census still shows 223/2
 (unchanged; the workstation reaches engines through the SAME public methods the tests do). The meaningful new
 number is the filmmaker-surface reachability: 8/18 engines now have a filmmaker-facing surface where before
 there were none.
+
+## MU-WORKSTATION-02 — Director Desk (§29/§30) (2026-09-16)
+
+The first surface for the cinematic-craft engines (staging + camera), which MU-REHEARSAL-02 pressure-tested
+directly (F+G, craft round 2) but which had no filmmaker-facing surface. Engine reachability via the
+workstation: 8/18 -> 9/18 (camera now surfaced; staging read for visibility).
+
+- `/scenes/<ref>/director` — the Director Desk: shots on record; whether the scene's declared editorial
+  OPTIONS are supported by available shot material (coverage); which shots carry unique dramatic intent vs are
+  possibly redundant (necessity); and information visibility (who can see whom, via staging). Explicitly framed
+  as consequences and options — the page states MIND does not tell you the "best" shot and leaves the creative
+  call to the filmmaker (§29: separate mechanical/information consequence from taste).
+
+Demo enriched with real staging + camera data on S1 (a location + zone, Alex placed at the desk, three shots
+1A/1B/1C with distinct evidenced intents, two editorial options — one covered by WS+INSERT, one needing an
+unshot MCU of Sam), so the Director Desk shows a genuine supported-vs-unsupported coverage result and unique
+shot intents.
+
+Verified: shots shown; coverage correctly SUPPORTED (op1) and NOT supported (op2, Sam MCU never shot);
+necessity shows unique dramatic intent; visibility section present; a scene with no declared options shows an
+honest "nothing to measure coverage against" (never a false failure); 404 on unknown scene; hostile content
+escaped; and — critically — the surface preserves the engine's CREATIVE_JUDGMENT epistemic class on shot
+intents rather than upgrading them to fact (dedicated test). 7 new tests (63 total in the workstation suite),
+14 mutants (1 new: ws_director_fakes_coverage_when_unknown — force coverage_unknown False, caught by the
+honest-unknown test). Battery 1094/1094.

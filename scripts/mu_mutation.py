@@ -1261,6 +1261,9 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_search_matches_everything", "mind_workstation/queries.py",
      "        if term_l in hay:",
      "        if True:", "SEARCH_FALSE_POSITIVE"),
+    ("ws_director_fakes_coverage_when_unknown", "mind_workstation/queries.py",
+     "            \"coverage_unknown\": coverage[\"truth\"] == \"UNKNOWN\"}",
+     "            \"coverage_unknown\": False}", "FAKE_COVERAGE_CLAIM"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout
