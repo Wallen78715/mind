@@ -939,3 +939,70 @@ class ScaleBoundedIronyTests(_Base):
         b = q.executive_briefing(P)
         self.assertIn("irony_complete", b)
         self.assertTrue(b["irony_complete"])               # demo is small -> complete
+
+
+class BrowserOriginHardeningTests(_Base):
+    """Regression tests for a CONFIRMED defect: before this hardening, a malicious website could drive the
+    workstation's state-changing POSTs via the operator's browser and WRITE CANON (proven: story_time
+    None -> 666.0). 'Binds to localhost' does not mean 'unreachable from the web'."""
+
+    def _victim_project(self):
+        r = self.import_project("victim", b"INT. ROOM - DAY\n\nALEX\nHi.\n", "v.fountain")
+        return r.headers["Location"].rsplit("/", 1)[-1]
+
+    def test_cross_site_anchor_cannot_write_canon(self):
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._victim_project()
+        rec = ProjectRegistry().get(pid)
+        r = self.c.post("/projects/%s/scenes/S1/anchor" % pid, data={"story_time": "666"},
+                        headers={"Origin": "https://evil.example", "Referer": "https://evil.example/trap.html"})
+        self.assertEqual(r.status_code, 403)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        self.assertIsNone(P.film.scene("S1")["story_time"])      # canon untouched by the attacker
+
+    def test_all_state_changing_routes_refuse_cross_site(self):
+        pid = self._victim_project()
+        evil = {"Origin": "https://evil.example"}
+        self.assertEqual(self.c.post("/demo", headers=evil).status_code, 403)
+        self.assertEqual(self.c.post("/projects/new", headers=evil).status_code, 403)
+        self.assertEqual(self.c.post("/projects/%s/what-if" % pid, data={"event_id": "x"}, headers=evil).status_code, 403)
+        self.assertEqual(self.c.post("/projects/%s/scenes/S1/anchor" % pid, data={"story_time": "1"},
+                                     headers=evil).status_code, 403)
+
+    def test_referer_only_cross_site_is_refused(self):
+        pid = self._victim_project()
+        r = self.c.post("/projects/%s/scenes/S1/anchor" % pid, data={"story_time": "7"},
+                        headers={"Referer": "https://evil.example/trap.html"})
+        self.assertEqual(r.status_code, 403)
+
+    def test_forged_host_is_refused_dns_rebinding(self):
+        self.assertEqual(self.c.get("/", headers={"Host": "evil.example"}).status_code, 403)
+        self.assertEqual(self.c.get("/", headers={"Host": "attacker.test:5055"}).status_code, 403)
+
+    def test_legitimate_same_origin_use_still_works(self):
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._victim_project()
+        rec = ProjectRegistry().get(pid)
+        r = self.c.post("/projects/%s/scenes/S1/anchor" % pid, data={"story_time": "5"},
+                        headers={"Origin": "http://127.0.0.1:5055", "Host": "127.0.0.1:5055"})
+        self.assertEqual(r.status_code, 302)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        self.assertEqual(P.film.scene("S1")["story_time"], 5.0)
+
+    def test_loopback_variants_accepted(self):
+        for host in ("127.0.0.1:5055", "localhost:5055", "localhost", "127.0.0.1"):
+            self.assertEqual(self.c.get("/", headers={"Host": host}).status_code, 200, host)
+
+    def test_no_origin_requests_still_work(self):
+        # curl/scripts/the test client send no Origin; deliberately allowed (documented limitation)
+        self.assertEqual(self.c.get("/").status_code, 200)
+        self.assertEqual(self.c.post("/demo").status_code, 302)
+
+    def test_hardening_check_is_a_pure_testable_function(self):
+        from mind_workstation.hardening import check_request
+        self.assertIsNone(check_request("GET", "127.0.0.1:5055", None, None))
+        self.assertIsNone(check_request("POST", "localhost", "http://localhost:5055", None))
+        self.assertEqual(check_request("POST", "localhost", "https://evil.example", None)[0], 403)
+        self.assertEqual(check_request("GET", "evil.example", None, None)[0], 403)

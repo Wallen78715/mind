@@ -1276,6 +1276,15 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_bounded_irony_claims_complete", "mind_workstation/queries.py",
      "            \"irony_complete\": len(scenes) == len(anchored)}",
      "            \"irony_complete\": True}", "PARTIAL_SCAN_CLAIMED_COMPLETE"),
+    ("ws_cross_site_state_change_allowed", "mind_workstation/hardening.py",
+     "        if stated and not is_loopback(stated):",
+     "        if False:", "CSRF_GUARD_DISABLED"),
+    ("ws_forged_host_accepted", "mind_workstation/hardening.py",
+     "    if not is_loopback(host_header):",
+     "    if False:", "DNS_REBINDING_GUARD_DISABLED"),
+    ("ws_hardening_guard_not_wired", "mind_workstation/app.py",
+     "        verdict = check_request(request.method, request.headers.get(\"Host\"),\n                                request.headers.get(\"Origin\"), request.headers.get(\"Referer\"))",
+     "        verdict = None", "HARDENING_BYPASSED"),
 ]
 
 LANGUAGE_MUTATIONS = [   # MU-MODEL-01: the natural-language layer must never author facts or upgrade epistemic class

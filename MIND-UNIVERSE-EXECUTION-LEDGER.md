@@ -1465,3 +1465,39 @@ complete) — KILLED. Measurement written to evidence/MU-WORKSTATION-SCALE-MEASU
 
 Honest limits: single-run, single-user, in this sandbox; 100 scenes / 8 characters / 50 propositions; still no
 concurrency testing and no production scalability claim.
+
+## MU-WORKSTATION-HARDENING — a CONFIRMED security defect, demonstrated and fixed (2026-09-17)
+
+**CORRECTION OF AN EARLIER ASSESSMENT.** The workstation security report previously recorded "no CSRF on POSTs
+— acceptable for a loopback-only single-user tool". That reasoning was INCOMPLETE and is corrected here.
+Binding to 127.0.0.1 does not mean unreachable: any website the operator visits in the same browser can issue
+a cross-site POST to http://127.0.0.1:<port>/. The workstation's POST routes include canon-writing operations.
+
+**DEFECT DEMONSTRATED (before fix, executed against the real build).** A request carrying
+`Origin: https://evil.example` drove `/projects/<id>/scenes/S1/anchor` and WROTE CANON: scene S1 story_time
+went None -> 666.0. `/demo` also succeeded cross-site (302), and a forged `Host: evil.example` was accepted
+(200) — the DNS-rebinding precondition. Root cause: no browser-origin protection of any kind.
+
+**REPAIR (mind_workstation/hardening.py + one before_request hook).**
+  1. Host validation on EVERY request — the Host header must be a loopback name (127.0.0.1 / localhost / ::1).
+     Blocks DNS rebinding, where an attacker domain resolves to 127.0.0.1 to become same-origin.
+  2. Origin/Referer validation on state-changing methods (POST/PUT/PATCH/DELETE) — if an Origin (else Referer)
+     is present it must be one of our own loopback origins. Browsers send Origin on cross-site POSTs, so this
+     blocks the demonstrated attack.
+  The check is a PURE function `check_request(method, host, origin, referer)` returning None or
+  (status, title, detail), so it is trivially testable independent of Flask.
+
+**VERIFIED AFTER FIX:** the identical attack now returns 403 and canon stays None (NOT written); cross-site
+/demo, /projects/new, /what-if and /anchor all 403; forged Host 403. Legitimate use unaffected: same-origin
+anchor still 302 and writes 5.0; loopback Host variants 200; no-Origin requests (curl/scripts/test client)
+still work. No regression: battery 1166/1166, live-server proof 24/24.
+
+**HONEST LIMITS (documented, not papered over):** this is NOT a CSRF token scheme and NOT authentication. A
+request with no Origin and no Referer is deliberately allowed — the threat model is the operator's BROWSER
+being used against them, and browsers do send Origin cross-site; a local process that can forge arbitrary
+headers already has host-level access and is outside this boundary. It closes one demonstrated hole; it is not
+a "security certified" claim.
+
+8 new tests (103 in the workstation suite), 3 new mutants ALL KILLED: ws_cross_site_state_change_allowed
+(disable the Origin guard), ws_forged_host_accepted (disable the Host guard), ws_hardening_guard_not_wired
+(bypass the before_request hook).

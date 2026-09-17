@@ -11,6 +11,7 @@ from flask import Flask, abort, redirect, render_template, request, url_for
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from mind_universe.platform import MindPlatform, PLATFORM_API_VERSION
+from mind_workstation.hardening import check_request
 from mind_workstation.projects import ProjectError, ProjectRegistry
 
 SUPPORTED_FORMATS = {".fountain": "fountain", ".txt": "fountain", ".fdx": "finaldraft"}
@@ -23,6 +24,16 @@ def create_app(workstation_home=None):
     if workstation_home is not None:
         os.environ["MIND_WORKSTATION_HOME"] = workstation_home
     registry = ProjectRegistry()
+
+    @app.before_request
+    def _guard_browser_origin():
+        """MU-WORKSTATION-HARDENING: block DNS-rebinding (Host) and cross-site state changes (Origin/Referer).
+        Closes a demonstrated defect where a malicious website drove the anchor route and wrote canon."""
+        verdict = check_request(request.method, request.headers.get("Host"),
+                                request.headers.get("Origin"), request.headers.get("Referer"))
+        if verdict is not None:
+            status, title, detail = verdict
+            return render_template("error.html", title=title, detail=detail), status
 
     def _platform(rec):
         return MindPlatform(rec["runtime_root"], rec["project_id"])
