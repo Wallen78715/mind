@@ -2318,6 +2318,30 @@
   ],
   "open": 0
  },
+ "findings_open": [
+  {
+   "characterisation_tests": "tests/test_ingest_scaling_characterisation.py (3 deterministic tests)",
+   "id": "MU-F-INGEST-QUADRATIC",
+   "measured": {
+    "100_scenes_s": 0.64,
+    "200_scenes_s": 2.16,
+    "400_scenes_s": 7.82,
+    "800_scenes_s": 29.29,
+    "ratio_per_doubling": "~3.7x (linear would be 2.0x)"
+   },
+   "practical_impact": "typical feature 100-200 scenes = 0.6-2.2s, usable. Only 400+ scene projects become slow. No real use blocked.",
+   "recorded_at": 1789662989.5191245,
+   "root_cause": "GovernedStore.write_json re-serialises the whole store per record; 300-scene ingest = 1204 whole-store writes, 19.4s of 21.2s in json.dump",
+   "safe_fix_options": [
+    "append-only journal + compaction",
+    "single fsynced transaction per ingest with defined crash recovery",
+    "per-record files instead of one whole-store document"
+   ],
+   "status": "CONFIRMED \u2014 REPORTED, NOT FIXED (deliberate: fixing trades away a durability guarantee)",
+   "title": "Ingest is O(n^2) in scene count (whole-store rewrite per record)",
+   "why_not_fixed": "that write is a documented durability property (temp+fsync+atomic rename, 'nothing half-written sticks') plus per-namespace locking; both guarded by hardening mutants. Optimising trades safety for speed -> requires authorisation (STOP/REPORT/PROPOSE)."
+  }
+ ],
  "gate": {
   "battery": {
    "all_ok": true,
@@ -2381,7 +2405,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-ADVERSARIAL-PASS latest d476c22 (tag mu-adversarial-01-candidate). Independent by default; connected by contract; MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-ADVERSARIAL-PASS latest candidate d476c22 (tag mu-adversarial-01-candidate); tests+docs at 98c2dd2. OPEN FINDING: MU-F-INGEST-QUADRATIC (confirmed, reported, not fixed by design). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
