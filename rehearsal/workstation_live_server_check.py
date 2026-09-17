@@ -178,6 +178,17 @@ def main():
             so_body = " ".join(so.read().decode().split()).lower()
             record("real_http_sound_desk", "phone rings" in so_body and "only a rights document does" in so_body,
                   "sound desk over a real socket shows sound-as-information and TEMP-not-CLEARED honesty")
+
+            # Setup/Payoff desk + composition over a real socket (§036 deep journey)
+            sp = urllib.request.urlopen("http://127.0.0.1:%d%s/setup-payoff" % (port, demo_location))
+            sp_body = " ".join(sp.read().decode().split()).lower()
+            record("real_http_setup_payoff", "the letter" in sp_body and "possibly unresolved" in sp_body and "interpretation" in sp_body,
+                  "setup/payoff desk over a real socket shows paid-off + possibly-unresolved as interpretation")
+            # the Scene Desk hub links every surface, over a real socket
+            sc = urllib.request.urlopen("http://127.0.0.1:%d%s/scenes/S1" % (port, demo_location))
+            sc_body = sc.read().decode()
+            record("real_http_scene_desk_is_hub", all(x in sc_body for x in ["/setup-payoff", "/scenes/S1/director", "/scenes/S1/who-knows", "/characters/ent_"]),
+                  "scene desk over a real socket is a hub linking setup/payoff, director, who-knows, and clickable characters")
     finally:
         proc.terminate()
         try:
