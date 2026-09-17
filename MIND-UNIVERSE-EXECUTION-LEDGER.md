@@ -1175,3 +1175,31 @@ those engines directly (Scenarios F+G, craft-floor round 2). Whether to build th
 demo, or to treat the workstation's core (import -> scene -> character -> knowledge -> who-knows -> story ->
 why -> continuity -> what-if -> audience -> briefing -> search) as the coherent deliverable and document the
 director/edit/sound surfaces as the next increment, is recorded as a scope decision for the fact pack.
+
+## MU-WORKSTATION-01 — Fact pack (§76-§90 deliverables) (2026-09-16)
+
+Produced the directive's required deliverables (§88), documentation only — no product code:
+- MIND_WORKSTATION_01_FINAL_REPORT.md — the capstone: what was built, how to run it, the §82 "what can Ebrahim
+  do tomorrow" answer, the §94 success definition, honest scope.
+- MIND_WORKSTATION_01_ENGINE_SURFACE_MATRIX.json (§77) — the direct answer to the operator gap: 0/18 engines
+  filmmaker-reachable before -> 8/18 as a primary surface after (+3 status-only), 7 not yet surfaced, named.
+- MIND_WORKSTATION_01_CAPABILITY_MATRIX.json (§76) — 16 domains fully built+proven, 4 not yet built; not forced green.
+- MIND_WORKSTATION_01_FILMMAKER_JOURNEYS.md (§59) — 5 journeys mapped to their tests + live checks; journeys NOT
+  supported listed honestly.
+- MIND_WORKSTATION_01_FINDINGS.json (§78 + §62 mutation report) — 0 product defects; 3 workstation-layer
+  findings (two audience ledgers, ENABLES-not-followed, brittle test assertions) all disclosed; 11 mutants all killed.
+- MIND_WORKSTATION_01_SECURITY_REPORT.md (§44-§49) — XSS/file/canon/Captain/HZ/local-service all tested;
+  honest note that there is no CSRF on POSTs (loopback-only single-user scope).
+- MIND_WORKSTATION_01_PERFORMANCE.md (§83) — real measured timings (every page < 20ms on the demo); honest
+  limit that the UI hasn't been driven against a 100-scene project specifically.
+- MIND_WORKSTATION_01_BEFORE_AFTER.md (§75) — the measured delta (0 -> 8 engines, 0 -> 5 journeys, many -> zero
+  lines of Python, zero new reasoning logic).
+- MIND_WORKSTATION_01_TRUTH_CEILING.md (§90) + MIND_WORKSTATION_01_NEXT_GAPS.md (§89) — nothing overclaimed;
+  future programmes (director/edit/sound desk, scale, hardening, draft, production, model, HZ-connect, external
+  assurance, filmmaker validation) all listed as NOT done.
+- MIND_WORKSTATION_01_ARCHITECTURE.md — the §007 decision (committed at programme start).
+
+Re-derived engine reachability (§58): the method-level census still shows 223/223 engine methods reachable
+(unchanged; the workstation reaches engines through the SAME public methods the tests do). The meaningful new
+number is the filmmaker-surface reachability: 8/18 engines now have a filmmaker-facing surface where before
+there were none.
