@@ -1397,3 +1397,31 @@ style key), lang_phrase_flips_model_facts (let phrasing selection flag model-in-
 frozen repo touched; no provider connected. This completes the model-axis provider CONTRACT; an actual
 authorized real provider remains the only remaining model-axis work, gated on availability + a provider-
 neutrality decision.
+
+## MU-MODEL-01 — fact pack + MIND System Passport (2026-09-17)
+
+Documentation only; no product code changed; candidate 61aa914 (mu-model-03-candidate) unaffected. Produced
+the programme's package/handoff artifacts, all figures MACHINE-DERIVED at this candidate (re-run, not quoted):
+
+- `mega/model/MIND_SYSTEM_PASSPORT.json` — the System Passport the master directive (§40) said to produce ONCE
+  reconnaissance gave us the facts. Every named field answered from evidence: identity, purpose, owner,
+  canonical state, data ownership, authority (READ/RECOMMEND only; no write/execute anywhere), capabilities,
+  PROHIBITED capabilities, API/adapter contracts, dependencies, provider requirements (OPTIONAL;
+  MODEL_NOT_CONFIGURED), security boundary (incl. the honest no-CSRF gap), evidence model, deployment model,
+  portability, licensing boundary, spin-out readiness, truth ceiling. Ownership/licensing recorded as UNKNOWN
+  where no documentary evidence exists (§43) rather than asserted.
+- `mega/model/MU_MODEL_01_FINAL_REPORT.md` — what the three steps delivered, the governance model in one line
+  ("the model may choose which real question to ask, and how MIND's own words are arranged; it may never
+  decide what is true"), the evidence, honest limitations, and the single remaining model-axis item.
+- `mega/model/MU_MODEL_01_CONTRACT.md` — the §49-style contract specification: per-intent INPUT/AUTHORITY/
+  ENGINES/OUTPUT/EPISTEMIC BOUNDARY/SIDE EFFECT/BRANCH BEHAVIOUR/FAILURE MODE for all 11 intents, plus the
+  provider contract's six guarantees each mapped to the mutant that enforces it. This is what a future real
+  provider or SDK consumer integrates against.
+
+Machine-derived figures at 61aa914: battery 1154, NL suite 32 tests, 9 language mutants, 15 workstation
+mutants, 11 NL intents, 27 workstation routes, 18 declared engines, mind_language 904 LOC, 34 candidate tags.
+
+Spin-out finding (§42, verified not asserted): the engine does NOT import the language layer, does not require
+the workstation, and does not require a model — MIND is independently deployable and separable from Whitebox,
+Captain Commander and Hollywood Zero today. Packaging it as a licensable SDK/API product is NOT done and is
+recorded as such.
