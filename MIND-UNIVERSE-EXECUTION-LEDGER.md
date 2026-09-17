@@ -1603,3 +1603,26 @@ Consequence for the open finding: **MU-F-INGEST-QUADRATIC's "do not optimise" de
 not merely reasoned.** Any future authorised fix must preserve a property that is demonstrably load-bearing.
 One of my own bugs caught and fixed first: I guessed GovernedStore's constructor signature (it requires an
 `audit` sink) — read the real signature instead of guessing again. Battery 1175/1175.
+
+## MU-EPISTEMIC-SCALE — the crown-jewel NO-TELEPATHY guarantee, exhaustively at scale (2026-09-17)
+
+MIND's single most important epistemic property — a character never knows something before they learn it, and
+a later reveal never leaks backward — had only ever been verified on the 3-scene demo with ONE proposition,
+plus a mutant. That is thin for the claim the whole product rests on. The same "only tested once at demo
+scale" criticism, applied earlier to canon isolation, proved worth acting on there; so it was applied here.
+
+Tested EXHAUSTIVELY at realistic scale (100 scenes, 50 propositions, 8 characters, 99 character/proposition
+KNOWS-pairs, staggered acquisition times) at THREE layers, each with a POSITIVE CONTROL:
+
+  1. ENGINE (state_of at every anchored time): 9,900 queries -> **0 backward leaks**, 7,466 positives.
+  2. PRODUCT SURFACE (the who-knows grid a user actually sees): 4,000 grid cells -> **0 leaks**, 701 positives.
+  3. AUDIENCE ledger (audience_knows): 340 checks -> **0 leaks**, 252 positives.
+
+The positive controls matter: "nobody ever knows anything" would trivially satisfy "no leaks", so each layer
+also asserts KNOWS genuinely appears at/after the learning time. Without them a green result would prove
+nothing — the same vacuity trap caught earlier in the scale measurement.
+
+RESULT: the guarantee HOLDS at scale, at the engine, at the surface, and for the audience. No defect.
+
+Added `tests/test_epistemic_scale.py` (3 permanent tests, ~6s, shared fixture) so the property is continuously
+proven at scale rather than only at demo scale. Battery 1178/1178.
