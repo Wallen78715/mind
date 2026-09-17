@@ -1626,3 +1626,29 @@ RESULT: the guarantee HOLDS at scale, at the engine, at the surface, and for the
 
 Added `tests/test_epistemic_scale.py` (3 permanent tests, ~6s, shared fixture) so the property is continuously
 proven at scale rather than only at demo scale. Battery 1178/1178.
+
+## MU-PARITY-DETERMINISM — two named requirements that were genuinely uncovered (2026-09-17)
+
+**A correction to my own status report.** The previous pass concluded "the meaningful work without new
+authorisation is exhausted". Re-reading the directive requirements, that was slightly overstated: two named
+items had never been tested. Recording the overstatement rather than quietly fixing it.
+
+**§42 FORMAT PARITY — through the PRODUCT SURFACE. HELD.** Engine-level Fountain/FDX parity was already
+covered by MU-REHEARSAL-02's parity rehearsal (equivalent hostile fixtures, engine invariants). What was NOT
+covered is what §42 actually says: "should not lose major WORKSTATION functionality merely because the
+screenplay came from FDX instead of Fountain." Ingested semantically identical screenplays in both formats and
+compared through the product:
+  * all 16 workstation surfaces return identical status for both formats (0 mismatches, all 200);
+  * derived content is equal: scene count, headings, character list, and every dialogue line.
+
+**§47 INGEST DETERMINISM. HELD, with honest scoping.** Three independent ingests of the same text produce
+identical derived content (scenes+characters, dialogue, character list, source fingerprint). NEGATIVE CONTROL:
+changing one line of dialogue changes the source fingerprint — without that, "stable" could have meant "always
+the same regardless of input", which would prove nothing.
+
+HONEST SCOPE RECORDED: internal entity IDs are NOT stable across runs. That is acceptable (they are opaque),
+but it means the determinism claim covers derived CONTENT, not identifiers. A test asserts the IDs are
+unstable specifically so the claim cannot later be quietly widened to "fully reproducible byte-for-byte".
+
+5 new tests in `tests/test_format_parity_and_determinism.py`. No defect found in either area. Battery
+1183/1183. No product code changed; candidate remains d476c22.
