@@ -18,6 +18,7 @@ branch, and holds no authority beyond READ.
 from mind_language import answer as A
 from mind_language import intents as I
 from mind_language import explain as EX
+from mind_language import phrasing as PH
 from mind_language.provider import NullProvider
 
 # routed via the workstation read-only query layer (pure functions over the platform; no Flask).
@@ -54,8 +55,9 @@ def _resolve_object(P, name):
     return hits[0] if len(hits) == 1 else None
 
 
-def _provenance(query, provider, model_routed):
+def _provenance(query, provider, model_routed, phrasing_style=None):
     return {"query": query, "model_involved_in_facts": False, "model_routed_selection": model_routed,
+            "phrasing_style": phrasing_style, "phrasing_selected_by": (provider.identity if phrasing_style and provider and provider.is_configured() else "mind-default"),
             "provider": provider.identity, "source": "deterministic-engine"}
 
 
@@ -84,7 +86,11 @@ def ask(platform, question, provider=None):
         if not cid:
             return _fail(question, provider, "I couldn't identify that character uniquely.")
         prof = Q.character_profile(P, cid)
-        return _ok(question, intent, A.render_character_knowledge(prof["name"], prof), prof, provider, model_routed)
+        # Step 3: a provider may only SELECT a MIND-owned phrasing style (validated); it never authors text,
+        # so facts and epistemic labels are unaffected. model_involved_in_facts stays False.
+        style = PH.choose_style("character_knowledge", provider)
+        prose = PH.render("character_knowledge", style, prof["name"], prof)
+        return A.Answer(question, intent, prose, prof, _provenance(intent, provider, model_routed, phrasing_style=style))
 
     if intent == "knowledge_timeline":
         cid = _resolve_character(P, params.get("character", ""))

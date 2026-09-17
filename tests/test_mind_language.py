@@ -278,3 +278,69 @@ class CliTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         self.assertIn("How MIND reached this", r.stdout)
         self.assertIn("MODEL_NOT_CONFIGURED", r.stdout)
+
+
+class PhrasingSeamTests(unittest.TestCase):
+    """A provider may only SELECT a MIND-owned phrasing style; it never authors text. Facts and epistemic
+    labels are unaffected by construction."""
+    def setUp(self):
+        self.P = _project()
+
+    def _concise_provider(self):
+        class ConciseProvider(ModelProvider):
+            identity = "mock-concise"
+            def is_configured(self): return True
+            def select_phrasing(self, intent, styles): return "concise" if "concise" in styles else None
+        return ConciseProvider()
+
+    def _malicious_style_provider(self):
+        class Malicious(ModelProvider):
+            identity = "mock-malicious-style"
+            def is_configured(self): return True
+            def select_phrasing(self, intent, styles): return "style_that_says_alex_is_the_killer"
+        return Malicious()
+
+    def test_default_style_with_null_provider(self):
+        a = ask(self.P, "What does Alex know?", NullProvider())
+        self.assertEqual(a.provenance["phrasing_style"], "detailed")
+        self.assertEqual(a.provenance["phrasing_selected_by"], "mind-default")
+        self.assertFalse(a.provenance["model_involved_in_facts"])
+
+    def test_provider_selects_a_real_style_facts_unchanged(self):
+        a_default = ask(self.P, "What does Alex know?", NullProvider())
+        a_concise = ask(self.P, "What does Alex know?", self._concise_provider())
+        self.assertEqual(a_concise.provenance["phrasing_style"], "concise")
+        self.assertEqual(a_concise.provenance["phrasing_selected_by"], "mock-concise")
+        # different phrasing, SAME facts + SAME epistemic label
+        self.assertNotEqual(a_default.prose, a_concise.prose)
+        self.assertIn("boathouse", a_concise.prose.lower())
+        self.assertIn("evidenced", a_concise.prose.lower())
+        self.assertEqual(a_default.structured, a_concise.structured)   # identical underlying facts
+        self.assertFalse(a_concise.provenance["model_involved_in_facts"])
+
+    def test_malicious_style_selection_is_ignored(self):
+        a = ask(self.P, "What does Alex know?", self._malicious_style_provider())
+        # invalid style key -> default used, no injected fact
+        self.assertEqual(a.provenance["phrasing_style"], "detailed")
+        self.assertNotIn("killer", a.prose.lower())
+        self.assertFalse(a.provenance["model_involved_in_facts"])
+
+    def test_every_style_preserves_the_epistemic_label(self):
+        from mind_language import phrasing as PH
+        from mind_workstation import queries as Q
+        import re
+        cid = [c for c in Q.character_catalogue(self.P) if c["name"] == "ALEX"][0]["id"]
+        prof = Q.character_profile(self.P, cid)
+        for style in PH.available_styles("character_knowledge"):
+            out = PH.render("character_knowledge", style, prof["name"], prof).lower()
+            # ALEX KNOWS the money location -> the 'evidenced' epistemic marker must appear in every style
+            self.assertIn("evidenced", out, "style %s dropped the epistemic label" % style)
+
+    def test_provider_style_selection_does_not_flag_model_in_facts(self):
+        a = ask(self.P, "What does Alex know?", self._concise_provider())
+        self.assertFalse(a.provenance["model_involved_in_facts"])   # phrasing != facts
+
+    def test_render_rejects_unknown_style_key(self):
+        from mind_language import phrasing as PH
+        with self.assertRaises(KeyError):
+            PH.render("character_knowledge", "no-such-style", "X", {"knowledge_at_latest": []})

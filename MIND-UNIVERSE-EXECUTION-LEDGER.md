@@ -1369,3 +1369,31 @@ killed by a dedicated orphan-fact fixture so the honest-gap branch is exercised)
 tests (26 total in the NL suite). Two of my own interpreter bugs caught+fixed before landing (doesn't-
 contraction not parsed; 'sam not' over-capture) — interpreter-layer only, engine untouched. Battery 1148/1148.
 No frozen repo touched; no provider connected.
+
+## MU-MODEL-01 — Step 3: the safe phrasing seam (2026-09-17)
+
+Closes the one piece of the provider contract Step 1 explicitly deferred (a provider's prose "is not trusted
+for facts"). Done soundly and WITHOUT connecting or fabricating any provider — MODEL_NOT_CONFIGURED preserved.
+
+Design (soundest possible): a provider may only SELECT among deterministic, pre-validated phrasing styles that
+MIND owns (`phrasing.py`). No provider-authored text ever reaches the user, so — by construction, not by
+trusting the provider — a provider CANNOT inject a fact (it emits a style key, never prose) and CANNOT drop an
+epistemic label (every style is pre-validated to include it). `model_involved_in_facts` stays False even when a
+provider selected the style: style selection is presentation, never facts.
+
+- `phrasing.py` — two reference styles for character-knowledge (detailed/concise), both preserving the
+  epistemic label; `choose_style()` validates a provider's key against MIND's own offered set (a provider can
+  never widen it); `render()` refuses an unknown key.
+- `provider.py` — added `select_phrasing(intent, available_styles) -> key|None` to the contract (select-only,
+  never author). NullProvider returns None -> MIND default.
+- `nl.py` — character_knowledge now renders via the validated style; provenance records phrasing_style +
+  phrasing_selected_by while model_involved_in_facts stays False.
+
+Proven with mock providers: a well-behaved one selecting "concise" (different phrasing, IDENTICAL facts +
+epistemic label, structured result byte-identical to the default), and a malicious one whose invalid style key
+("...alex is the killer") is ignored -> default used, no injection. 6 new tests (32 total in the NL suite),
+3 new mutants (9 total lang_*), ALL KILLED: lang_phrase_accepts_invalid_style (accept an unvalidated provider
+style key), lang_phrase_flips_model_facts (let phrasing selection flag model-in-facts). Battery 1154/1154. No
+frozen repo touched; no provider connected. This completes the model-axis provider CONTRACT; an actual
+authorized real provider remains the only remaining model-axis work, gated on availability + a provider-
+neutrality decision.

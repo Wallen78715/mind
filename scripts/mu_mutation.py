@@ -1297,6 +1297,12 @@ LANGUAGE_MUTATIONS = [   # MU-MODEL-01: the natural-language layer must never au
     ("lang_explain_fabricates_evidence", "mind_language/explain.py",
      "            if not why.get(\"found\"):\n                lines.append(\"  - %s: no recorded acquisition; MIND does not claim to know how (honest gap).\" % label)\n                continue",
      "            if not why.get(\"found\"):\n                lines.append(\"  - %s: reached via observation (evidence resolved).\" % label)\n                continue", "NL_EXPLAIN_FABRICATES_EVIDENCE"),
+    ("lang_phrase_accepts_invalid_style", "mind_language/phrasing.py",
+     "        if choice in offered:           # validate against MIND's own set; anything else is ignored\n            return choice",
+     "        if choice is not None:\n            return choice", "NL_PHRASE_ACCEPTS_UNVALIDATED_STYLE"),
+    ("lang_phrase_flips_model_facts", "mind_language/nl.py",
+     "    return {\"query\": query, \"model_involved_in_facts\": False, \"model_routed_selection\": model_routed,\n            \"phrasing_style\": phrasing_style,",
+     "    return {\"query\": query, \"model_involved_in_facts\": bool(phrasing_style and phrasing_style != \"detailed\"), \"model_routed_selection\": model_routed,\n            \"phrasing_style\": phrasing_style,", "NL_PHRASE_FLIPS_MODEL_FACTS"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

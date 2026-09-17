@@ -53,6 +53,12 @@ class ModelProvider:
         """Optionally offer alternative prose for already-fixed factual text. Not trusted for facts in Step 1."""
         return None
 
+    def select_phrasing(self, intent: str, available_styles) -> "str | None":
+        """SELECT one of MIND's own pre-validated phrasing styles by key (Step 3). The provider may ONLY pick
+        from `available_styles`; it never authors text. Returning a key not in the set, or None, means MIND
+        uses its default. This is presentation only — it never affects facts or epistemic labels."""
+        return None
+
 
 class NullProvider(ModelProvider):
     """The default: no model configured. The deterministic interpreter does all the work."""
@@ -66,4 +72,7 @@ class NullProvider(ModelProvider):
         return None
 
     def rephrase(self, text):
+        return None
+
+    def select_phrasing(self, intent, available_styles):
         return None
