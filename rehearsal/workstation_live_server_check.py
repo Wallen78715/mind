@@ -189,6 +189,16 @@ def main():
             sc_body = sc.read().decode()
             record("real_http_scene_desk_is_hub", all(x in sc_body for x in ["/setup-payoff", "/scenes/S1/director", "/scenes/S1/who-knows", "/characters/ent_"]),
                   "scene desk over a real socket is a hub linking setup/payoff, director, who-knows, and clickable characters")
+
+            # Story Thread / reveal-trace over a real socket (the top-gap-closing view)
+            thr = urllib.request.urlopen("http://127.0.0.1:%d%s/threads" % (port, demo_location))
+            thr_body = thr.read().decode()
+            tm = _re.search(r'/threads/(ent_[a-f0-9]+)/MONEY_LOCATION/BOATHOUSE', thr_body)
+            if tm:
+                td = urllib.request.urlopen("http://127.0.0.1:%d%s%s" % (port, demo_location.rstrip('/'), tm.group(0)) if False else "http://127.0.0.1:%d/projects/%s%s" % (port, demo_location.rsplit('/',1)[-1], tm.group(0)))
+                td_body = " ".join(td.read().decode().split()).lower()
+                record("real_http_story_thread", "who learns it" in td_body and "when the audience learns" in td_body and "observation" in td_body,
+                      "story thread over a real socket follows one fact across character path, audience path, and world")
     finally:
         proc.terminate()
         try:
