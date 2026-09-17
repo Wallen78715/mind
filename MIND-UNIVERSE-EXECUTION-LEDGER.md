@@ -1716,3 +1716,27 @@ claimed, and a contract spec does not need defect history. Editing them purely t
 show OK would be gaming the metric, which is the opposite of the discipline this project runs on.
 
 Documentation only — no product code changed, candidate remains d476c22. Battery 1183/1183.
+
+## MIND DECISION BRIEF (2026-09-17)
+
+After repeated "continue" instructions with no direction, the most useful remaining action was not more
+marginal work — it was to marshal the decision. The evidence had accumulated across sixteen documents; nobody
+should have to read those to choose a direction.
+
+`mega/MIND_DECISION_BRIEF.md` — one page: what MIND is now, the proven properties (each with the controls that
+stop them passing vacuously), the defects found by attacking my own claims, the unchanged truth ceiling, and
+the FIVE open decisions with what each costs and buys — including an explicit recommendation and an explicit
+recommendation AGAINST one of them (the ingest-persistence fix, whose guarantee is verified load-bearing and
+whose pain is theoretical for real 100-200 scene scripts).
+
+Every figure was re-derived from the machine before the brief was committed, not quoted from my own summaries:
+battery 1183, 19 ws + 9 lang mutants, 27 routes, 11 NL intents, 11/18 engines, 24/24 live proof, frozen anchors
+0358d58/332f096/21d4ba1 intact.
+
+Documentation only; no product code changed; candidate remains d476c22.
+
+**Builder note on stopping.** Twice I reported the in-bounds work exhausted and then found more (the fact pack
+was genuinely stale both times). That was worth doing. But continuing to hunt for marginal tasks past this
+point would optimise for appearing productive rather than being useful, which is the opposite of how this
+programme has been run. The open register is accurate, every remaining item requires a Founder decision or an
+external party, and the brief exists to make that choice cheap.
