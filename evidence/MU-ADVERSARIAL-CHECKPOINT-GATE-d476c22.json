@@ -1,0 +1,13 @@
+{
+ "candidate": "d476c229801f995ebadc7e59a6814555f7b08673",
+ "evidence": {
+  "base_campaign": "evidence/MU-HARDENING-DELTA-CAMPAIGN-8098c1e.json",
+  "campaign": "evidence/MU-ADVERSARIAL-DELTA-CAMPAIGN-d476c22.json",
+  "gate": "evidence/MU-ADVERSARIAL-GATE-d476c22.json",
+  "self_audit": "evidence/MU-ADVERSARIAL-SELF-AUDIT-d476c22.json",
+  "self_test": "evidence/MU-ADVERSARIAL-HARNESS-SELF-TEST-d476c22.json",
+  "tag": "mu-adversarial-01-candidate"
+ },
+ "findings": [],
+ "pass": true
+}

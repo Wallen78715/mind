@@ -2240,6 +2240,73 @@
    "generated_at": 1789656401.6244867,
    "packet": "MU-WORKSTATION-HARDENING \u2014 confirmed cross-site canon-write defect demonstrated and fixed (Origin/Referer + Host validation)",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; NOT a security-certified claim"
+  },
+  {
+   "candidate": {
+    "branch": "mu-model-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-WORKSTATION-HARDENING checkpoint 8098c1e",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1169
+     },
+     "changed_since": "8098c1e",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 6,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 6
+    },
+    "gate": {
+     "digest": "0a45dda77bc4944ec24207ef1b8ad3d85153899c3ed42e86c241fb8c70140af5",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1169
+    },
+    "harness_self_test": true,
+    "probes": {
+     "redos_nl_interpreter": "HELD (<6ms on 200KB adversarial input; no defect)",
+     "thread_link_navigation": "DEFECT FOUND+FIXED: path-segment route 404'd on benign values containing '/' (KITCHEN/HALLWAY, 12/05); now query parameters",
+     "xss_sweep_all_20_surfaces": "0 leaks; 12 surfaces had never been attacked before this pass"
+    },
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "d476c229801f995ebadc7e59a6814555f7b08673",
+    "tag": "mu-adversarial-01-candidate"
+   },
+   "generated_at": 1789660530.4168477,
+   "packet": "MU-ADVERSARIAL-PASS \u2014 attacked my own newest claims; closed an XSS-coverage gap in my own tests; found+fixed broken thread navigation",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
   }
  ],
  "defects": {
@@ -2314,7 +2381,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-WORKSTATION-HARDENING latest 8098c1e (tag mu-hardening-01-candidate). Independent by default; connected by contract; MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-ADVERSARIAL-PASS latest d476c22 (tag mu-adversarial-01-candidate). Independent by default; connected by contract; MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
