@@ -2339,7 +2339,14 @@
    ],
    "status": "CONFIRMED \u2014 REPORTED, NOT FIXED (deliberate: fixing trades away a durability guarantee)",
    "title": "Ingest is O(n^2) in scene count (whole-store rewrite per record)",
-   "why_not_fixed": "that write is a documented durability property (temp+fsync+atomic rename, 'nothing half-written sticks') plus per-namespace locking; both guarded by hardening mutants. Optimising trades safety for speed -> requires authorisation (STOP/REPORT/PROPOSE)."
+   "verified_at": 1789664425.0665138,
+   "why_not_fixed": "that write is a documented durability property (temp+fsync+atomic rename, 'nothing half-written sticks') plus per-namespace locking; both guarded by hardening mutants. Optimising trades safety for speed -> requires authorisation (STOP/REPORT/PROPOSE).",
+   "why_not_fixed_verified": {
+    "claim": "the per-record write buys a cross-process lost-update guarantee",
+    "conclusion": "the 'do not optimise' decision is evidence-backed, not merely reasoned; any authorised fix must preserve a demonstrably load-bearing property",
+    "tests": "tests/test_store_concurrency.py (3 tests incl. the negative control)",
+    "verified": "MU-CONCURRENCY-PROBE: 8x25 = 200/200 and 16x40 = 640/640 records survive with zero loss; NEGATIVE CONTROL with the lock removed loses 173/200 and hits real rename races"
+   }
   }
  ],
  "gate": {
