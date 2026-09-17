@@ -146,6 +146,16 @@ def main():
                     record("real_http_counterfactual_shows_branch_and_canon_safe",
                           "COUNTERFACTUAL BRANCH" in cf_body and "your canon is safe" in cf_body.lower(),
                           "counterfactual view over a real socket shows the branch banner and canon-safe proof")
+
+            # Audience + Briefing over a real socket
+            ar = urllib.request.urlopen("http://127.0.0.1:%d%s/audience" % (port, demo_location))
+            ar_body = ar.read().decode().lower()
+            record("real_http_audience_surface", "what the audience learns" in ar_body and "dramatic irony" in ar_body,
+                  "audience surface over a real socket shows reveals and dramatic irony")
+            br = urllib.request.urlopen("http://127.0.0.1:%d%s/briefing" % (port, demo_location))
+            br_body = br.read().decode()
+            record("real_http_briefing", "Executive briefing" in br_body,
+                  "executive briefing over a real socket renders")
     finally:
         proc.terminate()
         try:
