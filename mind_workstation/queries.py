@@ -514,6 +514,25 @@ def production_view(P):
     }
 
 
+def shotlist_view(P, project_rec):
+    """What shot lists have been imported, and what MIND refused. Bookkeeping read; no reasoning.
+
+    Coverage is deliberately NOT inferred here: a scene with no recorded shots almost always means nobody
+    entered them, not that the scene is uncovered. Saying otherwise would invent a production problem."""
+    imports = list(project_rec.get("shotlists") or [])
+    shots = P.camera._load("shots")
+    by_scene = {}
+    for sh in shots.values():
+        by_scene.setdefault(sh["scene_ref"], []).append(sh)
+    scenes = [{"scene_ref": sc["scene_ref"], "heading": sc["heading"],
+               "shots": len(by_scene.get(sc["scene_ref"], []))}
+              for sc in sorted(P.report("scenes")["scenes"], key=lambda s: s["screen_order"])]
+    return {"imports": imports, "import_count": len(imports), "shot_count": len(shots), "scenes": scenes,
+            "scenes_without_recorded_shots": [s for s in scenes if s["shots"] == 0],
+            "coverage_claim": "NONE — MIND does not infer coverage from an absence of entries",
+            "truth": "OBSERVATION" if shots else "UNKNOWN"}
+
+
 def blast_radius_view(P, node_id, max_hops=3):
     """What an evidence-backed change would touch. Propagation is the engine's; nothing is changed."""
     br = P.production.blast_radius(node_id, max_hops=max_hops)

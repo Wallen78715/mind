@@ -4,6 +4,7 @@ Local-first Flask application. Binds to 127.0.0.1 only (see run_local.py). Every
 calling the existing engines through MindPlatform; this module renders, it does not reason (§004). Screenplay
 content is always rendered through Jinja2 autoescaping — never marked `| safe`, never templated as raw HTML.
 """
+import io
 import os
 import time
 import sys
@@ -11,6 +12,7 @@ import sys
 from flask import Flask, abort, redirect, render_template, request, url_for
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from mind_universe import ingest_shotlist
 from mind_universe.platform import MindPlatform, PLATFORM_API_VERSION
 from mind_universe import draft_carry, draft_delta
 from mind_workstation.hardening import check_request
@@ -440,6 +442,63 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         return render_template("edit.html", project=rec, edit=q.edit_view(P))
 
+    @app.post("/projects/<project_id>/shotlist")
+    def import_shotlist(project_id):
+        """Import a CSV shot list (MU-PRODUCTION-01 Step 2). The filmmaker DECLARES which column means what;
+        MIND never guesses a header. Rows naming an unregistered scene are refused, not invented."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        f = request.files.get("shotlist")
+        if not f or not f.filename:
+            return render_template("error.html", title="No file selected",
+                                   detail="Choose a CSV shot list to import."), 400
+        if os.path.splitext(f.filename)[1].lower() != ".csv":
+            return render_template("error.html", title="Unsupported file type",
+                                   detail="Shot lists are imported as CSV (.csv) only."), 400
+        mapping = {}
+        for field in ("scene", "label", "size", "movement"):
+            col = (request.form.get("col_" + field) or "").strip()
+            if col:
+                mapping[field] = col
+        missing = [k for k in ("scene", "label") if k not in mapping]
+        if missing:
+            return render_template("error.html", title="Column mapping required",
+                                   detail="Tell MIND which columns hold %s. Columns are never guessed from "
+                                          "their headers — a wrong guess would silently attach shots to the "
+                                          "wrong scenes." % " and ".join(missing)), 400
+        try:
+            raw = f.read().decode("utf-8", errors="strict")
+        except UnicodeDecodeError:
+            return render_template("error.html", title="Shot list is not valid UTF-8",
+                                   detail="The file could not be decoded as UTF-8. Nothing was imported."), 400
+        import csv as _csv
+        try:
+            headers = next(_csv.reader(io.StringIO(raw)), [])
+        except Exception:
+            headers = []
+        missing_cols = [c for c in mapping.values() if c not in headers]
+        if missing_cols:
+            return render_template("error.html", title="Declared column not found",
+                                   detail="You mapped %s, but the file's columns are: %s. Nothing was "
+                                          "imported — a silent empty import would look like success."
+                                          % (", ".join(repr(c) for c in missing_cols),
+                                             ", ".join(repr(h) for h in headers) or "(none)")), 400
+        P = _platform(rec)
+        try:
+            report = ingest_shotlist.ShotlistIngestor(P.universe, P.film, P.camera, P.audit,
+                                                      evidence_registry=P.evidence).ingest(
+                raw, name=f.filename, mapping=mapping)
+        except ingest_shotlist.ShotlistIngestError as e:
+            return render_template("error.html", title="Shot list refused", detail=str(e)), 400
+        registry.record_shotlist(project_id, {"name": f.filename, "shots": report["shots"],
+                                              "rows": report["rows"],
+                                              "unparsed": len(report["unparsed"]),
+                                              "unmapped_columns": report["unmapped_columns"],
+                                              "report": report})
+        return redirect(url_for("production_desk", project_id=project_id))
+
     @app.get("/projects/<project_id>/production")
     def production_desk(project_id):
         """MU-PRODUCTION-01 Step 1. Read-only surface over engines that already work but were unreachable:
@@ -451,6 +510,7 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         node = request.args.get("blast")
         return render_template("production.html", project=rec, prod=q.production_view(P),
+                               shotlist=q.shotlist_view(P, rec),
                                blast=q.blast_radius_view(P, node) if node else None, blast_node=node)
 
     @app.get("/projects/<project_id>/sound")

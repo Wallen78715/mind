@@ -1996,3 +1996,37 @@ rendered), and a dict key named "values" silently resolved to `dict.values` in J
 ws_production_empty_claims_no_problem, ws_production_leaks_raw_entity_id, ws_production_hides_contradictions,
 pm_continuity_crashes_on_removed_scene (the new regression guard), and pm_continuity_report_trusts_stale_snapshot
 (anchor updated, property preserved). Live proof extended 27 -> 30. Battery 1219/1219.
+
+## MU-PRODUCTION-01 Step 2 — the shot-list import route (2026-09-17)
+
+Step 2 of the scoping plan. The `ShotlistIngestor` was built and worked but had NO product path at all — the
+same reachability gap as Step 1.
+
+`POST /projects/<id>/shotlist` + a mapping form on the production desk, mirroring the Step 5 draft-import
+pattern (hardening guard, honest errors, bookkeeping recorded on the project via a new
+`ProjectRegistry.record_shotlist`).
+
+**THE DISCIPLINE: columns are DECLARED, never guessed.** The form makes the filmmaker name the scene and
+label columns; the page says why — "a wrong guess would silently attach shots to the wrong scenes". A row
+naming a scene that is not in the screenplay is REFUSED and reported, never invented (verified: S9 refused,
+2 shots recorded from 3 rows, unmapped column "Notes" disclosed).
+
+**A REAL GAP FOUND BY MY OWN TEST, then fixed.** Declaring a column that does not exist in the file (a typo
+like "Scenee") previously imported ZERO shots and still redirected as though it had worked. An empty import
+that looks like success is worse than a refusal. The route now validates declared columns against the file's
+actual headers and refuses with both lists shown: "Nothing was imported — a silent empty import would look
+like success."
+
+**COVERAGE IS NOT INFERRED.** `shotlist_view` reports scenes with no recorded shots but states explicitly that
+this means nothing has been entered, because MIND has no way to know whether a scene is actually uncovered.
+Mutation-guarded (`ws_shotlist_infers_coverage`).
+
+Two of my own test bugs corrected: an assertNotIn("uncovered") that fired on the product's own PROMISE not to
+infer coverage (same pattern as the earlier "must be fixed" case — now asserts the phrase appears exactly once,
+inside the promise), and a "non-CSV" test that kept a .csv filename so it never tested the case it claimed.
+
+6 new tests (131 in the workstation suite), 3 new mutants ALL KILLED (ws_shotlist_guesses_columns,
+ws_shotlist_silent_empty_import, ws_shotlist_infers_coverage). Live proof extended 30 -> 32 (real-socket import
+with a declared mapping; unknown scene refused). Battery 1226/1226.
+
+Remaining in this programme: Step 3, coverage reasoning.

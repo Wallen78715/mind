@@ -82,6 +82,18 @@ class ProjectRegistry:
         self._save(data)
         return dict(rec)
 
+    def record_shotlist(self, project_id, entry):
+        """Record a shot-list import against the project (workstation bookkeeping, never canon). The shots
+        themselves live in the camera engine; this keeps what was imported, what was refused and which
+        columns went unmapped, so the production desk can report it honestly."""
+        data = self._load()
+        if project_id not in data:
+            raise ProjectError("no such project: %r" % project_id)
+        rec = data[project_id]
+        rec.setdefault("shotlists", []).append(entry)
+        self._save(data)
+        return dict(rec)
+
     def create(self, name, source_filename, fmt):
         project_id = "%s-%s" % (_slug(name), uuid.uuid4().hex[:8])
         runtime_root = os.path.join(self._home(), "projects", project_id)

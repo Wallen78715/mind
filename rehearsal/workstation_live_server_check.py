@@ -243,6 +243,32 @@ def main():
         record("real_http_production_empty_is_not_no_problem",
                ("absence of entries" in prod_body) or ("finding" in prod_body.lower()),
                "an empty production record is reported as nothing entered, never as an absence of problems")
+        # MU-PRODUCTION-01 Step 2: shot-list import over a real socket, with a DECLARED column mapping.
+        import urllib.parse as _up
+        boundary = "----mindslbound"
+        def _part(nm, val):
+            return "--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (boundary, nm, val)
+        csv_text = "Scene,Shot,Size\nS1,wide on the study,WS\nS404,not a scene,WS\n"
+        payload = (_part("col_scene", "Scene") + _part("col_label", "Shot") + _part("col_size", "Size")
+                   + "--%s\r\nContent-Disposition: form-data; name=\"shotlist\"; filename=\"day1.csv\"\r\n"
+                     "Content-Type: text/csv\r\n\r\n%s\r\n--%s--\r\n" % (boundary, csv_text, boundary)).encode()
+        req = urllib.request.Request("http://127.0.0.1:%d/projects/%s/shotlist" % (port, pid), data=payload,
+                                     headers={"Content-Type": "multipart/form-data; boundary=%s" % boundary,
+                                              "Origin": "http://127.0.0.1:%d" % port})
+        sl_ok = False
+        try:
+            urllib.request.urlopen(req)
+            sl_ok = True
+        except urllib.error.HTTPError as e:
+            sl_ok = e.code in (302, 303)
+        prod2 = " ".join(urllib.request.urlopen(
+            "http://127.0.0.1:%d/projects/%s/production" % (port, pid)).read().decode().split())
+        record("real_http_shotlist_import_with_declared_mapping",
+               sl_ok and "day1.csv" in prod2,
+               "a CSV shot list imported over a real socket using a DECLARED column mapping")
+        record("real_http_shotlist_refuses_unknown_scene",
+               "row(s) refused" in prod2,
+               "a row naming a scene that is not in the screenplay was refused and reported, never invented")
     finally:
         proc.terminate()
         try:

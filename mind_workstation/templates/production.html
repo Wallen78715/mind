@@ -72,4 +72,36 @@ your decision, not its.</p>
 {% endfor %}
 <p class="muted">{{ blast.note }}</p>
 {% endif %}
+
+<h3>Shot lists</h3>
+{% if shotlist.imports %}
+{% for imp in shotlist.imports %}
+<p style="margin:4px 0"><strong>{{ imp.name }}</strong> &mdash; {{ imp.shots }} shot(s) recorded from
+  {{ imp.rows }} row(s){% if imp.unparsed %}, <span class="pill warn">{{ imp.unparsed }} row(s) refused</span>{% endif %}
+  {% if imp.unmapped_columns %}<span class="muted">· unmapped columns: {{ imp.unmapped_columns|join(", ") }}</span>{% endif %}</p>
+{% endfor %}
+{% else %}
+<p class="muted">No shot list imported yet.</p>
+{% endif %}
+
+<form method="post" action="{{ url_for('import_shotlist', project_id=project.project_id) }}" enctype="multipart/form-data">
+  <label>Shot list (CSV)</label>
+  <input type="file" name="shotlist" accept=".csv" required>
+  <p class="muted" style="margin-top:10px">Tell MIND which column means what. Headers are never guessed &mdash;
+  a wrong guess would silently attach shots to the wrong scenes.</p>
+  <label>Scene column (required)</label><input type="text" name="col_scene" placeholder="e.g. Scene" required>
+  <label>Shot label column (required)</label><input type="text" name="col_label" placeholder="e.g. Shot" required>
+  <label>Size column (optional)</label><input type="text" name="col_size" placeholder="e.g. Size">
+  <label>Movement column (optional)</label><input type="text" name="col_movement" placeholder="e.g. Move">
+  <button type="submit">Import shot list</button>
+</form>
+
+{% if shotlist.shot_count %}
+<p style="margin-top:14px"><span class="pill">{{ shotlist.shot_count }} shot(s) on record</span>
+  {% if shotlist.scenes_without_recorded_shots %}
+  <span class="muted">{{ shotlist.scenes_without_recorded_shots|length }} scene(s) have no recorded shots</span>
+  {% endif %}</p>
+<p class="muted">A scene with no recorded shots means <strong>nothing has been entered for it</strong> &mdash;
+MIND does not infer that the scene is uncovered, because it has no way to know.</p>
+{% endif %}
 {% endblock %}

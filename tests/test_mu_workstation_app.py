@@ -1269,3 +1269,95 @@ class SurfacesSurviveDraftImportTests(_Base):
         report = P.production.continuity_report()      # must not raise
         self.assertIn("findings", report)
         self.assertEqual(report["truth"], "DERIVED_VIEW")
+
+
+class ShotlistImportTests(_Base):
+    """MU-PRODUCTION-01 Step 2. The shotlist ingestor existed but had NO product path. The discipline that
+    matters: columns are declared, never guessed — a wrong guess would silently attach shots to the wrong
+    scenes — and coverage is never inferred from an absence of entries."""
+
+    CSV = (b"Scene,Shot,Size,Move,Notes\n"
+           b"S1,wide on Alex,WS,STATIC,dawn\n"
+           b"S1,close on letter,CU,STATIC,\n"
+           b"S9,ghost scene,WS,STATIC,\n")
+    LOCAL = {"Origin": "http://127.0.0.1:5055"}
+
+    def _project(self):
+        r = self.import_project("sl", b"INT. STUDY - NIGHT\n\nALEX\nA.\n\nEXT. DOCK - DAY\n\nSAM\nB.\n", "p.fountain")
+        return r.headers["Location"].rsplit("/", 1)[-1]
+
+    def _import(self, pid, mapping=None, csv=None, headers=None):
+        import io
+        data = {"shotlist": (io.BytesIO(csv if csv is not None else self.CSV), "day1.csv")}
+        data.update(mapping or {})
+        return self.c.post("/projects/%s/shotlist" % pid, data=data, content_type="multipart/form-data",
+                           headers=self.LOCAL if headers is None else headers)
+
+    def test_columns_are_never_guessed(self):
+        pid = self._project()
+        r = self._import(pid)                      # no mapping at all
+        self.assertEqual(r.status_code, 400)
+        self.assertIn(b"never guessed", r.data)
+
+    def test_import_records_shots_and_refuses_unknown_scenes(self):
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._project()
+        r = self._import(pid, {"col_scene": "Scene", "col_label": "Shot", "col_size": "Size", "col_movement": "Move"})
+        self.assertEqual(r.status_code, 302)
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        self.assertEqual(len(P.camera._load("shots")), 2, "expected 2 shots; S9 is not a real scene")
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        self.assertIn("day1.csv", body)
+        self.assertIn("row(s) refused", body)          # S9 refused, reported not silently dropped
+        self.assertIn("Notes", body)                    # unmapped column disclosed
+
+    def test_a_shotlist_never_invents_a_scene(self):
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._project()
+        self._import(pid, {"col_scene": "Scene", "col_label": "Shot"})
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        refs = {s["scene_ref"] for s in P.report("scenes")["scenes"]}
+        self.assertNotIn("S9", refs, "a shot list created a scene that is not in the screenplay")
+
+    def test_coverage_is_not_inferred_from_absence(self):
+        pid = self._project()
+        self._import(pid, {"col_scene": "Scene", "col_label": "Shot"})
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        self.assertIn("nothing has been entered for it", body)
+        # "uncovered" appears ONLY inside the explicit promise not to infer it
+        self.assertIn("does not infer that the scene is uncovered", body)
+        self.assertEqual(body.lower().count("uncovered"), 1)
+        for claim in ("missing coverage", "not covered", "coverage gap"):
+            self.assertNotIn(claim, body.lower(), "MIND inferred a coverage problem from an absence of entries")
+
+    def test_cross_site_shotlist_import_is_refused(self):
+        pid = self._project()
+        r = self._import(pid, {"col_scene": "Scene", "col_label": "Shot"},
+                         headers={"Origin": "https://evil.example"})
+        self.assertEqual(r.status_code, 403)
+
+    def test_declared_column_absent_from_file_is_refused_not_silently_empty(self):
+        """Found by testing: a typo in a column name previously imported ZERO shots and still redirected as
+        though it had worked. An empty import that looks like success is worse than a refusal."""
+        pid = self._project()
+        r = self._import(pid, {"col_scene": "Scenee", "col_label": "Shot"})
+        self.assertEqual(r.status_code, 400)
+        self.assertIn(b"would look like success", r.data)
+
+    def test_non_csv_and_bad_encoding_refused_cleanly(self):
+        import io
+        pid = self._project()
+        r = self.c.post("/projects/%s/shotlist" % pid,
+                        data={"shotlist": (io.BytesIO(b"x"), "notes.pdf"), "col_scene": "S", "col_label": "L"},
+                        content_type="multipart/form-data", headers=self.LOCAL)
+        self.assertEqual(r.status_code, 400)
+        r = self.c.post("/projects/%s/shotlist" % pid,
+                        data={"shotlist": (__import__("io").BytesIO(b"\xff\xfe\x00bad"), "b.csv"),
+                              "col_scene": "Scene", "col_label": "Shot"},
+                        content_type="multipart/form-data", headers=self.LOCAL)
+        self.assertEqual(r.status_code, 400)
+        self.assertNotIn(b"Traceback", r.data)
