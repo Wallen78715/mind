@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Drafts &mdash; {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Drafts</h1>
+<p class="muted">A screenplay changes. When you import a new draft, MIND carries your analysis forward only where
+the scene is <strong>provably unchanged</strong> &mdash; and tells you plainly what it did not carry. It never
+presents conclusions drawn from replaced text as current, and it never guesses <em>why</em> a scene changed.</p>
+
+<div class="card">
+  <h2>Import a new draft</h2>
+  <form method="post" action="{{ url_for('import_draft', project_id=project.project_id) }}" enctype="multipart/form-data">
+    <p><input type="file" name="screenplay" accept=".fountain,.txt,.fdx" required></p>
+    <p class="muted">The same screenplay, revised. Fountain (.fountain/.txt) or Final Draft (.fdx) &mdash; both
+    supersede identically. A <em>different</em> screenplay is refused, not merged.</p>
+    <p><button type="submit">Import this draft</button></p>
+  </form>
+</div>
+
+{% if not transitions %}
+<p class="muted">No new drafts imported yet. Only the original screenplay is loaded.</p>
+{% endif %}
+
+{% for t in transitions %}
+<div class="card">
+  <h2>{{ t.filename }}</h2>
+  <p class="muted">Imported {{ t.at | int }} &mdash;
+    {% if t.supersession %}superseded the previous draft{% else %}no supersession recorded{% endif %}.</p>
+
+  <p><span class="pill">{{ t.result.carried }} carried</span>
+     <span class="pill warn">{{ t.result.needs_review }} need review</span>
+     <span class="pill warn">{{ t.result.mis_attached }} mis-attached</span>
+     <span class="pill">{{ t.result.orphaned }} orphaned</span></p>
+
+  <h3>What MIND carried forward &mdash; and what it did not</h3>
+  <table>
+    <tr><th>Scene</th><th>Outcome</th><th>Why</th></tr>
+    {% for d in t.decisions %}
+    <tr>
+      <td>{{ d.heading }}</td>
+      <td>
+        {% if d.status == 'CARRIED' %}<span class="pill">carried</span>
+        {% elif d.status == 'NEEDS_REVIEW' %}<span class="pill warn">needs review</span>
+        {% elif d.status == 'MIS_ATTACHED' %}<span class="pill warn">mis-attached</span>
+        {% else %}<span class="pill">orphaned</span>{% endif %}
+      </td>
+      <td class="muted">{{ d.reason }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h3>What your rewrite touched</h3>
+  {% if not t.delta.findings %}
+  <p class="muted">Nothing on record was touched &mdash; every piece of analysis belongs to a scene that is
+  unchanged between drafts.</p>
+  {% else %}
+  <table>
+    <tr><th>Kind</th><th>Analysis</th><th>Status</th><th>Scene</th></tr>
+    {% for f in t.delta.findings %}
+    <tr>
+      <td>{{ f.kind }}</td>
+      <td>{{ f.label }}</td>
+      <td>
+        {% if f.status == 'MIS_ATTACHED' %}<span class="pill warn">mis-attached</span>
+        {% elif f.status == 'LOST_WITH_SCENE' %}<span class="pill warn">lost with the scene</span>
+        {% else %}<span class="pill warn">rests on a rewrite</span>{% endif %}
+      </td>
+      <td class="muted">{{ f.heading }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="muted">MIND is telling you what your changes <strong>touched</strong>. It is not claiming any of it
+  is now wrong &mdash; it cannot know that, and it will not guess.</p>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

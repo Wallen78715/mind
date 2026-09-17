@@ -200,6 +200,36 @@ def main():
                 td_body = " ".join(td.read().decode().split()).lower()
                 record("real_http_story_thread", "who learns it" in td_body and "when the audience learns" in td_body and "observation" in td_body,
                       "story thread over a real socket follows one fact across character path, audience path, and world")
+
+        # MU-DRAFT-01 through the product: import a real revision over a real socket and check the outcome.
+        pid = demo_location.rsplit('/', 1)[-1]
+        dr = urllib.request.urlopen("http://127.0.0.1:%d/projects/%s/drafts" % (port, pid))
+        dr_body = " ".join(dr.read().decode().split())
+        record("real_http_drafts_page", "Import a new draft" in dr_body and "No new drafts imported yet" in dr_body,
+               "drafts surface reachable over a real socket and honest before any revision")
+
+        revised = (b"Title: THE LETTER\n\nINT. STUDY - NIGHT\n\nALEX\nIt was the boathouse all along.\n\n"
+                   b"INT. DOCK - DAWN\n\nSAM\nYou were right.\n")
+        boundary = "----MINDDRAFT"
+        body = ("--%s\r\nContent-Disposition: form-data; name=\"screenplay\"; filename=\"revised_v2.fountain\"\r\n"
+                "Content-Type: text/plain\r\n\r\n" % boundary).encode() + revised + ("\r\n--%s--\r\n" % boundary).encode()
+        req = urllib.request.Request("http://127.0.0.1:%d/projects/%s/draft" % (port, pid), data=body,
+                                     headers={"Content-Type": "multipart/form-data; boundary=%s" % boundary,
+                                              "Origin": "http://127.0.0.1:%d" % port})
+        try:
+            urllib.request.urlopen(req)
+            imported = True
+        except urllib.error.HTTPError as e:
+            imported = e.code in (302, 303)
+        after = urllib.request.urlopen("http://127.0.0.1:%d/projects/%s/drafts" % (port, pid))
+        after_body = " ".join(after.read().decode().split())
+        record("real_http_draft_import_and_carry_forward",
+               imported and "revised_v2.fountain" in after_body and "needs review" in after_body.lower(),
+               "a renamed revision imported over a real socket, and the drafts page reports what was carried "
+               "and what was not")
+        record("real_http_draft_report_is_impact_not_verdict",
+               "not claiming any of it is now wrong" in after_body or "Nothing on record was touched" in after_body,
+               "the draft report states impact, never a verdict")
     finally:
         proc.terminate()
         try:

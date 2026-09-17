@@ -5,12 +5,14 @@ calling the existing engines through MindPlatform; this module renders, it does 
 content is always rendered through Jinja2 autoescaping — never marked `| safe`, never templated as raw HTML.
 """
 import os
+import time
 import sys
 
 from flask import Flask, abort, redirect, render_template, request, url_for
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from mind_universe.platform import MindPlatform, PLATFORM_API_VERSION
+from mind_universe import draft_carry, draft_delta
 from mind_workstation.hardening import check_request
 from mind_workstation.projects import ProjectError, ProjectRegistry
 
@@ -177,6 +179,86 @@ def create_app(workstation_home=None):
         profile = q.character_profile(P, character_id)
         timeline = q.knowledge_timeline(P, character_id)
         return render_template("character_detail.html", project=rec, profile=profile, timeline=timeline)
+
+    @app.post("/projects/<project_id>/draft")
+    def import_draft(project_id):
+        """Import a NEW DRAFT of the same screenplay into an existing project (MU-DRAFT-01 through the product).
+
+        The carry-forward snapshot MUST be taken before ingestion — once the old draft is superseded its
+        scene content is gone, and the 'before' state cannot be reconstructed. So the order here is fixed:
+        snapshot -> ingest -> plan -> apply -> record."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        f = request.files.get("screenplay")
+        if not f or not f.filename:
+            return render_template("error.html", title="No file selected",
+                                   detail="Choose the new draft of this screenplay to import."), 400
+        ext = os.path.splitext(f.filename)[1].lower()
+        fmt = SUPPORTED_FORMATS.get(ext)
+        if fmt is None:
+            return render_template("error.html", title="Unsupported file type",
+                                   detail="MIND supports Fountain (.fountain, .txt) and Final Draft (.fdx) only."), 400
+        raw = f.read()
+        P = _platform(rec)
+        before = draft_carry.snapshot(P)          # BEFORE ingest — cannot be recovered afterwards
+        # Document IDENTITY comes from the declared name, and a new draft must keep the SAME identity or the
+        # engine correctly reads it as a different document and refuses. A filmmaker's revision is almost never
+        # the same filename ("script_v2.fountain", "HARBOUR_rev3.fdx"), so the document name is the PROJECT's
+        # original source filename; the uploaded filename is recorded only as a label.
+        doc_name = rec.get("source_filename") or f.filename
+        if SUPPORTED_FORMATS.get(os.path.splitext(doc_name)[1].lower()) != fmt:
+            return render_template("error.html", title="Different format from this project's screenplay",
+                                   detail="This project's screenplay is %s. A draft must be the same format, "
+                                          "because a universe holds one screenplay document." % doc_name), 409
+        try:
+            if fmt == "finaldraft":
+                report = P.ingest(raw, fmt="finaldraft", name=doc_name)
+            else:
+                report = P.ingest(raw.decode("utf-8", errors="strict"), name=doc_name)
+        except UnicodeDecodeError as e:
+            return render_template("error.html", title="Could not read this file as text",
+                                   detail="%s: %s" % (type(e).__name__, e)), 400
+        except Exception as e:    # the ingestor's own refusal, shown truthfully
+            return render_template("error.html", title="Draft import refused",
+                                   detail="%s: %s" % (type(e).__name__, e)), 422
+        if report.get("already_ingested"):
+            return render_template("error.html", title="That is the same draft",
+                                   detail="This file is byte-identical to the draft already loaded, so there is "
+                                          "nothing to supersede and no analysis to carry forward."), 409
+        plan = draft_carry.plan_carry_forward(P, before)
+        evidence_id = _draft_evidence(P)
+        result = draft_carry.apply_carry_forward(P, plan, evidence_id) if evidence_id else {
+            "applied": [], "skipped": plan["decisions"], "carried": 0,
+            "needs_review": sum(1 for d in plan["decisions"] if d["status"] == draft_carry.NEEDS_REVIEW),
+            "mis_attached": sum(1 for d in plan["decisions"] if d["status"] == draft_carry.MIS_ATTACHED),
+            "orphaned": sum(1 for d in plan["decisions"] if d["status"] == draft_carry.ORPHANED),
+            "truth": "OBSERVATION", "note": "no ingestion evidence source available; nothing was re-anchored"}
+        delta = draft_delta.delta_report(P, plan)
+        registry.record_draft_transition(project_id, {
+            "at": time.time(), "filename": f.filename,
+            "supersession": bool(report.get("supersession")),
+            "decisions": plan["decisions"], "result": {k: v for k, v in result.items() if k != "skipped"},
+            "delta": delta})
+        return redirect(url_for("drafts", project_id=project_id))
+
+    def _draft_evidence(P):
+        """An ingestion-family evidence id to attribute carried anchors to. Never invented: only used if the
+        ingestor actually registered one."""
+        for s in P.evidence.sources()["sources"]:
+            if s["source_id"].startswith("ingest:"):
+                return s["source_id"] if not s.get("family_prefix") else "ingest:draft-carry-forward"
+        return None
+
+    @app.get("/projects/<project_id>/drafts")
+    def drafts(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        return render_template("drafts.html", project=rec,
+                               transitions=list(reversed(rec.get("draft_transitions", []))))
 
     @app.get("/projects/<project_id>/scenes/<scene_ref>/who-knows")
     def who_knows(project_id, scene_ref):

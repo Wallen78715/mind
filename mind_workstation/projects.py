@@ -70,6 +70,18 @@ class ProjectRegistry:
             raise ProjectError("no such project %r" % project_id)
         return dict(data[project_id])
 
+    def record_draft_transition(self, project_id, transition):
+        """Record the outcome of a draft supersession against the project (workstation bookkeeping, never
+        canon). The carry-forward decision must be computed at import time — the 'before' snapshot cannot be
+        recovered afterwards — so the result is stored here for the draft surface to display."""
+        data = self._load()
+        if project_id not in data:
+            raise ProjectError("no such project: %r" % project_id)
+        rec = data[project_id]
+        rec.setdefault("draft_transitions", []).append(transition)
+        self._save(data)
+        return dict(rec)
+
     def create(self, name, source_filename, fmt):
         project_id = "%s-%s" % (_slug(name), uuid.uuid4().hex[:8])
         runtime_root = os.path.join(self._home(), "projects", project_id)

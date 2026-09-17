@@ -1056,3 +1056,87 @@ class ThreadLinkRobustnessTests(_Base):
         pid = self._project_with_awkward_values()
         self.assertEqual(self.c.get("/projects/%s/thread" % pid).status_code, 404)
         self.assertEqual(self.c.get("/projects/%s/thread?subject=ent_x" % pid).status_code, 404)
+
+
+class DraftSurfaceTests(_Base):
+    """MU-DRAFT-01 through the PRODUCT (§35: a backend library is not a finished product). Before this, the
+    carry-forward and delta capabilities existed in the engine but were unreachable from the workstation —
+    and every import created a NEW project, so a filmmaker could not supersede a draft at all."""
+
+    D1 = b"Title: T\n\nINT. STUDY - NIGHT\n\nALEX\nThe boathouse.\n\nINT. KITCHEN - DAY\n\nSAM\nNothing.\n\nINT. GARAGE - NIGHT\n\nALEX\nHere.\n"
+    D2 = b"Title: T\n\nINT. STUDY - NIGHT\n\nALEX\nThe boathouse. Always.\n\nINT. KITCHEN - DAY\n\nSAM\nNothing.\n\nINT. DOCK - DAWN\n\nSAM\nRight.\n"
+
+    def _project_with_analysis(self):
+        from mind_universe.platform import MindPlatform
+        from mind_universe.epistemic import make_provenance
+        from mind_workstation.projects import ProjectRegistry
+        r = self.import_project("d", self.D1, "harbour.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        P.register_source("n:", "NOTES", "1", "a", family_prefix=True)
+        pv = make_provenance("n:notes", "NOTES", rec["project_id"], "1", "x", source_family="n:")
+        for ref, t in (("S1", 1.0), ("S2", 2.0), ("S3", 3.0)):
+            P.anchor(ref, t, "n:notes")
+        P.film.mark("S3", "the crowbar", "SETUP", "n:notes#m", pv)
+        return pid, rec
+
+    def _import_draft(self, pid, data=None, filename="harbour_v2.fountain"):
+        import io
+        return self.c.post("/projects/%s/draft" % pid,
+                           data={"screenplay": (io.BytesIO(data or self.D2), filename)},
+                           content_type="multipart/form-data",
+                           headers={"Origin": "http://127.0.0.1:5055"})
+
+    def test_a_revision_with_a_different_filename_is_accepted(self):
+        """Document identity comes from the declared name, so a draft must keep the PROJECT's document name.
+        A filmmaker's revision is almost never the same filename — if the uploaded name were used, every
+        revision would be refused as 'a different screenplay'."""
+        pid, _ = self._project_with_analysis()
+        r = self._import_draft(pid, filename="harbour_v2_REVISED_final.fountain")
+        self.assertEqual(r.status_code, 302, "a renamed revision was refused; drafts would be unusable")
+
+    def test_unchanged_scene_analysis_is_carried_through_the_ui(self):
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid, rec = self._project_with_analysis()
+        self._import_draft(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        kitchen = [s for s in P.report("scenes")["scenes"] if s["heading"] == "INT. KITCHEN - DAY"][0]
+        self.assertEqual(kitchen["story_time"], 2.0, "the unchanged scene's anchor was not carried by the UI")
+
+    def test_drafts_page_shows_every_outcome_honestly(self):
+        import re
+        pid, _ = self._project_with_analysis()
+        self._import_draft(pid)
+        body = re.sub(r"\s+", " ", self.c.get("/projects/%s/drafts" % pid).data.decode())
+        for token in ("carried", "need review", "mis-attached", "orphaned",
+                      "INT. KITCHEN - DAY", "INT. DOCK - DAWN", "the crowbar"):
+            self.assertIn(token, body, "drafts page omitted %r" % token)
+        self.assertIn("not claiming any of it is now wrong", body)
+        self.assertIn("will not guess", body)
+
+    def test_identical_draft_is_refused_with_a_clear_reason(self):
+        pid, _ = self._project_with_analysis()
+        self._import_draft(pid)
+        r = self._import_draft(pid, filename="again.fountain")
+        self.assertEqual(r.status_code, 409)
+        self.assertIn("nothing to supersede", r.data.decode())
+
+    def test_draft_import_is_protected_by_the_origin_guard(self):
+        import io
+        pid, _ = self._project_with_analysis()
+        r = self.c.post("/projects/%s/draft" % pid,
+                        data={"screenplay": (io.BytesIO(self.D2), "v2.fountain")},
+                        content_type="multipart/form-data",
+                        headers={"Origin": "https://evil.example"})
+        self.assertEqual(r.status_code, 403, "a cross-site draft import was not blocked")
+
+    def test_project_home_links_to_drafts(self):
+        pid, _ = self._project_with_analysis()
+        self.assertIn(b"/drafts", self.c.get("/projects/%s" % pid).data)
+
+    def test_drafts_page_before_any_revision_is_honest(self):
+        pid, _ = self._project_with_analysis()
+        body = self.c.get("/projects/%s/drafts" % pid).data.decode()
+        self.assertIn("No new drafts imported yet", body)

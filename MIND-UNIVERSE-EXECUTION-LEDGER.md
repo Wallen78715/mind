@@ -1891,3 +1891,38 @@ fixture mutation targeted text the fixture splits across two `<Text>` nodes — 
 added for exactly that reason.
 
 Battery 1200/1200. **MU-DRAFT-01 steps 1-4 are now complete.**
+
+## MU-DRAFT-01 Step 5 — the draft surface: making it reachable through the product (2026-09-17)
+
+MU-DRAFT-01 steps 1-4 were complete in the ENGINE and **entirely unreachable through the workstation**. Two
+facts, verified before building: `draft_carry`/`draft_delta` were referenced nowhere in `mind_workstation`, and
+the import route called `registry.create(...)` on EVERY import — so a filmmaker could not import a revision
+into an existing project at all. §35: a backend library is not a finished product.
+
+Built:
+- `POST /projects/<id>/draft` — import a revision of the SAME screenplay. Order is fixed and load-bearing:
+  **snapshot -> ingest -> plan -> apply -> record**, because once the old draft is superseded its scene content
+  is gone and the 'before' state cannot be reconstructed. Mutation-guarded (`ws_draft_snapshot_taken_after_ingest`).
+- `GET /projects/<id>/drafts` — the surface: import form, per-scene outcome (carried / needs review /
+  mis-attached / orphaned, each with its reason), and the delta report, closing with the impact-not-a-verdict
+  statement. Honest empty states at both ends.
+- `ProjectRegistry.record_draft_transition` — workstation bookkeeping (never canon), because the carry-forward
+  decision can only be computed at import time.
+- A Drafts entry point on the project home.
+
+**A real product defect found by testing with a realistic file.** Document IDENTITY is derived from the
+declared name, so ingesting a revision under its uploaded filename ("harbour_v2.fountain") was refused as
+"a different screenplay document". A filmmaker's revision is almost NEVER the same filename, so the feature
+would have been unusable in practice. Fixed: the draft is ingested under the PROJECT's original source
+filename; the uploaded name is kept only as a label. Mutation-guarded
+(`ws_draft_uses_uploaded_filename_as_identity`). A format mismatch is refused with a clear reason.
+
+Safety: the new POST is covered by the existing browser-origin guard — a cross-site draft import returns 403
+(asserted). An identical re-import returns 409 with "nothing to supersede", not a silent no-op.
+
+Two of my own errors caught: I guessed the template block name (`body`; the base defines `content`), so the
+whole page silently rendered empty — caught by checking the rendered output rather than trusting a 200; and I
+guessed a template filename that did not exist (`project.html` vs `project_home.html`).
+
+7 new tests (113 in the workstation suite), 2 new mutants both KILLED, live-server proof extended **24 -> 27**
+including a renamed revision imported over a real socket. Battery 1208/1208.
