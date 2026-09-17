@@ -2443,6 +2443,22 @@
    "tests": "tests/test_epistemic_scale.py (3 permanent tests)",
    "verdict": "HOLDS at scale, at engine, surface and audience layers \u2014 no defect",
    "verified_at": 1789665080.2137508
+  },
+  {
+   "now": "identical screenplays in Fountain and FDX -> all 16 workstation surfaces identical status (all 200), and equal derived content (scene count, headings, characters, every dialogue line)",
+   "previously": "engine-level parity covered by MU-REHEARSAL-02; surface-level parity NOT covered",
+   "property": "\u00a742 format parity through the PRODUCT SURFACE",
+   "tests": "tests/test_format_parity_and_determinism.py",
+   "verdict": "HELD \u2014 no functionality is lost by source format",
+   "verified_at": 1789667735.4323773
+  },
+  {
+   "honest_scope": "internal entity IDs are NOT stable across runs; the claim covers derived CONTENT, not identifiers, and a test asserts the instability so the scope cannot later be widened",
+   "now": "3 independent ingests -> identical derived content and source fingerprint; NEGATIVE CONTROL: different text changes the fingerprint",
+   "property": "\u00a747 repeat-ingestion determinism",
+   "tests": "tests/test_format_parity_and_determinism.py",
+   "verdict": "HELD within the stated scope",
+   "verified_at": 1789667735.432378
   }
  ]
 }
