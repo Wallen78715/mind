@@ -1,0 +1,161 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1192
+ },
+ "delta": {
+  "changed_files": [
+   "MIND-UNIVERSE-CHECKPOINT.json",
+   "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+   "evidence/MU-ADVERSARIAL-CHECKPOINT-GATE-d476c22.json",
+   "evidence/MU-ADVERSARIAL-DELTA-CAMPAIGN-d476c22.json",
+   "evidence/MU-ADVERSARIAL-GATE-d476c22.json",
+   "evidence/MU-ADVERSARIAL-HARNESS-SELF-TEST-d476c22.json",
+   "evidence/MU-ADVERSARIAL-SELF-AUDIT-d476c22.json",
+   "evidence/MU-ADVERSARIAL2-GATE-98c2dd2.json",
+   "evidence/MU-ADVERSARIAL2-HARNESS-SELF-TEST-98c2dd2.json",
+   "evidence/MU-ADVERSARIAL2-SELF-AUDIT-98c2dd2.json",
+   "evidence/MU-CONCURRENCY-GATE-c93764f.json",
+   "evidence/MU-CONCURRENCY-PROBE.json",
+   "evidence/MU-CONCURRENCY-SELF-AUDIT-c93764f.json",
+   "evidence/MU-EPISTEMIC-SCALE-GATE-1dd943b.json",
+   "evidence/MU-EPISTEMIC-SCALE-SELF-AUDIT-1dd943b.json",
+   "evidence/MU-FACTPACK-RECONCILE-GATE-2ee995a.json",
+   "evidence/MU-FACTPACK-RECONCILE-SELF-AUDIT-2ee995a.json",
+   "evidence/MU-FACTPACK-RECONCILE2-GATE-849eae9.json",
+   "evidence/MU-PARITY-DETERMINISM-GATE-aafa9bd.json",
+   "evidence/MU-PARITY-DETERMINISM-SELF-AUDIT-aafa9bd.json",
+   "mega/MIND_DECISION_BRIEF.md",
+   "mega/MU_DRAFT_01_SCOPING.md",
+   "mega/model/MIND_SYSTEM_PASSPORT.json",
+   "mega/workstation/MIND_WORKSTATION_01_BEFORE_AFTER.md",
+   "mega/workstation/MIND_WORKSTATION_01_CAPABILITY_MATRIX.json",
+   "mega/workstation/MIND_WORKSTATION_01_ENGINE_SURFACE_MATRIX.json",
+   "mega/workstation/MIND_WORKSTATION_01_FILMMAKER_JOURNEYS.md",
+   "mega/workstation/MIND_WORKSTATION_01_FINAL_REPORT.md",
+   "mega/workstation/MIND_WORKSTATION_01_FINDINGS.json",
+   "mega/workstation/MIND_WORKSTATION_01_MUTATION_REPORT.json",
+   "mega/workstation/MIND_WORKSTATION_01_NEXT_GAPS.md",
+   "mega/workstation/MIND_WORKSTATION_01_PERFORMANCE.md",
+   "mind_universe/draft_carry.py",
+   "rehearsal/concurrency_probe.py",
+   "scripts/mu_mutation.py",
+   "tests/test_draft_carry.py",
+   "tests/test_epistemic_scale.py",
+   "tests/test_format_parity_and_determinism.py",
+   "tests/test_ingest_scaling_characterisation.py",
+   "tests/test_store_concurrency.py"
+  ],
+  "changed_since": "d476c22"
+ },
+ "generated_at": 1789672883.468193,
+ "head": "4612e677f5985b0b0a6726013783537c6f9958f1",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "ce6c81271fd8c753",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1192
+   },
+   "battery_executed": true,
+   "bytes_changed": 2146,
+   "duration_s": 39.86,
+   "family": "CARRIED_ACROSS_CHANGED_SCENE",
+   "file": "mind_universe/draft_carry.py",
+   "import_crash": false,
+   "mutated_sha": "4c0266f85e9fd069",
+   "name": "draft_carries_changed_scene",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "85cdfd90abeda18a",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_draft_carry.DraftCarryForwardTests.test_mis_attachment_is_detected.test_mis_attachment_is_detected",
+     "test_draft_carry.DraftCarryForwardTests.test_render_never_overstates_what_was_carried.test_render_never_overstates_what_was_carried",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1192
+   },
+   "battery_executed": true,
+   "bytes_changed": 4036,
+   "duration_s": 40.1,
+   "family": "MIS_ATTACHMENT_HIDDEN",
+   "file": "mind_universe/draft_carry.py",
+   "import_crash": false,
+   "mutated_sha": "1c4ac81e2fbc5035",
+   "name": "draft_hides_mis_attachment",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "5c7ffa247ee33f4f",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_draft_carry.DraftCarryForwardTests.test_changed_scene_is_not_carried_but_flagged.test_changed_scene_is_not_carried_but_flagged",
+     "test_draft_carry.DraftCarryForwardTests.test_render_never_overstates_what_was_carried.test_render_never_overstates_what_was_carried",
+     "test_draft_carry.DraftCarryForwardTests.test_unchanged_scene_is_carried.test_unchanged_scene_is_carried",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1192
+   },
+   "battery_executed": true,
+   "bytes_changed": 7055,
+   "duration_s": 40.6,
+   "family": "CHANGED_SCENE_LOOKS_UNCHANGED",
+   "file": "mind_universe/draft_carry.py",
+   "import_crash": false,
+   "mutated_sha": "9e724a2131438bda",
+   "name": "draft_signature_ignores_dialogue",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/tmp/mu-frozen-draft",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 3,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 3
+}

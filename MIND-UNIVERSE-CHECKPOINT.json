@@ -2307,6 +2307,72 @@
    "generated_at": 1789660530.4168477,
    "packet": "MU-ADVERSARIAL-PASS \u2014 attacked my own newest claims; closed an XSS-coverage gap in my own tests; found+fixed broken thread navigation",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
+  },
+  {
+   "candidate": {
+    "additive": "new module mind_universe/draft_carry.py; no existing engine file modified",
+    "branch": "mu-draft-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-ADVERSARIAL checkpoint d476c22",
+     "pass": true
+    },
+    "defect_motivating_it": "scene refs are reused positionally across drafts; a setup marked in INT. GARAGE - NIGHT silently pointed at INT. DOCK - DAWN after supersession \u2014 corrupted analysis presented as current, not merely lost",
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1192
+     },
+     "changed_since": "d476c22",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 3,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 3
+    },
+    "gate": {
+     "digest": "e6b7f628c90e4e29ae39f5d1e57ed34fa988ec0e8af1f43dc865b58e2f4d0821",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1192
+    },
+    "harness_self_test": true,
+    "rule_enforced": "analysis carried ONLY where the scene is provably unchanged; everything else NEEDS_REVIEW / MIS_ATTACHED / ORPHANED, never silently kept, never guessed",
+    "scope": "Steps 1+2 of the scoping plan. NOT built: draft delta reporting across surfaces (step 3), FDX supersession parity (step 4).",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "4612e677f5985b0b0a6726013783537c6f9958f1",
+    "tag": "mu-draft-01-candidate"
+   },
+   "generated_at": 1789673164.6618226,
+   "packet": "MU-DRAFT-01 Step 1+2 \u2014 draft carry-forward with honest degradation",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
   }
  ],
  "defects": {
@@ -2412,7 +2478,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-ADVERSARIAL-PASS latest candidate d476c22 (tag mu-adversarial-01-candidate); tests+docs at 98c2dd2. OPEN FINDING: MU-F-INGEST-QUADRATIC (confirmed, reported, not fixed by design). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-DRAFT-01 Step 1+2 latest 4612e67 (tag mu-draft-01-candidate). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
