@@ -26,8 +26,15 @@ Explicitly separate future programmes — none claimed complete here:
 
 ### Still open
 
-- **MU-DRAFT-01** — draft/revision intelligence (FDX↔FDX supersession, change detection, knowledge/continuity
-  deltas). The current FDX limitation (no changed-draft supersession) is shown honestly.
+- **MU-DRAFT-01** — **PARTIALLY EXISTS (register was wrong).** Verified by live test at `d476c22`: Fountain
+  draft supersession already WORKS (re-ingesting a changed draft produces a real supersession record, retires
+  superseded scenes, keeps draft history), and `draft_diff()` already gives a conservative added/removed/
+  changed/unchanged scene diff with no semantic guessing. FDX supersession is genuinely NOT built (refused
+  loudly as a known limitation).
+  **The real gap is not diffing — it is cross-draft carry-forward.** Measured: after a draft change, anchors
+  keyed to retired scenes are LOST (1 → 0), while knowledge acquisitions and setup/payoff marks survive but
+  now reference retired scene refs, i.e. orphaned rather than carried. In short: *a new draft currently costs
+  the filmmaker their analysis.* Full scoping, hazards and a smallest-first plan: `mega/MU_DRAFT_01_SCOPING.md`.
 - **MU-PRODUCTION-01** — production intelligence (shotlist/coverage/continuity/constraints). No fake
   scheduling/budgeting/call-sheets.
 - **MU-MODEL-01** — **PARTIALLY DELIVERED.** The governed natural-language layer is BUILT and frozen in three

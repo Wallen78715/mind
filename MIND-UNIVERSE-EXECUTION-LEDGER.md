@@ -1740,3 +1740,37 @@ was genuinely stale both times). That was worth doing. But continuing to hunt fo
 point would optimise for appearing productive rather than being useful, which is the opposite of how this
 programme has been run. The open register is accurate, every remaining item requires a Founder decision or an
 external party, and the brief exists to make that choice cheap.
+
+## MU-DRAFT-01 SCOPING — the §070-mandated deliverable, and the register was wrong (2026-09-17)
+
+§070 forbids BUILDING draft intelligence without authorisation but explicitly instructs: "document precisely
+what future MU-DRAFT-01 would need." That deliverable had never been produced. Doing it required deriving the
+actual state by RUNNING the system rather than reading the fact pack — which turned out to describe this area
+inaccurately.
+
+**FINDING 1 — MU-DRAFT-01 is NOT greenfield; the register was wrong.** Verified by live test: re-ingesting a
+CHANGED Fountain draft of the same document already works and produces a real supersession (from ed1131e41d84
+-> e7d465f9cb4c, 3 scenes retired, draft history kept). `FountainIngestor.draft_diff()` already yields a
+conservative, non-guessing scene diff (added / removed / changed / unchanged, truth=OBSERVATION). Also already
+present: drafts.json, draft_history(), scene retirement, and the deliberate MU-D17 decision that document
+IDENTITY is the declared name while VERSION is the content hash.
+
+**FINDING 2 — the FDX gap is real and honestly disclosed.** A changed FDX draft is refused loudly:
+"Final Draft draft supersession is NOT BUILT (known limitation)". Correct behaviour, but it means the format
+most professionals use has no draft support.
+
+**FINDING 3 — the real problem is cross-draft carry-forward, not diffing.** Measured by layering real analysis
+onto draft 1 then superseding: anchors keyed to retired scenes are LOST (1 -> 0); knowledge acquisitions and
+setup/payoff marks survive but still reference RETIRED scene refs, i.e. orphaned rather than carried forward.
+**A new draft currently costs the filmmaker their analysis.** That, not diffing, is what MU-DRAFT-01 must solve.
+
+Produced `mega/MU_DRAFT_01_SCOPING.md`: what exists (verified), what is missing, the crux (stable cross-draft
+scene identity), the epistemic hazards (auto-carrying analysis across a CHANGED scene would be MIND guessing —
+conclusions drawn from deleted text must degrade to needs-review, never stay green; heading-match is not scene
+identity), and a smallest-first plan whose first two steps (carry-forward for UNCHANGED scenes only, then
+explicit needs-review marking) are modest and high-value.
+
+Corrected `NEXT_GAPS.md`, which described MU-DRAFT-01 as entirely future work.
+
+Documentation + scoping only. No product code written; the programme is NOT started; candidate remains d476c22.
+Battery 1183/1183.
