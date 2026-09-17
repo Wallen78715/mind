@@ -1288,6 +1288,15 @@ LANGUAGE_MUTATIONS = [   # MU-MODEL-01: the natural-language layer must never au
     ("lang_who_knows_leaks_future_via_nl", "mind_workstation/queries.py",
      "            st = P.knowledge.state_of(c[\"id\"], prop, at)[\"state\"]",
      "            st = P.knowledge.state_of(c[\"id\"], prop, at + 100000)[\"state\"]", "NL_BACKWARD_LEAK"),
+    ("lang_gaps_report_known_facts", "mind_language/explain.py",
+     "        if k[\"state\"] in (\"DOES_NOT_KNOW\", \"UNKNOWN\"):",
+     "        if k[\"state\"] in (\"DOES_NOT_KNOW\", \"UNKNOWN\", \"KNOWS\"):", "NL_GAP_REPORTS_KNOWN_AS_GAP"),
+    ("lang_explain_hides_model_status", "mind_language/explain.py",
+     "    lines.append(\"Model involvement in these facts: NONE (MODEL_NOT_CONFIGURED). Facts are the deterministic engine's.\")",
+     "    pass  # MUTANT: drop the model-involvement statement from explanations", "NL_EXPLAIN_HIDES_MODEL"),
+    ("lang_explain_fabricates_evidence", "mind_language/explain.py",
+     "            if not why.get(\"found\"):\n                lines.append(\"  - %s: no recorded acquisition; MIND does not claim to know how (honest gap).\" % label)\n                continue",
+     "            if not why.get(\"found\"):\n                lines.append(\"  - %s: reached via observation (evidence resolved).\" % label)\n                continue", "NL_EXPLAIN_FABRICATES_EVIDENCE"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

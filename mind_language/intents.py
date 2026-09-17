@@ -28,6 +28,8 @@ CATALOG = [
     ("scene_impact", "what depends on a scene / what a what-if on it would touch", ["scene"]),
     ("briefing", "the executive briefing: what matters right now", []),
     ("story_threads", "the facts/reveals worth following across the film", []),
+    ("knowledge_gaps", "what a character does NOT know / what MIND cannot place", ["character"]),
+    ("explain_knowledge", "how/why MIND says a character knows what it does (the evidence)", ["character"]),
 ]
 
 CATALOG_INTENTS = {c[0] for c in CATALOG}
@@ -85,6 +87,22 @@ def interpret(question: str):
         name = _quoted_or_after(q, [r"for", r"of"])
         if name:
             return {"intent": "knowledge_timeline", "params": {"character": name}, "matched_text": q}
+
+    # what does NOT X know / what doesn't X know / what don't you know about X  -> honest gaps
+    _gap = (" not know" in q or "does not know" in q or "doesn't know" in q or "don't know" in q
+            or (("doesn't" in q or "don't" in q or " not " in q) and "know" in q and "what" in q))
+    if _gap:
+        name = _quoted_or_after(q, [r"about", r"doesn't", r"don't", r"does"])
+        if name:
+            name = re.sub(r"\s+not$", "", name).strip()   # 'sam not' -> 'sam'
+            if name:
+                return {"intent": "knowledge_gaps", "params": {"character": name}, "matched_text": q}
+
+    # how/why does X know ...  -> explanation of the knowledge (the evidence)
+    if ("how does" in q or "why does" in q or "how do you know" in q or "why do you" in q) and ("know" in q or "believe" in q):
+        name = _quoted_or_after(q, [r"does", r"do you know"])
+        if name:
+            return {"intent": "explain_knowledge", "params": {"character": name}, "matched_text": q}
 
     # what does X know / does X know Y  -> current character knowledge
     if ("what does" in q or "does" in q) and ("know" in q or "believe" in q):

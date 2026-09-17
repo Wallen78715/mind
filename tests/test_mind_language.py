@@ -185,3 +185,96 @@ class SeparabilityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExplanationAndGapsTests(unittest.TestCase):
+    def setUp(self):
+        self.P = _project()
+
+    def test_explain_knowledge_shows_real_evidence_chain(self):
+        a = ask(self.P, "How does Alex know the money location?", NullProvider())
+        self.assertEqual(a.intent, "explain_knowledge")
+        body = a.prose.lower()
+        self.assertIn("observation", body)              # the real pathway
+        self.assertIn("evidence resolved", body)        # real evidence status
+        self.assertIn("not a generated explanation", body)
+        self.assertIn("model involvement in these facts: none", body)
+
+    def test_explain_transform_on_any_answer(self):
+        from mind_language import explain as EX
+        a = ask(self.P, "What does Alex know?", NullProvider())
+        expl = EX.explain(self.P, a)
+        self.assertIn("How MIND reached this", expl)
+        self.assertIn("MODEL_NOT_CONFIGURED", expl)
+
+    def test_explain_of_unrecognized_is_honest(self):
+        from mind_language import explain as EX
+        a = ask(self.P, "What's the weather in Paris?", NullProvider())
+        expl = EX.explain(self.P, a)
+        self.assertIn("declined to answer", expl.lower())
+        self.assertIn("not a failure to compute", expl.lower())
+
+    def test_knowledge_gaps_are_honest_not_claimed_as_facts(self):
+        a = ask(self.P, "What doesn't Sam know?", NullProvider())
+        self.assertEqual(a.intent, "knowledge_gaps")
+        body = a.prose.lower()
+        self.assertIn("does not claim to know", body)
+        self.assertIn("unknown is not false", body)     # UNKNOWN != FALSE stated
+        self.assertNotIn("boathouse", body)              # a gap answer must not assert the hidden fact
+
+    def test_gaps_unknown_character_fails_honestly(self):
+        a = ask(self.P, "What doesn't Zebediah know?", NullProvider())
+        self.assertFalse(a.understood)
+
+    def test_explain_does_not_fabricate_evidence_for_unknown(self):
+        # Build a character who has a FACT asserted about them but NO acquisition recorded — the explanation
+        # must honestly say 'no recorded acquisition', never invent an evidence chain. This exercises (and
+        # guards) the honest-gap branch of explain().
+        from mind_language import explain as EX
+        from mind_language.answer import Answer, render_character_knowledge
+        from mind_universe.epistemic import make_provenance
+        from mind_workstation import queries as Q
+        pv = make_provenance("orphan:src", "NOTES", "p", "1", "d")
+        e = self.P.universe.create_entity("CHARACTER", "Orphan", pv)["entity_id"]
+        # assert a world fact about a proposition keyed to this character, but record NO acquisition for them
+        self.P.universe.assert_fact(e, "SECRET", "TRUE", pv, valid_from=1.0)
+        # craft the structured profile the explainer consumes, with the proposition present but unacquired
+        prop = self.P.knowledge.proposition(e, "SECRET", "TRUE")
+        prof = {"id": e, "name": "Orphan",
+                "knowledge_at_latest": [{"proposition": {"subject": e, "subject_name": "Orphan",
+                                         "predicate": "SECRET", "value": "TRUE"}, "state": "UNKNOWN", "truth": "UNKNOWN"}]}
+        ans = Answer("q", "character_knowledge", "…", prof,
+                     {"query": "character_knowledge", "model_involved_in_facts": False,
+                      "model_routed_selection": False, "provider": "none", "source": "deterministic-engine"})
+        expl = EX.explain(self.P, ans).lower()
+        self.assertIn("no recorded acquisition", expl)      # honest gap
+        self.assertNotIn("evidence resolved", expl)          # never a fabricated positive evidence claim
+
+
+class CliTests(unittest.TestCase):
+    def test_cli_answers_and_exit_codes(self):
+        import subprocess, sys, os
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        # understood question -> exit 0
+        r = subprocess.run([sys.executable, "-m", "mind_language.cli", "--demo", "What does Alex know?"],
+                           capture_output=True, text=True, cwd=root)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("ALEX", r.stdout)
+        # unrecognized -> exit 1, honest message
+        r2 = subprocess.run([sys.executable, "-m", "mind_language.cli", "--demo", "weather in paris?"],
+                            capture_output=True, text=True, cwd=root)
+        self.assertEqual(r2.returncode, 1)
+        self.assertIn("won't guess", r2.stdout.lower())
+        # unknown project -> exit 2
+        r3 = subprocess.run([sys.executable, "-m", "mind_language.cli", "--project", "nope", "hi"],
+                            capture_output=True, text=True, cwd=root)
+        self.assertEqual(r3.returncode, 2)
+
+    def test_cli_why_flag_shows_evidence(self):
+        import subprocess, sys, os
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        r = subprocess.run([sys.executable, "-m", "mind_language.cli", "--demo",
+                            "What does Alex know?", "--why"], capture_output=True, text=True, cwd=root)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("How MIND reached this", r.stdout)
+        self.assertIn("MODEL_NOT_CONFIGURED", r.stdout)

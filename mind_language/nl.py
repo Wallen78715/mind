@@ -17,6 +17,7 @@ branch, and holds no authority beyond READ.
 """
 from mind_language import answer as A
 from mind_language import intents as I
+from mind_language import explain as EX
 from mind_language.provider import NullProvider
 
 # routed via the workstation read-only query layer (pure functions over the platform; no Flask).
@@ -137,6 +138,23 @@ def ask(platform, question, provider=None):
     if intent == "story_threads":
         th = Q.traceable_threads(P)
         return _ok(question, intent, A.render_story_threads(th), th, provider, model_routed)
+
+    if intent == "knowledge_gaps":
+        cid = _resolve_character(P, params.get("character", ""))
+        if not cid:
+            return _fail(question, provider, "I couldn't identify that character uniquely.")
+        gaps = EX.knowledge_gaps(P, cid)
+        return _ok(question, intent, EX.render_gaps(gaps), gaps, provider, model_routed)
+
+    if intent == "explain_knowledge":
+        cid = _resolve_character(P, params.get("character", ""))
+        if not cid:
+            return _fail(question, provider, "I couldn't identify that character uniquely.")
+        prof = Q.character_profile(P, cid)
+        # build a character_knowledge answer, then explain it (the evidence chain)
+        base = _ok(question, "character_knowledge",
+                   A.render_character_knowledge(prof["name"], prof), prof, provider, model_routed)
+        return _ok(question, "explain_knowledge", EX.explain(P, base), prof, provider, model_routed)
 
     return A.not_understood(question, provider.identity)
 

@@ -1342,3 +1342,30 @@ Two of my own bugs caught before landing (over-captured name span; object name "
 "letter") — interpreter-layer only, engine untouched; fixed. Reuses the read-only query layer (queries.py has
 zero Flask coupling) rather than duplicating reasoning. Battery 1140/1140. No frozen repo touched; no provider
 connected; MODEL_NOT_CONFIGURED preserved and shown honestly.
+
+## MU-MODEL-01 — Step 2: explanation layer, honest gaps, CLI surface (2026-09-17)
+
+Continues MU-MODEL-01 toward MIND's stated product identity (§25 "what do you know / how do you know it / what
+don't you know", §58 "the user can see why", §35 "a human can actually use it") — all DETERMINISTIC, still NO
+model connected, MODEL_NOT_CONFIGURED preserved. No provider wired; no network anywhere.
+
+- `explain.py` — explain(P, answer) turns ANY natural-language answer into "how MIND reached this", grounded in
+  the engine's own WHY chain (reuses queries.why_knowledge): the real query, the acquisition pathway/source/
+  evidence-status, the epistemic class, and an explicit "model involvement in these facts: NONE". Never
+  fabricates an evidence chain — where the engine has no acquisition it says "no recorded acquisition (honest
+  gap)". Explaining an unrecognized answer honestly states MIND declined to guess ("not a failure to compute").
+- `knowledge_gaps` / render_gaps — honest gap reporting ("what doesn't X know"): the character's DOES_NOT_KNOW/
+  UNKNOWN propositions plus unanchored-scene count, never dressing a gap as a known fact (UNKNOWN != FALSE),
+  and never asserting the hidden fact.
+- Two new intents in intents.py: knowledge_gaps ("what doesn't X know", incl. doesn't/don't/not variants) and
+  explain_knowledge ("how/why does X know Y" -> the evidence chain).
+- `cli.py` — a real CLI surface (stdlib argparse; no new framework/network/model): `python3 -m mind_language.cli
+  --demo "what does Alex know?" [--why] [--provenance]`. Exit 0 understood, 1 honest-failure, 2 bad project.
+
+Governance/honesty is the evidence, not the claim: 4 new mutants (7 total lang_*), ALL KILLED —
+lang_gaps_report_known_facts (report a KNOWS fact as a gap), lang_explain_hides_model_status (drop the
+model-involvement statement), lang_explain_fabricates_evidence (invent an evidence chain where none exists;
+killed by a dedicated orphan-fact fixture so the honest-gap branch is exercised), plus the Step 1 four. 8 new
+tests (26 total in the NL suite). Two of my own interpreter bugs caught+fixed before landing (doesn't-
+contraction not parsed; 'sam not' over-capture) — interpreter-layer only, engine untouched. Battery 1148/1148.
+No frozen repo touched; no provider connected.
