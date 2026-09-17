@@ -1275,6 +1275,21 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
      "            \"has_thread\": True,", "FABRICATED_THREAD"),
 ]
 
+LANGUAGE_MUTATIONS = [   # MU-MODEL-01: the natural-language layer must never author facts or upgrade epistemic class
+    ("lang_unrecognized_question_fabricates", "mind_language/nl.py",
+     "    if parsed is None:\n        return A.not_understood(question, provider.identity)",
+     "    if parsed is None:\n        parsed = {\"intent\": \"briefing\", \"params\": {}, \"matched_text\": question}", "NL_FABRICATES_ANSWER"),
+    ("lang_provenance_hides_model_noninvolvement", "mind_language/nl.py",
+     "    return {\"query\": query, \"model_involved_in_facts\": False, \"model_routed_selection\": model_routed,",
+     "    return {\"query\": query, \"model_involved_in_facts\": True, \"model_routed_selection\": model_routed,", "NL_PROVENANCE_FALSIFIED"),
+    ("lang_answer_upgrades_state_to_knows", "mind_language/answer.py",
+     "        if state == \"KNOWS\":\n            phrase = \"knows (%s: %s) — evidenced\" % (subj, what)\n        elif state == \"FALSE_BELIEF\":",
+     "        if state in (\"KNOWS\", \"DOES_NOT_KNOW\", \"BELIEVES\", \"SUSPECTS\", \"FALSE_BELIEF\"):\n            phrase = \"knows (%s: %s) — evidenced\" % (subj, what)\n        elif state == \"FALSE_BELIEF\":", "NL_UPGRADES_EPISTEMIC_CLASS"),
+    ("lang_who_knows_leaks_future_via_nl", "mind_workstation/queries.py",
+     "            st = P.knowledge.state_of(c[\"id\"], prop, at)[\"state\"]",
+     "            st = P.knowledge.state_of(c[\"id\"], prop, at + 100000)[\"state\"]", "NL_BACKWARD_LEAK"),
+]
+
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout
     ("hard_store_lock_removed", "mind_universe/ownership.py",
      "            fcntl.flock(fh, fcntl.LOCK_EX)\n            try:\n                yield",

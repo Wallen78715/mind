@@ -1309,3 +1309,36 @@ secret (Alex learns via OBSERVATION in story order; audience learns it in the st
 world truth shown; consequences counted); who-knows integration; honest no-path; 404 on unknown subject; XSS
 escaped. 7 new tests (91 total in the workstation suite), 17 mutants (1 new: ws_thread_claims_path_when_none —
 force has_thread True, caught by the no-path honesty test). Battery 1122/1122.
+
+## MU-MODEL-01 — governed natural-language layer, Step 1 (2026-09-17)
+
+Programme: MU-MODEL-01, authorized as the next MIND step after the machine-grounded reconnaissance identified
+it. Branch `mu-model-01` from `0f3fbbd`. This is the governed NL SEAM, proven with a deterministic interpreter
+— NOT a model connection (no provider is configured; the architecture is provider-neutral and model-optional).
+
+New package `mind_language/` (parallel to mind_workstation; the engine does NOT import it — separability §42):
+- `provider.py` — the provider-neutral model contract. A ModelProvider may ONLY route a question to one of the
+  engine's real structured queries (propose intent+params) and optionally rephrase prose; it can NEVER author
+  an answer. NullProvider is the default (MODEL_NOT_CONFIGURED). No vendor wired; no network anywhere.
+- `intents.py` — a deterministic NL->structured-query interpreter over a bounded catalog of 9 filmmaker-question
+  intents (character knowledge, knowledge timeline, who-knows-at-scene, dramatic irony, object trace,
+  unresolved setups, scene impact, briefing, story threads). Same input -> same parse; no LLM. Unrecognized ->
+  None -> honest failure.
+- `answer.py` — renders the engine's structured result into faithful prose that PRESERVES epistemic class
+  exactly (KNOWS evidenced; FALSE_BELIEF labelled; UNKNOWN stated as unknown; CREATIVE_JUDGMENT labelled),
+  never upgrading certainty. Every answer carries provenance incl. model-non-involvement in facts.
+- `nl.py` — the governed ask() orchestrator: deterministic interpreter first; if it fails and a provider is
+  configured, the provider may ROUTE to a real intent (never author); the REAL engine query then runs and its
+  result is authority. Names resolve via the engine's resolver (case-insensitive), never guessing ids. Read-only.
+
+Governance is the evidence, not the claim. The model can only choose WHICH real query to run — every fact is
+the engine's. Proven with a MALICIOUS mock provider (tries to inject "alex is the killer" via params and a
+false rephrase) that cannot get a fabricated fact into any answer. 18 tests (correctness, honest failure,
+epistemic preservation, governance incl. malicious provider, separability). 4 new mutants
+(LANGUAGE_MUTATIONS), all KILLED: lang_unrecognized_question_fabricates, lang_provenance_hides_model_
+noninvolvement, lang_answer_upgrades_state_to_knows, lang_who_knows_leaks_future_via_nl.
+
+Two of my own bugs caught before landing (over-captured name span; object name "the letter" not resolving from
+"letter") — interpreter-layer only, engine untouched; fixed. Reuses the read-only query layer (queries.py has
+zero Flask coupling) rather than duplicating reasoning. Battery 1140/1140. No frozen repo touched; no provider
+connected; MODEL_NOT_CONFIGURED preserved and shown honestly.
