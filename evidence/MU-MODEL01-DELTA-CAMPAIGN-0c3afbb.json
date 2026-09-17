@@ -1,0 +1,138 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1140
+ },
+ "delta": {
+  "changed_files": [
+   "MIND-UNIVERSE-CHECKPOINT.json",
+   "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+   "evidence/MU-WORKSTATION11-CHECKPOINT-GATE-21d4ba1.json",
+   "evidence/MU-WORKSTATION11-DELTA-CAMPAIGN-21d4ba1.json",
+   "evidence/MU-WORKSTATION11-GATE-21d4ba1.json",
+   "evidence/MU-WORKSTATION11-HARNESS-SELF-TEST-21d4ba1.json",
+   "evidence/MU-WORKSTATION11-SELF-AUDIT-21d4ba1.json",
+   "mind_language/__init__.py",
+   "mind_language/answer.py",
+   "mind_language/demo.py",
+   "mind_language/intents.py",
+   "mind_language/nl.py",
+   "mind_language/provider.py",
+   "rehearsal/workstation_live_server_check.py",
+   "scripts/mu_mutation.py",
+   "tests/test_mind_language.py"
+  ],
+  "changed_since": "21d4ba1"
+ },
+ "generated_at": 1789644597.85332,
+ "head": "0c3afbbff4d7f26260516bd5dd50b44580dfc685",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "e697bd53a820287d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_language.GovernanceTests.test_provider_bogus_intent_is_refused.test_provider_bogus_intent_is_refused",
+     "test_mind_language.HonestFailureTests.test_unrecognized_question_fails_honestly.test_unrecognized_question_fails_honestly",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1140
+   },
+   "battery_executed": true,
+   "bytes_changed": 3389,
+   "duration_s": 30.31,
+   "family": "NL_FABRICATES_ANSWER",
+   "file": "mind_language/nl.py",
+   "import_crash": false,
+   "mutated_sha": "57654006fe1a011e",
+   "name": "lang_unrecognized_question_fabricates",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "727b8acad6063903",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_language.DeterministicCorrectnessTests.test_character_knowledge_answered_from_engine.test_character_knowledge_answered_from_engine",
+     "test_mind_language.GovernanceTests.test_malicious_provider_cannot_inject_a_fact.test_malicious_provider_cannot_inject_a_fact",
+     "test_mind_language.GovernanceTests.test_null_provider_answers_fully_deterministically.test_null_provider_answers_fully_deterministically",
+     "test_mind_language.GovernanceTests.test_provenance_always_records_model_non_involvement_in_facts.test_provenance_always_records_model_non_involvement_in_facts",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 5,
+    "ok": false,
+    "ran": 1140
+   },
+   "battery_executed": true,
+   "bytes_changed": 3860,
+   "duration_s": 30.16,
+   "family": "NL_PROVENANCE_FALSIFIED",
+   "file": "mind_language/nl.py",
+   "import_crash": false,
+   "mutated_sha": "13e827def88037a3",
+   "name": "lang_provenance_hides_model_noninvolvement",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "74a89c21183df71d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1140
+   },
+   "battery_executed": true,
+   "bytes_changed": 6095,
+   "duration_s": 32.22,
+   "family": "NL_UPGRADES_EPISTEMIC_CLASS",
+   "file": "mind_language/answer.py",
+   "import_crash": false,
+   "mutated_sha": "09cf17ec4a61fd73",
+   "name": "lang_answer_upgrades_state_to_knows",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/tmp/mu-frozen-model01",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 3,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 3
+}
