@@ -2373,6 +2373,70 @@
    "generated_at": 1789673164.6618226,
    "packet": "MU-DRAFT-01 Step 1+2 \u2014 draft carry-forward with honest degradation",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
+  },
+  {
+   "candidate": {
+    "branch": "mu-draft-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-DRAFT-01 Step1+2 checkpoint 4612e67",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1199
+     },
+     "changed_since": "4612e67",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 3,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 3
+    },
+    "framing": "reports IMPACT never a verdict; unaffected analysis deliberately not reported so real findings are not buried; acquisitions flagged only via named evidence, never inferred from timing",
+    "gate": {
+     "digest": "3e894ad9e6c174c026e5c051972379a29c954cb6a086ac869cf04f65cb52d004",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1199
+    },
+    "harness_self_test": true,
+    "scope": "Steps 1-3 of the scoping plan complete. NOT built: step 4, FDX supersession parity.",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "fff119bcdd3bb286aa6889dceb95e8f2beb10f11",
+    "tag": "mu-draft-02-candidate"
+   },
+   "generated_at": 1789674761.3633037,
+   "packet": "MU-DRAFT-01 Step 3 \u2014 draft delta report ('what did my rewrite touch?'), impact never a verdict",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
   }
  ],
  "defects": {
@@ -2478,7 +2542,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-DRAFT-01 Step 1+2 latest 4612e67 (tag mu-draft-01-candidate). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-DRAFT-01 Steps 1-3 latest fff119b (tag mu-draft-02-candidate). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

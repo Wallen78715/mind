@@ -1,0 +1,130 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1199
+ },
+ "delta": {
+  "changed_files": [
+   "MIND-UNIVERSE-CHECKPOINT.json",
+   "MIND-UNIVERSE-EXECUTION-LEDGER.md",
+   "evidence/MU-DRAFT01-CHECKPOINT-GATE-4612e67.json",
+   "evidence/MU-DRAFT01-DELTA-CAMPAIGN-4612e67.json",
+   "evidence/MU-DRAFT01-GATE-4612e67.json",
+   "evidence/MU-DRAFT01-HARNESS-SELF-TEST-4612e67.json",
+   "evidence/MU-DRAFT01-SELF-AUDIT-4612e67.json",
+   "mind_universe/draft_delta.py",
+   "scripts/mu_mutation.py",
+   "tests/test_draft_delta.py"
+  ],
+  "changed_since": "4612e67"
+ },
+ "generated_at": 1789674463.8291893,
+ "head": "fff119bcdd3bb286aa6889dceb95e8f2beb10f11",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "b03de673c373a53a",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_draft_delta.DraftDeltaTests.test_analysis_in_an_unchanged_scene_is_not_reported.test_analysis_in_an_unchanged_scene_is_not_reported",
+     "test_draft_delta.DraftDeltaTests.test_no_findings_when_nothing_was_touched.test_no_findings_when_nothing_was_touched",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1199
+   },
+   "battery_executed": true,
+   "bytes_changed": 3409,
+   "duration_s": 40.46,
+   "family": "DELTA_NOISE_BURIES_FINDINGS",
+   "file": "mind_universe/draft_delta.py",
+   "import_crash": false,
+   "mutated_sha": "041919a86a4a9673",
+   "name": "delta_reports_unaffected_analysis",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "4e2de09496f7de8d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_draft_delta.DraftDeltaTests.test_mis_attached_analysis_is_reported.test_mis_attached_analysis_is_reported",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1199
+   },
+   "battery_executed": true,
+   "bytes_changed": 4022,
+   "duration_s": 40.77,
+   "family": "DELTA_HIDES_MIS_ATTACHMENT",
+   "file": "mind_universe/draft_delta.py",
+   "import_crash": false,
+   "mutated_sha": "720c62fc2bf535b2",
+   "name": "delta_hides_mis_attached",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "bbae3348beb05b1a",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_draft_delta.DraftDeltaTests.test_continuity_uses_names_not_raw_ids.test_continuity_uses_names_not_raw_ids",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1199
+   },
+   "battery_executed": true,
+   "bytes_changed": 3096,
+   "duration_s": 40.16,
+   "family": "RAW_ID_LEAKED_TO_FILMMAKER",
+   "file": "mind_universe/draft_delta.py",
+   "import_crash": false,
+   "mutated_sha": "65b03c14b7914cc2",
+   "name": "delta_leaks_raw_entity_id",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/tmp/mu-frozen-delta",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 3,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 3
+}
