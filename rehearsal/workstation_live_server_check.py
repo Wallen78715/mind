@@ -156,6 +156,12 @@ def main():
             br_body = br.read().decode()
             record("real_http_briefing", "Executive briefing" in br_body,
                   "executive briefing over a real socket renders")
+
+            # Search over a real socket
+            sr = urllib.request.urlopen("http://127.0.0.1:%d%s/search?q=alex" % (port, demo_location))
+            sr_body = sr.read().decode()
+            record("real_http_search", "ALEX" in sr_body and "/characters/" in sr_body,
+                  "search over a real socket finds ALEX and links to the character page")
     finally:
         proc.terminate()
         try:
