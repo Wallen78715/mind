@@ -2503,6 +2503,73 @@
    "generated_at": 1789677725.1963894,
    "packet": "MU-DRAFT-01 Step 4 \u2014 Final Draft supersession parity; programme steps 1-4 COMPLETE",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
+  },
+  {
+   "candidate": {
+    "branch": "mu-draft-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-DRAFT-01 Step 4 checkpoint 3e5c3fe",
+     "pass": true
+    },
+    "defect_found": "document identity comes from the FILENAME, so a realistically-renamed revision (script-v2.fountain) was refused as a different document; drafts now ingest under the PROJECT's document name",
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1208
+     },
+     "changed_since": "3e5c3fe",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 8,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 8
+    },
+    "gate": {
+     "digest": "fa9882d1db728a7bdb8bea52fe7a711431dc7bc748f58c8fc5d697cb0ded7c0f",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1208
+    },
+    "harness_self_test": true,
+    "live_proof": "27/27 (was 24/24 before the draft surface)",
+    "safety": "cross-site draft import blocked (403) by the MU-WORKSTATION-HARDENING guard; identical re-import returns 409",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "17031f0930fe7717bbb270777422af1f8551dd84",
+    "surface": "POST /projects/<id>/draft (snapshot -> ingest -> plan -> apply -> record; order is load-bearing) and GET /drafts showing carried / needs-review / mis-attached / orphaned plus the delta report",
+    "tag": "mu-draft-04-candidate",
+    "why_it_mattered": "steps 1-4 were complete in the ENGINE but UNREACHABLE through the product: draft_carry and draft_delta were referenced nowhere in the workstation, and every import created a NEW project, so a revision could not be imported at all"
+   },
+   "generated_at": 1789682358.1380012,
+   "packet": "MU-DRAFT-01 Step 5 \u2014 the draft SURFACE; steps 1-5 complete and filmmaker-reachable",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
   }
  ],
  "defects": {
@@ -2608,7 +2675,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-DRAFT-01 steps 1-4 COMPLETE, latest 3e5c3fe (tag mu-draft-03-candidate). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-DRAFT-01 steps 1-5 COMPLETE and filmmaker-reachable, latest 17031f0 (tag mu-draft-04-candidate). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
