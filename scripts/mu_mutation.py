@@ -1317,6 +1317,18 @@ LANGUAGE_MUTATIONS = [   # MU-MODEL-01: the natural-language layer must never au
      "    return {\"query\": query, \"model_involved_in_facts\": bool(phrasing_style and phrasing_style != \"detailed\"), \"model_routed_selection\": model_routed,\n            \"phrasing_style\": phrasing_style,", "NL_PHRASE_FLIPS_MODEL_FACTS"),
 ]
 
+DRAFT_MUTATIONS = [   # MU-DRAFT-01: carry-forward must never carry across a changed scene, nor hide mis-attachment
+    ("draft_carries_changed_scene", "mind_universe/draft_carry.py",
+     "        if d[\"status\"] != CARRIED:\n            skipped.append(d)\n            continue",
+     "        if False:\n            skipped.append(d)\n            continue", "CARRIED_ACROSS_CHANGED_SCENE"),
+    ("draft_hides_mis_attachment", "mind_universe/draft_carry.py",
+     "            if old_at_ref is not None and old_at_ref[0] != s[\"heading\"]:",
+     "            if False:", "MIS_ATTACHMENT_HIDDEN"),
+    ("draft_signature_ignores_dialogue", "mind_universe/draft_carry.py",
+     "    return (scene_dict[\"heading\"], tuple(dialogue_lines))",
+     "    return (scene_dict[\"heading\"],)", "CHANGED_SCENE_LOOKS_UNCHANGED"),
+]
+
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout
     ("hard_store_lock_removed", "mind_universe/ownership.py",
      "            fcntl.flock(fh, fcntl.LOCK_EX)\n            try:\n                yield",

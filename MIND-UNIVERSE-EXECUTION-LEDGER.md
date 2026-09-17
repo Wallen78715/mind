@@ -1774,3 +1774,45 @@ Corrected `NEXT_GAPS.md`, which described MU-DRAFT-01 as entirely future work.
 
 Documentation + scoping only. No product code written; the programme is NOT started; candidate remains d476c22.
 Battery 1183/1183.
+
+## MU-DRAFT-01 Step 1+2 — draft carry-forward with honest degradation (2026-09-17)
+
+Authorised ("continue with build"). Built the smallest-first steps 1 and 2 from the scoping document, as ONE
+increment: carrying without honest marking would silently lose the rest.
+
+**A WORSE DEFECT THAN THE SCOPING PREDICTED, found by testing the mechanics first.** Scene refs are REUSED
+POSITIONALLY across drafts. Measured: a setup marked in `INT. GARAGE - NIGHT` (S3, draft 1) silently pointed at
+`INT. DOCK - DAWN` (S3, draft 2) after supersession — the same ref, a completely different scene. That is not
+lost work, it is **corrupted analysis presented as current**, a direct violation of MIND's epistemic
+discipline. This changed the design: matching MUST be content-based, never by scene_ref.
+
+`mind_universe/draft_carry.py` (new, ADDITIVE — uses only public engine APIs, modifies no existing engine file,
+so frozen engine behaviour is untouched and the capability is separable):
+  * `snapshot(P)` — capture per-scene analysis keyed by CONTENT signature (heading + ordered dialogue).
+  * `plan_carry_forward(P, before)` — classify every scene: CARRIED (provably unchanged) / NEEDS_REVIEW
+    (content changed) / MIS_ATTACHED (ref now denotes a different scene) / ORPHANED (scene gone, with its
+    lost analysis surfaced). Decides only; applies nothing, so the decision is inspectable first.
+  * `apply_carry_forward(...)` — applies ONLY the CARRIED anchors, with evidence.
+  * `render(...)` — an honest summary that never overstates what was carried.
+
+**THE RULE:** analysis is carried only where the scene is provably the same and unchanged. Conclusions drawn
+from replaced text are never restored, and MIND never infers *why* a scene changed.
+
+Verified end to end: STUDY (changed) -> NEEDS_REVIEW, not carried · KITCHEN (identical) -> CARRIED, anchor
+restored to 2.0 · DOCK (was GARAGE) -> MIS_ATTACHED, flagged · GARAGE (removed) -> ORPHANED with its crowbar
+setup surfaced to the filmmaker.
+
+**Two of my own bugs caught and fixed before landing:**
+1. Superseded dialogue persists in the store, so an UNCHANGED scene looked changed (its old identical line was
+   still on record). Fixed by scoping signatures to the current draft's source_version; a test guards it.
+2. Orphan logic was wrong in BOTH directions — it reported a merely-CHANGED scene as orphaned (overstating
+   loss) while SUPPRESSING the genuinely removed scene that actually held lost analysis. Fixed to key on
+   heading presence in the new draft.
+
+Also corrected a wrong test expectation of my own: a byte-identical re-ingest does NOT supersede (same content
+hash = same version), so nothing is lost and carry-forward is correctly a safe NO-OP — the engine's overwrite
+protection refuses redundant re-anchoring and existing anchors survive untouched. The test now asserts that
+real property (carry-forward must not DAMAGE an already-correct state).
+
+9 tests, 3 new mutants ALL KILLED (draft_carries_changed_scene, draft_hides_mis_attachment,
+draft_signature_ignores_dialogue). Battery 1192/1192. Purely additive: git shows only two NEW files.
