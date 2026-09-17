@@ -108,4 +108,10 @@ def build_demo_project(registry):
     cue = P.editorial.cue(s3, "reconciliation-theme-temp", ["EMOTIONAL", "THEME"], "demo:letter#cue1", pv, clearance="TEMP")
     P.editorial.approve_cue(cue["cue_id"], "director", "demo:letter#ap1", pv)
     P.editorial.approve_cue(cue["cue_id"], "editor", "demo:letter#ap2", pv)
+
+    # --- setup / payoff (§002/§003): the letter is set up in S1 and paid off in S3; a lone photograph in S1
+    # is set up but never paid off (a POSSIBLE orphan — may be intentional, never called a defect) ---
+    P.film.mark(s1, "the letter", "SETUP", "demo:letter#m1", pv, note="Alex finds it behind the portrait")
+    P.film.mark(s3, "the letter", "PAYOFF", "demo:letter#m2", pv, note="Alex uses it to tell Sam the truth")
+    P.film.mark(s1, "the photograph", "SETUP", "demo:letter#m3", pv, note="a photograph sits on the desk, unremarked")
     return rec

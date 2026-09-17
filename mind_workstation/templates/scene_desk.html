@@ -10,7 +10,7 @@
 <h2>Who is present</h2>
 <div class="card">
   {% if characters %}
-  <p>{% for c in characters %}{{ c.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  <p>{% for c in characters %}<a href="{{ url_for('character_detail', project_id=project.project_id, character_id=c.id) }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
   {% else %}
   <p class="muted">No characters evidenced in this scene.</p>
   {% endif %}
@@ -43,11 +43,18 @@
   </form>
 </div>
 
-<h2>What Mind hasn't been asked about yet</h2>
+<h2>Explore this scene across MIND</h2>
 <div class="card">
-  <p><a href="{{ url_for('who_knows', project_id=project.project_id, scene_ref=scene.scene_ref) }}">Who knows what at this moment &rarr;</a></p>
-  <p><a href="{{ url_for('director_desk', project_id=project.project_id, scene_ref=scene.scene_ref) }}">Director Desk (coverage, visibility) &rarr;</a></p>
-  <p class="muted">Setup/payoff and causal connections for a scene are shown from the Story and Continuity
-  surfaces. Nothing is invented to fill this space (§067).</p>
+  <p class="muted">The same scene, seen through every kind of cinematic intelligence:</p>
+  <p><a href="{{ url_for('who_knows', project_id=project.project_id, scene_ref=scene.scene_ref) }}">Who knows what at this moment &rarr;</a> <span class="muted">— characters, audience, world</span></p>
+  <p><a href="{{ url_for('director_desk', project_id=project.project_id, scene_ref=scene.scene_ref) }}">Director Desk &rarr;</a> <span class="muted">— coverage, shot necessity, who can see whom</span></p>
+  <p><a href="{{ url_for('story', project_id=project.project_id) }}">Story &amp; causality &rarr;</a> <span class="muted">— events and causal links</span></p>
+  <p><a href="{{ url_for('setup_payoff', project_id=project.project_id) }}">Setup &amp; Payoff &rarr;</a> <span class="muted">— what's set up and paid off</span></p>
+  <p><a href="{{ url_for('audience', project_id=project.project_id) }}">Audience &rarr;</a> &middot;
+     <a href="{{ url_for('edit_room', project_id=project.project_id) }}">Edit Room &rarr;</a> &middot;
+     <a href="{{ url_for('sound_desk', project_id=project.project_id) }}">Sound &rarr;</a> &middot;
+     <a href="{{ url_for('what_if', project_id=project.project_id) }}">What-If &rarr;</a></p>
+  <p class="muted" style="margin-top:8px">Nothing is invented to fill this space — each surface shows only what
+  MIND can evidence for this scene (§067).</p>
 </div>
 {% endblock %}

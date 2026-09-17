@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Setup &amp; Payoff — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Setup &amp; Payoff</h1>
+<p class="muted">What the film sets up, and what pays it off. Everything here is MIND's interpretation, not
+fact — a setup with no payoff may be entirely intentional, and an object appearing twice is not by itself a
+setup. MIND flags possibilities for your judgment; it never says something "must be fixed".</p>
+
+{% if sp.elements %}
+<div class="card">
+  {% for e in sp.elements %}
+  <div style="margin:12px 0; padding-bottom:10px; border-bottom:1px solid var(--border)">
+    <p style="margin:0 0 6px">
+      <strong>{{ e.element }}</strong>
+      {% if e.status == "PAID_OFF" %}<span class="pill ok">set up &amp; paid off</span>
+      {% elif e.status == "POSSIBLY_UNRESOLVED" %}<span class="pill warn">possibly unresolved</span>
+      {% elif e.status == "PAYOFF_WITHOUT_EVIDENCED_SETUP" %}<span class="pill warn">payoff without an evidenced setup</span>
+      {% elif e.status == "POSSIBLY_OVER_REPEATED" %}<span class="pill warn">possibly over-repeated</span>
+      {% else %}<span class="pill off">tracked</span>{% endif %}
+    </p>
+    {% for m in e.marks %}
+    <p style="margin:2px 0 2px 12px" class="muted">
+      <span class="pill off">{{ m.role | lower }}</span>
+      <a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=m.scene_ref) }}">{{ m.heading }}</a>
+    </p>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <p class="muted">These are MIND's <strong>interpretations</strong> ({{ sp.truth | lower | replace("_", " ") }}).
+  "Possibly unresolved" means a setup MIND found no payoff for — which may be exactly what you intend.</p>
+</div>
+{% else %}
+<div class="card">
+  <p class="muted">No setups or payoffs have been marked in this project yet. MIND does not guess them from
+  repetition — an element is only tracked here when a source marks its role.</p>
+</div>
+{% endif %}
+{% endblock %}

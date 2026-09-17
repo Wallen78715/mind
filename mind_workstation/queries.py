@@ -382,6 +382,28 @@ def sound_view(P):
     return {"scenes": per_scene, "cues": cues}
 
 
+def setup_payoff_view(P):
+    """§002/§003: the Setup & Payoff desk over FilmMind.setup_payoff_analysis(). Every verdict is the engine's
+    own CREATIVE_JUDGMENT — a setup without a payoff MAY be intentional; repetition is NOT automatically a
+    setup. The workstation never upgrades POSSIBLE/AMBIGUOUS/DERIVED into ESTABLISHED FACT. Read-only."""
+    scenes = {s["scene_ref"]: s for s in P.report("scenes")["scenes"]}
+    analysis = P.film.setup_payoff_analysis()
+    elements = []
+    for el, marks in sorted(analysis["elements"].items()):
+        rows = [{"scene_ref": m["scene_ref"], "heading": scenes.get(m["scene_ref"], {}).get("heading", m["scene_ref"]),
+                 "role": m["role"], "screen_order": m["screen_order"]} for m in marks]
+        roles = [m["role"] for m in marks]
+        status = "PAID_OFF" if ("SETUP" in roles and "PAYOFF" in roles) else \
+                 "POSSIBLY_UNRESOLVED" if el in analysis["possible_orphan_setups"] else \
+                 "PAYOFF_WITHOUT_EVIDENCED_SETUP" if el in analysis["possible_unsupported_payoffs"] else \
+                 "POSSIBLY_OVER_REPEATED" if el in analysis["possible_over_repetition"] else "TRACKED"
+        elements.append({"element": el, "marks": rows, "status": status})
+    return {"elements": elements, "truth": analysis["truth"],
+            "orphan_count": len(analysis["possible_orphan_setups"]),
+            "unsupported_count": len(analysis["possible_unsupported_payoffs"])}
+
+
+
 
 
 

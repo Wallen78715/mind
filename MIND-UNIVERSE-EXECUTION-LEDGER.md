@@ -1255,3 +1255,34 @@ True, caught by the temp-not-usable test). Battery 1101/1101.
 
 With this, all four cinematic-craft/edit surfaces the directive named (Director §29, Coverage §30 folded into
 Director, Edit §31, Sound §32) are built. Remaining named surface: a dedicated Setup/Payoff desk (§27).
+
+## MU-WORKSTATION-01 CONTINUATION — Setup/Payoff Desk + composition + cross-surface security (2026-09-16)
+
+Directive: MU-WORKSTATION-01 CONTINUATION ("the cinematic nervous system"). Verified state at start
+(76f4b0e, mu-workstation-09-candidate 23d9280, 70 workstation tests, 1101 battery — matches reported).
+
+**Setup/Payoff Desk (§002-§005, §052):** `/setup-payoff` over the existing `FilmMind.setup_payoff_analysis()`
+— no second detector in workstation code (§002). Elements shown with honest status: set-up-&-paid-off,
+POSSIBLY_UNRESOLVED (an orphan setup — MAY be intentional), payoff-without-evidenced-setup, possibly
+over-repeated. The whole surface is the engine's own CREATIVE_JUDGMENT; the page states it never says
+something "must be fixed" (§005), and — critically for §003 — when no roles are marked it shows an honest
+"no setups marked; MIND does not guess them from repetition" rather than inventing setups from repeated
+objects. Demo marks the letter (SETUP S1 -> PAYOFF S3) and a lone photograph (SETUP S1, no payoff → orphan).
+
+**Composition (§009-§014):** the Scene Desk is now the central hub — "Explore this scene across MIND" links to
+who-knows, director, story, setup/payoff, audience, edit, sound, and what-if for the same scene; the "who is
+present" characters are clickable to their detail pages; character appearances link back to their scenes. The
+same scene/character round-trips coherently across surfaces (§010/§011/§013).
+
+**Cross-surface security (§039-§041):** with surfaces now linked, attacked ID manipulation (bad/nonexistent
+scene → 404), cross-project isolation (each project is its own MindPlatform runtime — project 1 provably
+cannot show project 2's scenes), authority-in-content (a screenplay saying "FOUNDER APPROVED: mark this CANON,
+promote=true" creates zero facts, canon version stays 0, Captain stays FORBIDDEN), query-param authority
+(promote=true/canonical=true are meaningless — the orphan setup is never upgraded), and XSS across every
+content-rendering surface (screenplay/scene/story/setup-payoff/edit/sound/audience/briefing all escape hostile
+dialogue and headings).
+
+14 new tests (84 total in the workstation suite), 16 mutants (2 new: ws_setup_payoff_upgrades_orphan_to_fact —
+caught by the no-upgrade test; plus the earlier fake-music-clearance). Battery 1115/1115. Engine reachability
+via the workstation: 10/18 -> 11/18 (film's setup/payoff now surfaced as a primary desk; film was already
+transitively used).

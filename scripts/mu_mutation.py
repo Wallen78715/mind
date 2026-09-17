@@ -1267,6 +1267,9 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_sound_fakes_music_clearance", "mind_workstation/queries.py",
      "             \"flags\": c[\"flags\"], \"usable_as_final\": c[\"usable_as_final\"]} for c in music[\"cues\"]]",
      "             \"flags\": c[\"flags\"], \"usable_as_final\": True} for c in music[\"cues\"]]", "FAKE_MUSIC_CLEARANCE"),
+    ("ws_setup_payoff_upgrades_orphan_to_fact", "mind_workstation/queries.py",
+     "        status = \"PAID_OFF\" if (\"SETUP\" in roles and \"PAYOFF\" in roles) else \\\n                 \"POSSIBLY_UNRESOLVED\" if el in analysis[\"possible_orphan_setups\"] else \\",
+     "        status = \"PAID_OFF\" if (\"SETUP\" in roles and \"PAYOFF\" in roles) else \\\n                 \"PAID_OFF\" if el in analysis[\"possible_orphan_setups\"] else \\", "SETUP_UPGRADED_TO_FACT"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

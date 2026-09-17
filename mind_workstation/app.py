@@ -356,4 +356,14 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         return render_template("sound.html", project=rec, sound=q.sound_view(P))
 
+    # ---- Setup & Payoff Desk (§002/§003) ----
+    @app.get("/projects/<project_id>/setup-payoff")
+    def setup_payoff(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        return render_template("setup_payoff.html", project=rec, sp=q.setup_payoff_view(P))
+
     return app
