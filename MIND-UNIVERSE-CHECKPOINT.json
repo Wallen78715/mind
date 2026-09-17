@@ -2570,6 +2570,85 @@
    "generated_at": 1789682358.1380012,
    "packet": "MU-DRAFT-01 Step 5 \u2014 the draft SURFACE; steps 1-5 complete and filmmaker-reachable",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
+  },
+  {
+   "candidate": {
+    "branch": "mu-draft-01",
+    "built": "read-only production desk over engines that were built and mutation-guarded but referenced ZERO times in the workstation: friction, impossible (formal contradiction sets), blast_radius, decisions_report; continuity was the only one previously surfaced",
+    "checkpoint_gate": {
+     "chained_to": "MU-DRAFT-01 Step 5 checkpoint 17031f0",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1219
+     },
+     "changed_since": "17031f0",
+     "note": "42 mutants \u2014 production_mind.py and queries.py were modified, so every mutant targeting them was re-run; 0 survived",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 42,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 42
+    },
+    "gate": {
+     "digest": "3141f82101ee6a19cfdc13de0ffb2998d68cf885c4c8b27dee02f6888cc5a63b",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1219
+    },
+    "harness_self_test": true,
+    "honesty_rules_mutation_guarded": [
+     "a recorded friction is an observation, never a scheduling conclusion",
+     "a contradiction set is explained, never resolved \u2014 MIND will not say which requirement to drop",
+     "empty means nothing was entered, never 'no problems'",
+     "no fabricated scheduling, budgeting or call sheets (asserted by test)"
+    ],
+    "live_proof": "30/30 (was 27/27)",
+    "regression_found_and_fixed": {
+     "defect": "the Executive Briefing returned 500 after ANY draft import",
+     "fix": "an observation bound to a removed scene is UNPLACEABLE, not a crash \u2014 treated like an unanchored scene",
+     "guard": "pm_continuity_crashes_on_removed_scene (KILLED) + a test asserting all 12 surfaces return 200 after a revision that removes scenes",
+     "introduced_by": "MU-DRAFT-01; unnoticed because no test imported a draft and then loaded another page",
+     "root_cause": "a draft supersession removes scenes; continuity observations still referenced them, so continuity_report() raised FilmMindError('unknown scene'). executive_briefing() calls continuity_report()."
+    },
+    "scope": "Step 1 of the MU-PRODUCTION-01 scoping plan. NOT built: shotlist import route (step 2), coverage reasoning (step 3).",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "2fbc5ede361eb520539fd73c58331438d7fb9ae6",
+    "tag": "mu-production-01-candidate"
+   },
+   "generated_at": 1789687587.7727773,
+   "packet": "MU-PRODUCTION-01 Step 1 \u2014 the production desk; plus a flagship-surface regression it exposed and fixed",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
   }
  ],
  "defects": {
@@ -2675,7 +2754,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-DRAFT-01 steps 1-5 COMPLETE and filmmaker-reachable, latest 17031f0 (tag mu-draft-04-candidate). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-PRODUCTION-01 Step 1 latest 2fbc5ed (tag mu-production-01-candidate). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

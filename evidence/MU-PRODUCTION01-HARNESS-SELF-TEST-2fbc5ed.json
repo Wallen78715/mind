@@ -1,0 +1,61 @@
+{
+ "self_test": [
+  {
+   "control": "ctl_killed_traversal_check_removed",
+   "expected": "KILLED",
+   "got": "KILLED",
+   "reason": "battery failed as required",
+   "pass": true
+  },
+  {
+   "control": "ctl_survived_noop_docstring",
+   "expected": "SURVIVED",
+   "got": "SURVIVED",
+   "reason": "battery stayed green",
+   "pass": true
+  },
+  {
+   "control": "ctl_malformed_syntax_error",
+   "expected": "MALFORMED_MUTANT",
+   "got": "MALFORMED_MUTANT",
+   "reason": "mutated file does not compile",
+   "pass": true
+  },
+  {
+   "control": "ctl_crash_at_import",
+   "expected": "MALFORMED_MUTANT",
+   "got": "MALFORMED_MUTANT",
+   "reason": "target crashed at import (crash \u2260 kill)",
+   "pass": true
+  },
+  {
+   "control": "ctl_not_applied_anchor_missing",
+   "expected": "NOT_APPLIED",
+   "got": "NOT_APPLIED",
+   "reason": "anchor not found in target",
+   "pass": true
+  },
+  {
+   "control": "ctl_not_applied_unreachable_module",
+   "expected": "NOT_APPLIED",
+   "got": "NOT_APPLIED",
+   "reason": "target module never imported by battery (unreachable \u2260 kill)",
+   "pass": true
+  },
+  {
+   "control": "ctl_timeout_hang_at_import",
+   "expected": "TIMEOUT",
+   "got": "TIMEOUT",
+   "reason": "battery exceeded time limit",
+   "pass": true
+  }
+ ],
+ "baseline": {
+  "green": true,
+  "ran": 1219,
+  "failures": 0,
+  "errors": 0,
+  "failing": []
+ },
+ "pass": true
+}
