@@ -1501,3 +1501,35 @@ a "security certified" claim.
 8 new tests (103 in the workstation suite), 3 new mutants ALL KILLED: ws_cross_site_state_change_allowed
 (disable the Origin guard), ws_forged_host_accepted (disable the Host guard), ws_hardening_guard_not_wired
 (bypass the before_request hook).
+
+## MU-ADVERSARIAL-PASS — attacking my own recent claims (2026-09-17)
+
+Applied the discipline that found the scale and hardening defects — attack the claim, don't trust it — to the
+NEWEST code, which had never had an adversarial pass.
+
+**PROBE 1 — ReDoS on the NL interpreter (code I wrote days ago). HELD.** Six adversarial inputs (5k-char
+names, "a-" x3000, unterminated patterns, quote bombs, repeated stop-words, a 200 KB question) all parsed in
+under 6 ms. The lazy quantifiers have explicit stop-conditions, so no catastrophic backtracking. No defect.
+
+**PROBE 2 — XSS coverage gap in MY OWN security test. CLOSED, no defect found.** The existing cross-surface
+XSS test attacked only 8 surfaces; /threads, /scenes/<r>/director, /scenes/<r>/who-knows, /objects,
+/characters, /search, /what-if and the per-entity detail pages had NEVER been attacked. Swept all 20 surfaces
+with hostile markup planted in scene headings, dialogue, a project name, an OBJECT name, a proposition VALUE,
+a setup/payoff element, a sound description and a shot label. Result: 0 surfaces leak raw markup — Jinja2
+autoescaping holds everywhere, including on the never-before-attacked surfaces. The claim is now actually
+tested rather than assumed.
+
+**PROBE 3 — a CONFIRMED defect found: the Story Threads page emitted its own broken links.** The thread detail
+route took subject/predicate/value as PATH SEGMENTS, so any proposition whose value contained "/" produced a
+404 — from a link the page itself generated. Demonstrated with entirely BENIGN, realistic data:
+LOCATION = "KITCHEN/HALLWAY" -> 404, MEETING_DATE = "12/05" -> 404 (PLAIN = "BOATHOUSE" -> 200). Not a
+security hole (404 is safe) but broken navigation on ordinary screenplay data.
+
+REPAIR: the detail route is now `/projects/<id>/thread?subject=&predicate=&value=`, using query parameters so
+URL-encoding handles any character in either the predicate or the value. Verified: all four awkward cases now
+resolve 200, including "/" , "&", "=" and "?" in values. Templates needed no change (url_for already passed
+named args and now emits them as an encoded query string). Tests and the live-server proof updated to the new
+shape; live proof still 24/24.
+
+3 new tests (106 in the workstation suite) asserting the real property — EVERY link the threads page emits
+must resolve — plus special-character navigability and required-parameter handling. Battery 1169/1169.

@@ -193,9 +193,10 @@ def main():
             # Story Thread / reveal-trace over a real socket (the top-gap-closing view)
             thr = urllib.request.urlopen("http://127.0.0.1:%d%s/threads" % (port, demo_location))
             thr_body = thr.read().decode()
-            tm = _re.search(r'/threads/(ent_[a-f0-9]+)/MONEY_LOCATION/BOATHOUSE', thr_body)
+            tm = _re.search(r'subject=(ent_[a-f0-9]+)&amp;predicate=MONEY_LOCATION&amp;value=BOATHOUSE', thr_body)
             if tm:
-                td = urllib.request.urlopen("http://127.0.0.1:%d%s%s" % (port, demo_location.rstrip('/'), tm.group(0)) if False else "http://127.0.0.1:%d/projects/%s%s" % (port, demo_location.rsplit('/',1)[-1], tm.group(0)))
+                td = urllib.request.urlopen("http://127.0.0.1:%d/projects/%s/thread?subject=%s&predicate=MONEY_LOCATION&value=BOATHOUSE"
+                                            % (port, demo_location.rsplit('/',1)[-1], tm.group(1)))
                 td_body = " ".join(td.read().decode().split()).lower()
                 record("real_http_story_thread", "who learns it" in td_body and "when the audience learns" in td_body and "observation" in td_body,
                       "story thread over a real socket follows one fact across character path, audience path, and world")

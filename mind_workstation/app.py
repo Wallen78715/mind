@@ -387,11 +387,19 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         return render_template("threads.html", project=rec, threads=q.traceable_threads(P))
 
-    @app.get("/projects/<project_id>/threads/<subject>/<predicate>/<value>")
-    def story_thread(project_id, subject, predicate, value):
+    @app.get("/projects/<project_id>/thread")
+    def story_thread(project_id):
+        """Thread detail. Subject/predicate/value arrive as QUERY PARAMETERS, not path segments: a
+        proposition value can legitimately contain '/' (e.g. LOCATION = KITCHEN/HALLWAY, or a date 12/05),
+        and path segments silently broke those links (confirmed defect: the page emitted its own 404s)."""
         try:
             rec = registry.get(project_id)
         except ProjectError:
+            abort(404)
+        subject = request.args.get("subject", "")
+        predicate = request.args.get("predicate", "")
+        value = request.args.get("value", "")
+        if not subject or not predicate:
             abort(404)
         P = _platform(rec)
         try:

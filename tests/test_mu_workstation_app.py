@@ -830,7 +830,8 @@ class StoryThreadTests(_Base):
     def _money_thread_url(self):
         import re
         r = self.c.get("/projects/%s/threads" % self.pid)
-        return re.search(rb'/threads/(ent_[a-f0-9]+)/MONEY_LOCATION/BOATHOUSE', r.data).group(0).decode()
+        sub = re.search(rb'subject=(ent_[a-f0-9]+)&amp;predicate=MONEY_LOCATION&amp;value=BOATHOUSE', r.data).group(1).decode()
+        return "/thread?subject=%s&predicate=MONEY_LOCATION&value=BOATHOUSE" % sub
 
     def test_threads_list_shows_traceable_facts(self):
         r = self.c.get("/projects/%s/threads" % self.pid)
@@ -849,13 +850,13 @@ class StoryThreadTests(_Base):
 
     def test_who_knows_grid_proposition_links_to_its_thread(self):
         r = self.c.get("/projects/%s/scenes/S1/who-knows" % self.pid)
-        self.assertIn(b"/threads/ent_", r.data)
+        self.assertIn(b"/thread?subject=ent_", r.data)
 
     def test_story_thread_honest_when_no_path(self):
         import re
         r = self.c.get("/projects/%s/threads" % self.pid)
-        subject = re.search(rb'/threads/(ent_[a-f0-9]+)/', r.data).group(1).decode()
-        r2 = self.c.get("/projects/%s/threads/%s/NO_SUCH_PRED/NOPE" % (self.pid, subject))
+        subject = re.search(rb'subject=(ent_[a-f0-9]+)', r.data).group(1).decode()
+        r2 = self.c.get("/projects/%s/thread?subject=%s&predicate=NO_SUCH_PRED&value=NOPE" % (self.pid, subject))
         self.assertEqual(r2.status_code, 200)
         self.assertIn(b"nothing to trace", r2.data.lower())
 
@@ -869,7 +870,7 @@ class StoryThreadTests(_Base):
         P = MindPlatform(rec["runtime_root"], rec["project_id"])
         import re
         r = self.c.get("/projects/%s/threads" % self.pid)
-        subj = re.search(rb'/threads/(ent_[a-f0-9]+)/MONEY_LOCATION/BOATHOUSE', r.data).group(1).decode()
+        subj = re.search(rb'subject=(ent_[a-f0-9]+)&amp;predicate=MONEY_LOCATION', r.data).group(1).decode()
         view = q.story_thread_view(P, subj, "MONEY_LOCATION", "BOATHOUSE")
         self.assertTrue(view["has_thread"])
         # character path is Alex (learns via OBSERVATION); audience path includes the study scene
@@ -877,7 +878,7 @@ class StoryThreadTests(_Base):
         self.assertTrue(len(view["audience_path"]) >= 1)
 
     def test_story_thread_unknown_subject_404s(self):
-        r = self.c.get("/projects/%s/threads/ent_nope/X/Y" % self.pid)
+        r = self.c.get("/projects/%s/thread?subject=ent_nope&predicate=X&value=Y" % self.pid)
         self.assertEqual(r.status_code, 404)
 
     def test_story_thread_escapes_hostile_content(self):
@@ -1006,3 +1007,52 @@ class BrowserOriginHardeningTests(_Base):
         self.assertIsNone(check_request("POST", "localhost", "http://localhost:5055", None))
         self.assertEqual(check_request("POST", "localhost", "https://evil.example", None)[0], 403)
         self.assertEqual(check_request("GET", "evil.example", None, None)[0], 403)
+
+
+class ThreadLinkRobustnessTests(_Base):
+    """Regression for a CONFIRMED defect: the Story Threads page emitted links that 404'd whenever a
+    proposition value contained '/' (e.g. LOCATION = KITCHEN/HALLWAY, or a date 12/05). A page must never
+    generate its own broken navigation. Fixed by passing subject/predicate/value as query parameters."""
+
+    def _project_with_awkward_values(self):
+        import html as _html
+        from mind_universe.epistemic import make_provenance
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        r = self.import_project("awkward", b"INT. ROOM - DAY\n\nALEX\nHi.\n", "a.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        pv = make_provenance("a:src", "NOTES", rec["project_id"], "1", "d")
+        P.register_source("a:", "NOTES", "1", "t", family_prefix=True)
+        alex = P.universe.resolve_name("ALEX")["candidates"][0]
+        for pred, val in [("LOCATION", "KITCHEN/HALLWAY"), ("MEETING_DATE", "12/05"),
+                          ("ODD", "a&b=c?d"), ("PLAIN", "BOATHOUSE")]:
+            prop = P.knowledge.proposition(alex, pred, val)
+            P.universe.assert_fact(alex, pred, val, pv, valid_from=1.0)
+            P.knowledge.acquire(alex, prop, "KNOWS", "OBSERVATION", 1.0, "a:src#%s" % pred, pv)
+        P.film.anchor_story_time("S1", 1.0, "a:src#t", pv)
+        return pid
+
+    def test_every_emitted_thread_link_actually_resolves(self):
+        import re, html as _html
+        pid = self._project_with_awkward_values()
+        body = self.c.get("/projects/%s/threads" % pid).data.decode()
+        links = [_html.unescape(u) for u in re.findall(r'href="(/projects/[^"]*/thread\?[^"]+)"', body)]
+        self.assertEqual(len(links), 4, "expected a link per proposition")
+        for url in links:
+            self.assertEqual(self.c.get(url).status_code, 200,
+                             "the threads page emitted a link that does not resolve: %s" % url)
+
+    def test_slash_and_special_characters_in_values_are_navigable(self):
+        pid = self._project_with_awkward_values()
+        import re
+        sub = re.search(rb'subject=(ent_[a-f0-9]+)', self.c.get("/projects/%s/threads" % pid).data).group(1).decode()
+        for pred, val in [("LOCATION", "KITCHEN/HALLWAY"), ("MEETING_DATE", "12/05"), ("ODD", "a&b=c?d")]:
+            r = self.c.get("/projects/%s/thread" % pid, query_string={"subject": sub, "predicate": pred, "value": val})
+            self.assertEqual(r.status_code, 200, "%s=%s not navigable" % (pred, val))
+
+    def test_thread_requires_subject_and_predicate(self):
+        pid = self._project_with_awkward_values()
+        self.assertEqual(self.c.get("/projects/%s/thread" % pid).status_code, 404)
+        self.assertEqual(self.c.get("/projects/%s/thread?subject=ent_x" % pid).status_code, 404)
