@@ -1533,3 +1533,45 @@ shape; live proof still 24/24.
 
 3 new tests (106 in the workstation suite) asserting the real property — EVERY link the threads page emits
 must resolve — plus special-character navigability and required-parameter handling. Battery 1169/1169.
+
+## MU-ADVERSARIAL-PASS 2 — canon isolation under stress, ingestion abuse, and a CONFIRMED quadratic-ingest finding (2026-09-17)
+
+**PROBE 1 — the flagship canon-safety claim, under STRESS. HELD.** "What-if never becomes what-is" had only
+ever been verified once, at demo scale. Attacked it properly: 12 what-ifs across 3 rounds over EVERY removable
+event, fingerprinting MAIN canon (facts/events/relations) after EACH one; then read 12 counterfactual views
+repeatedly. Canon stayed byte-identical throughout, reads did not contaminate, canonical surfaces still showed
+canonical truth, and the events still occur on MAIN. No defect.
+
+**PROBE 2 — ingestion abuse beyond the XXE case already covered. MOSTLY HELD.** Deeply nested FDX (1,000 and
+20,000 levels) -> accepted, no crash, no stack trace. Wide FDX (50,000 paragraphs) -> 232 ms. Oversized upload
+(~19 MB vs the 16 MB cap) -> clean **413**, no stack trace (the MAX_CONTENT_LENGTH guard works). 1 MB single
+line -> fine. No raw tracebacks anywhere (§68 holds).
+
+**PROBE 3 — CONFIRMED DEFECT: ingest is O(n^2) in scene count.** Found because the 5,000-scene case timed out.
+Measured the complexity class rather than guessing: 100 scenes 0.64 s | 200 2.16 s | 400 7.82 s | 800 29.29 s
+— ratio ~3.7x per doubling (linear would be 2.0x). Extrapolated: ~5,000 scenes ≈ 18 minutes.
+
+ROOT CAUSE (profiled, not guessed): `GovernedStore.write_json` re-serialises the WHOLE store on every record.
+A 300-scene ingest performs **1,204 whole-store writes**, with **19.4 s of 21.2 s inside json.dump**.
+
+**DECISION: REPORT + PROPOSE, do NOT unilaterally optimise.** That per-record write is a DELIBERATE safety
+property, documented in the code itself: "Durable atomic write: temp file, fsync(file), rename, fsync(directory).
+A crash at any point leaves either the old document or the new one — never a partial one (TEFLON: nothing
+half-written sticks)", plus per-namespace locking so concurrent updates are not lost. Both are protected by
+existing hardening mutants (hard_store_lock_removed, hard_mutate_reads_outside_lock). Batching/buffering writes
+would trade that durability guarantee for speed — a conscious architectural decision requiring authorisation,
+not a silent optimisation. This is exactly the STOP -> REPORT -> PROPOSE case.
+
+PRACTICAL IMPACT (honest): a typical feature screenplay is ~100-200 scenes => ~0.6-2.2 s, entirely usable. Only
+long/episodic projects (400+ scenes) become slow. No real use is blocked; nothing is being hidden.
+
+SAFE FIX OPTIONS for a future authorised pass (each preserves durability): (a) append-only per-store journal
+with periodic compaction; (b) a single transaction boundary around a whole ingest, fsynced once at the end,
+with crash-recovery semantics defined; (c) per-record files instead of one whole-store document. Each changes
+persistence architecture, which prior directives listed as a stop condition.
+
+Added `tests/test_ingest_scaling_characterisation.py` (3 tests, DETERMINISTIC — counts whole-store writes, not
+wall-clock, so not flaky): pins that write count grows with scene count (the documented cause), asserts the
+durability property is still in place (so the tradeoff cannot be silently changed), and guards that a realistic
+120-scene feature stays practical. Battery 1172/1172. One of my own test bugs caught and fixed (guessed class
+name `OwnedStore`; the real one is `GovernedStore`).
