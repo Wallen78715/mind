@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import state_pill, prop_text %}
+{% block title %}Audience — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Audience</h1>
+<p class="muted">What the audience learns as the film plays, and where they know more than the people on screen.
+This is screenplay-derived audience information — not a claim about real viewer psychology.</p>
+
+<h2>What the audience learns</h2>
+<div class="card">
+  {% if audience.exposures %}
+  {% for e in audience.exposures %}
+  <p style="margin:6px 0"><a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=e.scene_ref) }}">{{ e.heading }}</a>
+    &mdash; {% for p in e.new %}{{ prop_text(p) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">{{ audience.total_revealed }} distinct thing(s) revealed to the audience across the film.</p>
+  {% else %}
+  <p class="muted">No audience-facing reveals recorded yet.</p>
+  {% endif %}
+</div>
+
+<h2>Dramatic irony</h2>
+<div class="card">
+  {% if audience.irony %}
+  {% for i in audience.irony %}
+  <p style="margin:6px 0"><a href="{{ url_for('who_knows', project_id=project.project_id, scene_ref=i.scene_ref) }}">{{ i.heading }}</a>
+    &mdash; the audience knows <strong>{{ prop_text(i.proposition) }}</strong>, but {{ i.character }} {{ state_pill(i.character_state) }}.</p>
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">Each row is a moment where the audience is ahead of a character
+  present in the scene. MIND only reports this where the underlying knowledge states support it.</p>
+  {% else %}
+  <p class="muted">MIND finds no evidenced dramatic irony in this project — the audience and the characters
+  present know the same things at each anchored scene.</p>
+  {% endif %}
+</div>
+{% endblock %}

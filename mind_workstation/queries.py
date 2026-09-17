@@ -242,3 +242,56 @@ def list_counterfactuals(P):
     return out
 
 
+def audience_view(P):
+    """§20/§21: what the audience learns across the film (information_load) and, at each scene, where the
+    audience is AHEAD of the characters present (dramatic irony). Every value from a real engine call."""
+    load = P.cross.information_load()
+    scenes = sorted((s for s in P.report("scenes")["scenes"] if s["story_time"] is not None),
+                    key=lambda s: s["screen_order"])
+    irony = []
+    for s in scenes:
+        for cid in s["characters"]:
+            lead = P.cross.audience_lead(cid, s["scene_ref"])
+            if lead.get("lead"):
+                for row in lead["lead"]:
+                    irony.append({"scene_ref": s["scene_ref"], "heading": s["heading"],
+                                  "character": _entity_name(P, cid),
+                                  "proposition": _resolve_prop(P, row["proposition"]),
+                                  "character_state": row["character_state"]})
+    exposures = []
+    for row in load["scenes"]:
+        if row["new_propositions"]:
+            sc = next((s for s in P.report("scenes")["scenes"] if s["scene_ref"] == row["scene_ref"]), None)
+            exposures.append({"scene_ref": row["scene_ref"], "heading": sc["heading"] if sc else row["scene_ref"],
+                              "new": [_resolve_prop(P, p) for p in row["new_propositions"]]})
+    return {"exposures": exposures, "total_revealed": load["total"], "irony": irony}
+
+
+def executive_briefing(P):
+    """§35: the handful of things that actually matter, composed from surfaces already built — never a data
+    dump. Story state (event/link/contradiction counts), knowledge asymmetries (dramatic irony), continuity
+    risks (unexplained attribute changes), and honest connection boundaries. Composition only; no new
+    reasoning — each figure is a count/read of an existing engine result."""
+    events = P.universe._load("events")
+    links = P.causality._load("links")
+    contradictions = P.causality.detect_contradictions()["findings"]
+    # continuity risks: unexplained attribute changes from the (already-fixed) continuity report
+    cont = P.production.continuity_report()
+    unexplained = [f for f in cont["findings"] if f.get("kind", "").endswith("UNEXPLAINED")]
+    # knowledge asymmetries: distinct (character, proposition) pairs where the audience currently leads
+    aud = audience_view(P)
+    d = P.doctor()
+    return {
+        "story": {"events": len(events), "causal_links": len(links), "contradictions": len(contradictions),
+                  "contradiction_detail": contradictions},
+        "irony_count": len(aud["irony"]), "irony": aud["irony"][:8],
+        "continuity_risks": len(unexplained),
+        "continuity_detail": [{"subject": _entity_name(P, f["subject"]), "attribute": f["attribute"],
+                               "from": f["from"], "to": f["to"]} for f in unexplained][:8],
+        "connections": {"captain_write": d["captain"]["write"], "hollywood_zero": d["hollywood_zero"]["status"],
+                        "model": d["model_provider"]["state"]},
+        "scene_count": len(P.report("scenes")["scenes"]),
+    }
+
+
+

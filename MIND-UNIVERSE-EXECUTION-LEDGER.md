@@ -1124,3 +1124,31 @@ assertions (expecting downstream effects from the ENABLES-only demo) was wrong, 
 correctly followed only CAUSES/REQUIRES; fixed by strengthening the demo, not by weakening the engine.
 
 7 new tests (45 total in the workstation suite), 10 mutants (1 new), all killed. Battery 1076/1076.
+
+## MU-WORKSTATION-01 — Audience surface (§20/§21) + Executive Briefing (§35) (2026-09-16)
+
+Build order steps 10 (§20 audience) and 19 (§35 briefing). The briefing is the natural capstone: it composes
+figures from surfaces already built (story counts, contradictions, continuity risks, dramatic irony, honest
+connection state) rather than computing anything new — a summary with drill-down links, never a data dump.
+
+- `/audience` — what the audience learns across the film (information_load), and where the audience is ahead of
+  characters present (dramatic irony via audience_lead). Clearly labelled as screenplay-derived audience
+  modelling, not a claim about real viewer psychology.
+- `/briefing` — scenes/events/links/contradictions at a glance; a "what needs a human eye" section listing
+  real contradictions and unexplained continuity changes with links to review; dramatic-irony count; and the
+  honest Captain/HZ/model connection state with an explicit note that no language model was involved.
+
+**Finding (recorded, §36 duplicated-concepts): TWO audience ledgers exist.** `KnowledgeEngine.audience_learns
+(prop, at, scene_ref, prov)` writes a story-time-based ledger consumed by `knowledge.audience_knows`;
+`FilmMind.audience_learns(prop, scene_ref, prov)` writes a SCREEN-order-based ledger consumed by
+`cross_checks.information_load` and `audience_lead` (which the Audience surface reads). They are separate stores
+that never see each other. This is legitimate design — the two ledgers answer different questions (audience
+knowledge at a story moment vs audience information exposure by screen order) — but it is exactly the kind of
+duplication a workstation builder trips on: the demo initially called only the knowledge-engine version, so the
+Audience surface (reading the film-engine ledger) correctly showed nothing. This was a FIXTURE mistake, not a
+product defect — the product behaved correctly for each ledger. Fixed by having the demo call BOTH ledgers, and
+recording the two-ledger reality here so the eventual §36 duplicated-concepts note for the workstation is
+accurate. No product code changed.
+
+5 new tests (50 total in the workstation suite), 12 mutants (1 new: ws_briefing_hides_continuity_risks —
+guards the briefing surfacing real continuity risks rather than blanking them). Battery 1081/1081.

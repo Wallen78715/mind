@@ -1255,6 +1255,9 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_counterfactual_confuses_branch_with_main", "mind_workstation/queries.py",
      "        main = P.causality.event_occurred(eid, branch=\"main\")\n        branch = P.causality.event_occurred(eid, branch=cf[\"branch_id\"])",
      "        main = P.causality.event_occurred(eid, branch=cf[\"branch_id\"])\n        branch = P.causality.event_occurred(eid, branch=cf[\"branch_id\"])", "CANON_BRANCH_CONFUSION"),
+    ("ws_briefing_hides_continuity_risks", "mind_workstation/queries.py",
+     "    unexplained = [f for f in cont[\"findings\"] if f.get(\"kind\", \"\").endswith(\"UNEXPLAINED\")]",
+     "    unexplained = []", "BRIEFING_HIDES_RISK"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

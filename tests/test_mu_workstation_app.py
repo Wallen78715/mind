@@ -461,3 +461,64 @@ class WhatIfLabTests(_Base):
     def test_what_if_surface_escapes_hostile_content(self):
         r = self.c.get("/projects/%s/what-if" % self.pid)
         self.assertNotIn(b"<script>", r.data)
+
+
+class AudienceAndBriefingTests(_Base):
+    def setUp(self):
+        super().setUp()
+        r = self.c.post("/demo", follow_redirects=False)
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+
+    def test_audience_shows_reveals_and_dramatic_irony(self):
+        r = self.c.get("/projects/%s/audience" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        body = r.data.decode().lower()
+        self.assertIn("what the audience learns", body)
+        self.assertIn("money location", body)          # the reveal
+        self.assertIn("dramatic irony", body)
+        self.assertIn("sam", body)                      # Sam is behind the audience
+
+    def test_briefing_is_a_summary_with_drilldowns_not_a_dump(self):
+        r = self.c.get("/projects/%s/briefing" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        body = r.data.decode()
+        self.assertIn(b"Executive briefing", r.data)
+        self.assertIn(b"Scenes", r.data)
+        self.assertIn(b"dramatic irony", r.data.lower())          # irony surfaced
+        self.assertIn(b"FORBIDDEN", r.data)                       # honest connection state
+        self.assertIn(b"NOT CONNECTED", r.data)
+        self.assertIn(b"no language model was involved", r.data.lower())
+
+    def test_briefing_surfaces_a_real_contradiction_and_continuity_risk(self):
+        from mind_universe.platform import MindPlatform
+        from mind_universe.epistemic import make_provenance
+        from mind_workstation.projects import ProjectRegistry
+        r = self.import_project("brief-contra", b"INT. X - DAY\n\nALEX\nHi.\n", "c.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        pv = make_provenance("c:s", "NOTES", rec["project_id"], "1", "d")
+        box = P.universe.create_entity("OBJECT", "Box", pv)["entity_id"]
+        P.universe.assert_fact(box, "location", "DRAWER", pv, valid_from=1.0, valid_to=10.0)
+        P.universe.assert_fact(box, "location", "POCKET", pv, valid_from=3.0, valid_to=8.0)
+        # also an unexplained continuity change: a prop moves between two scenes with no evidenced event
+        P.film.register_scene("SC90", 90, None, pv); P.film.register_scene("SC91", 91, None, pv)
+        P.film.anchor_story_time("SC90", 90.0, "c:s#a1", pv); P.film.anchor_story_time("SC91", 91.0, "c:s#a2", pv)
+        key = P.universe.create_entity("OBJECT", "Key", pv)["entity_id"]
+        P.production.observe_attribute(key, "SC90", "LOCATION", "DESK", "c:s#k1", pv)
+        P.production.observe_attribute(key, "SC91", "LOCATION", "SAFE", "c:s#k2", pv)
+        r2 = self.c.get("/projects/%s/briefing" % pid)
+        self.assertIn(b"contradiction", r2.data)
+        self.assertIn(b"review in Story", r2.data)
+        self.assertIn(b"continuity risk", r2.data.lower())        # the unexplained Key change surfaced
+
+    def test_briefing_honest_when_nothing_needs_attention(self):
+        r = self.import_project("clean-brief", b"INT. X - DAY\n\nALEX\nHi.\n", "clean.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.get("/projects/%s/briefing" % pid)
+        self.assertEqual(r2.status_code, 200)
+        self.assertIn(b"no proven contradictions or unexplained continuity", r2.data.lower())
+
+    def test_audience_and_briefing_escape_hostile_content(self):
+        self.assertNotIn(b"<script>", self.c.get("/projects/%s/audience" % self.pid).data)
+        self.assertNotIn(b"<script>", self.c.get("/projects/%s/briefing" % self.pid).data)

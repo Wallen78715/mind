@@ -46,7 +46,8 @@ def build_demo_project(registry):
     prop = P.knowledge.proposition(alex, "MONEY_LOCATION", "BOATHOUSE")
     P.universe.assert_fact(alex, "MONEY_LOCATION", "BOATHOUSE", pv, valid_from=1.0)
     P.knowledge.acquire(alex, prop, "KNOWS", "OBSERVATION", 1.0, "demo:letter#s1", pv)
-    P.knowledge.audience_learns(prop, 1.0, s1, pv)   # the audience sees it too — audience asymmetry vs Sam
+    P.knowledge.audience_learns(prop, 1.0, s1, pv)   # audience learns it too (knowledge ledger, story-time based)
+    P.film.audience_learns(prop, s1, pv)             # and the screen-order ledger the Audience surface reads (§36: two ledgers)
     sec = P.knowledge.define_secret(prop, [alex], 1.0, pv, "money location")
 
     # SAM's separate, old wrong belief (a different value for a different predicate — genuinely distinct)

@@ -38,9 +38,11 @@
   <p><a href="{{ url_for('screenplay_navigator', project_id=project.project_id) }}">Screenplay &rarr;</a></p>
   <p><a href="{{ url_for('characters', project_id=project.project_id) }}">Characters &amp; knowledge &rarr;</a></p>
   <p><a href="{{ url_for('story', project_id=project.project_id) }}">Story &amp; causality &rarr;</a></p>
+  <p><a href="{{ url_for('audience', project_id=project.project_id) }}">Audience &amp; dramatic irony &rarr;</a></p>
   <p><a href="{{ url_for('objects', project_id=project.project_id) }}">Objects &amp; continuity &rarr;</a></p>
   <p><a href="{{ url_for('what_if', project_id=project.project_id) }}">What-If Lab &rarr;</a></p>
-  <p class="muted">Audience, setup/payoff, director, edit, sound and briefing surfaces build from
-  here next — this is the project's home, the entry point every later view returns to.</p>
+  <p><a href="{{ url_for('briefing', project_id=project.project_id) }}"><strong>Executive briefing &rarr;</strong></a></p>
+  <p class="muted">Setup/payoff, director, edit and sound surfaces build from here next — this is the project's
+  home, the entry point every later view returns to.</p>
 </div>
 {% endblock %}

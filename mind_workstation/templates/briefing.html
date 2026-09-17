@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Briefing — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Executive briefing</h1>
+<p class="muted">The handful of things worth knowing about this project right now. Each figure links to the full
+detail — MIND never asks you to read the whole database.</p>
+
+<div class="grid">
+  <div class="stat"><div class="label">Scenes</div><div class="value">{{ brief.scene_count }}</div></div>
+  <div class="stat"><div class="label">Events</div><div class="value">{{ brief.story.events }}</div></div>
+  <div class="stat"><div class="label">Causal links</div><div class="value">{{ brief.story.causal_links }}</div></div>
+  <div class="stat"><div class="label">Contradictions</div>
+    <div class="value">{% if brief.story.contradictions %}<span class="pill warn">{{ brief.story.contradictions }}</span>{% else %}<span class="pill ok">0</span>{% endif %}</div></div>
+</div>
+
+<h2>What needs a human eye</h2>
+<div class="card">
+  {% if brief.story.contradictions %}
+  <p><span class="pill warn">{{ brief.story.contradictions }} contradiction(s)</span>
+    <a href="{{ url_for('story', project_id=project.project_id) }}">review in Story &rarr;</a></p>
+  {% for c in brief.story.contradiction_detail[:5] %}
+  <p class="muted" style="margin:4px 0 4px 12px">{{ c.explanation }}</p>
+  {% endfor %}
+  {% endif %}
+  {% if brief.continuity_risks %}
+  <p><span class="pill warn">{{ brief.continuity_risks }} continuity risk(s)</span> &mdash; attribute changes with no evidenced cause:</p>
+  {% for r in brief.continuity_detail %}
+  <p class="muted" style="margin:4px 0 4px 12px">{{ r.subject }}: {{ r.attribute | lower }} changes {{ r.from | lower }} &rarr; {{ r.to | lower }}</p>
+  {% endfor %}
+  {% endif %}
+  {% if not brief.story.contradictions and not brief.continuity_risks %}
+  <p class="muted">MIND finds no proven contradictions or unexplained continuity changes in this project.</p>
+  {% endif %}
+</div>
+
+<h2>Where the audience is ahead</h2>
+<div class="card">
+  {% if brief.irony_count %}
+  <p><span class="pill">{{ brief.irony_count }} moment(s) of dramatic irony</span>
+    <a href="{{ url_for('audience', project_id=project.project_id) }}">see the Audience surface &rarr;</a></p>
+  {% else %}
+  <p class="muted">No evidenced dramatic irony — the audience and the characters present share what they know.</p>
+  {% endif %}
+</div>
+
+<h2>What isn't connected</h2>
+<div class="card">
+  <table>
+    <tr><td>Captain namespace write</td><td><span class="pill off">{{ brief.connections.captain_write }}</span></td></tr>
+    <tr><td>Hollywood Zero</td><td><span class="pill off">{{ brief.connections.hollywood_zero }}</span></td></tr>
+    <tr><td>Natural-language model</td><td><span class="pill off">{{ brief.connections.model }}</span></td></tr>
+  </table>
+  <p class="muted" style="margin-top:8px">Everything in this briefing is deterministic, evidence-backed
+  analysis — no language model was involved, and none is required.</p>
+</div>
+{% endblock %}

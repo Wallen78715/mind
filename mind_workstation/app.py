@@ -283,4 +283,23 @@ def create_app(workstation_home=None):
             abort(404)
         return render_template("counterfactual.html", project=rec, cf=result)
 
+    # ---- Audience (§20/§21) and Executive Briefing (§35) ----
+    @app.get("/projects/<project_id>/audience")
+    def audience(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        return render_template("audience.html", project=rec, audience=q.audience_view(P))
+
+    @app.get("/projects/<project_id>/briefing")
+    def briefing(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        return render_template("briefing.html", project=rec, brief=q.executive_briefing(P))
+
     return app
