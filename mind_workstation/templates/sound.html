@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Sound &amp; Music — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Sound &amp; Music</h1>
+<p class="muted">Sound as information — not decoration. MIND only claims a sound carries story meaning where
+evidence links it; otherwise it stays an observation.</p>
+
+<h2>Sound by scene</h2>
+<div class="card">
+  {% if sound.scenes %}
+  {% for s in sound.scenes %}
+  <p style="margin:8px 0 2px"><strong>{{ s.heading }}</strong></p>
+  {% for e in s.elements %}
+  <p style="margin:2px 0 2px 12px"><span class="pill off">{{ e.kind | lower }}</span> {{ e.description }}
+    &mdash; {% if e.function == "LINKED" %}<span class="pill ok">carries story function</span>{% else %}<span class="pill off">no story function evidenced yet</span>{% endif %}</p>
+  {% endfor %}
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">Silence is a first-class element here, not an absence. A sound only
+  becomes "story function" when a source links it — MIND never invents intent.</p>
+  {% else %}<p class="muted">No sound elements recorded for this project.</p>{% endif %}
+</div>
+
+<h2>Music</h2>
+<div class="card">
+  {% if sound.cues %}
+  <table>
+    <tr><th>Cue</th><th>Functions</th><th>Clearance</th><th>Usable as final?</th></tr>
+    {% for c in sound.cues %}
+    <tr>
+      <td>{{ c.label }}</td>
+      <td class="muted">{{ c.functions | join(", ") | lower }}</td>
+      <td>{% if c.clearance == "CLEARED" %}<span class="pill ok">cleared</span>{% else %}<span class="pill warn">{{ c.clearance | lower }}</span>{% endif %}
+        {% if "TEMP_LOVE_BIAS_RISK" in c.flags %}<br><span class="muted">temp-love risk</span>{% endif %}</td>
+      <td>{% if c.usable_as_final %}<span class="pill ok">yes</span>{% else %}<span class="pill off">no</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="muted" style="margin-top:8px">A temp track that everyone loves is still not cleared. Approvals do
+  not clear a cue — only a rights document does. MIND keeps that line firm.</p>
+  {% else %}<p class="muted">No music cues recorded for this project.</p>{% endif %}
+</div>
+{% endblock %}

@@ -41,9 +41,11 @@
   <p><a href="{{ url_for('audience', project_id=project.project_id) }}">Audience &amp; dramatic irony &rarr;</a></p>
   <p><a href="{{ url_for('objects', project_id=project.project_id) }}">Objects &amp; continuity &rarr;</a></p>
   <p><a href="{{ url_for('what_if', project_id=project.project_id) }}">What-If Lab &rarr;</a></p>
+  <p><a href="{{ url_for('edit_room', project_id=project.project_id) }}">Edit Room (rhythm) &rarr;</a></p>
+  <p><a href="{{ url_for('sound_desk', project_id=project.project_id) }}">Sound &amp; Music &rarr;</a></p>
   <p><a href="{{ url_for('briefing', project_id=project.project_id) }}"><strong>Executive briefing &rarr;</strong></a></p>
   <p><a href="{{ url_for('search', project_id=project.project_id) }}">Search &rarr;</a></p>
-  <p class="muted">Setup/payoff, director, edit and sound surfaces build from here next — this is the project's
-  home, the entry point every later view returns to.</p>
+  <p class="muted">A dedicated Setup/Payoff surface is the next increment — this is the project's home, the
+  entry point every later view returns to.</p>
 </div>
 {% endblock %}

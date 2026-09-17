@@ -1228,3 +1228,30 @@ escaped; and — critically — the surface preserves the engine's CREATIVE_JUDG
 intents rather than upgrading them to fact (dedicated test). 7 new tests (63 total in the workstation suite),
 14 mutants (1 new: ws_director_fakes_coverage_when_unknown — force coverage_unknown False, caught by the
 honest-unknown test). Battery 1094/1094.
+
+## MU-WORKSTATION-02 — Edit Room (§31) + Sound Desk (§32) (2026-09-16)
+
+The remaining cinematic-craft surfaces, over the editorial engine (rhythm, sound story, music) that
+MU-REHEARSAL-02 pressure-tested directly (F+G, craft round 2). Engine reachability via the workstation:
+9/18 -> 10/18 (editorial now surfaced).
+
+- `/edit` — the Edit Room: editorial rhythm per transition (kind + which of the 8 axes are evidenced), with
+  NO universal pacing norm imposed (stated explicitly; a mutant-free property the engine guarantees). Scene
+  move/removal impact is directed to the What-If Lab rather than duplicated.
+- `/sound` — the Sound Desk: sound elements per scene, each shown as carrying a story function (LINKED) or
+  honestly not (OBSERVATION/UNKNOWN until evidence links it); SILENCE as a first-class element; and the music
+  report with the legally load-bearing TEMP-not-CLEARED honesty — a temp track approved twice is flagged
+  TEMP_LOVE_BIAS_RISK and is NOT usable as final; only a rights document clears it.
+
+Demo enriched with two transitions (CUT with IDEA/SOUND axes, DISSOLVE with TIME/EMOTION), a sound effect
+(phone ring) linked to a story function, a SILENCE element, and a temp music cue approved twice.
+
+Verified: transitions shown with evidenced axes and the no-pacing-norm statement; scene impact -> What-If;
+honest empty states (bare project); sound elements linked vs unlinked; SILENCE first-class; temp cue not
+cleared / not usable as final / temp-love flagged; hostile content escaped. One Jinja template nesting bug
+(an unclosed outer `{% if %}` in edit.html) caught immediately by the route test -> 500, fixed. 7 new tests
+(70 total in the workstation suite), 15 mutants (1 new: ws_sound_fakes_music_clearance — force usable_as_final
+True, caught by the temp-not-usable test). Battery 1101/1101.
+
+With this, all four cinematic-craft/edit surfaces the directive named (Director §29, Coverage §30 folded into
+Director, Edit §31, Sound §32) are built. Remaining named surface: a dedicated Setup/Payoff desk (§27).

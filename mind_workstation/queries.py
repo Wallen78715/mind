@@ -348,6 +348,41 @@ def director_view(P, scene_ref):
             "coverage_unknown": coverage["truth"] == "UNKNOWN"}
 
 
+def edit_view(P):
+    """§31: editorial rhythm across the film — per transition, which axes are evidenced — with NO universal
+    pacing norm imposed. Scene-removal impact is offered through the What-If Lab (event-level). Every value
+    from editorial.rhythm(); norm is always None."""
+    rhythm = P.editorial.rhythm()
+    scenes = {s["scene_ref"]: s for s in P.report("scenes")["scenes"]}
+    rows = []
+    for t in rhythm["transitions"]:
+        fr, to = scenes.get(t["from"]), scenes.get(t["to"])
+        evidenced_axes = [ax for ax, v in t["axes"].items() if v == "EVIDENCED"]
+        rows.append({"from_heading": fr["heading"] if fr else t["from"], "to_heading": to["heading"] if to else t["to"],
+                     "from": t["from"], "to": t["to"], "kind": t["kind"], "evidenced_axes": evidenced_axes,
+                     "known": t["kind"] != "UNKNOWN"})
+    return {"transitions": rows, "norm_imposed": rhythm["norm"] is not None}
+
+
+def sound_view(P):
+    """§32: sound as information across the film — per scene, its sound elements and whether each carries a
+    linked story function (or stays OBSERVATION/UNKNOWN until evidence links it) — plus the music report
+    (cues, clearance, temp-love flags). Every value from editorial.sound_story / music_report."""
+    scenes = sorted((s for s in P.report("scenes")["scenes"]), key=lambda s: s["screen_order"])
+    per_scene = []
+    for s in scenes:
+        story = P.editorial.sound_story(s["scene_ref"])
+        if story["elements"]:
+            per_scene.append({"scene_ref": s["scene_ref"], "heading": s["heading"],
+                              "elements": [{"kind": e["kind"], "description": e["description"],
+                                            "function": e["function"]} for e in story["elements"]]})
+    music = P.editorial.music_report()
+    cues = [{"label": c["label"], "functions": c["functions"], "clearance": c["clearance"],
+             "flags": c["flags"], "usable_as_final": c["usable_as_final"]} for c in music["cues"]]
+    return {"scenes": per_scene, "cues": cues}
+
+
+
 
 
 

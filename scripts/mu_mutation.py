@@ -1264,6 +1264,9 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_director_fakes_coverage_when_unknown", "mind_workstation/queries.py",
      "            \"coverage_unknown\": coverage[\"truth\"] == \"UNKNOWN\"}",
      "            \"coverage_unknown\": False}", "FAKE_COVERAGE_CLAIM"),
+    ("ws_sound_fakes_music_clearance", "mind_workstation/queries.py",
+     "             \"flags\": c[\"flags\"], \"usable_as_final\": c[\"usable_as_final\"]} for c in music[\"cues\"]]",
+     "             \"flags\": c[\"flags\"], \"usable_as_final\": True} for c in music[\"cues\"]]", "FAKE_MUSIC_CLEARANCE"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

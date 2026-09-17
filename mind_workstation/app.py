@@ -337,4 +337,23 @@ def create_app(workstation_home=None):
             abort(404)
         return render_template("director.html", project=rec, scene_ref=scene_ref, director=q.director_view(P, scene_ref))
 
+    # ---- Edit Room (§31) and Sound Desk (§32) ----
+    @app.get("/projects/<project_id>/edit")
+    def edit_room(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        return render_template("edit.html", project=rec, edit=q.edit_view(P))
+
+    @app.get("/projects/<project_id>/sound")
+    def sound_desk(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        return render_template("sound.html", project=rec, sound=q.sound_view(P))
+
     return app

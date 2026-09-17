@@ -616,3 +616,63 @@ class DirectorDeskTests(_Base):
         for n in dv["necessity"]:
             if n["verdict"] != "NO_EVIDENCED_INTENTION":
                 self.assertEqual(n["truth"], "CREATIVE_JUDGMENT")
+
+
+class EditAndSoundTests(_Base):
+    def setUp(self):
+        super().setUp()
+        r = self.c.post("/demo", follow_redirects=False)
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+
+    def test_edit_room_shows_transitions_and_no_pacing_norm(self):
+        r = self.c.get("/projects/%s/edit" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        body = r.data.decode().lower()
+        self.assertIn("cut", body)
+        self.assertIn("dissolve", body)
+        self.assertIn("no universal pacing norm", body)
+
+    def test_edit_room_directs_scene_impact_to_what_if(self):
+        r = self.c.get("/projects/%s/edit" % self.pid)
+        self.assertIn(b"What-If Lab", r.data)
+
+    def test_edit_room_honest_when_no_transitions(self):
+        r = self.import_project("bare-edit", b"INT. X - DAY\n\nALEX\nHi.\n", "b.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.get("/projects/%s/edit" % pid)
+        self.assertEqual(r2.status_code, 200)
+        self.assertIn(b"not enough scenes", r2.data.lower())
+
+    def test_sound_desk_shows_sound_with_and_without_story_function(self):
+        r = self.c.get("/projects/%s/sound" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        body = r.data.decode().lower()
+        self.assertIn("phone rings", body)
+        self.assertIn("carries story function", body)     # the ring is linked
+        self.assertIn("silence", body)                     # silence is first-class
+
+    def test_sound_desk_temp_music_is_not_cleared_and_not_usable(self):
+        r = self.c.get("/projects/%s/sound" % self.pid)
+        body = r.data.decode().lower()
+        self.assertIn("reconciliation-theme", body)
+        self.assertIn("only a rights document does", body)   # the clearance line stated
+        # the temp cue's "usable as final" must be no
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        rec = ProjectRegistry().get(self.pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        cues = q.sound_view(P)["cues"]
+        temp = [c for c in cues if c["clearance"] == "TEMP"][0]
+        self.assertFalse(temp["usable_as_final"])
+        self.assertIn("TEMP_LOVE_BIAS_RISK", temp["flags"])   # approved twice -> flagged
+
+    def test_sound_desk_honest_empty(self):
+        r = self.import_project("bare-sound", b"INT. X - DAY\n\nALEX\nHi.\n", "b.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        r2 = self.c.get("/projects/%s/sound" % pid)
+        self.assertIn(b"no sound elements recorded", r2.data.lower())
+
+    def test_edit_and_sound_escape_hostile_content(self):
+        self.assertNotIn(b"<script>", self.c.get("/projects/%s/edit" % self.pid).data)
+        self.assertNotIn(b"<script>", self.c.get("/projects/%s/sound" % self.pid).data)

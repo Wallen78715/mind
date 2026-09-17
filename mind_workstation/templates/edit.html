@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Edit Room — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Edit Room</h1>
+<p class="muted">How the film moves from scene to scene. MIND shows what each transition is evidenced to do —
+it never imposes a "correct" pace.</p>
+
+<h2>Transitions</h2>
+<div class="card">
+  {% if edit.transitions %}
+  {% for t in edit.transitions %}
+  <p style="margin:8px 0">
+    <a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=t.from) }}">{{ t.from_heading }}</a>
+    &rarr; <a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=t.to) }}">{{ t.to_heading }}</a>
+    {% if t.known %}<span class="pill">{{ t.kind | lower | replace("_", " ") }}</span>{% else %}<span class="pill off">no transition recorded</span>{% endif %}
+    {% if t.evidenced_axes %}<br><span class="muted">carries: {{ t.evidenced_axes | join(", ") | lower }}</span>{% endif %}
+  </p>
+  {% endfor %}
+  {% if edit.norm_imposed %}<p class="warn">A pacing norm was imposed — this should not happen.</p>
+  {% else %}<p class="muted" style="margin-top:8px">No universal pacing norm is applied. What "works" is a
+  creative call; MIND only shows what each cut is evidenced to carry across picture, motion, sound, music,
+  idea, time, space, and emotion.</p>{% endif %}
+  {% else %}
+  <p class="muted">Not enough scenes to have a transition, or no transitions recorded.</p>
+  {% endif %}
+</div>
+
+<h2>What if a scene moves or is removed?</h2>
+<div class="card">
+  <p><a href="{{ url_for('what_if', project_id=project.project_id) }}">Explore in the What-If Lab &rarr;</a></p>
+  <p class="muted">Removing an event shows the downstream consequences in an isolated branch — your canonical
+  cut is never changed.</p>
+</div>
+{% endblock %}

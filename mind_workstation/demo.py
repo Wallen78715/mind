@@ -93,4 +93,19 @@ def build_demo_project(registry):
                               [{"size": "WS"}, {"size": "INSERT"}], "demo:letter#op1", pv)
     P.camera.editorial_option(s1, "cut to Sam's reaction",
                               [{"subject": sam, "size": "MCU"}], "demo:letter#op2", pv)
+
+    # --- editorial rhythm + sound for the Edit Room (§31) and Sound Desk (§32) ---
+    # transitions between consecutive scenes (screen order S1->S2->S3)
+    P.editorial.transition(s1, s2, "CUT", {"IDEA": "from Alex's discovery to Sam's ignorance", "SOUND": "hard cut, kitchen clatter"},
+                           "demo:letter#t1", pv)
+    P.editorial.transition(s2, s3, "DISSOLVE", {"TIME": "a few hours pass", "EMOTION": "unease settles"},
+                           "demo:letter#t2", pv)
+    # sound: a phone rings off-screen in S1 and is later linked to story function; silence in S3
+    ring = P.editorial.sound(s1, "EFFECT", "a phone rings, somewhere down the hall", "demo:letter#snd1", pv)
+    P.editorial.sound_link(ring["sound_id"], "STORY_FUNCTION", "foreshadows the call Sam is dreading", "demo:letter#sl1", pv)
+    P.editorial.sound(s3, "SILENCE", "neither of them speaks for a long moment", "demo:letter#snd2", pv)
+    # a temp music cue, approved twice (temp-love), never cleared
+    cue = P.editorial.cue(s3, "reconciliation-theme-temp", ["EMOTIONAL", "THEME"], "demo:letter#cue1", pv, clearance="TEMP")
+    P.editorial.approve_cue(cue["cue_id"], "director", "demo:letter#ap1", pv)
+    P.editorial.approve_cue(cue["cue_id"], "editor", "demo:letter#ap2", pv)
     return rec
