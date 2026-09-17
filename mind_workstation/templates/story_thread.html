@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_macros.html" import state_pill, prop_text %}
+{% block title %}Thread{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('threads', project_id=project.project_id) }}">&larr; Story Threads</a></p>
+<h1>{{ prop_text(thread.proposition) }}</h1>
+<p class="muted">This single fact, followed across every system. World truth for it:
+  {{ state_pill(thread.world) }}.</p>
+
+{% if not thread.has_thread %}
+<div class="card">
+  <p class="muted">MIND has no character or audience path recorded for this fact — nothing to trace. Absence of a
+  path is not a claim.</p>
+</div>
+{% else %}
+
+<h2>Who learns it, and how</h2>
+<div class="card">
+  {% if thread.character_path %}
+  {% for s in thread.character_path %}
+  <p style="margin:6px 0">
+    <strong>{{ s.character }}</strong> at story time {{ s.at }} &mdash;
+    <span class="pill">{{ s.pathway | lower }}</span>
+    {% if s.from %}<span class="muted">from {{ s.from }}</span>{% endif %}
+    <span class="muted">(source {{ s.source }})</span>
+  </p>
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">In story order. Each character reaches this fact only through an
+  evidenced pathway — never because someone else knows it.</p>
+  {% else %}<p class="muted">No character learns this fact on record.</p>{% endif %}
+</div>
+
+<h2>When the audience learns it</h2>
+<div class="card">
+  {% if thread.audience_path %}
+  {% for s in thread.audience_path %}
+  <p style="margin:6px 0"><a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=s.scene_ref) }}">{{ s.heading }}</a>
+    <span class="muted">(screen order {{ s.screen_order }})</span></p>
+  {% endfor %}
+  <p class="muted" style="margin-top:8px">By screen order — where the audience first learns this, which may be
+  before or after the characters do. That gap is dramatic irony.</p>
+  {% else %}<p class="muted">The audience is never shown this fact on record.</p>{% endif %}
+</div>
+
+<h2>What depends on it</h2>
+<div class="card">
+  {% if thread.consequence_count %}
+  <p><span class="pill warn">{{ thread.consequence_count }} downstream dependenc{{ 'y' if thread.consequence_count == 1 else 'ies' }}</span>
+    &mdash; explore removal impact in the <a href="{{ url_for('what_if', project_id=project.project_id) }}">What-If Lab</a>.</p>
+  {% else %}
+  <p class="muted">MIND finds no evidenced downstream dependency on the scenes that reveal this fact.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

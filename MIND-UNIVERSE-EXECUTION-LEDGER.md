@@ -1286,3 +1286,26 @@ dialogue and headings).
 caught by the no-upgrade test; plus the earlier fake-music-clearance). Battery 1115/1115. Engine reachability
 via the workstation: 10/18 -> 11/18 (film's setup/payoff now surfaced as a primary desk; film was already
 transitively used).
+
+## MU-WORKSTATION-01 CONTINUATION — Story Thread / Reveal-Trace view (§017/§018) (2026-09-16)
+
+Closed the top gap the composition report itself flagged: a unified view following ONE fact across every
+system. Built over the EXISTING `FilmMind.trace(proposition)` — which already composes source -> character
+path -> audience path -> world -> consequences in one engine call — so, per §002, no new cross-system
+reasoning was written in the workstation.
+
+- `/threads` — the facts/secrets/reveals worth following (from the acquisition + audience ledgers).
+- `/threads/<subject>/<predicate>/<value>` — the Story Thread: who learns it (character path in STORY order,
+  with pathway/source/from-whom), when the audience learns it (audience path in SCREEN order), the world's
+  truth, and how many downstream dependencies it has (linking to the What-If Lab). Honest "nothing to trace"
+  when no path exists — absence of a path is not a claim.
+- Integrated into composition: propositions in the Who-Knows-What grid are now clickable straight to their
+  thread (see a fact at a moment -> follow it across the whole film), and Story Threads is linked from the
+  project home.
+
+This is the single "story thread" view the §056 qualitative review named as the biggest remaining
+product-surface gap — now built. Verified: thread list; full cross-system trace for the demo's money-location
+secret (Alex learns via OBSERVATION in story order; audience learns it in the study scene by screen order;
+world truth shown; consequences counted); who-knows integration; honest no-path; 404 on unknown subject; XSS
+escaped. 7 new tests (91 total in the workstation suite), 17 mutants (1 new: ws_thread_claims_path_when_none —
+force has_thread True, caught by the no-path honesty test). Battery 1122/1122.

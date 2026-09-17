@@ -403,6 +403,51 @@ def setup_payoff_view(P):
             "unsupported_count": len(analysis["possible_unsupported_payoffs"])}
 
 
+def traceable_threads(P):
+    """The propositions that have BOTH a character path and/or an audience path — the story threads worth
+    following (secrets, reveals, key facts). Derived from the acquisition + audience ledgers."""
+    threads = {}
+    for a in P.knowledge._load("acquisitions").values():
+        key = P.knowledge._pkey(a["proposition"])
+        threads.setdefault(key, a["proposition"])
+    for a in P.film._load("audience").values():
+        key = P.knowledge._pkey(a["proposition"])
+        threads.setdefault(key, a["proposition"])
+    out = []
+    for key, prop in threads.items():
+        out.append({"key": key, "proposition": _resolve_prop(P, prop),
+                    "predicate": prop["predicate"], "value": prop["value"], "subject": prop["subject"]})
+    out.sort(key=lambda t: (t["proposition"].get("subject_name", ""), t["predicate"]))
+    return out
+
+
+def story_thread_view(P, subject, predicate, value):
+    """§017/§018: THE STORY-THREAD / REVEAL-TRACE view — one page following a single fact across every system,
+    via the engine's own FilmMind.trace(): who learns it (character path, with pathway/source), when the
+    audience learns it (audience path by screen order), the world's truth, and what depends on it
+    (consequences). Composition of one engine call; no new reasoning. This is the unified thread the
+    composition report flagged as the top gap."""
+    prop = P.knowledge.proposition(subject, predicate, value)
+    trace = P.film.trace(prop)
+    scenes = {s["scene_ref"]: s for s in P.report("scenes")["scenes"]}
+    char_path = []
+    for step in trace["character_path"]:
+        char_path.append({"character": _entity_name(P, step["character"]), "at": step["at"],
+                          "pathway": step["pathway"],
+                          "from": _entity_name(P, step["from"]) if step["from"] else None,
+                          "source": step["source"]})
+    aud_path = []
+    for step in trace["audience_path"]:
+        sc = scenes.get(step["scene_ref"])
+        aud_path.append({"scene_ref": step["scene_ref"], "heading": sc["heading"] if sc else step["scene_ref"],
+                         "screen_order": step["screen_order"]})
+    return {"proposition": _resolve_prop(P, prop), "world": trace["world"]["status"],
+            "character_path": char_path, "audience_path": aud_path,
+            "has_thread": bool(char_path or aud_path),
+            "consequence_count": len(trace.get("consequences", []))}
+
+
+
 
 
 

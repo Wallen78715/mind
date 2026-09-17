@@ -366,4 +366,27 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         return render_template("setup_payoff.html", project=rec, sp=q.setup_payoff_view(P))
 
+    # ---- Story Threads (§017/§018) — one fact across every system ----
+    @app.get("/projects/<project_id>/threads")
+    def threads(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        return render_template("threads.html", project=rec, threads=q.traceable_threads(P))
+
+    @app.get("/projects/<project_id>/threads/<subject>/<predicate>/<value>")
+    def story_thread(project_id, subject, predicate, value):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        try:
+            P.universe.entity(subject)
+        except Exception:
+            abort(404)
+        return render_template("story_thread.html", project=rec, thread=q.story_thread_view(P, subject, predicate, value))
+
     return app

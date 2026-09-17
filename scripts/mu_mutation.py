@@ -1270,6 +1270,9 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_setup_payoff_upgrades_orphan_to_fact", "mind_workstation/queries.py",
      "        status = \"PAID_OFF\" if (\"SETUP\" in roles and \"PAYOFF\" in roles) else \\\n                 \"POSSIBLY_UNRESOLVED\" if el in analysis[\"possible_orphan_setups\"] else \\",
      "        status = \"PAID_OFF\" if (\"SETUP\" in roles and \"PAYOFF\" in roles) else \\\n                 \"PAID_OFF\" if el in analysis[\"possible_orphan_setups\"] else \\", "SETUP_UPGRADED_TO_FACT"),
+    ("ws_thread_claims_path_when_none", "mind_workstation/queries.py",
+     "            \"has_thread\": bool(char_path or aud_path),",
+     "            \"has_thread\": True,", "FABRICATED_THREAD"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

@@ -819,3 +819,67 @@ class CrossSurfaceSecurityTests(_Base):
             data = self.c.get("/projects/%s%s" % (pid, surface)).data
             self.assertNotIn(b"<script>alert(1)</script>", data, surface)
             self.assertNotIn(b"<img src=x onerror=alert(2)>", data, surface)
+
+
+class StoryThreadTests(_Base):
+    def setUp(self):
+        super().setUp()
+        r = self.c.post("/demo", follow_redirects=False)
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+
+    def _money_thread_url(self):
+        import re
+        r = self.c.get("/projects/%s/threads" % self.pid)
+        return re.search(rb'/threads/(ent_[a-f0-9]+)/MONEY_LOCATION/BOATHOUSE', r.data).group(0).decode()
+
+    def test_threads_list_shows_traceable_facts(self):
+        r = self.c.get("/projects/%s/threads" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"money location", r.data.lower())
+
+    def test_story_thread_follows_a_fact_across_every_system(self):
+        r = self.c.get("/projects/%s%s" % (self.pid, self._money_thread_url()))
+        self.assertEqual(r.status_code, 200)
+        body = r.data.decode().lower()
+        self.assertIn("world truth", body)
+        self.assertIn("who learns it", body)             # character path
+        self.assertIn("observation", body)                # Alex's pathway
+        self.assertIn("when the audience learns", body)   # audience path
+        self.assertIn("study", body)                       # the reveal scene
+
+    def test_who_knows_grid_proposition_links_to_its_thread(self):
+        r = self.c.get("/projects/%s/scenes/S1/who-knows" % self.pid)
+        self.assertIn(b"/threads/ent_", r.data)
+
+    def test_story_thread_honest_when_no_path(self):
+        import re
+        r = self.c.get("/projects/%s/threads" % self.pid)
+        subject = re.search(rb'/threads/(ent_[a-f0-9]+)/', r.data).group(1).decode()
+        r2 = self.c.get("/projects/%s/threads/%s/NO_SUCH_PRED/NOPE" % (self.pid, subject))
+        self.assertEqual(r2.status_code, 200)
+        self.assertIn(b"nothing to trace", r2.data.lower())
+
+    def test_story_thread_uses_the_real_engine_trace_not_reinvented(self):
+        """The thread view must be the engine's own trace() — character path in story order, audience path in
+        screen order — not a workstation reimplementation."""
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        rec = ProjectRegistry().get(self.pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        import re
+        r = self.c.get("/projects/%s/threads" % self.pid)
+        subj = re.search(rb'/threads/(ent_[a-f0-9]+)/MONEY_LOCATION/BOATHOUSE', r.data).group(1).decode()
+        view = q.story_thread_view(P, subj, "MONEY_LOCATION", "BOATHOUSE")
+        self.assertTrue(view["has_thread"])
+        # character path is Alex (learns via OBSERVATION); audience path includes the study scene
+        self.assertTrue(any(s["pathway"] == "OBSERVATION" for s in view["character_path"]))
+        self.assertTrue(len(view["audience_path"]) >= 1)
+
+    def test_story_thread_unknown_subject_404s(self):
+        r = self.c.get("/projects/%s/threads/ent_nope/X/Y" % self.pid)
+        self.assertEqual(r.status_code, 404)
+
+    def test_story_thread_escapes_hostile_content(self):
+        r = self.c.get("/projects/%s%s" % (self.pid, self._money_thread_url()))
+        self.assertNotIn(b"<script>", r.data)

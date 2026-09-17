@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import prop_text %}
+{% block title %}Story Threads — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Story Threads</h1>
+<p class="muted">Follow a single fact, secret, or reveal across every system at once — who learns it, when the
+audience learns it, and what depends on it. This is the whole film seen through one thread.</p>
+
+<div class="card">
+  {% if threads %}
+  {% for t in threads %}
+  <p style="margin:6px 0"><a href="{{ url_for('story_thread', project_id=project.project_id, subject=t.subject, predicate=t.predicate, value=t.value) }}">{{ prop_text(t.proposition) }}</a></p>
+  {% endfor %}
+  {% else %}
+  <p class="muted">No traceable facts or reveals recorded in this project yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

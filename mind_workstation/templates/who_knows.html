@@ -21,7 +21,7 @@ this moment — a later reveal never leaks backward.</p>
     {% for c in result.rows[0].characters %}<th>{{ c.character }}</th>{% endfor %}</tr>
   {% for row in result.rows %}
   <tr>
-    <td>{{ prop_text(row.proposition) }}</td>
+    <td><a href="{{ url_for('story_thread', project_id=project.project_id, subject=row.proposition.subject, predicate=row.proposition.predicate, value=row.proposition.value) }}">{{ prop_text(row.proposition) }}</a></td>
     <td>{{ state_pill(row.world) }}</td>
     <td>{{ state_pill(row.audience) }}</td>
     {% for c in row.characters %}<td>{{ state_pill(c.state) }}</td>{% endfor %}
