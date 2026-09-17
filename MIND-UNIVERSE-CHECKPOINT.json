@@ -2427,5 +2427,22 @@
   "TARGET_IDENTITY": "LOCAL REAL",
   "UNIVERSE_CANON": "NOT BUILT (U1 in progress)",
   "WRITER_FORENSICS": "LOCAL REAL (session-aware)"
- }
+ },
+ "verified_properties": [
+  {
+   "now": {
+    "audience_ledger": "340 checks -> 0 leaks, 252 positives",
+    "engine": "9900 queries -> 0 leaks, 7466 positives",
+    "fixture": "100 scenes, 50 propositions, 8 characters, 99 KNOWS-pairs, staggered times",
+    "positive_controls": "every layer asserts KNOWS genuinely appears at/after learning, so 'no leaks' cannot pass vacuously",
+    "product_surface_who_knows_grid": "4000 cells -> 0 leaks, 701 positives"
+   },
+   "previously": "verified only on the 3-scene demo with one proposition, plus a mutant",
+   "property": "NO-TELEPATHY / no backward knowledge leak",
+   "significance": "MIND's crown-jewel epistemic guarantee; the whole product rests on it",
+   "tests": "tests/test_epistemic_scale.py (3 permanent tests)",
+   "verdict": "HOLDS at scale, at engine, surface and audience layers \u2014 no defect",
+   "verified_at": 1789665080.2137508
+  }
+ ]
 }
