@@ -1652,3 +1652,35 @@ unstable specifically so the claim cannot later be quietly widened to "fully rep
 
 5 new tests in `tests/test_format_parity_and_determinism.py`. No defect found in either area. Battery
 1183/1183. No product code changed; candidate remains d476c22.
+
+## MU-FACTPACK-RECONCILE — the handoff docs had gone materially stale (2026-09-17)
+
+I twice reported the in-bounds work "exhausted". Re-deriving instead of asserting found something real and
+unglamorous: **the fact pack no longer described the system.** It was written at candidate `21d4ba1`, before the
+natural-language layer, three defect fixes and four verification passes. In this project's own terms ("evidence
+over claims") stale handoff documentation is a defect: a reader today would have been actively misled.
+
+Verified staleness concretely before changing anything, then corrected:
+
+1. **PERFORMANCE.md stated a now-FALSE claim** — "the workstation has not been driven against a 100-scene
+   project through the UI specifically — recorded as a gap." It has been. Replaced with the measured result:
+   the vacuous-first-measurement lesson, the confirmed 10x defect and its repair (audience 3,605 -> 369 ms,
+   briefing 3,658 -> 480 ms, 587 KB -> 60 KB), the full post-repair per-route table, and the separate open
+   finding MU-F-INGEST-QUADRATIC with its now-VERIFIED durability justification.
+
+2. **NEXT_GAPS.md listed THREE completed programmes as open work** — MU-WORKSTATION-02 (Director/Edit/Sound +
+   Setup/Payoff), MU-WORKSTATION-SCALE, and MU-WORKSTATION-HARDENING. Moved to an explicit CLOSED section with
+   their candidate SHAs and, for hardening, the fact that the defect was demonstrated (cross-site POST wrote
+   canon) rather than theoretical. Also recorded what was delivered BEYOND the original register (MU-MODEL-01
+   and the verification passes).
+
+3. **MU-MODEL-01 was listed as entirely open** when three candidates are frozen. Corrected to PARTIALLY
+   DELIVERED, stating precisely what is built (the governed seam, explanation layer, CLI, safe phrasing seam;
+   provider-neutral; model-optional; a provider can never author a fact) and precisely what remains
+   (connecting an actual authorised provider, gated on availability + a Founder provider-neutrality decision).
+
+One of my own habits corrected in the process: my first two edit attempts asserted text that did not match the
+file (the hardening line ends "or made multi-user"; MU-WORKSTATION-02 was still listed too). I read the exact
+bytes instead of guessing a third time.
+
+Documentation only — no product code changed, candidate remains d476c22. Battery 1183/1183.
