@@ -1,0 +1,13 @@
+{
+ "candidate": "7a0f34a80adf3005327990ec73553ff20d399b79",
+ "evidence": {
+  "base_campaign": "evidence/MU-MODEL03-DELTA-CAMPAIGN-61aa914.json",
+  "campaign": "evidence/MU-SCALE-DELTA-CAMPAIGN-7a0f34a.json",
+  "gate": "evidence/MU-SCALE-GATE-7a0f34a.json",
+  "self_audit": "evidence/MU-SCALE-SELF-AUDIT-7a0f34a.json",
+  "self_test": "evidence/MU-SCALE-HARNESS-SELF-TEST-7a0f34a.json",
+  "tag": "mu-scale-01-candidate"
+ },
+ "findings": [],
+ "pass": true
+}
