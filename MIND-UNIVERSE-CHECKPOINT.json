@@ -1717,6 +1717,69 @@
    "generated_at": 1789608918.3928826,
    "packet": "MU-WORKSTATION-02 \u2014 Director Desk (coverage/necessity/visibility; consequences not best-shot)",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release; NOT the full workstation"
+  },
+  {
+   "candidate": {
+    "branch": "mu-workstation-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-WORKSTATION-08 checkpoint d0e75e9",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1101
+     },
+     "changed_since": "d0e75e9",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 14,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 14
+    },
+    "gate": {
+     "digest": "dfa7fb652e79141892217780dedb66906396136baedc227f54a852d5ce323571",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1101
+    },
+    "harness_self_test": true,
+    "scope": "adds Edit Room + Sound Desk. All named craft surfaces done; dedicated Setup/Payoff surface (\u00a727) NOT YET built",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "23d92807291b5724597afe491074bdcf22caa7e4",
+    "tag": "mu-workstation-09-candidate"
+   },
+   "generated_at": 1789610909.7394125,
+   "packet": "MU-WORKSTATION-02 \u2014 Edit Room + Sound Desk (rhythm/no-norm; sound-as-information; TEMP-not-CLEARED)",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release; NOT the full workstation"
   }
  ],
  "defects": {
@@ -1791,7 +1854,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-WORKSTATION latest d0e75e9 (tag mu-workstation-08-candidate). Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-WORKSTATION latest 23d9280 (tag mu-workstation-09-candidate). Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
