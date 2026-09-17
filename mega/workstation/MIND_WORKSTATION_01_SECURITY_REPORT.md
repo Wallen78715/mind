@@ -43,8 +43,26 @@ The workstation shows `Hollywood Zero: NOT CONNECTED` and `model: NOT_CONFIGURED
 never implies HZ is running or that a model was involved; the Briefing states explicitly that no language model
 was used and none is required.
 
+## §47 update — browser-origin protection (CORRECTS an earlier assessment)
+
+An earlier version of this report said missing CSRF protection was "acceptable for a loopback-only single-user
+tool". **That reasoning was incomplete.** Binding to 127.0.0.1 does not mean unreachable: any website the
+operator visits in the same browser can issue a cross-site POST to the workstation. This was **demonstrated
+against the real build** — a request carrying `Origin: https://evil.example` drove the anchor route and
+**wrote canon** (scene story_time `None` -> `666.0`), and a forged `Host: evil.example` was accepted.
+
+Fixed (MU-WORKSTATION-HARDENING, candidate `8098c1e`):
+- **Host validation on every request** — must be a loopback name; blocks DNS rebinding.
+- **Origin/Referer validation on state-changing methods** — a cross-site Origin/Referer is refused (403).
+- Implemented as a pure function `check_request(...)`, independently testable.
+
+After the fix the identical attack returns 403 with canon untouched; legitimate same-origin use is unaffected.
+8 regression tests and 3 mutants (`ws_cross_site_state_change_allowed`, `ws_forged_host_accepted`,
+`ws_hardening_guard_not_wired`) — all killed.
+
 ## What is NOT claimed
 Not a production web service. Werkzeug's development server is used, correctly scoped for a single local user.
-No CSRF tokens on the POST routes (what-if creation, anchoring, import) — acceptable for a loopback-only
-single-user tool, and recorded here honestly rather than papered over; a future multi-user or exposed
-deployment would require them (see NEXT_GAPS).
+The hardening above is **not** a CSRF token scheme and **not** authentication: a request with no Origin and no
+Referer is deliberately allowed (curl/scripts), because the threat model is the operator's *browser* being used
+against them. A local process that can forge arbitrary headers already has host-level access and is outside
+this boundary. This closes one demonstrated hole; it is not a security certification.
