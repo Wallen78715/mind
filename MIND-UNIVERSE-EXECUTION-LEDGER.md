@@ -1850,3 +1850,44 @@ delta_hides_mis_attached; delta_leaks_raw_entity_id). Battery 1199/1199. Purely 
 
 Still not built from the scoping plan: **step 4, FDX supersession parity** — the format most professionals use
 still cannot reach ANY of this.
+
+## MU-DRAFT-01 Step 4 — Final Draft supersession parity (2026-09-17)
+
+The last step of the scoping plan, and the one that made steps 1-3 reachable for the format most professionals
+use. Before this, FDX users could reach NONE of the carry-forward or delta work: a changed FDX draft was
+refused outright.
+
+**ROOT CAUSE of the limitation, confirmed from the source rather than assumed.** The module docstring said
+supersession was "closely tied to its own parsed-scene shape". True: `draft_diff`'s signature extractor read
+Fountain's `{elements: [{kind: CUE, character, block:[{kind: DIALOGUE, text}]}]}`, while FDX parses to
+`{lines: [{character, text}]}`.
+
+**FIX — share the machinery, do not duplicate it.** Extracted `FountainIngestor.scene_dialogue_signature`, a
+shape-tolerant helper that reads BOTH parse shapes and answers the same question ("did the spoken content of
+this scene change?"). `draft_diff` now reads through it; its public API is unchanged and the full battery
+proved Fountain behaviour identical before any FDX work began.
+
+Then implemented FDX supersession mirroring Fountain exactly: retire old scenes, advance the Meta-Mind source
+version, keep draft history + texts, report a conservative diff. Also added the `meta` parameter the FDX
+ingestor never had and wired it in `platform.py` — without it FDX could not record staleness, so derived
+records from an old draft would not read STALE. That was a real parity gap beyond the headline limitation.
+
+**SAFETY PRESERVED, NOT WEAKENED.** Superseding is explicit — old scenes are retired and a supersession record
+is produced, never a silent merge. The one-document invariant still holds: a DIFFERENT document is still
+refused. Both are asserted by tests.
+
+**Three stale tests/mutants replaced, not deleted.** They locked in the old limitation: an assertion that the
+report contains `known_limitation`, a test asserting the refusal, and mutant
+`fdx_changed_version_silently_accepted` anchored on the removed line. Each was replaced with one guarding the
+NEW safety property — notably `fdx_supersession_does_not_retire` (blank the retirement so a draft change merges
+silently), which is KILLED.
+
+Verified: FDX draft supersession works (retired scenes, staleness_recorded=True, correct diff), and
+carry-forward + the delta report now behave for FDX exactly as for Fountain (KITCHEN carried, STUDY needs
+review, DOCK mis-attached, GARAGE orphaned).
+
+Two of my own errors caught: I spliced the docstring mid-sentence (rewritten cleanly), and my new test's
+fixture mutation targeted text the fixture splits across two `<Text>` nodes — caught by a guard assertion I had
+added for exactly that reason.
+
+Battery 1200/1200. **MU-DRAFT-01 steps 1-4 are now complete.**

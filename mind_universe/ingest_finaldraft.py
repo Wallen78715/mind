@@ -9,10 +9,15 @@ Fountain. A universe holds at most one live screenplay of EITHER format at a tim
 after Fountain (or the reverse) is refused, not merged, using the same source_type=="SCREENPLAY" check
 Fountain ingestion already relies on.
 
-KNOWN LIMITATION (disclosed, not silent): draft-to-draft supersession — re-ingesting a CHANGED version of the
-SAME Final Draft document — is not built. It is refused like any other second document, not diffed. Fountain's
-supersession machinery (mind_universe.ingest.FountainIngestor) is closely tied to its own parsed-scene shape;
-extending it to Final Draft is future work, not attempted here.
+DRAFT SUPERSESSION (MU-DRAFT-01 Step 4): re-ingesting a CHANGED version of the SAME Final Draft document now
+supersedes the previous draft, at full parity with Fountain — old scenes are retired (kept, marked STALE), the
+source version is advanced in the Meta-Mind so derived records read STALE, draft history is kept, and a
+conservative diff is reported. Nothing about WHY a scene changed is guessed.
+
+This previously was NOT built, because the diff was tied to Fountain's parsed-scene shape. That is resolved by
+`FountainIngestor.scene_dialogue_signature`, which is shape-tolerant, so both formats share one diff rather
+than duplicating the machinery. A universe still holds at most one live screenplay DOCUMENT: a *different*
+document is still refused, not merged.
 """
 import hashlib
 import re
@@ -23,6 +28,7 @@ import defusedxml.common as _dxc
 from defusedxml.ElementTree import ParseError, fromstring
 
 from .epistemic import make_provenance
+from .ingest import FountainIngestor
 
 SCENE_HEADING, CHARACTER, DIALOGUE, PARENTHETICAL = "Scene Heading", "Character", "Dialogue", "Parenthetical"
 DIALOGUE_TYPES = (DIALOGUE, PARENTHETICAL)
@@ -120,9 +126,18 @@ def parse_finaldraft(xml_bytes):
 
 
 class FinalDraftIngestor:
-    def __init__(self, universe, film, character, audit, evidence_registry=None):
+    DRAFTS_FILE = "drafts.json"
+
+    def __init__(self, universe, film, character, audit, evidence_registry=None, meta=None):
         self.universe, self.film, self.character, self.audit = universe, film, character, audit
         self.evidence_registry = evidence_registry
+        self.meta = meta   # MetaMind (MM1) — when supplied, a new draft advances the source version there
+
+    def _drafts(self):
+        return self.film.store.read_json(self.DRAFTS_FILE, {})
+
+    def draft_history(self, source_id):
+        return dict(self._drafts().get(source_id, {"current_version": None, "history": []}))
 
     def _prov(self, src, derivation):
         return make_provenance(src["source_id"], "SCREENPLAY", self.universe.universe_id, src["source_version"],
@@ -149,10 +164,6 @@ class FinalDraftIngestor:
                                "reason": "a different screenplay document is already ingested; multi-document universes are not built"})
             raise FinalDraftIngestError("a different screenplay document is already ingested (%s); multi-document universes "
                                         "are NOT BUILT — recorded as debt, not guessed" % other_docs)
-        if any(k[0] == src["source_id"] for k in seen):
-            raise FinalDraftIngestError("a changed version of %s is already live; Final Draft draft supersession is "
-                                        "NOT BUILT (known limitation) — re-ingest as a differently named document if this "
-                                        "is intentionally a new draft, or use Fountain, which supports supersession" % src["source_id"])
         try:
             parsed = parse_finaldraft(xml)
         except FinalDraftParseError as e:
@@ -164,9 +175,43 @@ class FinalDraftIngestor:
             if not any(x["source_id"] == "ingest:" for x in self.evidence_registry.sources()["sources"]):
                 self.evidence_registry.register_source("ingest:", "OTHER", "1", "mind_universe.ingest_finaldraft",
                                                         description="ingestion events", family_prefix=True)
+        supersession = None
+        same_doc = [k for k in seen if k[0] == src["source_id"]]
+        if same_doc:
+            # DRAFT SUPERSESSION (parity with Fountain): same document, new version. Old scenes are retired
+            # (kept, marked STALE), the source version is advanced in the Meta-Mind when available, and a
+            # conservative diff is reported. Nothing about WHY a scene changed is guessed.
+            prev_version = same_doc[-1][1]
+            drafts = self._drafts()
+            hist = drafts.get(src["source_id"], {"current_version": prev_version, "history": [], "texts": {}})
+            old_xml = hist.get("texts", {}).get(prev_version)
+            if old_xml is not None:
+                diff = FountainIngestor.draft_diff(parse_finaldraft(old_xml.encode("utf-8")
+                                                                   if isinstance(old_xml, str) else old_xml), parsed)
+            else:
+                diff = {"truth": "UNKNOWN", "note": "previous draft text not retained"}
+            ev = "ingest:%s->%s" % (prev_version[:12], src["version12"])
+            retired = self.film.retire_scenes(src["source_id"], prev_version, src["source_version"], ev)
+            advanced = self.meta.advance_source(src["source_id"], src["source_version"], ev) if self.meta is not None else None
+            supersession = {"from_version": prev_version, "to_version": src["source_version"],
+                            "retired_scenes": retired["retired"], "diff": diff,
+                            "staleness_recorded": advanced is not None,
+                            "note": None if advanced is not None else
+                            "no MetaMind supplied: call advance_source(%s, %s) so derived records from the old draft read STALE"
+                            % (src["source_id"], src["version12"])}
+            hist["history"].append({"from": prev_version, "to": src["source_version"], "evidence": ev, "at": time.time()})
+            hist["current_version"] = src["source_version"]
+            hist.setdefault("texts", {})[src["source_version"]] = xml.decode("utf-8", errors="replace")
+            drafts[src["source_id"]] = hist
+            self.film.store.write_json(self.DRAFTS_FILE, drafts)
+        else:
+            drafts = self._drafts()
+            drafts[src["source_id"]] = {"current_version": src["source_version"], "history": [],
+                                        "texts": {src["source_version"]: xml.decode("utf-8", errors="replace")}}
+            self.film.store.write_json(self.DRAFTS_FILE, drafts)
         report = {"source": src, "scenes": 0, "lines": 0, "characters_created": [], "characters_resolved": [],
                   "ambiguous_names": [], "unparsed": list(parsed["unparsed"]), "truth": "OBSERVATION", "promoted": [],
-                  "known_limitation": "Final Draft draft supersession is not built (see module docstring)"}
+                  "supersession": supersession}
         ent_by_name = {}
         for sc_index, sc in enumerate(parsed["scenes"], start=1):
             ref = "%s%d" % (scene_prefix, sc_index)

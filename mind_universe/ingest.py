@@ -238,17 +238,35 @@ class FountainIngestor:
         return dict(self._drafts().get(source_id, {"current_version": None, "history": []}))
 
     @staticmethod
+    def scene_dialogue_signature(sc):
+        """Ordered (speaker, dialogue-texts) for a parsed scene, tolerant of BOTH parser shapes.
+
+        Fountain parses to {"elements": [{"kind": "CUE", "character", "block": [{"kind": "DIALOGUE", "text"}]}]};
+        Final Draft parses to {"lines": [{"character", "text"}]}. The draft diff is the same question in both
+        cases — "did the spoken content of this scene change?" — so it reads through one shape-tolerant helper
+        rather than being duplicated per format (which is what previously kept FDX from having supersession)."""
+        if "elements" in sc:
+            return [(e["character"], tuple(b["text"] for b in e["block"] if b["kind"] == "DIALOGUE"))
+                    for e in sc["elements"] if e["kind"] == "CUE"]
+        out = []
+        for line in sc.get("lines", ()):
+            if out and out[-1][0] == line["character"]:
+                out[-1] = (out[-1][0], out[-1][1] + (line["text"],))
+            else:
+                out.append((line["character"], (line["text"],)))
+        return out
+
+    @staticmethod
     def draft_diff(old_parsed, new_parsed):
         """Conservative scene diff between two parsed drafts: scenes matched by exact
         heading text in order; unmatched are ADDED/REMOVED; matched with different
-        dialogue text are CHANGED. No semantic guess about *why*."""
-        def sig(sc):
-            return [(e["character"], tuple(b["text"] for b in e["block"] if b["kind"] == "DIALOGUE")) for e in sc["elements"] if e["kind"] == "CUE"]
+        dialogue text are CHANGED. No semantic guess about *why*. Works for either parser shape."""
+        sig = FountainIngestor.scene_dialogue_signature
         old_by, new_by = {}, {}
-        for sc in old_parsed["scenes"]:
-            old_by.setdefault(sc["heading"], []).append(sc)
-        for sc in new_parsed["scenes"]:
-            new_by.setdefault(sc["heading"], []).append(sc)
+        for i, sc in enumerate(old_parsed["scenes"], start=1):
+            old_by.setdefault(sc["heading"], []).append(dict(sc, index=sc.get("index", i)))
+        for i, sc in enumerate(new_parsed["scenes"], start=1):
+            new_by.setdefault(sc["heading"], []).append(dict(sc, index=sc.get("index", i)))
         added, removed, changed, unchanged = [], [], [], []
         for heading in set(old_by) | set(new_by):
             o, n = old_by.get(heading, []), new_by.get(heading, [])

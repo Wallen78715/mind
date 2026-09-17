@@ -129,3 +129,47 @@ class DraftCarryIdenticalDraftTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DraftCarryFinalDraftParityTests(unittest.TestCase):
+    """MU-DRAFT-01 Step 4: carry-forward and the delta report must work for Final Draft users too. Before
+    Step 4, FDX supersession was refused outright, so FDX users could reach NONE of steps 1-3."""
+
+    @staticmethod
+    def _fdx(study_line, third_scene):
+        return ('<FinalDraft><Content>'
+                '<Paragraph Type="Scene Heading"><Text>INT. STUDY - NIGHT</Text></Paragraph>'
+                '<Paragraph Type="Character"><Text>ALEX</Text></Paragraph>'
+                '<Paragraph Type="Dialogue"><Text>%s</Text></Paragraph>'
+                '<Paragraph Type="Scene Heading"><Text>INT. KITCHEN - DAY</Text></Paragraph>'
+                '<Paragraph Type="Character"><Text>SAM</Text></Paragraph>'
+                '<Paragraph Type="Dialogue"><Text>Nothing.</Text></Paragraph>'
+                '%s</Content></FinalDraft>' % (study_line, third_scene))
+
+    GARAGE = ('<Paragraph Type="Scene Heading"><Text>INT. GARAGE - NIGHT</Text></Paragraph>'
+              '<Paragraph Type="Character"><Text>ALEX</Text></Paragraph>'
+              '<Paragraph Type="Dialogue"><Text>Here.</Text></Paragraph>')
+    DOCK = ('<Paragraph Type="Scene Heading"><Text>INT. DOCK - DAWN</Text></Paragraph>'
+            '<Paragraph Type="Character"><Text>SAM</Text></Paragraph>'
+            '<Paragraph Type="Dialogue"><Text>Right.</Text></Paragraph>')
+
+    def test_fdx_draft_change_carries_and_degrades_exactly_like_fountain(self):
+        P = MindPlatform(tempfile.mkdtemp(), "fdx-parity")
+        P.ingest(self._fdx("The boathouse.", self.GARAGE), fmt="finaldraft", name="l.fdx")
+        P.register_source("n:", "NOTES", "1", "a", family_prefix=True)
+        pv = make_provenance("n:notes", "NOTES", "fdx-parity", "1", "x", source_family="n:")
+        for ref, t in (("S1", 1.0), ("S2", 2.0), ("S3", 3.0)):
+            P.anchor(ref, t, "n:notes")
+        P.film.mark("S3", "the crowbar", "SETUP", "n:notes#m", pv)
+        before = DC.snapshot(P)
+        P.ingest(self._fdx("The boathouse. Always.", self.DOCK), fmt="finaldraft", name="l.fdx")
+        plan = DC.plan_carry_forward(P, before)
+        statuses = {d["heading"]: d["status"] for d in plan["decisions"]}
+        self.assertEqual(statuses.get("INT. KITCHEN - DAY"), DC.CARRIED)
+        self.assertEqual(statuses.get("INT. STUDY - NIGHT"), DC.NEEDS_REVIEW)
+        self.assertEqual(statuses.get("INT. DOCK - DAWN"), DC.MIS_ATTACHED)
+        self.assertEqual(statuses.get("INT. GARAGE - NIGHT"), DC.ORPHANED)
+        result = DC.apply_carry_forward(P, plan, "n:notes")
+        self.assertEqual(result["carried"], 1)
+        kitchen = [s for s in P.report("scenes")["scenes"] if s["heading"] == "INT. KITCHEN - DAY"][0]
+        self.assertEqual(kitchen["story_time"], 2.0, "FDX carry-forward did not restore the unchanged anchor")

@@ -109,7 +109,7 @@ class MindPlatform:
         self.model = ModelProviderSeam(model_provider)
         self.hz = ro.HZReadAdapter(HollywoodZeroContract(cap_audit), universe_id)   # answers NOT CONNECTED only
         self._ingestors = {"fountain": lambda: ig.FountainIngestor(self.universe, self.film, self.character, self.audit, meta=self.meta1, evidence_registry=self.evidence),
-                           "finaldraft": lambda: igf.FinalDraftIngestor(self.universe, self.film, self.character, self.audit, evidence_registry=self.evidence),
+                           "finaldraft": lambda: igf.FinalDraftIngestor(self.universe, self.film, self.character, self.audit, evidence_registry=self.evidence, meta=self.meta1),
                            "shotlist-csv": lambda: igs.ShotlistIngestor(self.universe, self.film, self.camera, self.audit, evidence_registry=self.evidence)}
 
     # -- surface -----------------------------------------------------------------

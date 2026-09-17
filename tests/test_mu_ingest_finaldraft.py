@@ -38,7 +38,8 @@ class FinalDraftIngestTests(unittest.TestCase):
         self.assertIn("finaldraft", self.P.doctor()["ingestors"])
         rep = self.P.ingest(FDX, fmt="finaldraft", name="harbour.fdx")
         self.assertEqual((rep["scenes"], rep["lines"], rep["unparsed"], rep["promoted"], rep["truth"]), (2, 3, [], [], "OBSERVATION"))
-        self.assertIn("known_limitation", rep)   # draft supersession disclosed, not silently missing
+        self.assertIn("supersession", rep)       # MU-DRAFT-01 Step 4: supersession is now built, at Fountain parity
+        self.assertIsNone(rep["supersession"])   # ...and is None for a FIRST draft
         scenes = self.P.report("scenes")["scenes"]
         self.assertEqual([s["story_time"] for s in scenes], [None, None])                # UNKNOWN, exactly like Fountain
         self.assertEqual(scenes[0]["heading"], "INT. HARBOUR OFFICE - NIGHT")
@@ -58,12 +59,30 @@ class FinalDraftIngestTests(unittest.TestCase):
         rep2 = self.P.ingest(FDX, fmt="finaldraft", name="harbour.fdx")
         self.assertTrue(rep2["already_ingested"]); self.assertEqual(rep2["scenes"], 0)
 
-    def test_changed_version_of_same_document_is_refused_not_diffed(self):
-        self.P.ingest(FDX, fmt="finaldraft", name="harbour.fdx")
-        changed = FDX.replace("NIGHT", "DAY")
-        with self.assertRaises(fd.FinalDraftIngestError) as ctx:
-            self.P.ingest(changed, fmt="finaldraft", name="harbour.fdx")
-        self.assertIn("supersession is NOT BUILT", str(ctx.exception))
+    def test_changed_version_of_same_document_supersedes_safely(self):
+        """MU-DRAFT-01 Step 4. A changed version of the SAME document now supersedes instead of being refused.
+        The safety property is NOT that it is refused — it is that superseding is EXPLICIT: old scenes are
+        retired, a supersession record is produced, and the change is never silently merged."""
+        P = self.P
+        P.ingest(FDX, fmt="finaldraft", name="harbour.fdx")
+        before = len(P.report("scenes")["scenes"])
+        changed = FDX.replace("Where you left it.", "Where you left it, obviously.")
+        self.assertNotEqual(changed, FDX, "fixture did not actually change")
+        rep = P.ingest(changed, fmt="finaldraft", name="harbour.fdx")
+        sup = rep["supersession"]
+        self.assertIsNotNone(sup, "a changed Final Draft version did not produce a supersession record")
+        self.assertNotEqual(sup["from_version"], sup["to_version"])
+        self.assertTrue(sup["retired_scenes"], "superseded scenes were not retired — the change was merged silently")
+        self.assertTrue(sup["staleness_recorded"], "the Meta-Mind source version was not advanced; derived "
+                                                   "records from the old draft would not read STALE")
+        self.assertEqual(len(P.report("scenes")["scenes"]), before, "live scene count changed unexpectedly")
+
+    def test_a_different_document_is_still_refused(self):
+        """Supersession must NOT have weakened the one-document invariant."""
+        P = self.P
+        P.ingest(FDX, fmt="finaldraft", name="harbour.fdx")
+        with self.assertRaises(Exception):
+            P.ingest(FDX, fmt="finaldraft", name="a-different-movie.fdx")
 
     def test_cross_format_sharing_one_screenplay_per_universe(self):
         self.P.ingest("INT. X - DAY\n\nALEX\nHi.\n", name="a.fountain")   # Fountain first
