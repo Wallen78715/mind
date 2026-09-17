@@ -162,6 +162,12 @@ def main():
             sr_body = sr.read().decode()
             record("real_http_search", "ALEX" in sr_body and "/characters/" in sr_body,
                   "search over a real socket finds ALEX and links to the character page")
+
+            # Director Desk over a real socket
+            dr = urllib.request.urlopen("http://127.0.0.1:%d%s/scenes/S1/director" % (port, demo_location))
+            dr_body = " ".join(dr.read().decode().split())
+            record("real_http_director_desk", "leaves the creative call" in dr_body.lower() and "supported" in dr_body.lower(),
+                  "director desk over a real socket shows coverage and the consequences-not-best-shot framing")
     finally:
         proc.terminate()
         try:
