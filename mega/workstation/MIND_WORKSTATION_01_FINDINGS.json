@@ -1,8 +1,8 @@
 {
  "programme": "MU-WORKSTATION-01",
- "candidate": "3f0c918",
+ "candidate": "d476c22",
  "product_defects_found": 0,
- "note": "MU-WORKSTATION-01 is a surface OVER the engines; it added no engine logic, so it found no engine defects. All findings below are workstation-layer design/fixture matters, disclosed honestly.",
+ "note": "Updated after MU-MODEL-01 and the verification passes. NOTE: the original statement '0 product defects' was true for the workstation's first fact pack, but THREE real defects have since been found and fixed by adversarial passes, plus one confirmed and deliberately left open. They are recorded below rather than allowing the earlier '0 defects' framing to stand.",
  "findings": [
   {
    "id": "WS-F1",
@@ -48,10 +48,56 @@
    "product_or_workstation": "WORKSTATION (tests)",
    "resolution": "Fixed as found; disclosed.",
    "status": "RESOLVED"
+  },
+  {
+   "id": "WS-F6",
+   "title": "Audience/briefing O(scenes x characters) irony scan \u2014 3.6s pages at 100 scenes",
+   "class": "PERFORMANCE_DEFECT (confirmed, FIXED)",
+   "product_or_workstation": "WORKSTATION (query layer)",
+   "detail": "audience_view called the engine's audience_lead once per (scene x character-present) pair across the whole film (~6,800 engine calls). audience 3,605ms/587KB, briefing 3,658ms, NL irony 3,438ms.",
+   "resolution": "Bounded the irony scan with HONEST labelling (irony_complete/scanned/total, 'partial scan' warning, 'at least N' in briefing). No engine logic duplicated; NO cache added. 3,605->369ms, 3,658->480ms, 587KB->60KB.",
+   "mutant": "ws_bounded_irony_claims_complete",
+   "candidate": "7a0f34a",
+   "status": "RESOLVED"
+  },
+  {
+   "id": "WS-F7",
+   "title": "Cross-site POST could write canon (CSRF) + forged Host accepted (DNS-rebinding)",
+   "class": "SECURITY_DEFECT (confirmed, demonstrated, FIXED)",
+   "product_or_workstation": "WORKSTATION (app)",
+   "detail": "DEMONSTRATED before fix: a request with Origin: https://evil.example drove /anchor and WROTE CANON (scene story_time None -> 666.0). Forged Host: evil.example accepted (200). The earlier security-report note calling missing CSRF 'acceptable for a loopback-only tool' was incomplete \u2014 localhost is reachable from any site the operator visits.",
+   "resolution": "Host validation on every request (anti-DNS-rebinding) + Origin/Referer validation on state-changing methods, as a pure testable function. Attack now 403 with canon untouched; legitimate same-origin use unaffected.",
+   "mutants": [
+    "ws_cross_site_state_change_allowed",
+    "ws_forged_host_accepted",
+    "ws_hardening_guard_not_wired"
+   ],
+   "candidate": "8098c1e",
+   "status": "RESOLVED"
+  },
+  {
+   "id": "WS-F8",
+   "title": "Story Threads page emitted its own broken links (404) for values containing '/'",
+   "class": "NAVIGATION_DEFECT (confirmed, FIXED)",
+   "product_or_workstation": "WORKSTATION (route shape)",
+   "detail": "subject/predicate/value were path segments, so benign realistic values 404'd: LOCATION='KITCHEN/HALLWAY', MEETING_DATE='12/05'. A page must never generate navigation that does not resolve.",
+   "resolution": "Moved to query parameters so URL-encoding handles '/', '&', '=', '?' in predicate or value. Regression test asserts EVERY emitted link resolves.",
+   "candidate": "d476c22",
+   "status": "RESOLVED"
+  },
+  {
+   "id": "MU-F-INGEST-QUADRATIC",
+   "title": "Ingest is O(n^2) in scene count",
+   "class": "PERFORMANCE_DEFECT (confirmed, REPORTED, deliberately NOT fixed)",
+   "product_or_workstation": "ENGINE (persistence layer)",
+   "detail": "Measured 100/200/400/800 scenes = 0.64/2.16/7.82/29.29s (~3.7x per doubling). Profiled cause: GovernedStore.write_json rewrites the whole store per record (1,204 writes in a 300-scene ingest; 19.4s of 21.2s in json.dump).",
+   "why_not_fixed": "That write is a documented durability property (temp+fsync+atomic rename) plus a cross-process lost-update lock, and that concurrency guarantee has been VERIFIED (8x25=200/200, 16x40=640/640 survive; removing the lock loses 173/200). Optimising trades a demonstrably load-bearing safety property for speed -> requires authorisation.",
+   "practical_impact": "A typical 100-200 scene feature ingests in 0.6-2.2s. No real use blocked.",
+   "status": "OPEN \u2014 characterised, tests pinned (tests/test_ingest_scaling_characterisation.py)"
   }
  ],
  "mutation": {
-  "total_workstation_mutants": 16,
+  "total_workstation_mutants": 19,
   "all_killed": true,
   "mutants": [
    {
@@ -129,6 +175,8 @@
     "attacks": "upgrading a possibly-unresolved setup to paid-off",
     "killed_by": "setup-payoff no-upgrade test"
    }
-  ]
+  ],
+  "total_language_mutants": 9,
+  "note": "Counts machine-derived at candidate d476c22. Workstation mutants: 19; natural-language mutants: 9."
  }
 }

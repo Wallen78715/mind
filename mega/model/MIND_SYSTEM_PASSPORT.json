@@ -1,143 +1,158 @@
 {
-  "passport_version": "1.0",
-  "generated_at_candidate": "61aa914 (mu-model-03-candidate)",
-  "generated_by": "Claude (builder / repository fact authority)",
-  "basis": "machine-derived from the repository at this candidate; figures re-run, not quoted",
-
-  "system_identity": {
-    "name": "MIND",
-    "full_name": "MIND — Cinematic Intelligence Engine",
-    "class": "intelligence / reasoning engine",
-    "shorthand": "THINK · UNDERSTAND · MODEL · CREATE · EXPLAIN",
-    "repository": "forge-mind-universe-01 (local; no remotes configured)",
-    "platform_api_version": "1.2.0",
-    "is_not": ["Whitebox", "Captain Commander", "Hollywood Zero", "a chatbot"]
-  },
-
-  "purpose": "An intelligence engine for understanding complex worlds: what is true, who knows what, what depends on what, what changes when something changes, what might happen under an alternative, and why the system reached its conclusion. Cinematic/narrative intelligence is the first deep proving domain.",
-
-  "owner": "Ebrahim (Founder). Legal/IP ownership beyond founder attribution: UNKNOWN (no documentary evidence in repository).",
-
-  "canonical_state": {
-    "authority": "the engine's per-universe runtime root (IsolatedRuntimeRoot), written as deterministic JSON (sort_keys=True)",
-    "derived_state": "workstation query layer results, NL answers, explanations — all computed on demand, never authoritative",
-    "disposable": "none persisted; no cache layer was added (no precompute theater)",
-    "branch_model": "canon (main) + isolated counterfactual branches; what-if never mutates canon (mutation-guarded)"
-  },
-
-  "data_ownership": {
-    "screenplay_and_derived_state": "stays on the machine running MIND; no upload path exists",
-    "network_egress": "none — the engine makes no outbound network call; the workstation binds 127.0.0.1 only",
-    "telemetry": "none"
-  },
-
-  "authority": {
-    "read": true, "recommend": true, "propose": true,
-    "write_external": false, "execute": false,
-    "captain_namespace_write": "FORBIDDEN",
-    "hollywood_zero_write": "none (NOT CONNECTED)",
-    "note": "MIND's reasoning ability never becomes operational authority. Human decides."
-  },
-
-  "capabilities_implemented_and_verified": [
-    "entities, relations, events, chronology, canon",
-    "character knowledge and belief; audience knowledge; dramatic irony computed from explicit state differences",
-    "temporal integrity: no backward knowledge leak (mutation-guarded)",
-    "causality, consequences, impact/what-breaks-if-removed over an explicit dependency graph",
-    "continuity detection incl. unexplained-change flags; contradictions; never auto-repaired",
-    "setup/payoff analysis as CREATIVE_JUDGMENT, never fact",
-    "counterfactual branches, canon byte-identical before/after (mutation-guarded)",
-    "provenance, evidence registry, epistemic classes, uncertainty",
-    "explanation (WHY) incl. honest DANGLING evidence and honest UNKNOWN",
-    "ingestion: Fountain, Final Draft FDX (defusedxml, DTD/entity/external forbidden), shotlist CSV",
-    "executive briefing; story-thread / reveal-trace; search by name",
-    "governed natural-language layer: 11 intents, explanation, honest gaps, CLI"
-  ],
-
-  "prohibited_capabilities": [
-    "writing to any external system (Captain/HZ/other) — no write path exists",
-    "presenting interpretation or creative judgment as fact",
-    "presenting UNKNOWN as FALSE or as safe",
-    "allowing a counterfactual to become canon",
-    "allowing a model to author or alter a fact, or to drop an epistemic label",
-    "fabricating an evidence chain, or treating missing evidence as proof",
-    "claiming a connection (HZ/model/Captain) that does not exist"
-  ],
-
-  "api_contracts": {
-    "python": "MindPlatform facade (11 operations) + 18 named engines",
-    "cli": "mu (9 commands); mind_language.cli (natural-language, --why/--provenance)",
-    "http": "local workstation, 27 routes, 127.0.0.1 only",
-    "read_only_query_layer": "mind_workstation.queries — pure functions, zero reasoning, no Flask coupling",
-    "model_provider_contract": "mind_language.provider.ModelProvider — route() + select_phrasing() ONLY; a provider can never author an answer"
-  },
-
-  "adapter_contracts": {
-    "status": "CONTRACT_ONLY — declared, none live",
-    "available": ["bridge_request", "bridge_response", "audience_lead", "clock_consistency", "and others reported by doctor().contracts"]
-  },
-
-  "dependencies": {
-    "runtime": ["python >= 3.10", "defusedxml (FDX security)", "flask (local workstation only)"],
-    "engine_core_dependencies": "defusedxml only; the reasoning core does not require flask",
-    "external_services": "none"
-  },
-
-  "provider_requirements": {
-    "required": false,
-    "state": "MODEL_NOT_CONFIGURED",
-    "note": "The deterministic engine and the natural-language layer are fully useful with no model. A provider is OPTIONAL, provider-neutral, and governed: it may only route a question to a real query and select among MIND-owned phrasing styles."
-  },
-
-  "security_boundary": {
-    "network_calls_in_engine": "none (socket import is gethostname() for lock-file identity only; no I/O)",
-    "eval_exec_os_system": "none",
-    "subprocess": "one use, wrapping git for target-identity provenance; fails safe",
-    "xml": "defusedxml with forbid_dtd/entities/external = True",
-    "workstation_bind": "127.0.0.1 only, debug=False",
-    "known_gap": "no CSRF/origin controls — acceptable for a loopback single-user tool, would be required if ever exposed",
-    "scope_note": "MIND is an intelligence engine, not the owner of cybersecurity policy (that is Whitebox's domain, separately)"
-  },
-
-  "evidence_model": {
-    "battery": 1154,
-    "nl_suite_tests": 32,
-    "language_mutants": 9,
-    "workstation_mutants": 15,
-    "gate": "3 identical digests required per candidate",
-    "campaigns": "delta mutation campaigns chained candidate-to-candidate",
-    "clean_room": "archive restore + fresh install + battery + live proof, per candidate",
-    "independence": "builder-verified ONLY; NOT independently audited"
-  },
-
-  "deployment_model": {
-    "supported_today": "local, single user, on the operator's own machine",
-    "not_supported": ["multi-tenant", "cloud", "packaged SDK/API product", "hardened public exposure"]
-  },
-
-  "portability": {
-    "os": "Linux verified in this environment; other OS UNKNOWN (untested)",
-    "install": "pip install -e . (no build isolation required)",
-    "data": "portable JSON runtime roots"
-  },
-
-  "licensing_boundary": "Proprietary — Founder: Ebrahim (per pyproject). Further licensing terms: UNKNOWN (no documentary evidence).",
-
-  "spin_out_readiness": {
-    "separable_from_whitebox": true,
-    "separable_from_captain_commander": true,
-    "separable_from_hollywood_zero": true,
-    "engine_imports_language_layer": false,
-    "engine_requires_workstation": false,
-    "engine_requires_model": false,
-    "verdict": "MIND is independently deployable and separable today. Packaging as a licensable SDK/API product is NOT yet done (deployment_model above)."
-  },
-
-  "truth_ceiling": [
-    "NOT production ready", "NOT independently audited", "NOT externally validated",
-    "NOT filmmaker/studio/Hollywood validated", "NOT security certified",
-    "NOT connected to Hollywood Zero / Whitebox / Captain / Lion Land / any model provider",
-    "no real screenplay has ever been ingested; all rehearsal is synthetic",
-    "no AGI claim"
+ "passport_version": "1.0",
+ "generated_at_candidate": "d476c22 (mu-adversarial-01-candidate); docs current to da47b84",
+ "generated_by": "Claude (builder / repository fact authority)",
+ "basis": "machine-derived from the repository at this candidate; figures re-run, not quoted",
+ "system_identity": {
+  "name": "MIND",
+  "full_name": "MIND \u2014 Cinematic Intelligence Engine",
+  "class": "intelligence / reasoning engine",
+  "shorthand": "THINK \u00b7 UNDERSTAND \u00b7 MODEL \u00b7 CREATE \u00b7 EXPLAIN",
+  "repository": "forge-mind-universe-01 (local; no remotes configured)",
+  "platform_api_version": "1.2.0",
+  "is_not": [
+   "Whitebox",
+   "Captain Commander",
+   "Hollywood Zero",
+   "a chatbot"
   ]
+ },
+ "purpose": "An intelligence engine for understanding complex worlds: what is true, who knows what, what depends on what, what changes when something changes, what might happen under an alternative, and why the system reached its conclusion. Cinematic/narrative intelligence is the first deep proving domain.",
+ "owner": "Ebrahim (Founder). Legal/IP ownership beyond founder attribution: UNKNOWN (no documentary evidence in repository).",
+ "canonical_state": {
+  "authority": "the engine's per-universe runtime root (IsolatedRuntimeRoot), written as deterministic JSON (sort_keys=True)",
+  "derived_state": "workstation query layer results, NL answers, explanations \u2014 all computed on demand, never authoritative",
+  "disposable": "none persisted; no cache layer was added (no precompute theater)",
+  "branch_model": "canon (main) + isolated counterfactual branches; what-if never mutates canon (mutation-guarded)"
+ },
+ "data_ownership": {
+  "screenplay_and_derived_state": "stays on the machine running MIND; no upload path exists",
+  "network_egress": "none \u2014 the engine makes no outbound network call; the workstation binds 127.0.0.1 only",
+  "telemetry": "none"
+ },
+ "authority": {
+  "read": true,
+  "recommend": true,
+  "propose": true,
+  "write_external": false,
+  "execute": false,
+  "captain_namespace_write": "FORBIDDEN",
+  "hollywood_zero_write": "none (NOT CONNECTED)",
+  "note": "MIND's reasoning ability never becomes operational authority. Human decides."
+ },
+ "capabilities_implemented_and_verified": [
+  "entities, relations, events, chronology, canon",
+  "character knowledge and belief; audience knowledge; dramatic irony computed from explicit state differences",
+  "temporal integrity: no backward knowledge leak (mutation-guarded)",
+  "causality, consequences, impact/what-breaks-if-removed over an explicit dependency graph",
+  "continuity detection incl. unexplained-change flags; contradictions; never auto-repaired",
+  "setup/payoff analysis as CREATIVE_JUDGMENT, never fact",
+  "counterfactual branches, canon byte-identical before/after (mutation-guarded)",
+  "provenance, evidence registry, epistemic classes, uncertainty",
+  "explanation (WHY) incl. honest DANGLING evidence and honest UNKNOWN",
+  "ingestion: Fountain, Final Draft FDX (defusedxml, DTD/entity/external forbidden), shotlist CSV",
+  "executive briefing; story-thread / reveal-trace; search by name",
+  "governed natural-language layer: 11 intents, explanation, honest gaps, CLI"
+ ],
+ "prohibited_capabilities": [
+  "writing to any external system (Captain/HZ/other) \u2014 no write path exists",
+  "presenting interpretation or creative judgment as fact",
+  "presenting UNKNOWN as FALSE or as safe",
+  "allowing a counterfactual to become canon",
+  "allowing a model to author or alter a fact, or to drop an epistemic label",
+  "fabricating an evidence chain, or treating missing evidence as proof",
+  "claiming a connection (HZ/model/Captain) that does not exist"
+ ],
+ "api_contracts": {
+  "python": "MindPlatform facade (11 operations) + 18 named engines",
+  "cli": "mu (9 commands); mind_language.cli (natural-language, --why/--provenance)",
+  "http": "local workstation, 27 routes, 127.0.0.1 only",
+  "read_only_query_layer": "mind_workstation.queries \u2014 pure functions, zero reasoning, no Flask coupling",
+  "model_provider_contract": "mind_language.provider.ModelProvider \u2014 route() + select_phrasing() ONLY; a provider can never author an answer"
+ },
+ "adapter_contracts": {
+  "status": "CONTRACT_ONLY \u2014 declared, none live",
+  "available": [
+   "bridge_request",
+   "bridge_response",
+   "audience_lead",
+   "clock_consistency",
+   "and others reported by doctor().contracts"
+  ]
+ },
+ "dependencies": {
+  "runtime": [
+   "python >= 3.10",
+   "defusedxml (FDX security)",
+   "flask (local workstation only)"
+  ],
+  "engine_core_dependencies": "defusedxml only; the reasoning core does not require flask",
+  "external_services": "none"
+ },
+ "provider_requirements": {
+  "required": false,
+  "state": "MODEL_NOT_CONFIGURED",
+  "note": "The deterministic engine and the natural-language layer are fully useful with no model. A provider is OPTIONAL, provider-neutral, and governed: it may only route a question to a real query and select among MIND-owned phrasing styles."
+ },
+ "security_boundary": {
+  "network_calls_in_engine": "none (socket import is gethostname() for lock-file identity only; no I/O)",
+  "eval_exec_os_system": "none",
+  "subprocess": "one use, wrapping git for target-identity provenance; fails safe",
+  "xml": "defusedxml with forbid_dtd/entities/external = True",
+  "workstation_bind": "127.0.0.1 only, debug=False",
+  "known_gap": "browser-origin protection IS now in place (Host + Origin/Referer validation, candidate 8098c1e) after a cross-site canon write was demonstrated. It is NOT a CSRF token scheme and NOT authentication: a request with no Origin/Referer is deliberately allowed, because the threat model is the operator's browser being used against them.",
+  "scope_note": "MIND is an intelligence engine, not the owner of cybersecurity policy (that is Whitebox's domain, separately)"
+ },
+ "evidence_model": {
+  "battery": 1183,
+  "nl_suite_tests": 32,
+  "language_mutants": 9,
+  "workstation_mutants": 19,
+  "gate": "3 identical digests required per candidate",
+  "campaigns": "delta mutation campaigns chained candidate-to-candidate",
+  "clean_room": "archive restore + fresh install + battery + live proof, per candidate",
+  "independence": "builder-verified ONLY; NOT independently audited",
+  "defects_found_and_fixed_by_adversarial_passes": [
+   "WS-F6 audience/briefing 3.6s at scale (fixed, bounded scan with honest labelling)",
+   "WS-F7 cross-site POST could WRITE CANON + forged Host accepted (fixed, demonstrated before fix)",
+   "WS-F8 Story Threads emitted 404-ing links for values containing '/' (fixed, query parameters)"
+  ],
+  "open_findings": [
+   "MU-F-INGEST-QUADRATIC \u2014 confirmed, characterised, deliberately not fixed (fixing trades away a VERIFIED durability/lost-update guarantee); needs authorisation"
+  ]
+ },
+ "deployment_model": {
+  "supported_today": "local, single user, on the operator's own machine",
+  "not_supported": [
+   "multi-tenant",
+   "cloud",
+   "packaged SDK/API product",
+   "hardened public exposure"
+  ]
+ },
+ "portability": {
+  "os": "Linux verified in this environment; other OS UNKNOWN (untested)",
+  "install": "pip install -e . (no build isolation required)",
+  "data": "portable JSON runtime roots"
+ },
+ "licensing_boundary": "Proprietary \u2014 Founder: Ebrahim (per pyproject). Further licensing terms: UNKNOWN (no documentary evidence).",
+ "spin_out_readiness": {
+  "separable_from_whitebox": true,
+  "separable_from_captain_commander": true,
+  "separable_from_hollywood_zero": true,
+  "engine_imports_language_layer": false,
+  "engine_requires_workstation": false,
+  "engine_requires_model": false,
+  "verdict": "MIND is independently deployable and separable today. Packaging as a licensable SDK/API product is NOT yet done (deployment_model above)."
+ },
+ "truth_ceiling": [
+  "NOT production ready",
+  "NOT independently audited",
+  "NOT externally validated",
+  "NOT filmmaker/studio/Hollywood validated",
+  "NOT security certified",
+  "NOT connected to Hollywood Zero / Whitebox / Captain / Lion Land / any model provider",
+  "no real screenplay has ever been ingested; all rehearsal is synthetic",
+  "no AGI claim"
+ ]
 }

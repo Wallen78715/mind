@@ -1,85 +1,43 @@
 {
- "programme": "MU-WORKSTATION-01 (incl. continuation)",
- "candidate": "3f0c918",
- "mutation": {
-  "total_workstation_mutants": 16,
-  "all_killed": true,
-  "mutants": [
-   {
-    "name": "ws_format_allowlist_bypassed",
-    "attacks": "accepting an unsupported file format",
-    "killed_by": "unsupported-extension refusal test"
-   },
-   {
-    "name": "ws_ingest_error_swallowed",
-    "attacks": "replacing a truthful ingestor error with 'something went wrong'",
-    "killed_by": "malformed-FDX shows real exception test"
-   },
-   {
-    "name": "ws_non_utf8_silently_replaced",
-    "attacks": "silently mangling non-UTF-8 instead of refusing",
-    "killed_by": "non-UTF-8 refusal test"
-   },
-   {
-    "name": "ws_scene_desk_shows_every_scenes_dialogue",
-    "attacks": "leaking other scenes' dialogue onto a scene page",
-    "killed_by": "scene-scoping test with a two-scene fixture"
-   },
-   {
-    "name": "ws_invalid_story_time_silently_defaulted",
-    "attacks": "defaulting a blank anchor to 0 instead of refusing",
-    "killed_by": "empty-story-time refusal test"
-   },
-   {
-    "name": "ws_character_propositions_leak_across_characters",
-    "attacks": "mixing one character's knowledge into another's",
-    "killed_by": "no-backward-leak / who-knows tests"
-   },
-   {
-    "name": "ws_who_knows_uses_wrong_time",
-    "attacks": "querying knowledge 1000 units into the future (backward leak)",
-    "killed_by": "who-knows no-leak test"
-   },
-   {
-    "name": "ws_story_hides_contradictions",
-    "attacks": "blanking the contradiction list on the Story surface",
-    "killed_by": "story-surfaces-a-real-contradiction test"
-   },
-   {
-    "name": "ws_why_fabricates_evidence_status",
-    "attacks": "hard-coding evidence status RESOLVED instead of asking the registry",
-    "killed_by": "WHY-reports-DANGLING test (cites an unregistered source)"
-   },
-   {
-    "name": "ws_counterfactual_confuses_branch_with_main",
-    "attacks": "reading the branch twice so 'canon is safe' can't be verified",
-    "killed_by": "downstream-still-happens-on-main test"
-   },
-   {
-    "name": "ws_briefing_hides_continuity_risks",
-    "attacks": "blanking continuity risks in the briefing",
-    "killed_by": "briefing-surfaces-continuity-risk test"
-   },
-   {
-    "name": "ws_search_matches_everything",
-    "attacks": "returning all entities regardless of the search term",
-    "killed_by": "no-match search test (nonsense term must return zero)"
-   },
-   {
-    "name": "ws_director_fakes_coverage_when_unknown",
-    "attacks": "faking coverage support when none is declared",
-    "killed_by": "director honest-unknown test"
-   },
-   {
-    "name": "ws_sound_fakes_music_clearance",
-    "attacks": "marking a temp cue usable-as-final",
-    "killed_by": "sound temp-not-usable test"
-   },
-   {
-    "name": "ws_setup_payoff_upgrades_orphan_to_fact",
-    "attacks": "upgrading a possibly-unresolved setup to paid-off",
-    "killed_by": "setup-payoff no-upgrade test"
-   }
-  ]
- }
+ "programme": "MIND (workstation + natural-language layer)",
+ "candidate": "d476c22",
+ "battery": 1183,
+ "workstation_mutants": [
+  "ws_bounded_irony_claims_complete",
+  "ws_briefing_hides_continuity_risks",
+  "ws_character_propositions_leak_across_characters",
+  "ws_counterfactual_confuses_branch_with_main",
+  "ws_cross_site_state_change_allowed",
+  "ws_director_fakes_coverage_when_unknown",
+  "ws_forged_host_accepted",
+  "ws_format_allowlist_bypassed",
+  "ws_hardening_guard_not_wired",
+  "ws_ingest_error_swallowed",
+  "ws_invalid_story_time_silently_defaulted",
+  "ws_scene_desk_shows_every_scenes_dialogue",
+  "ws_search_matches_everything",
+  "ws_setup_payoff_upgrades_orphan_to_fact",
+  "ws_sound_fakes_music_clearance",
+  "ws_story_hides_contradictions",
+  "ws_thread_claims_path_when_none",
+  "ws_who_knows_uses_wrong_time",
+  "ws_why_fabricates_evidence_status"
+ ],
+ "language_mutants": [
+  "lang_answer_upgrades_state_to_knows",
+  "lang_explain_fabricates_evidence",
+  "lang_explain_hides_model_status",
+  "lang_gaps_report_known_facts",
+  "lang_phrase_accepts_invalid_style",
+  "lang_phrase_flips_model_facts",
+  "lang_provenance_hides_model_noninvolvement",
+  "lang_unrecognized_question_fabricates",
+  "lang_who_knows_leaks_future_via_nl"
+ ],
+ "totals": {
+  "workstation": 19,
+  "language": 9,
+  "all_killed": true
+ },
+ "note": "Machine-derived. Every mutant attacks a named integrity property and is KILLED by the suite."
 }

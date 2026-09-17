@@ -63,3 +63,36 @@ link to the right detail page. Proven by `SearchTests`, live check `real_http_se
 - **Edit Room / Sound Desk** (§31/§32): editorial rhythm, sound-as-information — same status.
 - **Setup/Payoff Desk** (§27): the underlying reasoning is reachable but there is no single dedicated surface;
   a filmmaker must compose continuity + causality + audience themselves.
+
+---
+
+## UPDATE (candidate `d476c22`) — Journey F: asking MIND a question in your own words
+
+Added by MU-MODEL-01. This journey needs **no model configured** — it is deterministic, and
+`MODEL_NOT_CONFIGURED` is the honest, real state.
+
+```
+python3 -m mind_language.cli --demo "What does Alex know?" --why
+```
+
+1. Ask in natural language. Eleven bounded intents are recognised: what a character knows, when they learn
+   things, who knows what at a scene, dramatic irony, an object's appearances, unresolved setups, what depends
+   on a scene, story threads, the briefing, **what a character does NOT know**, and **how MIND knows it**.
+2. Get an evidence-backed answer whose epistemic class is preserved exactly — a KNOWS reads as evidenced, a
+   CREATIVE_JUDGMENT reads as interpretation, an UNKNOWN reads as unknown.
+3. Add `--why` to see **how MIND reached it**: the real acquisition chain (pathway, story time, source,
+   evidence-resolution status), and an explicit "model involvement in these facts: NONE".
+4. Ask something MIND cannot support and it **declines honestly** rather than guessing — "I can't map that to
+   a question MIND can answer with evidence. I won't guess."
+
+Proven by `tests/test_mind_language.py` (32 tests) and 9 mutants, including a MALICIOUS mock provider that
+tries to inject a false fact via routing parameters, a false rephrase, and an invalid phrasing-style key —
+none of which can reach the user, because a provider may only choose *which real query to run* and *which
+MIND-owned phrasing style to use*. It can never author a fact.
+
+## Journeys still NOT supported (honest, updated)
+
+- Natural-language questions outside the 11 bounded intents (needs an authorised real provider — the contract
+  is built and frozen, nothing is connected).
+- Draft/revision comparison across screenplay versions (MU-DRAFT-01, not started).
+- Anything requiring Hollywood Zero, Captain write, or a real filmmaker's authorised screenplay.

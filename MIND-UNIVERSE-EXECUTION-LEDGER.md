@@ -1684,3 +1684,35 @@ file (the hardening line ends "or made multi-user"; MU-WORKSTATION-02 was still 
 bytes instead of guessing a third time.
 
 Documentation only — no product code changed, candidate remains d476c22. Battery 1183/1183.
+
+## MU-FACTPACK-RECONCILE 2 — finishing the job I left half-done (2026-09-17)
+
+The previous pass corrected two fact-pack documents. Leaving the other eleven stale would have been its own
+defect, so the reconciliation was completed. Audited every document against machine-derived truth first.
+
+**FACTUALLY WRONG (actively misleading) — corrected:**
+- `FINAL_REPORT.md` cited **1087 tests**; actual is **1183**.
+- `FINDINGS.json` and `MUTATION_REPORT.json` said **16 mutants**; actual is **19 workstation + 9 language**.
+- `FINDINGS.json` still carried the original "0 product defects" framing. THREE real defects have since been
+  found and fixed (WS-F6 performance, WS-F7 cross-site canon write, WS-F8 broken thread links) plus one
+  confirmed and deliberately left open (MU-F-INGEST-QUADRATIC). All four now recorded with root cause,
+  resolution, mutants and candidate SHAs, rather than letting "0 defects" stand.
+
+**INCOMPLETE — filled in:**
+- `CAPABILITY_MATRIX.json`: added the NATURAL_LANGUAGE domain and the five verified properties.
+- `ENGINE_SURFACE_MATRIX.json`: recorded the NL layer as a SECOND access path that adds no new engine
+  reachability (it makes the same engines reachable by question rather than by navigation).
+- `MIND_SYSTEM_PASSPORT.json`: refreshed figures, defect history, and the security-boundary note.
+- `FILMMAKER_JOURNEYS.md`: added Journey F (asking MIND a question in your own words, no model required) and
+  updated the honestly-unsupported list.
+- `FINAL_REPORT.md`: a "what has changed since this report was written" section so the old picture is not
+  mistaken for the current one.
+- `BEFORE_AFTER.md`: the second access path.
+
+**DELIBERATELY NOT CHANGED, and why:** my staleness audit still flags ARCHITECTURE.md, TRUTH_CEILING.md,
+COMPOSITION_REPORT.md and MU_MODEL_01_CONTRACT.md. Those flags are the heuristic being crude, not real
+staleness — ARCHITECTURE.md is a historical §007 decision record, TRUTH_CEILING.md is about what is NOT
+claimed, and a contract spec does not need defect history. Editing them purely to make my own audit script
+show OK would be gaming the metric, which is the opposite of the discipline this project runs on.
+
+Documentation only — no product code changed, candidate remains d476c22. Battery 1183/1183.

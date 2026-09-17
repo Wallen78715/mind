@@ -1,6 +1,6 @@
 {
  "programme": "MU-WORKSTATION-01",
- "candidate": "3f0c918",
+ "candidate": "d476c22",
  "legend": "BUILT | REACHABLE (has a UI route) | FUNCTIONAL (returns real engine data) | EXPERIENCED (driven by a tested journey + live-server proof) | PROVEN (mutation-guarded where it carries a safety/integrity property) | TRUTH_CEILING",
  "domains": {
   "PROJECT": {
@@ -170,12 +170,27 @@
    "experienced": true,
    "proven": true,
    "truth_ceiling": "TEMP != CLEARED held; approvals never clear; temp-love flagged; mutation-guarded"
+  },
+  "NATURAL_LANGUAGE": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "governed NL layer (MU-MODEL-01, candidates 0c3afbb/64fe750/61aa914): 11 deterministic intents, explanation layer, honest knowledge-gaps, CLI, safe phrasing seam. PROVIDER-NEUTRAL and MODEL-OPTIONAL \u2014 MODEL_NOT_CONFIGURED is the real state and the layer is fully useful with no model. A provider may only route to a real query and select among MIND-owned phrasing styles; it can NEVER author a fact or drop an epistemic label (mutation-guarded, proven against malicious mock providers). NOT connected to any real provider."
   }
  },
  "summary": {
-  "domains_fully_built_and_proven": 20,
+  "domains_fully_built_and_proven": 21,
   "domains_not_yet_built": 0,
-  "note": "All 20+ directive-named domains now built. Remaining work is composition depth (story-thread view) and a governed model layer, both future programmes.",
+  "note": "All directive-named domains built, plus the natural-language layer. Remaining work needs authorisation (a real provider, MU-DRAFT-01, external assurance, filmmaker validation) or a decision (the ingest-persistence tradeoff).",
   "not_forced_green": true
+ },
+ "verified_properties": {
+  "no_backward_knowledge_leak": "exhaustive at scale \u2014 9,900 engine queries, 4,000 who-knows grid cells, 340 audience checks -> 0 leaks, with positive controls at every layer",
+  "canon_isolation_under_stress": "12 what-ifs over every event x3 rounds -> canon byte-identical throughout; reads do not contaminate",
+  "cross_process_lost_update": "8x25=200/200 and 16x40=640/640 records survive; NEGATIVE CONTROL without the lock loses 173/200",
+  "format_parity_through_surface": "identical Fountain vs FDX screenplays -> all 16 workstation surfaces identical, derived content equal",
+  "ingest_determinism": "3 independent ingests -> identical derived content + fingerprint; negative control: different text changes the fingerprint. SCOPE: derived content, NOT opaque entity IDs (which are deliberately unstable)"
  }
 }

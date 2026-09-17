@@ -1,6 +1,6 @@
 {
  "programme": "MU-WORKSTATION-01",
- "candidate": "3f0c918",
+ "candidate": "d476c22",
  "purpose": "Direct answer to the operator-surface gap MU-REHEARSAL-02 found: before this programme, 0 of 18 disclosed engines were reachable by a filmmaker without writing Python. This matrix records what the workstation now reaches.",
  "before": "0 of 18 engines reachable through a filmmaker-facing surface (all Python-only, via P.<engine>.<method>)",
  "after": "11 of 18 engines reachable through the workstation UI over a local HTTP surface (was 8 at first fact pack; +staging via Director visibility, +editorial via Edit/Sound, +setup/payoff as its own desk)",
@@ -190,5 +190,21 @@
   "not_yet_surfaced": 4,
   "gap_before": "0/18 filmmaker-reachable",
   "honest_claim": "Narrative, knowledge, audience, story/causality, continuity, setup/payoff, AND the cinematic-craft engines (staging/camera/editorial) are now filmmaker-reachable through primary surfaces. The internal-assurance engines (decision, meta1-3) remain transitive/internal, not surfaced \u2014 correctly, since they are not primary filmmaker surfaces. model/hz/firewall are surfaced as honest status only."
+ },
+ "natural_language_access": {
+  "layer": "mind_language (MU-MODEL-01)",
+  "note": "A SECOND filmmaker-reachable path to the same engines: 11 deterministic NL intents plus a CLI (python3 -m mind_language.cli --demo \"...\" --why). It reuses the read-only query layer, holds no reasoning, and adds no engine reachability of its own \u2014 it makes the SAME engines reachable by question rather than by navigation.",
+  "engines_reached": [
+   "universe",
+   "knowledge",
+   "film",
+   "character",
+   "causality",
+   "production",
+   "cross",
+   "evidence"
+  ],
+  "model_required": false,
+  "model_state": "MODEL_NOT_CONFIGURED"
  }
 }

@@ -43,3 +43,13 @@ recorded as the next increment — not claimed done.
   coherently across every surface, anchored to the same project. You navigate by film concepts, not by desks.
 - Directive-named surfaces: **all built** (Setup/Payoff added; Director/Coverage/Edit/Sound already done).
 - New reasoning logic added: still **none** — composition is cross-links and one read-only query layer.
+
+## Second update (candidate `d476c22`) — a second access path
+
+Beyond navigation, MIND is now reachable **by question**: the governed natural-language layer (MU-MODEL-01)
+lets a filmmaker ask in their own words and read an evidence-backed answer, with `--why` exposing the real
+acquisition chain. It adds no new engine reachability — it makes the SAME engines reachable a second way — and
+it requires no model (`MODEL_NOT_CONFIGURED`; a provider may never author a fact).
+
+Lines of Python a filmmaker must write: still **zero**. New reasoning logic added to achieve any of it: still
+**none**.
