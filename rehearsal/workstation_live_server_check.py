@@ -168,6 +168,16 @@ def main():
             dr_body = " ".join(dr.read().decode().split())
             record("real_http_director_desk", "leaves the creative call" in dr_body.lower() and "supported" in dr_body.lower(),
                   "director desk over a real socket shows coverage and the consequences-not-best-shot framing")
+
+            # Edit Room + Sound Desk over a real socket
+            er = urllib.request.urlopen("http://127.0.0.1:%d%s/edit" % (port, demo_location))
+            er_body = " ".join(er.read().decode().split()).lower()
+            record("real_http_edit_room", "dissolve" in er_body and "no universal pacing norm" in er_body,
+                  "edit room over a real socket shows transitions and the no-pacing-norm framing")
+            so = urllib.request.urlopen("http://127.0.0.1:%d%s/sound" % (port, demo_location))
+            so_body = " ".join(so.read().decode().split()).lower()
+            record("real_http_sound_desk", "phone rings" in so_body and "only a rights document does" in so_body,
+                  "sound desk over a real socket shows sound-as-information and TEMP-not-CLEARED honesty")
     finally:
         proc.terminate()
         try:
