@@ -2171,6 +2171,75 @@
    "generated_at": 1789654420.3197188,
    "packet": "MU-WORKSTATION-SCALE \u2014 realistic-scale measurement (100 scenes, non-vacuous) + confirmed performance defect repaired with honest bounded scan",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release"
+  },
+  {
+   "candidate": {
+    "branch": "mu-model-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-WORKSTATION-SCALE checkpoint 7a0f34a",
+     "pass": true
+    },
+    "defect": {
+     "after_fix": "403 on all cross-site state changes and forged Host; canon untouched; legitimate same-origin use unaffected",
+     "class": "cross-site state change (CSRF) + DNS-rebinding precondition",
+     "corrects": "the earlier security-report note that missing CSRF was 'acceptable for a loopback tool'",
+     "demonstrated_before_fix": "Origin: https://evil.example drove /anchor and wrote canon (story_time None -> 666.0); forged Host accepted"
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1166
+     },
+     "changed_since": "7a0f34a",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 8,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 8
+    },
+    "gate": {
+     "digest": "df2c5e11459d97eede9afcd02f169fd40fb2e6667291352c0378361043de8d3d",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1166
+    },
+    "harness_self_test": true,
+    "scope": "browser-origin protection only. NOT a CSRF token scheme, NOT authentication, NOT security certification.",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "8098c1ec9c8d87392906b475d26ca283bce44153",
+    "tag": "mu-hardening-01-candidate"
+   },
+   "generated_at": 1789656401.6244867,
+   "packet": "MU-WORKSTATION-HARDENING \u2014 confirmed cross-site canon-write defect demonstrated and fixed (Origin/Referer + Host validation)",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; NOT a security-certified claim"
   }
  ],
  "defects": {
@@ -2245,7 +2314,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-WORKSTATION-SCALE latest 7a0f34a (tag mu-scale-01-candidate). Independent by default; connected by contract; MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-WORKSTATION-HARDENING latest 8098c1e (tag mu-hardening-01-candidate). Independent by default; connected by contract; MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
