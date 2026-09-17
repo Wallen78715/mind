@@ -1575,3 +1575,31 @@ wall-clock, so not flaky): pins that write count grows with scene count (the doc
 durability property is still in place (so the tradeoff cannot be silently changed), and guards that a realistic
 120-scene feature stays practical. Battery 1172/1172. One of my own test bugs caught and fixed (guessed class
 name `OwnedStore`; the real one is `GovernedStore`).
+
+## MU-CONCURRENCY-PROBE — verifying the guarantee I used to justify NOT optimising (2026-09-17)
+
+MU-ADVERSARIAL-PASS 2 declined to fix the confirmed O(n^2) ingest because the per-record whole-store write buys
+durability AND a cross-process lost-update guarantee. That justification is only sound if the guarantee is
+REAL — and the performance fact pack admitted "no concurrency testing". So the honest next step was to test the
+property I had just invoked, rather than continue relying on it.
+
+**RESULT: the guarantee HOLDS, and the evidence is controlled.**
+  * 8 processes x 25 writes  = 200/200 records survived, 0 lost, document never corrupt.
+  * 16 processes x 40 writes = 640/640 records survived, 0 lost, document never corrupt.
+  * NEGATIVE CONTROL — with `locked()` neutralised exactly as the `hard_store_lock_removed` mutant does:
+    **173 of 200 updates LOST**, plus real FileNotFoundError races on the temp-file rename. This proves the
+    protection is genuinely the flock, not lucky timing; without it the positive result would prove nothing.
+
+Real OS processes are used (multiprocessing, fork), not threads — threads would not exercise flock across
+processes and the test would be vacuous. Verified the probe is not vacuous: 90 mutations complete in ~0.1s,
+which is consistent with fork cost + small writes, and the record counts are exact.
+
+Added `rehearsal/concurrency_probe.py` (the harness) and `tests/test_store_concurrency.py` (3 permanent tests:
+the positive guarantee, the negative control proving the lock causes it, and a check that the lock is still
+present since the MU-F-INGEST-QUADRATIC tradeoff depends on it). Note the negative-control test intentionally
+prints "VERDICT: FAILED" from the probe — that is the control working.
+
+Consequence for the open finding: **MU-F-INGEST-QUADRATIC's "do not optimise" decision is now evidence-backed,
+not merely reasoned.** Any future authorised fix must preserve a property that is demonstrably load-bearing.
+One of my own bugs caught and fixed first: I guessed GovernedStore's constructor signature (it requires an
+`audit` sink) — read the real signature instead of guessing again. Battery 1175/1175.
