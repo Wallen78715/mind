@@ -1,28 +1,181 @@
 {
-  "programme": "MU-WORKSTATION-01",
-  "candidate": "ab69e43",
-  "legend": "BUILT | REACHABLE (has a UI route) | FUNCTIONAL (returns real engine data) | EXPERIENCED (driven by a tested journey + live-server proof) | PROVEN (mutation-guarded where it carries a safety/integrity property) | TRUTH_CEILING",
-  "domains": {
-    "PROJECT": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "local-only; runtime-plus-manifest persistence is real; no cloud"},
-    "INGESTION": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "uses ONLY the canonical Fountain/FDX ingestors; hostile/XXE/malformed all refused by the real ingestor; no new parser"},
-    "SCREENPLAY": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "real scenes; screen order vs story time kept separate"},
-    "SCENE": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "real dialogue/characters; story time UNKNOWN until anchored; anchor operable from UI"},
-    "CHARACTER": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "knowledge read from engine, never inferred; motivation not surfaced yet"},
-    "KNOWLEDGE": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "timeline shows real state changes; no backward leakage (mutation-guarded)"},
-    "BELIEF": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "FALSE_BELIEF computed vs world, not stored; distinguished from unsupported claim"},
-    "AUDIENCE": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "screenplay-derived audience modelling only; NOT real viewer psychology; two ledgers (story-time vs screen-order) documented"},
-    "STORY": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "events + causal links + contradictions; no scoring"},
-    "CAUSALITY": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "adjacency-is-not-causality preserved and stated in the UI; WHY shows mechanism/evidence/epistemic-class"},
-    "CONTINUITY": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "object trace + unexplained-change flags; never silently repaired"},
-    "SETUP_PAYOFF": {"built": false, "reachable": false, "functional": false, "experienced": false, "proven": false, "truth_ceiling": "NOT YET a dedicated surface; the underlying pieces (continuity+causality+audience) are reachable but must be composed by the viewer"},
-    "DIRECTOR": {"built": false, "reachable": false, "functional": false, "experienced": false, "proven": false, "truth_ceiling": "NOT YET — §29 next increment; staging/camera engines pressure-tested in MU-REHEARSAL-02"},
-    "COVERAGE": {"built": false, "reachable": false, "functional": false, "experienced": false, "proven": false, "truth_ceiling": "NOT YET — §30 next increment"},
-    "EDIT": {"built": false, "reachable": false, "functional": false, "experienced": false, "proven": false, "truth_ceiling": "NOT YET — §31; What-If Lab covers scene-removal impact at the event level already"},
-    "SOUND": {"built": false, "reachable": false, "functional": false, "experienced": false, "proven": false, "truth_ceiling": "NOT YET — §32; editorial sound engine pressure-tested in MU-REHEARSAL-02"},
-    "COUNTERFACTUAL": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "isolated branch; MAIN canon byte-identical before/after (enforced at route AND mutation-guarded in the view); Return to Canon; unmistakable branch banner"},
-    "BRIEFING": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "composed from existing surfaces; surfaces real contradictions/continuity risks (mutation-guarded against hiding them); no data dump"},
-    "EVIDENCE": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "WHY reports real evidence resolution incl. honest DANGLING (mutation-guarded against faking RESOLVED)"},
-    "SEARCH": {"built": true, "reachable": true, "functional": true, "experienced": true, "proven": true, "truth_ceiling": "find by name, no IDs; honest no-match (mutation-guarded against matching everything)"}
+ "programme": "MU-WORKSTATION-01",
+ "candidate": "3f0c918",
+ "legend": "BUILT | REACHABLE (has a UI route) | FUNCTIONAL (returns real engine data) | EXPERIENCED (driven by a tested journey + live-server proof) | PROVEN (mutation-guarded where it carries a safety/integrity property) | TRUTH_CEILING",
+ "domains": {
+  "PROJECT": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "local-only; runtime-plus-manifest persistence is real; no cloud"
   },
-  "summary": {"domains_fully_built_and_proven": 16, "domains_not_yet_built": 4, "not_forced_green": true}
+  "INGESTION": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "uses ONLY the canonical Fountain/FDX ingestors; hostile/XXE/malformed all refused by the real ingestor; no new parser"
+  },
+  "SCREENPLAY": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "real scenes; screen order vs story time kept separate"
+  },
+  "SCENE": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "real dialogue/characters; story time UNKNOWN until anchored; anchor operable from UI"
+  },
+  "CHARACTER": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "knowledge read from engine, never inferred; motivation not surfaced yet"
+  },
+  "KNOWLEDGE": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "timeline shows real state changes; no backward leakage (mutation-guarded)"
+  },
+  "BELIEF": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "FALSE_BELIEF computed vs world, not stored; distinguished from unsupported claim"
+  },
+  "AUDIENCE": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "screenplay-derived audience modelling only; NOT real viewer psychology; two ledgers (story-time vs screen-order) documented"
+  },
+  "STORY": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "events + causal links + contradictions; no scoring"
+  },
+  "CAUSALITY": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "adjacency-is-not-causality preserved and stated in the UI; WHY shows mechanism/evidence/epistemic-class"
+  },
+  "CONTINUITY": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "object trace + unexplained-change flags; never silently repaired"
+  },
+  "SETUP_PAYOFF": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "over the real FilmMind.setup_payoff_analysis(); setup!=repetition floor held; CREATIVE_JUDGMENT never upgraded to fact; never 'must be fixed'"
+  },
+  "DIRECTOR": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "coverage/necessity/visibility; consequences not 'best shot'; CREATIVE_JUDGMENT preserved"
+  },
+  "COVERAGE": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "coverage support measured only against declared editorial options; honest UNKNOWN when none declared"
+  },
+  "EDIT": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "rhythm/transitions per evidenced axis; no universal pacing norm; scene-move impact via What-If"
+  },
+  "SOUND": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "sound-as-information; SILENCE first-class; unlinked stays OBSERVATION"
+  },
+  "COUNTERFACTUAL": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "isolated branch; MAIN canon byte-identical before/after (enforced at route AND mutation-guarded in the view); Return to Canon; unmistakable branch banner"
+  },
+  "BRIEFING": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "composed from existing surfaces; surfaces real contradictions/continuity risks (mutation-guarded against hiding them); no data dump"
+  },
+  "EVIDENCE": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "WHY reports real evidence resolution incl. honest DANGLING (mutation-guarded against faking RESOLVED)"
+  },
+  "SEARCH": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "find by name, no IDs; honest no-match (mutation-guarded against matching everything)"
+  },
+  "MUSIC": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "TEMP != CLEARED held; approvals never clear; temp-love flagged; mutation-guarded"
+  }
+ },
+ "summary": {
+  "domains_fully_built_and_proven": 20,
+  "domains_not_yet_built": 0,
+  "note": "All 20+ directive-named domains now built. Remaining work is composition depth (story-thread view) and a governed model layer, both future programmes.",
+  "not_forced_green": true
+ }
 }

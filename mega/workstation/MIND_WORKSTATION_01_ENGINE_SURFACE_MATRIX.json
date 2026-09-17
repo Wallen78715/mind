@@ -1,30 +1,194 @@
 {
-  "programme": "MU-WORKSTATION-01",
-  "candidate": "ab69e43",
-  "purpose": "Direct answer to the operator-surface gap MU-REHEARSAL-02 found: before this programme, 0 of 18 disclosed engines were reachable by a filmmaker without writing Python. This matrix records what the workstation now reaches.",
-  "before": "0 of 18 engines reachable through a filmmaker-facing surface (all Python-only, via P.<engine>.<method>)",
-  "after": "8 of 18 engines reachable through the workstation UI over a local HTTP surface",
-  "legend": {"platform_access": "callable via MindPlatform facade", "cli_access": "reachable via the mu CLI", "workstation_access": "reachable through a filmmaker-facing workstation page", "exercised_through_workstation": "actually driven by a tested workstation route + live-server proof"},
-  "engines": [
-    {"engine": "universe", "capability": "entities, facts, events, relations, branches", "platform_access": true, "cli_access": "partial (ingest/anchor/report)", "workstation_access": true, "exercised_through_workstation": true, "filmmaker_journey": "everywhere — scene/character/object/story/search all read universe"},
-    {"engine": "knowledge", "capability": "character knowledge/belief, secrets, reveals, audience ledger", "platform_access": true, "cli_access": false, "workstation_access": true, "exercised_through_workstation": true, "filmmaker_journey": "Character, Knowledge Timeline, Who-Knows-What, WHY, Audience"},
-    {"engine": "film", "capability": "scenes, screen order, purposes, audience-by-screen-order", "platform_access": true, "cli_access": "partial (report scenes)", "workstation_access": true, "exercised_through_workstation": true, "filmmaker_journey": "Screenplay, Scene Desk, Audience"},
-    {"engine": "character", "capability": "dialogue, says-vs-knows, motivation, agency, emotional continuity", "platform_access": true, "cli_access": false, "workstation_access": true, "exercised_through_workstation": true, "filmmaker_journey": "Scene Desk (dialogue), Character"},
-    {"engine": "causality", "capability": "causal links, contradictions, counterfactuals", "platform_access": true, "cli_access": false, "workstation_access": true, "exercised_through_workstation": true, "filmmaker_journey": "Story, WHY (link), What-If Lab, Briefing"},
-    {"engine": "production", "capability": "continuity detective (attribute tracking)", "platform_access": true, "cli_access": "partial (report continuity)", "workstation_access": true, "exercised_through_workstation": true, "filmmaker_journey": "Objects/Continuity trace, Briefing"},
-    {"engine": "cross", "capability": "audience-lead, information-load, clock consistency", "platform_access": true, "cli_access": "partial (report clock)", "workstation_access": true, "exercised_through_workstation": true, "filmmaker_journey": "Audience (dramatic irony), Scene Desk (two clocks)"},
-    {"engine": "evidence", "capability": "source registry, evidence resolution", "platform_access": true, "cli_access": "partial (source/resolve)", "workstation_access": true, "exercised_through_workstation": true, "filmmaker_journey": "Project home (fingerprint), WHY (evidence status)"},
-    {"engine": "staging", "capability": "zones, blocking, can-see (visibility)", "platform_access": true, "cli_access": false, "workstation_access": false, "exercised_through_workstation": false, "filmmaker_journey": "NOT YET — Director Desk (§29) is the next increment; engine directly pressure-tested in MU-REHEARSAL-02 F+G"},
-    {"engine": "camera", "capability": "shots, coverage, necessity, motifs, grammar", "platform_access": true, "cli_access": false, "workstation_access": false, "exercised_through_workstation": false, "filmmaker_journey": "NOT YET — Director Desk / Coverage (§29/§30); engine pressure-tested in MU-REHEARSAL-02 F+G and craft round 2"},
-    {"engine": "editorial", "capability": "assembly, rhythm, sound, music cues/clearance", "platform_access": true, "cli_access": false, "workstation_access": false, "exercised_through_workstation": false, "filmmaker_journey": "NOT YET — Edit Room / Sound Desk (§31/§32); engine pressure-tested in MU-REHEARSAL-02 F+G and craft round 2"},
-    {"engine": "decision", "capability": "value-of-information, decision surface", "platform_access": true, "cli_access": false, "workstation_access": false, "exercised_through_workstation": false, "filmmaker_journey": "NOT YET — a future decision surface"},
-    {"engine": "meta1", "capability": "epistemic audit", "platform_access": true, "cli_access": "partial (report epistemic-audit)", "workstation_access": false, "exercised_through_workstation": false, "filmmaker_journey": "NOT YET — internal assurance, not a primary filmmaker surface"},
-    {"engine": "meta2", "capability": "scorecard (no single score)", "platform_access": true, "cli_access": "partial (report scorecard)", "workstation_access": false, "exercised_through_workstation": false, "filmmaker_journey": "NOT YET — internal"},
-    {"engine": "meta3", "capability": "proof-coverage map", "platform_access": true, "cli_access": false, "workstation_access": false, "exercised_through_workstation": false, "filmmaker_journey": "NOT YET — internal assurance"},
-    {"engine": "firewall", "capability": "Layer III OFF states, breach reporting", "platform_access": true, "cli_access": false, "workstation_access": "read-only (doctor states shown on project home/briefing)", "exercised_through_workstation": "partial (doctor's layer_iii shown)", "filmmaker_journey": "Project home / Briefing show connection & Layer-III truth"},
-    {"engine": "evidence_registry_note", "capability": "(evidence covered above)", "platform_access": true, "cli_access": true, "workstation_access": true, "exercised_through_workstation": true, "filmmaker_journey": "see evidence"},
-    {"engine": "model", "capability": "model provider seam (NOT_CONFIGURED)", "platform_access": true, "cli_access": false, "workstation_access": "status only", "exercised_through_workstation": "status shown honestly", "filmmaker_journey": "Project home / Briefing show model NOT CONFIGURED"},
-    {"engine": "hz", "capability": "Hollywood Zero read adapter (NOT CONNECTED)", "platform_access": true, "cli_access": "partial (doctor)", "workstation_access": "status only", "exercised_through_workstation": "status shown honestly", "filmmaker_journey": "Project home / Briefing show HZ NOT CONNECTED"}
-  ],
-  "summary": {"engines_total": 18, "reachable_through_workstation_as_primary_surface": 8, "reachable_as_status_only": 3, "not_yet_surfaced": 7, "gap_before": "0/18 filmmaker-reachable", "honest_claim": "The core narrative/knowledge/continuity/causality/audience intelligence is now filmmaker-reachable; the cinematic-craft engines (staging/camera/editorial) and internal-assurance engines (decision/meta) are NOT yet surfaced and are recorded as the next increment, not claimed done."}
+ "programme": "MU-WORKSTATION-01",
+ "candidate": "3f0c918",
+ "purpose": "Direct answer to the operator-surface gap MU-REHEARSAL-02 found: before this programme, 0 of 18 disclosed engines were reachable by a filmmaker without writing Python. This matrix records what the workstation now reaches.",
+ "before": "0 of 18 engines reachable through a filmmaker-facing surface (all Python-only, via P.<engine>.<method>)",
+ "after": "11 of 18 engines reachable through the workstation UI over a local HTTP surface (was 8 at first fact pack; +staging via Director visibility, +editorial via Edit/Sound, +setup/payoff as its own desk)",
+ "legend": {
+  "platform_access": "callable via MindPlatform facade",
+  "cli_access": "reachable via the mu CLI",
+  "workstation_access": "reachable through a filmmaker-facing workstation page",
+  "exercised_through_workstation": "actually driven by a tested workstation route + live-server proof"
+ },
+ "engines": [
+  {
+   "engine": "universe",
+   "capability": "entities, facts, events, relations, branches",
+   "platform_access": true,
+   "cli_access": "partial (ingest/anchor/report)",
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "everywhere \u2014 scene/character/object/story/search all read universe"
+  },
+  {
+   "engine": "knowledge",
+   "capability": "character knowledge/belief, secrets, reveals, audience ledger",
+   "platform_access": true,
+   "cli_access": false,
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "Character, Knowledge Timeline, Who-Knows-What, WHY, Audience"
+  },
+  {
+   "engine": "film",
+   "capability": "scenes, screen order, purposes, audience-by-screen-order",
+   "platform_access": true,
+   "cli_access": "partial (report scenes)",
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "Screenplay, Scene Desk, Audience"
+  },
+  {
+   "engine": "character",
+   "capability": "dialogue, says-vs-knows, motivation, agency, emotional continuity",
+   "platform_access": true,
+   "cli_access": false,
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "Scene Desk (dialogue), Character"
+  },
+  {
+   "engine": "causality",
+   "capability": "causal links, contradictions, counterfactuals",
+   "platform_access": true,
+   "cli_access": false,
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "Story, WHY (link), What-If Lab, Briefing"
+  },
+  {
+   "engine": "production",
+   "capability": "continuity detective (attribute tracking)",
+   "platform_access": true,
+   "cli_access": "partial (report continuity)",
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "Objects/Continuity trace, Briefing"
+  },
+  {
+   "engine": "cross",
+   "capability": "audience-lead, information-load, clock consistency",
+   "platform_access": true,
+   "cli_access": "partial (report clock)",
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "Audience (dramatic irony), Scene Desk (two clocks)"
+  },
+  {
+   "engine": "evidence",
+   "capability": "source registry, evidence resolution",
+   "platform_access": true,
+   "cli_access": "partial (source/resolve)",
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "Project home (fingerprint), WHY (evidence status)"
+  },
+  {
+   "engine": "staging",
+   "capability": "zones, blocking, can-see (visibility)",
+   "platform_access": true,
+   "cli_access": false,
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "Director Desk (who can see whom / information visibility)"
+  },
+  {
+   "engine": "camera",
+   "capability": "shots, coverage, necessity, motifs, grammar",
+   "platform_access": true,
+   "cli_access": false,
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "Director Desk (shots, coverage, necessity)"
+  },
+  {
+   "engine": "editorial",
+   "capability": "assembly, rhythm, sound, music cues/clearance",
+   "platform_access": true,
+   "cli_access": false,
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "Edit Room (rhythm/transitions), Sound Desk (sound story, music clearance)"
+  },
+  {
+   "engine": "decision",
+   "capability": "value-of-information, decision surface",
+   "platform_access": true,
+   "cli_access": false,
+   "workstation_access": false,
+   "exercised_through_workstation": false,
+   "filmmaker_journey": "NOT YET \u2014 a future decision surface"
+  },
+  {
+   "engine": "meta1",
+   "capability": "epistemic audit",
+   "platform_access": true,
+   "cli_access": "partial (report epistemic-audit)",
+   "workstation_access": false,
+   "exercised_through_workstation": false,
+   "filmmaker_journey": "NOT YET \u2014 internal assurance, not a primary filmmaker surface"
+  },
+  {
+   "engine": "meta2",
+   "capability": "scorecard (no single score)",
+   "platform_access": true,
+   "cli_access": "partial (report scorecard)",
+   "workstation_access": false,
+   "exercised_through_workstation": false,
+   "filmmaker_journey": "NOT YET \u2014 internal"
+  },
+  {
+   "engine": "meta3",
+   "capability": "proof-coverage map",
+   "platform_access": true,
+   "cli_access": false,
+   "workstation_access": false,
+   "exercised_through_workstation": false,
+   "filmmaker_journey": "NOT YET \u2014 internal assurance"
+  },
+  {
+   "engine": "firewall",
+   "capability": "Layer III OFF states, breach reporting",
+   "platform_access": true,
+   "cli_access": false,
+   "workstation_access": "read-only (doctor states shown on project home/briefing)",
+   "exercised_through_workstation": "partial (doctor's layer_iii shown)",
+   "filmmaker_journey": "Project home / Briefing show connection & Layer-III truth"
+  },
+  {
+   "engine": "evidence_registry_note",
+   "capability": "(evidence covered above)",
+   "platform_access": true,
+   "cli_access": true,
+   "workstation_access": true,
+   "exercised_through_workstation": true,
+   "filmmaker_journey": "see evidence"
+  },
+  {
+   "engine": "model",
+   "capability": "model provider seam (NOT_CONFIGURED)",
+   "platform_access": true,
+   "cli_access": false,
+   "workstation_access": "status only",
+   "exercised_through_workstation": "status shown honestly",
+   "filmmaker_journey": "Project home / Briefing show model NOT CONFIGURED"
+  },
+  {
+   "engine": "hz",
+   "capability": "Hollywood Zero read adapter (NOT CONNECTED)",
+   "platform_access": true,
+   "cli_access": "partial (doctor)",
+   "workstation_access": "status only",
+   "exercised_through_workstation": "status shown honestly",
+   "filmmaker_journey": "Project home / Briefing show HZ NOT CONNECTED"
+  }
+ ],
+ "summary": {
+  "engines_total": 18,
+  "reachable_through_workstation_as_primary_surface": 11,
+  "reachable_as_status_only": 3,
+  "not_yet_surfaced": 4,
+  "gap_before": "0/18 filmmaker-reachable",
+  "honest_claim": "Narrative, knowledge, audience, story/causality, continuity, setup/payoff, AND the cinematic-craft engines (staging/camera/editorial) are now filmmaker-reachable through primary surfaces. The internal-assurance engines (decision, meta1-3) remain transitive/internal, not surfaced \u2014 correctly, since they are not primary filmmaker surfaces. model/hz/firewall are surfaced as honest status only."
+ }
 }

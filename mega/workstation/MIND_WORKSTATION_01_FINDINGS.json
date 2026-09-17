@@ -1,35 +1,134 @@
 {
-  "programme": "MU-WORKSTATION-01",
-  "candidate": "ab69e43",
-  "product_defects_found": 0,
-  "note": "MU-WORKSTATION-01 is a surface OVER the engines; it added no engine logic, so it found no engine defects. All findings below are workstation-layer design/fixture matters, disclosed honestly.",
-  "findings": [
-    {"id": "WS-F1", "title": "Two audience ledgers", "class": "DESIGN_DISCOVERY (§36 duplicated concept)",
-     "detail": "KnowledgeEngine.audience_learns (story-time) and FilmMind.audience_learns (screen-order) are separate stores feeding different features. Legitimate — they answer different questions — but easy to trip on. The demo initially called only one, so the Audience surface (reading the other) showed nothing.",
-     "product_or_workstation": "WORKSTATION (fixture)", "resolution": "Demo calls both ledgers; two-ledger reality documented. No product change.", "status": "RESOLVED"},
-    {"id": "WS-F2", "title": "ENABLES links not followed by counterfactual traversal", "class": "CORRECT_BEHAVIOR_MISUNDERSTOOD",
-     "detail": "counterfactual_remove_event deliberately follows only CAUSES/REQUIRES, not ENABLES. The demo's only link was ENABLES, so a what-if showed no downstream — accurate but undemonstrative. A test wrongly expected downstream effects.",
-     "product_or_workstation": "WORKSTATION (fixture)", "resolution": "Demo enriched with a real CAUSES chain; the engine's conservative propagation was NOT weakened.", "status": "RESOLVED"},
-    {"id": "WS-F3", "title": "Several brittle test assertions caught during the build", "class": "TEST_AUTHORING",
-     "detail": "Whitespace-wrapped substring, case sensitivity, a scene-ref collision, a misplaced test method — each caught before landing; product behavior was correct in every case.",
-     "product_or_workstation": "WORKSTATION (tests)", "resolution": "Fixed as found; disclosed in the ledger rather than hidden.", "status": "RESOLVED"}
-  ],
-  "mutation": {
-    "total_workstation_mutants": 11,
-    "all_killed": true,
-    "mutants": [
-      {"name": "ws_format_allowlist_bypassed", "attacks": "accepting an unsupported file format", "killed_by": "unsupported-extension refusal test"},
-      {"name": "ws_ingest_error_swallowed", "attacks": "replacing a truthful ingestor error with 'something went wrong'", "killed_by": "malformed-FDX shows real exception test"},
-      {"name": "ws_non_utf8_silently_replaced", "attacks": "silently mangling non-UTF-8 instead of refusing", "killed_by": "non-UTF-8 refusal test"},
-      {"name": "ws_scene_desk_shows_every_scenes_dialogue", "attacks": "leaking other scenes' dialogue onto a scene page", "killed_by": "scene-scoping test with a two-scene fixture"},
-      {"name": "ws_invalid_story_time_silently_defaulted", "attacks": "defaulting a blank anchor to 0 instead of refusing", "killed_by": "empty-story-time refusal test"},
-      {"name": "ws_character_propositions_leak_across_characters", "attacks": "mixing one character's knowledge into another's", "killed_by": "no-backward-leak / who-knows tests"},
-      {"name": "ws_who_knows_uses_wrong_time", "attacks": "querying knowledge 1000 units into the future (backward leak)", "killed_by": "who-knows no-leak test"},
-      {"name": "ws_story_hides_contradictions", "attacks": "blanking the contradiction list on the Story surface", "killed_by": "story-surfaces-a-real-contradiction test"},
-      {"name": "ws_why_fabricates_evidence_status", "attacks": "hard-coding evidence status RESOLVED instead of asking the registry", "killed_by": "WHY-reports-DANGLING test (cites an unregistered source)"},
-      {"name": "ws_counterfactual_confuses_branch_with_main", "attacks": "reading the branch twice so 'canon is safe' can't be verified", "killed_by": "downstream-still-happens-on-main test"},
-      {"name": "ws_briefing_hides_continuity_risks", "attacks": "blanking continuity risks in the briefing", "killed_by": "briefing-surfaces-continuity-risk test"},
-      {"name": "ws_search_matches_everything", "attacks": "returning all entities regardless of the search term", "killed_by": "no-match search test (nonsense term must return zero)"}
-    ]
+ "programme": "MU-WORKSTATION-01",
+ "candidate": "3f0c918",
+ "product_defects_found": 0,
+ "note": "MU-WORKSTATION-01 is a surface OVER the engines; it added no engine logic, so it found no engine defects. All findings below are workstation-layer design/fixture matters, disclosed honestly.",
+ "findings": [
+  {
+   "id": "WS-F1",
+   "title": "Two audience ledgers",
+   "class": "DESIGN_DISCOVERY (\u00a736 duplicated concept)",
+   "detail": "KnowledgeEngine.audience_learns (story-time) and FilmMind.audience_learns (screen-order) are separate stores feeding different features. Legitimate \u2014 they answer different questions \u2014 but easy to trip on. The demo initially called only one, so the Audience surface (reading the other) showed nothing.",
+   "product_or_workstation": "WORKSTATION (fixture)",
+   "resolution": "Demo calls both ledgers; two-ledger reality documented. No product change.",
+   "status": "RESOLVED"
+  },
+  {
+   "id": "WS-F2",
+   "title": "ENABLES links not followed by counterfactual traversal",
+   "class": "CORRECT_BEHAVIOR_MISUNDERSTOOD",
+   "detail": "counterfactual_remove_event deliberately follows only CAUSES/REQUIRES, not ENABLES. The demo's only link was ENABLES, so a what-if showed no downstream \u2014 accurate but undemonstrative. A test wrongly expected downstream effects.",
+   "product_or_workstation": "WORKSTATION (fixture)",
+   "resolution": "Demo enriched with a real CAUSES chain; the engine's conservative propagation was NOT weakened.",
+   "status": "RESOLVED"
+  },
+  {
+   "id": "WS-F3",
+   "title": "Several brittle test assertions caught during the build",
+   "class": "TEST_AUTHORING",
+   "detail": "Whitespace-wrapped substring, case sensitivity, a scene-ref collision, a misplaced test method \u2014 each caught before landing; product behavior was correct in every case.",
+   "product_or_workstation": "WORKSTATION (tests)",
+   "resolution": "Fixed as found; disclosed in the ledger rather than hidden.",
+   "status": "RESOLVED"
+  },
+  {
+   "id": "WS-F4",
+   "title": "Edit template Jinja nesting bug (unclosed if)",
+   "class": "TEMPLATE_BUG",
+   "detail": "edit.html had an unclosed outer {% if %}; the route test hit it (500) immediately.",
+   "product_or_workstation": "WORKSTATION (template)",
+   "resolution": "Fixed before commit; caught by the route test, exactly as intended.",
+   "status": "RESOLVED"
+  },
+  {
+   "id": "WS-F5",
+   "title": "Several brittle assertions in continuation tests",
+   "class": "TEST_AUTHORING",
+   "detail": "'must be fixed' negation-phrase check, whitespace-wrapped coverage message \u2014 product behavior correct in each.",
+   "product_or_workstation": "WORKSTATION (tests)",
+   "resolution": "Fixed as found; disclosed.",
+   "status": "RESOLVED"
   }
+ ],
+ "mutation": {
+  "total_workstation_mutants": 16,
+  "all_killed": true,
+  "mutants": [
+   {
+    "name": "ws_format_allowlist_bypassed",
+    "attacks": "accepting an unsupported file format",
+    "killed_by": "unsupported-extension refusal test"
+   },
+   {
+    "name": "ws_ingest_error_swallowed",
+    "attacks": "replacing a truthful ingestor error with 'something went wrong'",
+    "killed_by": "malformed-FDX shows real exception test"
+   },
+   {
+    "name": "ws_non_utf8_silently_replaced",
+    "attacks": "silently mangling non-UTF-8 instead of refusing",
+    "killed_by": "non-UTF-8 refusal test"
+   },
+   {
+    "name": "ws_scene_desk_shows_every_scenes_dialogue",
+    "attacks": "leaking other scenes' dialogue onto a scene page",
+    "killed_by": "scene-scoping test with a two-scene fixture"
+   },
+   {
+    "name": "ws_invalid_story_time_silently_defaulted",
+    "attacks": "defaulting a blank anchor to 0 instead of refusing",
+    "killed_by": "empty-story-time refusal test"
+   },
+   {
+    "name": "ws_character_propositions_leak_across_characters",
+    "attacks": "mixing one character's knowledge into another's",
+    "killed_by": "no-backward-leak / who-knows tests"
+   },
+   {
+    "name": "ws_who_knows_uses_wrong_time",
+    "attacks": "querying knowledge 1000 units into the future (backward leak)",
+    "killed_by": "who-knows no-leak test"
+   },
+   {
+    "name": "ws_story_hides_contradictions",
+    "attacks": "blanking the contradiction list on the Story surface",
+    "killed_by": "story-surfaces-a-real-contradiction test"
+   },
+   {
+    "name": "ws_why_fabricates_evidence_status",
+    "attacks": "hard-coding evidence status RESOLVED instead of asking the registry",
+    "killed_by": "WHY-reports-DANGLING test (cites an unregistered source)"
+   },
+   {
+    "name": "ws_counterfactual_confuses_branch_with_main",
+    "attacks": "reading the branch twice so 'canon is safe' can't be verified",
+    "killed_by": "downstream-still-happens-on-main test"
+   },
+   {
+    "name": "ws_briefing_hides_continuity_risks",
+    "attacks": "blanking continuity risks in the briefing",
+    "killed_by": "briefing-surfaces-continuity-risk test"
+   },
+   {
+    "name": "ws_search_matches_everything",
+    "attacks": "returning all entities regardless of the search term",
+    "killed_by": "no-match search test (nonsense term must return zero)"
+   },
+   {
+    "name": "ws_director_fakes_coverage_when_unknown",
+    "attacks": "faking coverage support when none is declared",
+    "killed_by": "director honest-unknown test"
+   },
+   {
+    "name": "ws_sound_fakes_music_clearance",
+    "attacks": "marking a temp cue usable-as-final",
+    "killed_by": "sound temp-not-usable test"
+   },
+   {
+    "name": "ws_setup_payoff_upgrades_orphan_to_fact",
+    "attacks": "upgrading a possibly-unresolved setup to paid-off",
+    "killed_by": "setup-payoff no-upgrade test"
+   }
+  ]
+ }
 }

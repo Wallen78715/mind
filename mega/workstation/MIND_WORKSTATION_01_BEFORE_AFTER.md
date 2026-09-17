@@ -35,3 +35,11 @@ recorded as the next increment — not claimed done.
 - Lines of Python a filmmaker must write to use any of it: **many → zero**.
 - New reasoning logic added to achieve this: **none** — the workstation is a window into MIND, not a second
   MIND. Every figure it shows comes from a real engine call through a read-only query layer.
+
+## Composition update (MU-WORKSTATION-01 CONTINUATION, candidate 3f0c918)
+- Filmmaker-reachable engines: 8 → **11** as primary surfaces (staging/camera/editorial now surfaced via
+  Director/Edit/Sound; film's setup/payoff as its own desk).
+- Desks → one workstation: the Scene Desk is now the hub; the same scene/character/object round-trips
+  coherently across every surface, anchored to the same project. You navigate by film concepts, not by desks.
+- Directive-named surfaces: **all built** (Setup/Payoff added; Director/Coverage/Edit/Sound already done).
+- New reasoning logic added: still **none** — composition is cross-links and one read-only query layer.
