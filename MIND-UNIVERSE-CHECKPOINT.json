@@ -2032,6 +2032,69 @@
    "generated_at": 1789647405.5756466,
    "packet": "MU-MODEL-01 Step 2 \u2014 explanation layer + honest gaps + CLI surface (deterministic; MODEL_NOT_CONFIGURED preserved)",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release; NO provider connected"
+  },
+  {
+   "candidate": {
+    "branch": "mu-model-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-MODEL-01 Step 2 checkpoint 64fe750",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1154
+     },
+     "changed_since": "64fe750",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 4,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 4
+    },
+    "gate": {
+     "digest": "44ee61f8a8bcd7a28dfee8bedb42b3162074a173547bb967f354bda3f2ba4c13",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1154
+    },
+    "harness_self_test": true,
+    "scope": "completes the provider CONTRACT (route + phrasing-select, both governed so a provider can never author a fact or drop an epistemic label). Only remaining model-axis work: an actual authorized real provider (gated on availability + provider-neutrality decision).",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "61aa914dd7ceae9f18f8a1ea86f9e5920d9cf176",
+    "tag": "mu-model-03-candidate"
+   },
+   "generated_at": 1789648678.1141481,
+   "packet": "MU-MODEL-01 Step 3 \u2014 safe phrasing seam (provider selects among MIND-owned styles; can never author facts or drop labels)",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release; NO provider connected; provider CONTRACT now complete"
   }
  ],
  "defects": {
@@ -2106,7 +2169,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-MODEL-01 Step 2 latest 64fe750 (tag mu-model-02-candidate). Independent by default; connected by contract; MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-MODEL-01 Step 3 latest 61aa914 (tag mu-model-03-candidate). Provider contract complete; no provider connected (MODEL_NOT_CONFIGURED). Independent by default; connected by contract. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
