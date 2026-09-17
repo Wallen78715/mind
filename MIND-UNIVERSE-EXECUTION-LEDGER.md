@@ -1926,3 +1926,36 @@ guessed a template filename that did not exist (`project.html` vs `project_home.
 
 7 new tests (113 in the workstation suite), 2 new mutants both KILLED, live-server proof extended **24 -> 27**
 including a renamed revision imported over a real socket. Battery 1208/1208.
+
+## MU-PRODUCTION-01 SCOPING — read-only; the register was wrong again (2026-09-17)
+
+Scoped MU-PRODUCTION-01 the same way MU-DRAFT-01 was scoped: by RUNNING the system rather than reading the
+fact pack. No product code written; the programme is NOT started.
+
+**FINDING 1 — the engine is largely BUILT.** Verified live: continuity_report (real findings, DERIVED_VIEW),
+friction/frictions, require+impossible (PROVES formal impossibility — two contradictory hard LOCATION
+requirements produced a contradiction set values [STORAGE, DOCK]), decision/decisions_report (decision created
+as truth PROPOSAL; report gives decisions/blocked/overdue), blast_radius (11 affected categories, "evidence-
+backed dependencies only; nothing changed"), and ShotlistIngestor.
+
+**FINDING 2 — the real gap is REACHABILITY, exactly as in Step 5.** Workstation references: friction 0,
+impossible 0, blast_radius 0, decisions_report 0, shotlist 0 (no product path at all), continuity_report 1.
+The `require`/`decision` greps were FALSE POSITIVES — they matched `plan["decisions"]` from draft carry-forward,
+not production. Checked rather than assumed, which is the only reason the count is right.
+
+**FINDING 3 — the engine already enforces the disciplines that matter.** Every refusal hit while probing was
+deliberate and correct: require() refuses non-formal domains ("formal reasoning applies only to formal
+domains" — separating what MIND can reason over from what it can only record); impossible() states "a
+contradiction set is explained, never resolved by the Mind"; decision() refuses without provenance
+("KNOWLEDGE REQUIRES PROVENANCE"); ShotlistIngestor refuses to guess columns. The hard epistemic work is done,
+which materially shrinks the programme.
+
+Produced `mega/MU_PRODUCTION_01_SCOPING.md`: what exists (verified), the reachability gap, the hazards (do not
+let friction become a verdict; never fabricate scheduling/budgeting/call sheets; absence of coverage is NOT a
+coverage problem and must degrade to UNKNOWN; impossible() must keep explaining and never resolve), and a
+smallest-first plan whose step 1 — a read-only production desk over already-proven engines — is the highest
+value per unit of risk.
+
+Corrected `NEXT_GAPS.md`, which implied the production engines were unbuilt.
+
+Documentation + scoping only. Battery 1208/1208; candidate remains 17031f0.

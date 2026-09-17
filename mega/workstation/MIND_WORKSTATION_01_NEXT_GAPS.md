@@ -35,8 +35,17 @@ Explicitly separate future programmes — none claimed complete here:
   keyed to retired scenes are LOST (1 → 0), while knowledge acquisitions and setup/payoff marks survive but
   now reference retired scene refs, i.e. orphaned rather than carried. In short: *a new draft currently costs
   the filmmaker their analysis.* Full scoping, hazards and a smallest-first plan: `mega/MU_DRAFT_01_SCOPING.md`.
-- **MU-PRODUCTION-01** — production intelligence (shotlist/coverage/continuity/constraints). No fake
-  scheduling/budgeting/call-sheets.
+- **MU-PRODUCTION-01** — **ENGINE LARGELY BUILT (register was wrong); the gap is REACHABILITY.** Verified by
+  live test at `17031f0`: `continuity_report`, `friction`/`frictions`, `require`+`impossible` (which PROVES
+  formal impossibility — two contradictory hard LOCATION requirements produce a contradiction set),
+  `decision`/`decisions_report`, `blast_radius` and `ShotlistIngestor` all exist and work, and they already
+  enforce the right disciplines (formal domains only; contradictions explained never resolved; provenance
+  required for a decision; shotlist columns never guessed; propagation along evidence-backed dependencies).
+  **But almost none of it is reachable by a filmmaker**: friction, impossible, blast_radius, decisions_report
+  and shotlist are referenced ZERO times in the workstation (only continuity_report is used). This is exactly
+  the MU-DRAFT-01 Step 5 situation — the engine can do it, the product cannot show it. Still genuinely new:
+  coverage reasoning. No fake scheduling/budgeting/call-sheets. Full scoping, hazards and a smallest-first
+  plan: `mega/MU_PRODUCTION_01_SCOPING.md`.
 - **MU-MODEL-01** — **PARTIALLY DELIVERED.** The governed natural-language layer is BUILT and frozen in three
   candidates (`0c3afbb` seam + deterministic interpreter, `64fe750` explanation/honest-gaps/CLI, `61aa914`
   safe phrasing seam). It is provider-neutral and model-OPTIONAL: `MODEL_NOT_CONFIGURED` is the real state and
