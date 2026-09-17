@@ -1780,6 +1780,69 @@
    "generated_at": 1789610909.7394125,
    "packet": "MU-WORKSTATION-02 \u2014 Edit Room + Sound Desk (rhythm/no-norm; sound-as-information; TEMP-not-CLEARED)",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release; NOT the full workstation"
+  },
+  {
+   "candidate": {
+    "branch": "mu-workstation-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-WORKSTATION-09 checkpoint 23d9280",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1115
+     },
+     "changed_since": "23d9280",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 15,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 15
+    },
+    "gate": {
+     "digest": "408eac8ee060a849db776aa213f5dd10d24b69c45a142799f9b2850ab3f76237",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1115
+    },
+    "harness_self_test": true,
+    "scope": "adds Setup/Payoff desk + Scene-Desk-as-hub composition + cross-surface security. All directive-named surfaces now built. Composition report + updated fact pack pending",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "3f0c918e7a3a06151618f27b3f0a7166708308c7",
+    "tag": "mu-workstation-10-candidate"
+   },
+   "generated_at": 1789613198.6822286,
+   "packet": "MU-WORKSTATION-01 CONTINUATION \u2014 Setup/Payoff Desk + composition (Scene Desk hub) + cross-surface security",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; not release; NOT the full workstation"
   }
  ],
  "defects": {
@@ -1854,7 +1917,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-WORKSTATION latest 23d9280 (tag mu-workstation-09-candidate). Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-WORKSTATION latest 3f0c918 (tag mu-workstation-10-candidate). Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
