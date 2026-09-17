@@ -1816,3 +1816,37 @@ real property (carry-forward must not DAMAGE an already-correct state).
 
 9 tests, 3 new mutants ALL KILLED (draft_carries_changed_scene, draft_hides_mis_attachment,
 draft_signature_ignores_dialogue). Battery 1192/1192. Purely additive: git shows only two NEW files.
+
+## MU-DRAFT-01 Step 3 — the draft delta report (2026-09-17)
+
+Step 3 of the scoping plan, which that document called the highest-value part. Answers the question a
+rewriting filmmaker actually has: **"I changed these scenes — what did that touch?"**
+
+`mind_universe/draft_delta.py` (new, ADDITIVE; builds on draft_carry's already-justified plan so nothing
+re-derives scene matching). Classifies every piece of scene-keyed analysis: UNAFFECTED (its scene was carried
+unchanged, and is therefore NOT reported — reporting it would bury the real findings in noise) /
+RESTS_ON_CHANGED_SCENE / LOST_WITH_SCENE / MIS_ATTACHED.
+
+**THE FRAMING IS THE POINT: impact, never a verdict.** MIND cannot know whether a rewrite invalidated a
+conclusion — only that the conclusion rests on text that changed. Findings read "this rests on a scene you
+rewrote"; the report states explicitly that it is "not claiming any of it is now wrong — it cannot know that,
+and it will not guess". A test asserts the rendered report contains no verdict words.
+
+Derived rather than assumed which analysis is scene-keyed: setup/payoff marks, continuity observations, and
+BOTH audience ledgers carry scene_ref; knowledge acquisitions do NOT (they reference an evidence source_id).
+Acquisitions are therefore flagged conservatively — ONLY when the evidence id explicitly names a changed
+scene, never inferred from story time, which would be guessing.
+
+Verified end to end: a setup in the unchanged KITCHEN is correctly NOT reported; the setup, continuity
+observation, audience reveal and acquisition drawn from the rewritten STUDY are all flagged as resting on a
+rewrite; the crowbar setup whose scene was removed is flagged MIS_ATTACHED (its ref now denotes DOCK).
+
+One quality defect of my own caught and fixed: the continuity finding leaked a raw entity id
+(`ent_82082bb945ae`) instead of "Suitcase" — raw internal identifiers must not reach a filmmaker (§45).
+Mutation-guarded.
+
+7 tests, 3 new mutants ALL KILLED (delta_reports_unaffected_analysis — bury findings in noise;
+delta_hides_mis_attached; delta_leaks_raw_entity_id). Battery 1199/1199. Purely additive.
+
+Still not built from the scoping plan: **step 4, FDX supersession parity** — the format most professionals use
+still cannot reach ANY of this.
