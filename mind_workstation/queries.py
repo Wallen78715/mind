@@ -242,12 +242,20 @@ def list_counterfactuals(P):
     return out
 
 
-def audience_view(P):
+def audience_view(P, irony_scene_limit=25):
     """§20/§21: what the audience learns across the film (information_load) and, at each scene, where the
-    audience is AHEAD of the characters present (dramatic irony). Every value from a real engine call."""
+    audience is AHEAD of the characters present (dramatic irony). Every value from a real engine call.
+
+    SCALE (measured): computing irony calls the engine's audience_lead once per (scene x character-present)
+    pair, and each call is O(audience-known propositions). Across a 100-scene film that measured ~3.6s and
+    produced an unreadable page. We therefore BOUND how many anchored scenes are scanned and report that
+    bound honestly (`irony_complete`) — we never claim a complete irony picture we did not compute, and we
+    never duplicate the engine's reasoning to go faster (§004). Pass irony_scene_limit=None for the full scan.
+    """
     load = P.cross.information_load()
-    scenes = sorted((s for s in P.report("scenes")["scenes"] if s["story_time"] is not None),
-                    key=lambda s: s["screen_order"])
+    anchored = sorted((s for s in P.report("scenes")["scenes"] if s["story_time"] is not None),
+                      key=lambda s: s["screen_order"])
+    scenes = anchored if irony_scene_limit is None else anchored[:irony_scene_limit]
     irony = []
     for s in scenes:
         for cid in s["characters"]:
@@ -258,13 +266,17 @@ def audience_view(P):
                                   "character": _entity_name(P, cid),
                                   "proposition": _resolve_prop(P, row["proposition"]),
                                   "character_state": row["character_state"]})
+    all_scenes = P.report("scenes")["scenes"]
+    by_ref = {s["scene_ref"]: s for s in all_scenes}
     exposures = []
     for row in load["scenes"]:
         if row["new_propositions"]:
-            sc = next((s for s in P.report("scenes")["scenes"] if s["scene_ref"] == row["scene_ref"]), None)
+            sc = by_ref.get(row["scene_ref"])
             exposures.append({"scene_ref": row["scene_ref"], "heading": sc["heading"] if sc else row["scene_ref"],
                               "new": [_resolve_prop(P, p) for p in row["new_propositions"]]})
-    return {"exposures": exposures, "total_revealed": load["total"], "irony": irony}
+    return {"exposures": exposures, "total_revealed": load["total"], "irony": irony,
+            "irony_scenes_scanned": len(scenes), "irony_scenes_total": len(anchored),
+            "irony_complete": len(scenes) == len(anchored)}
 
 
 def executive_briefing(P):
@@ -285,6 +297,8 @@ def executive_briefing(P):
         "story": {"events": len(events), "causal_links": len(links), "contradictions": len(contradictions),
                   "contradiction_detail": contradictions},
         "irony_count": len(aud["irony"]), "irony": aud["irony"][:8],
+        "irony_complete": aud["irony_complete"],
+        "irony_scenes_scanned": aud["irony_scenes_scanned"], "irony_scenes_total": aud["irony_scenes_total"],
         "continuity_risks": len(unexplained),
         "continuity_detail": [{"subject": _entity_name(P, f["subject"]), "attribute": f["attribute"],
                                "from": f["from"], "to": f["to"]} for f in unexplained][:8],

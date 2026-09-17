@@ -108,11 +108,16 @@ def render_dramatic_irony(audience):
         return ("MIND finds no evidenced dramatic irony — the audience and the characters present know the "
                 "same things at each anchored scene.")
     lines = ["Where the audience is ahead of a character present (dramatic irony):"]
-    for i in irony:
+    for i in irony[:20]:
         prop = i["proposition"]
         what = "%s = %s" % (prop["predicate"].lower().replace("_", " "), str(prop["value"]).lower().replace("_", " "))
         lines.append("  - %s: audience knows %s, but %s does not (%s)" %
                      (i["heading"], what, i["character"], str(i["character_state"]).lower()))
+    if len(irony) > 20:
+        lines.append("  … and %d more computed rows (showing the first 20)." % (len(irony) - 20))
+    if not audience.get("irony_complete", True):
+        lines.append("Computed across the first %s of %s anchored scenes — there may be more later in the film."
+                     % (audience.get("irony_scenes_scanned"), audience.get("irony_scenes_total")))
     lines.append("Reported only where the underlying knowledge states support it.")
     return "\n".join(lines)
 

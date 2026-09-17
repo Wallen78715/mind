@@ -27,6 +27,12 @@ This is screenplay-derived audience information — not a claim about real viewe
   <p style="margin:6px 0"><a href="{{ url_for('who_knows', project_id=project.project_id, scene_ref=i.scene_ref) }}">{{ i.heading }}</a>
     &mdash; the audience knows <strong>{{ prop_text(i.proposition) }}</strong>, but {{ i.character }} {{ state_pill(i.character_state) }}.</p>
   {% endfor %}
+  {% if not audience.irony_complete %}
+  <p class="muted" style="margin-top:8px"><span class="pill warn">partial scan</span>
+    Irony was computed across the first {{ audience.irony_scenes_scanned }} of
+    {{ audience.irony_scenes_total }} anchored scenes. There may be more later in the film — MIND is telling
+    you what it actually computed, not implying this is the whole picture.</p>
+  {% endif %}
   <p class="muted" style="margin-top:8px">Each row is a moment where the audience is ahead of a character
   present in the scene. MIND only reports this where the underlying knowledge states support it.</p>
   {% else %}

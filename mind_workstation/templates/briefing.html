@@ -37,8 +37,12 @@ detail — MIND never asks you to read the whole database.</p>
 <h2>Where the audience is ahead</h2>
 <div class="card">
   {% if brief.irony_count %}
-  <p><span class="pill">{{ brief.irony_count }} moment(s) of dramatic irony</span>
+  <p><span class="pill">{{ 'at least ' if not brief.irony_complete }}{{ brief.irony_count }} moment(s) of dramatic irony</span>
     <a href="{{ url_for('audience', project_id=project.project_id) }}">see the Audience surface &rarr;</a></p>
+  {% if not brief.irony_complete %}
+  <p class="muted">Counted across the first {{ brief.irony_scenes_scanned }} of {{ brief.irony_scenes_total }}
+  anchored scenes — there may be more.</p>
+  {% endif %}
   {% else %}
   <p class="muted">No evidenced dramatic irony — the audience and the characters present share what they know.</p>
   {% endif %}

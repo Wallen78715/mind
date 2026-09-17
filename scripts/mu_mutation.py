@@ -1273,6 +1273,9 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_thread_claims_path_when_none", "mind_workstation/queries.py",
      "            \"has_thread\": bool(char_path or aud_path),",
      "            \"has_thread\": True,", "FABRICATED_THREAD"),
+    ("ws_bounded_irony_claims_complete", "mind_workstation/queries.py",
+     "            \"irony_complete\": len(scenes) == len(anchored)}",
+     "            \"irony_complete\": True}", "PARTIAL_SCAN_CLAIMED_COMPLETE"),
 ]
 
 LANGUAGE_MUTATIONS = [   # MU-MODEL-01: the natural-language layer must never author facts or upgrade epistemic class

@@ -883,3 +883,59 @@ class StoryThreadTests(_Base):
     def test_story_thread_escapes_hostile_content(self):
         r = self.c.get("/projects/%s%s" % (self.pid, self._money_thread_url()))
         self.assertNotIn(b"<script>", r.data)
+
+
+class ScaleBoundedIronyTests(_Base):
+    """The audience/briefing irony scan is bounded at scale; MIND must report that bound HONESTLY and never
+    imply a complete picture it did not compute."""
+
+    def test_small_project_is_complete_and_says_so(self):
+        r = self.c.post("/demo", follow_redirects=False)
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        aud = q.audience_view(P)
+        self.assertTrue(aud["irony_complete"])            # 3-scene demo is fully scanned
+        self.assertEqual(aud["irony_scenes_scanned"], aud["irony_scenes_total"])
+        body = self.c.get("/projects/%s/audience" % pid).data.decode().lower()
+        self.assertNotIn("partial scan", body)             # no false partial warning on a complete scan
+
+    def test_bounded_scan_is_declared_incomplete_and_warned(self):
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        r = self.c.post("/demo", follow_redirects=False)
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        # force a bound smaller than the anchored scene count
+        aud = q.audience_view(P, irony_scene_limit=1)
+        self.assertFalse(aud["irony_complete"])
+        self.assertEqual(aud["irony_scenes_scanned"], 1)
+        self.assertLess(aud["irony_scenes_scanned"], aud["irony_scenes_total"])
+
+    def test_full_scan_still_available(self):
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        r = self.c.post("/demo", follow_redirects=False)
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        aud = q.audience_view(P, irony_scene_limit=None)
+        self.assertTrue(aud["irony_complete"])             # unbounded scan is always complete
+
+    def test_briefing_carries_the_completeness_flag(self):
+        r = self.c.post("/demo", follow_redirects=False)
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        b = q.executive_briefing(P)
+        self.assertIn("irony_complete", b)
+        self.assertTrue(b["irony_complete"])               # demo is small -> complete

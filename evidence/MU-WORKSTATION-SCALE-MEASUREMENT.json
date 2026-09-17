@@ -1,0 +1,118 @@
+{
+ "anchor_all_ms": 498.9,
+ "characters": 8,
+ "enrich_ms": 492.3,
+ "ingest_ms": 1073.0,
+ "nl": {
+  "briefing": {
+   "intent": "briefing",
+   "ms": 486.0,
+   "understood": true
+  },
+  "character_knowledge": {
+   "intent": "character_knowledge",
+   "ms": 17.8,
+   "understood": true
+  },
+  "dramatic_irony": {
+   "intent": "dramatic_irony",
+   "ms": 362.3,
+   "understood": true
+  },
+  "story_threads": {
+   "intent": "story_threads",
+   "ms": 7.6,
+   "understood": true
+  },
+  "unrecognized": {
+   "intent": null,
+   "ms": 0.0,
+   "understood": false
+  },
+  "who_knows": {
+   "intent": "who_knows_at_scene",
+   "ms": 310.6,
+   "understood": true
+  }
+ },
+ "propositions": 50,
+ "routes": {
+  "audience": {
+   "bytes": 59792,
+   "ms": 368.8,
+   "status": 200
+  },
+  "briefing": {
+   "bytes": 5801,
+   "ms": 480.4,
+   "status": 200
+  },
+  "characters": {
+   "bytes": 4277,
+   "ms": 5.8,
+   "status": 200
+  },
+  "director_mid_scene": {
+   "bytes": 4335,
+   "ms": 15.2,
+   "status": 200
+  },
+  "edit_room": {
+   "bytes": 33388,
+   "ms": 13.6,
+   "status": 200
+  },
+  "project_home": {
+   "bytes": 5995,
+   "ms": 17.0,
+   "status": 200
+  },
+  "scene_desk_mid": {
+   "bytes": 5700,
+   "ms": 14.9,
+   "status": 200
+  },
+  "screenplay_navigator": {
+   "bytes": 25946,
+   "ms": 38.1,
+   "status": 200
+  },
+  "search": {
+   "bytes": 3753,
+   "ms": 10.7,
+   "status": 200
+  },
+  "setup_payoff": {
+   "bytes": 8274,
+   "ms": 10.8,
+   "status": 200
+  },
+  "sound_desk": {
+   "bytes": 3695,
+   "ms": 18.4,
+   "status": 200
+  },
+  "story": {
+   "bytes": 8924,
+   "ms": 52.4,
+   "status": 200
+  },
+  "threads": {
+   "bytes": 10933,
+   "ms": 15.0,
+   "status": 200
+  },
+  "what_if_lab": {
+   "bytes": 4727,
+   "ms": 8.5,
+   "status": 200
+  },
+  "who_knows_mid_scene": {
+   "bytes": 36373,
+   "ms": 332.8,
+   "status": 200
+  }
+ },
+ "scenes": 100,
+ "who_knows_rows_at_mid_scene": 50
+}

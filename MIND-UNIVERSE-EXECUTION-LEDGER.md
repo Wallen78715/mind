@@ -1425,3 +1425,43 @@ Spin-out finding (§42, verified not asserted): the engine does NOT import the l
 the workstation, and does not require a model — MIND is independently deployable and separable from Whitebox,
 Captain Commander and Hollywood Zero today. Packaging it as a licensable SDK/API product is NOT done and is
 recorded as such.
+
+## MU-WORKSTATION-SCALE — realistic-scale measurement + a confirmed performance defect, fixed (2026-09-17)
+
+Closes the gap the workstation performance fact pack itself recorded ("the workstation has not been driven
+against a 100-scene project through the UI specifically"). Reuses the EXISTING deterministic 100-scene
+synthetic fixture (rehearsal/scenario_scale_rehearsal.build_screenplay) rather than inventing a second one.
+
+**FINDING 1 — my own first measurement was VACUOUS, caught before it was reported as evidence.** The scale
+fixture only ingests a screenplay: it had 0 knowledge acquisitions, 0 audience records, 0 continuity
+observations, 0 events, 0 causal links. The who-knows grid rendered 0 rows in 10ms — a fast EMPTY page proves
+nothing ("vacuous selector != proof"). Fixed by adding `enrich_at_scale()` (50 propositions across 8
+characters, audience reveals, 6 objects with continuity, a 12-event causal chain, setup/payoff marks) and by
+making the harness REFUSE to report timings if the grid is empty.
+
+**FINDING 2 — a real, reproducible performance defect at realistic scale, in the WORKSTATION QUERY LAYER (not
+the engine).** With a genuinely non-empty state: audience 3605 ms (587 KB of HTML), briefing 3658 ms, NL
+dramatic-irony 3438 ms. Root cause: `audience_view` called the engine's `audience_lead` once per
+(scene x character-present) pair across the WHOLE film — ~200 calls, each O(audience-known propositions) with
+two engine lookups per proposition (~6,800 engine calls). The briefing was slow for exactly the same reason
+(it calls audience_view internally). 587 KB is also unreadable regardless of speed (§44 information overload).
+
+**REPAIR (measured first, then fixed; semantics preserved).** The irony scan is now BOUNDED to the first N
+anchored scenes (default 25, `irony_scene_limit=None` restores a full scan) and the bound is reported
+HONESTLY: `irony_complete`, `irony_scenes_scanned`, `irony_scenes_total`. The Audience page shows a "partial
+scan" warning stating exactly what was computed; the briefing says "at least N moments"; the NL renderer says
+the same. No engine logic was duplicated into the surface (§004) and NO cache was added (a cache could go
+stale after a branch/source/canon change — the standing reason caching was declined before). Also removed an
+O(scenes^2) lookup in the exposures loop (dict instead of a linear scan per row).
+
+Result, re-measured: audience 3605 -> 369 ms, briefing 3658 -> 480 ms, NL irony 3438 -> 362 ms, page 587 KB ->
+60 KB. Everything else was already fast (project home 18 ms, scene desk 15 ms, who-knows 333 ms, search 11 ms).
+No regression: battery 1158/1158.
+
+4 new tests (95 in the workstation suite) asserting the honesty property at both ends (a small project is
+complete and shows NO partial warning; a bounded scan is declared incomplete; a full scan is always complete;
+the briefing carries the flag). 1 new mutant `ws_bounded_irony_claims_complete` (claim a partial scan is
+complete) — KILLED. Measurement written to evidence/MU-WORKSTATION-SCALE-MEASUREMENT.json.
+
+Honest limits: single-run, single-user, in this sandbox; 100 scenes / 8 characters / 50 propositions; still no
+concurrency testing and no production scalability claim.
