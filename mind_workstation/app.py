@@ -440,6 +440,19 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         return render_template("edit.html", project=rec, edit=q.edit_view(P))
 
+    @app.get("/projects/<project_id>/production")
+    def production_desk(project_id):
+        """MU-PRODUCTION-01 Step 1. Read-only surface over engines that already work but were unreachable:
+        continuity, frictions, formally-proven contradiction sets, decisions, and blast radius."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        node = request.args.get("blast")
+        return render_template("production.html", project=rec, prod=q.production_view(P),
+                               blast=q.blast_radius_view(P, node) if node else None, blast_node=node)
+
     @app.get("/projects/<project_id>/sound")
     def sound_desk(project_id):
         try:

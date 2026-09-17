@@ -119,8 +119,18 @@ class ProductionMind:
         live_time = {}
         attrs = []
         for a in self._load("continuity").values():
-            t = live_time.get(a["scene_ref"], self.film.scene(a["scene_ref"])["story_time"])
-            live_time[a["scene_ref"]] = t
+            ref = a["scene_ref"]
+            if ref not in live_time:
+                # MU-PRODUCTION-01 finding: a draft supersession can REMOVE a scene that continuity
+                # observations still reference. Such an observation is unplaceable, not a crash — it is
+                # treated exactly like an unanchored scene (no story time, so no adjacency can be computed).
+                # Before this, a single removed scene made continuity_report raise, which took down the
+                # Executive Briefing and the production desk after any draft import.
+                try:
+                    live_time[ref] = self.film.scene(ref)["story_time"]
+                except Exception:
+                    live_time[ref] = None
+            t = live_time[ref]
             if t is not None:
                 attrs.append(a)
         by = {}

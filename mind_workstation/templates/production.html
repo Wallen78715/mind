@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Production &mdash; {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h2>Production desk</h2>
+<p class="muted">What MIND has recorded about making this film. Every figure is read from an engine —
+nothing here is scheduled, budgeted or planned, because MIND has no basis for any of that.</p>
+
+{% if prod.nothing_recorded %}
+<p><span class="pill">nothing recorded yet</span></p>
+<p class="muted">No continuity observations, frictions, formal requirements or decisions are on record. That
+means <strong>nothing has been entered</strong> — it does not mean this shoot is problem-free. MIND will not
+imply otherwise.</p>
+{% endif %}
+
+<h3>Continuity</h3>
+{% if prod.continuity.findings %}
+<p><span class="pill">{{ prod.continuity.findings|length }} finding(s)</span>
+   <span class="muted">{{ prod.continuity.unexplained_count }} unexplained change(s) · {{ prod.continuity.truth|lower|replace("_"," ") }}</span></p>
+{% for f in prod.continuity.findings %}
+<p style="margin:4px 0">{{ f.kind|lower|replace("_"," ") }} &mdash; {{ f.detail or f.subject }}</p>
+{% endfor %}
+{% else %}
+<p class="muted">No continuity observations recorded.</p>
+{% endif %}
+
+<h3>Frictions</h3>
+{% if prod.frictions %}
+{% for fr in prod.frictions %}
+<p style="margin:4px 0"><strong>{{ fr.intent }}</strong> &mdash; {{ fr.domain|lower }}: {{ fr.collision }}
+  {% if fr.scene_ref %}<span class="muted">({{ fr.scene_ref }})</span>{% endif %}</p>
+{% endfor %}
+<p class="muted">These are <strong>recorded observations</strong>, not scheduling conclusions. MIND has not
+scheduled anything and cannot tell you whether these are solvable.</p>
+{% else %}
+<p class="muted">No frictions recorded. That is an absence of entries, not evidence of a frictionless shoot.</p>
+{% endif %}
+
+<h3>Formally impossible</h3>
+{% if prod.impossible %}
+{% for cs in prod.contradiction_sets %}
+<p style="margin:4px 0"><span class="pill warn">contradiction</span>
+  <strong>{{ cs.subject }}</strong> cannot have {{ cs.predicate }} = {{ cs.conflicting_values|join(" and ") }} at once.</p>
+{% endfor %}
+<p class="muted">{{ prod.impossible_note }} MIND will not tell you which requirement to drop &mdash; that is
+your decision, not its.</p>
+{% else %}
+<p class="muted">No formal contradictions found among recorded requirements
+  ({{ prod.impossible_truth|lower|replace("_"," ") }}). Only <em>formal</em> domains are reasoned over.</p>
+{% endif %}
+
+<h3>Decisions</h3>
+{% if prod.decisions %}
+<p><span class="pill">{{ prod.decisions|length }} open</span>
+  {% if prod.decisions_blocked %}<span class="pill warn">{{ prod.decisions_blocked|length }} blocked</span>{% endif %}
+  {% if prod.decisions_overdue %}<span class="pill warn">{{ prod.decisions_overdue|length }} overdue</span>{% endif %}</p>
+{% for d in prod.decisions %}
+<p style="margin:4px 0">{{ d.title }} <span class="muted">&mdash; {{ (d.reversibility or "unknown")|lower|replace("_"," ") }}
+  · {{ (d.truth or "proposal")|lower }}</span></p>
+{% endfor %}
+<p class="muted">A decision recorded here is a <strong>proposal</strong> awaiting a human. MIND does not decide.</p>
+{% else %}
+<p class="muted">No decisions recorded.</p>
+{% endif %}
+
+{% if blast %}
+<h3>Blast radius &mdash; {{ blast_node }}</h3>
+<p><span class="pill">{{ blast.count }} affected</span>
+  <span class="muted">{{ blast.rights_requirements }} rights requirement(s) · {{ blast.review_decisions }} decision(s) to review</span></p>
+{% for kind, items in blast.affected.items() %}
+<p style="margin:4px 0">{{ kind|replace("_"," ") }}: {{ items|length }}</p>
+{% endfor %}
+<p class="muted">{{ blast.note }}</p>
+{% endif %}
+{% endblock %}

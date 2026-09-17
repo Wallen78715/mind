@@ -1959,3 +1959,40 @@ value per unit of risk.
 Corrected `NEXT_GAPS.md`, which implied the production engines were unbuilt.
 
 Documentation + scoping only. Battery 1208/1208; candidate remains 17031f0.
+
+## MU-PRODUCTION-01 Step 1 — the production desk, and a flagship-surface defect it exposed (2026-09-17)
+
+Authorised. Built step 1 of the scoping plan: a READ-ONLY surface over production engines that were built,
+working and mutation-guarded but referenced ZERO times in the workstation.
+
+`queries.production_view()` + `blast_radius_view()` (composition only, zero reasoning per §004) and
+`GET /projects/<id>/production`, surfacing: continuity findings, recorded frictions, formally-proven
+contradiction sets, open decisions, and blast radius. Linked from the project home.
+
+Three honesty rules, all mutation-guarded:
+  * a recorded FRICTION is an observation, never a scheduling conclusion ("MIND has not scheduled anything");
+  * a contradiction set is EXPLAINED, never resolved ("MIND will not tell you which requirement to drop —
+    that is your decision, not its");
+  * EMPTY is reported as "nothing has been entered", never as "no problems". The page says explicitly that an
+    absence of entries is not evidence of a frictionless shoot.
+No fake scheduling, budgeting or call sheets — asserted by a test that greps for them.
+
+**THE REAL FIND — a flagship surface was already broken, and nothing had caught it.** Driving the new desk
+produced a 500. Root cause was NOT in the new code: after a draft supersession REMOVES a scene, continuity
+observations still reference it, and `continuity_report()` called `self.film.scene(ref)` -> FilmMindError
+("unknown scene S3"). Because `executive_briefing()` also calls `continuity_report()`, **the Executive
+Briefing returned 500 after ANY draft import** — a regression MU-DRAFT-01 introduced that went unnoticed
+because no test imported a draft and then loaded another page.
+
+FIX (engine, minimal and honest): an observation bound to a removed scene is UNPLACEABLE, not a crash — it is
+treated exactly like an unanchored scene (no story time, so no adjacency is computed). Verified: all 12
+surfaces now return 200 after a revision that removes scenes.
+
+Two of my own bugs caught first: the template extended a `body` block when the base defines `content` (nothing
+rendered), and a dict key named "values" silently resolved to `dict.values` in Jinja — renamed to
+`conflicting_values` to remove the footgun at source rather than patch the template.
+
+11 new tests (124 in the workstation suite), 5 new/updated mutants ALL KILLED:
+ws_production_empty_claims_no_problem, ws_production_leaks_raw_entity_id, ws_production_hides_contradictions,
+pm_continuity_crashes_on_removed_scene (the new regression guard), and pm_continuity_report_trusts_stale_snapshot
+(anchor updated, property preserved). Live proof extended 27 -> 30. Battery 1219/1219.

@@ -230,6 +230,19 @@ def main():
         record("real_http_draft_report_is_impact_not_verdict",
                "not claiming any of it is now wrong" in after_body or "Nothing on record was touched" in after_body,
                "the draft report states impact, never a verdict")
+        # MU-PRODUCTION-01 Step 1: the production desk, over a real socket.
+        prod_body = " ".join(urllib.request.urlopen(
+            "http://127.0.0.1:%d/projects/%s/production" % (port, pid)).read().decode().split())
+        record("real_http_production_desk_reachable",
+               "Production desk" in prod_body,
+               "the production desk answers over a real socket (its engines were previously unreachable)")
+        record("real_http_production_desk_never_fabricates_scheduling",
+               "nothing here is scheduled, budgeted or planned" in prod_body
+               and "call sheet" not in prod_body.lower(),
+               "the production desk states it schedules nothing and fabricates no call sheet or budget")
+        record("real_http_production_empty_is_not_no_problem",
+               ("absence of entries" in prod_body) or ("finding" in prod_body.lower()),
+               "an empty production record is reported as nothing entered, never as an absence of problems")
     finally:
         proc.terminate()
         try:

@@ -467,3 +467,58 @@ def story_thread_view(P, subject, predicate, value):
 
 
 
+
+
+def production_view(P):
+    """MU-PRODUCTION-01 Step 1: the production desk. Surfaces intelligence the engines ALREADY produce —
+    continuity findings, recorded frictions, formally-proven contradiction sets, open decisions, and the
+    blast radius of a change. Composition only; this function holds ZERO reasoning (§004): every value is a
+    read of an existing engine result, at that engine's own epistemic class.
+
+    Three honesty rules, all mutation-guarded:
+      * A recorded FRICTION is an observation, never a scheduling conclusion. MIND has scheduled nothing.
+      * A contradiction set is EXPLAINED, never resolved — which requirement to drop is a human's decision.
+      * Empty is stated as UNKNOWN/not-recorded, never as "no problem". Nobody having entered shot data does
+        not mean a scene is uncovered, and no recorded friction does not mean a shoot is frictionless.
+    """
+    cont = P.production.continuity_report()
+    unexplained = [f for f in cont["findings"] if f.get("kind", "").endswith("UNEXPLAINED")]
+    frictions = P.production.frictions()["frictions"]
+    imp = P.production.impossible()
+    decisions = P.production.decisions_report()
+
+    def _name(eid):
+        try:
+            return P.universe.entity(eid)["display_name"]
+        except Exception:
+            return eid
+
+    sets = []
+    for cs in imp.get("contradiction_sets", []):
+        # NOTE: the key is deliberately NOT "values" — in Jinja, `cs.values` resolves to dict.values (a
+        # method), not this key, which silently breaks the template. Named to remove the footgun at source.
+        sets.append({"subject": _name(cs.get("subject")), "predicate": str(cs.get("predicate", "")).lower().replace("_", " "),
+                     "conflicting_values": [str(v).lower().replace("_", " ") for v in cs.get("values", [])],
+                     "labels": cs.get("labels", []), "hard": cs.get("hard")})
+    return {
+        "continuity": {"findings": cont["findings"], "unexplained_count": len(unexplained), "truth": cont.get("truth")},
+        "frictions": [{"intent": f.get("intent"), "domain": f.get("domain"), "collision": f.get("collision"),
+                       "scene_ref": f.get("scene_ref")} for f in frictions],
+        "friction_count": len(frictions),
+        "contradiction_sets": sets, "impossible": bool(sets), "impossible_truth": imp.get("truth"),
+        "impossible_note": imp.get("note"),
+        "decisions": decisions.get("decisions", []), "decisions_blocked": decisions.get("blocked", []),
+        "decisions_overdue": decisions.get("overdue", []), "decisions_truth": decisions.get("truth"),
+        "nothing_recorded": not (cont["findings"] or frictions or sets or decisions.get("decisions")),
+        "truth": "DERIVED_VIEW",
+    }
+
+
+def blast_radius_view(P, node_id, max_hops=3):
+    """What an evidence-backed change would touch. Propagation is the engine's; nothing is changed."""
+    br = P.production.blast_radius(node_id, max_hops=max_hops)
+    affected = {k: v for k, v in br.get("affected", {}).items() if v}
+    return {"change": br.get("change"), "affected": affected, "count": br.get("count", 0),
+            "rights_requirements": br.get("rights_requirements", 0),
+            "review_decisions": br.get("review_decisions", 0),
+            "truth": br.get("truth"), "note": br.get("note")}

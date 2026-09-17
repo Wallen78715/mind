@@ -1140,3 +1140,132 @@ class DraftSurfaceTests(_Base):
         pid, _ = self._project_with_analysis()
         body = self.c.get("/projects/%s/drafts" % pid).data.decode()
         self.assertIn("No new drafts imported yet", body)
+
+
+class ProductionDeskTests(_Base):
+    """MU-PRODUCTION-01 Step 1. The production engines were BUILT and working but unreachable — friction,
+    impossible, blast_radius and decisions_report were referenced zero times in the workstation. This desk
+    surfaces them. It holds ZERO reasoning: every value is a read of an existing engine result."""
+
+    def _project_with_production_data(self):
+        from mind_universe.epistemic import make_provenance
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        r = self.import_project("prod", b"INT. STUDY - NIGHT\n\nALEX\nA.\n\nEXT. DOCK - DAY\n\nSAM\nB.\n", "p.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        P.register_source("n:", "NOTES", "1", "p", family_prefix=True)
+        pv = make_provenance("n:notes", "NOTES", rec["project_id"], "1", "x", source_family="n:")
+        P.anchor("S1", 1.0, "n:notes")
+        P.anchor("S2", 2.0, "n:notes")
+        boat = P.universe.create_entity("OBJECT", "Boat", pv)["entity_id"]
+        P.production.friction("shoot at dock", "SCHEDULE", "tide window is 40 minutes", "n:notes#f", pv, scene_ref="S2")
+        P.production.require("boat at dock", "LOCATION", boat, "LOCATION", "DOCK", "n:notes#r1", pv, hard=True)
+        P.production.require("boat in storage", "LOCATION", boat, "LOCATION", "STORAGE", "n:notes#r2", pv, hard=True)
+        P.production.decision("Shoot dock at dawn?", reversibility="IRREVERSIBLE",
+                              evidence_id="n:notes#d", provenance=pv)
+        return pid
+
+    def test_desk_reaches_engines_that_were_previously_unreachable(self):
+        pid = self._project_with_production_data()
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        self.assertIn("tide window", body)            # friction — was 0 references
+        self.assertIn("cannot have", body)            # impossible() contradiction set — was 0 references
+        self.assertIn("Shoot dock at dawn?", body)    # decisions_report — was 0 references
+
+    def test_friction_is_an_observation_never_a_scheduling_conclusion(self):
+        import re as _re
+        pid = self._project_with_production_data()
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        flat = _re.sub(r"\s+", " ", body)   # the rendered text wraps across lines
+        self.assertIn("not scheduling conclusions", flat)
+        self.assertIn("has not scheduled anything", flat)
+
+    def test_contradiction_is_explained_never_resolved(self):
+        pid = self._project_with_production_data()
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        self.assertIn("explained, never resolved", body)
+        self.assertIn("which requirement to drop", body)   # explicitly hands the choice to the human
+
+    def test_a_decision_is_a_proposal_not_a_decision(self):
+        pid = self._project_with_production_data()
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        self.assertIn("MIND does not decide", body)
+
+    def test_contradiction_uses_entity_names_not_raw_ids(self):
+        pid = self._project_with_production_data()
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        self.assertIn("Boat", body)
+        self.assertNotIn("ent_", body, "a raw internal id leaked into a filmmaker-facing surface")
+
+    def test_empty_is_reported_as_nothing_entered_not_as_no_problem(self):
+        r = self.c.post("/demo", follow_redirects=False)
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        self.assertIn("absence of entries", body)
+        for claim in ("no problems", "problem-free shoot", "all clear", "ready to shoot"):
+            self.assertNotIn(claim, body.lower(), "the desk implied an absence of data means an absence of problems")
+
+    def test_no_fake_scheduling_or_budgeting_anywhere(self):
+        pid = self._project_with_production_data()
+        body = self.c.get("/projects/%s/production" % pid).data.decode().lower()
+        self.assertIn("nothing here is scheduled, budgeted or planned", body)
+        for fake in ("call sheet", "shooting schedule", "day 1 of", "budget total", "estimated cost"):
+            self.assertNotIn(fake, body, "the production desk fabricated %r" % fake)
+
+    def test_blast_radius_is_available_and_changes_nothing(self):
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._project_with_production_data()
+        rec = ProjectRegistry().get(pid)
+        before = MindPlatform(rec["runtime_root"], rec["project_id"]).report("scenes")["scenes"]
+        body = self.c.get("/projects/%s/production?blast=SCENE:S1" % pid).data.decode()
+        self.assertIn("Blast radius", body)
+        self.assertIn("nothing changed", body)
+        after = MindPlatform(rec["runtime_root"], rec["project_id"]).report("scenes")["scenes"]
+        self.assertEqual(before, after, "viewing a blast radius mutated state")
+
+    def test_desk_is_linked_from_the_project_home(self):
+        r = self.c.post("/demo", follow_redirects=False)
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        self.assertIn(b"/production", self.c.get("/projects/%s" % pid).data)
+
+
+class SurfacesSurviveDraftImportTests(_Base):
+    """REGRESSION for a defect MU-DRAFT-01 introduced and nothing caught: after importing a revision that
+    REMOVES a scene, continuity observations still referenced the removed scene, and `continuity_report()`
+    raised FilmMindError('unknown scene S3'). That took down the EXECUTIVE BRIEFING — a flagship surface —
+    with a 500. No test imported a draft and then loaded another page, so it went unnoticed.
+
+    An observation bound to a removed scene is UNPLACEABLE, not a crash: it is treated like an unanchored
+    scene (no story time, so no adjacency is computed)."""
+
+    def _demo_with_revision(self):
+        import io
+        r = self.c.post("/demo", follow_redirects=False)
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rev = b"INT. STUDY - NIGHT\n\nALEX\nThe boathouse. Always.\n"
+        imported = self.c.post("/projects/%s/draft" % pid,
+                               data={"screenplay": (io.BytesIO(rev), "revised_v2.fountain")},
+                               content_type="multipart/form-data",
+                               headers={"Origin": "http://127.0.0.1:5055"})
+        self.assertIn(imported.status_code, (200, 302), "the revision did not import")
+        return pid
+
+    def test_every_surface_survives_a_revision_that_removes_scenes(self):
+        pid = self._demo_with_revision()
+        for path in ("", "/briefing", "/production", "/drafts", "/objects", "/story",
+                     "/audience", "/setup-payoff", "/characters", "/threads", "/edit", "/sound"):
+            code = self.c.get("/projects/%s%s" % (pid, path)).status_code
+            self.assertEqual(code, 200, "%s returned %s after a draft import" % (path or "/home", code))
+
+    def test_continuity_report_tolerates_a_removed_scene(self):
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._demo_with_revision()
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        report = P.production.continuity_report()      # must not raise
+        self.assertIn("findings", report)
+        self.assertEqual(report["truth"], "DERIVED_VIEW")
