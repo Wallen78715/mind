@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Search — {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h1>Search</h1>
+<form method="get" action="{{ url_for('search', project_id=project.project_id) }}">
+  <input type="text" name="q" value="{{ term }}" placeholder="character, scene, object, event…" autofocus>
+  <button type="submit">Search</button>
+</form>
+
+{% if term %}
+<h2>{{ results | length }} result{{ '' if results | length == 1 else 's' }} for "{{ term }}"</h2>
+<div class="card">
+  {% if results %}
+  {% for r in results %}
+  <p style="margin:6px 0">
+    <span class="pill off">{{ r.type }}{% if r.entity_kind and r.type == 'entity' %} · {{ r.entity_kind | lower }}{% endif %}</span>
+    {% if r.url %}<a href="{{ r.url }}">{{ r.label }}</a>{% else %}{{ r.label }}{% endif %}
+  </p>
+  {% endfor %}
+  {% else %}
+  <p class="muted">Nothing matches "{{ term }}" in this project.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1152,3 +1152,26 @@ accurate. No product code changed.
 
 5 new tests (50 total in the workstation suite), 12 mutants (1 new: ws_briefing_hides_continuity_risks —
 guards the briefing surfacing real continuity risks rather than blanking them). Battery 1081/1081.
+
+## MU-WORKSTATION-01 — Search (§37) (2026-09-16)
+
+Build order step 20 (§37 search / §20 "make the whole thing coherent"). A filmmaker can find any character,
+scene, object, or event by typing a name or heading fragment — no internal IDs required, which was one of the
+directive's explicit anti-goals to avoid.
+
+- `/search?q=…` — case-insensitive substring match over human-readable fields (entity display names + aliases,
+  scene headings, event descriptions). Typed, linkable results: characters link to their detail page, scenes
+  to the scene desk, objects to their continuity trace. Honest empty state (form only, no results header until
+  a term is entered) and honest no-match ("Nothing matches …"). Read-only; matches only what the engines hold.
+
+Verified: finds character/scene/object/event by name; results link to the correct detail pages;
+case-insensitive; the search term is escaped, never executed (XSS); honest no-match. 6 new tests (56 total in
+the workstation suite), 13 mutants (1 new: ws_search_matches_everything — collapse the substring filter,
+KILLED by the no-match test which requires a nonsense term to return zero results). Battery 1087/1087.
+
+Note on remaining surfaces: the Director Desk (§29, staging/camera/coverage) and Sound Desk (§32) require
+staging/coverage/sound data the current demo does not populate, and MU-REHEARSAL-02 already pressure-tested
+those engines directly (Scenarios F+G, craft-floor round 2). Whether to build those surfaces plus a richer
+demo, or to treat the workstation's core (import -> scene -> character -> knowledge -> who-knows -> story ->
+why -> continuity -> what-if -> audience -> briefing -> search) as the coherent deliverable and document the
+director/edit/sound surfaces as the next increment, is recorded as a scope decision for the fact pack.

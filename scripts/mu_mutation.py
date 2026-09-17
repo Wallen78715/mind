@@ -1258,6 +1258,9 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_briefing_hides_continuity_risks", "mind_workstation/queries.py",
      "    unexplained = [f for f in cont[\"findings\"] if f.get(\"kind\", \"\").endswith(\"UNEXPLAINED\")]",
      "    unexplained = []", "BRIEFING_HIDES_RISK"),
+    ("ws_search_matches_everything", "mind_workstation/queries.py",
+     "        if term_l in hay:",
+     "        if True:", "SEARCH_FALSE_POSITIVE"),
 ]
 
 HARD_MUTATIONS = [   # MU-PLATFORM-01 teflon hardening: nothing half-written, nothing lost, nothing oversized, nothing in a checkout

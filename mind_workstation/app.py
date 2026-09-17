@@ -302,4 +302,27 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         return render_template("briefing.html", project=rec, brief=q.executive_briefing(P))
 
+    # ---- Search (§37) ----
+    @app.get("/projects/<project_id>/search")
+    def search(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        term = request.args.get("q", "")
+        result = q.search(P, term)
+        # attach the right detail URL per result type
+        for r in result["results"]:
+            if r["type"] == "character":
+                r["url"] = url_for("character_detail", project_id=project_id, character_id=r["id"])
+            elif r["type"] == "scene":
+                r["url"] = url_for("scene_desk", project_id=project_id, scene_ref=r["id"])
+            elif r["type"] == "entity":
+                # objects with continuity get a trace page; otherwise no dedicated page yet
+                r["url"] = url_for("object_trace", project_id=project_id, entity_id=r["id"])
+            else:
+                r["url"] = None
+        return render_template("search.html", project=rec, term=term, results=result["results"])
+
     return app

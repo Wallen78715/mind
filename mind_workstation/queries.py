@@ -294,4 +294,33 @@ def executive_briefing(P):
     }
 
 
+def search(P, term):
+    """§37: find a character, scene, location, object, or event by name/heading/description — no internal IDs
+    required. Case-insensitive substring match over the human-readable fields. Returns typed, linkable hits.
+    Read-only; matches only what the engines already hold."""
+    term_l = (term or "").strip().lower()
+    if not term_l:
+        return {"term": term, "results": []}
+    results = []
+    ents = P.universe._load("entities")
+    for eid, e in ents.items():
+        if e["retired"]:
+            continue
+        hay = " ".join([e["display_name"]] + list(e.get("aliases", []))).lower()
+        if term_l in hay:
+            kind = "character" if e["kind"] == "CHARACTER" else "entity"
+            results.append({"type": kind, "entity_kind": e["kind"], "id": eid, "label": e["display_name"]})
+    for s in P.report("scenes")["scenes"]:
+        if term_l in s["heading"].lower():
+            results.append({"type": "scene", "id": s["scene_ref"], "label": s["heading"]})
+    for ev in P.universe._load("events").values():
+        if term_l in ev["description"].lower():
+            results.append({"type": "event", "id": ev["event_id"], "label": ev["description"]})
+    # stable order: characters, entities, scenes, events, then alphabetical
+    order = {"character": 0, "entity": 1, "scene": 2, "event": 3}
+    results.sort(key=lambda r: (order.get(r["type"], 9), r["label"].lower()))
+    return {"term": term, "results": results}
+
+
+
 

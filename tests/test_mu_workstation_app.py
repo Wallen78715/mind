@@ -522,3 +522,44 @@ class AudienceAndBriefingTests(_Base):
     def test_audience_and_briefing_escape_hostile_content(self):
         self.assertNotIn(b"<script>", self.c.get("/projects/%s/audience" % self.pid).data)
         self.assertNotIn(b"<script>", self.c.get("/projects/%s/briefing" % self.pid).data)
+
+
+class SearchTests(_Base):
+    def setUp(self):
+        super().setUp()
+        r = self.c.post("/demo", follow_redirects=False)
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+
+    def test_search_finds_character_scene_object_event_by_name(self):
+        self.assertIn(b"ALEX", self.c.get("/projects/%s/search?q=alex" % self.pid).data)
+        self.assertIn(b"STUDY", self.c.get("/projects/%s/search?q=study" % self.pid).data)
+        self.assertIn(b"Letter", self.c.get("/projects/%s/search?q=letter" % self.pid).data)
+        self.assertIn(b"reconcile", self.c.get("/projects/%s/search?q=reconcile" % self.pid).data.lower())
+
+    def test_search_results_link_to_the_right_detail_pages(self):
+        r = self.c.get("/projects/%s/search?q=alex" % self.pid)
+        self.assertIn(b"/characters/", r.data)          # character result links to its detail page
+        r2 = self.c.get("/projects/%s/search?q=study" % self.pid)
+        self.assertIn(b"/scenes/", r2.data)             # scene result links to the scene desk
+
+    def test_empty_search_shows_form_without_results_header(self):
+        r = self.c.get("/projects/%s/search" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"Search", r.data)
+        self.assertNotIn(b"result", r.data.lower().replace(b"results for", b""))  # no results section yet
+
+    def test_no_match_search_is_honest(self):
+        r = self.c.get("/projects/%s/search?q=zzznotathing" % self.pid)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"nothing matches", r.data.lower())
+
+    def test_search_term_is_escaped_not_executed(self):
+        r = self.c.get("/projects/%s/search?q=<script>alert(1)</script>" % self.pid)
+        self.assertNotIn(b"<script>alert(1)</script>", r.data)
+        self.assertIn(b"&lt;script&gt;", r.data)
+
+    def test_search_is_case_insensitive(self):
+        lower = self.c.get("/projects/%s/search?q=alex" % self.pid).data
+        upper = self.c.get("/projects/%s/search?q=ALEX" % self.pid).data
+        self.assertIn(b"ALEX", lower)
+        self.assertIn(b"ALEX", upper)
