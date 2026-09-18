@@ -1,0 +1,38 @@
+{
+ "programme": "MU-FINAL-01",
+ "base_sha": "72a8eb7b57a9b96f34075243476a3016a4b41da1",
+ "base_short": "72a8eb7",
+ "base_branch": "mu-draft-01",
+ "branch": "mu-final-01",
+ "verified_at_start": {
+   "platform_api": "1.3.0",
+   "package_version": "1.2.0",
+   "battery": 1299,
+   "live_server_proof": "34/34",
+   "engines": 18,
+   "platform_operations": 12,
+   "web_routes": 38,
+   "nl_intents": 14,
+   "ingestors": ["finaldraft", "fountain", "shotlist-csv"],
+   "modules": {"mind_universe": 30, "mind_workstation": 5, "mind_language": 8},
+   "test_files": 62,
+   "rehearsal_harnesses": 14,
+   "mutants_total": 425,
+   "mutation_lists": 37,
+   "evidence_artifacts": 267,
+   "tags_total": 106,
+   "candidate_tags": 49,
+   "remotes": 0
+ },
+ "differences_from_directive_reported_state": [
+   {"item": "package version", "reported": "not stated", "actual": "pyproject 1.2.0 while PLATFORM_API_VERSION is 1.3.0",
+    "classification": "DRIFT — the package version was not bumped when the platform API went to 1.3.0 (see §048/§049)"},
+   {"item": "product mutants", "reported": 416, "actual": 425,
+    "classification": "the 416 figure came from a grep line-count in my own prior summary; 425 is derived by importing the harness and summing every *_MUTATIONS list"}
+ ],
+ "frozen_anchors_verified_untouched": {
+   "mu-mega-final-01-builder-candidate": "0358d58",
+   "mind-final-closure-candidate": "332f096",
+   "mu-workstation-11-candidate": "21d4ba1"
+ }
+}
