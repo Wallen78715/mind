@@ -3007,6 +3007,78 @@
    "generated_at": 1789734135.3859863,
    "packet": "MU-HARDEN-02 \u2014 adversarial pass on the four surfaces added since d476c22; denial-of-service found and fixed",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
+  },
+  {
+   "candidate": {
+    "branch": "mu-draft-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-HARDEN-02 checkpoint f657189",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1257
+     },
+     "changed_since": "f657189",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 13,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 13
+    },
+    "gap_closed": "the NL layer had 14 intents and ZERO workstation references \u2014 CLI-only, so a filmmaker in the browser could not ask MIND anything",
+    "gate": {
+     "digest": "37fb9467abf26a8c00369febef742602fc016105ca9dcf193dad0cdf851cd7f5",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1257
+    },
+    "harness_self_test": true,
+    "live_proof": "34/34 (was 32/32)",
+    "rules_unchanged_by_the_surface": [
+     "the answer is the engine's; the page states no language model is involved",
+     "provenance shown on every answer (model involved in these facts: no)",
+     "an unanswerable question DECLINES \u2014 'an honest result, not a failure'",
+     "the why-chain is available, grounded in recorded evidence"
+    ],
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "separability": "dependency direction is workstation -> mind_language -> engine; the ENGINE still does not import the language layer, asserted by test",
+    "sha": "2195316c8dd57716124a3e2148e3d80f93579541",
+    "tag": "mu-ask-01-candidate",
+    "verified": "cross-site POST refused 403; question echoed ESCAPED; over-long refused 400"
+   },
+   "generated_at": 1789735704.631459,
+   "packet": "MU-ASK-01 \u2014 the natural-language layer reachable from the browser; the last reachability gap",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
   }
  ],
  "defects": {
@@ -3112,7 +3184,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-META-02 latest e80104a (tag mu-meta-02-candidate). 14 NL intents; 14/18 engines product-reachable. MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-ASK-01 latest 2195316 (tag mu-ask-01-candidate). Every layer product-reachable except hz and model, which are BLOCKED on external systems. MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

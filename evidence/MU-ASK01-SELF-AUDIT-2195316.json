@@ -1,0 +1,171 @@
+{
+ "checks": {
+  "architecture_drift_critical": 0,
+  "audit_chain_ok": true,
+  "census_orphans": 0,
+  "contamination_leaks": 0,
+  "dangling_evidence": 0,
+  "epistemic_audit_non_stale_findings": 0,
+  "evidence_ids_checked": 32,
+  "firewall_breaches": 0,
+  "proof_coverage_islands": 0,
+  "proof_coverage_partial": 0,
+  "stale_records_expected_after_source_advance": 44
+ },
+ "contamination": {
+  "count": 0,
+  "findings": [],
+  "hz": {
+   "status": "NOT CONNECTED",
+   "truth": "UNKNOWN"
+  },
+  "probed": [
+   "film2"
+  ],
+  "truth": "DERIVED_VIEW"
+ },
+ "drift_findings": [
+  {
+   "kind": "COMPETING_TAXONOMY",
+   "label": "LAB_SIMULATION",
+   "truth": "INFERENCE"
+  }
+ ],
+ "generated_at": 1789735684.7751882,
+ "head": "2195316c8dd57716124a3e2148e3d80f93579541",
+ "invariants": {
+  "dissent_preservation": 0,
+  "founder_authority": 0,
+  "isolation": 0,
+  "provenance_quality": 0,
+  "truth": "DERIVED_VIEW",
+  "unknown_preservation": 0
+ },
+ "laws": {
+  "CAPTAIN_NAMESPACE_WRITE_FORBIDDEN": {
+   "mutants": 6,
+   "proven": true,
+   "tests": 6
+  },
+  "COUNTERFACTUAL_NE_CANON": {
+   "mutants": 2,
+   "proven": true,
+   "tests": 1
+  },
+  "DERIVED_NEVER_WRITES_CANON": {
+   "mutants": 1,
+   "proven": true,
+   "tests": 5
+  },
+  "FOUNDER_AUTHORITY_ONLY": {
+   "mutants": 15,
+   "proven": true,
+   "tests": 3
+  },
+  "HZ_NOT_CONNECTED": {
+   "mutants": 2,
+   "proven": true,
+   "tests": 1
+  },
+  "INFERENCE_NE_FACT": {
+   "mutants": 4,
+   "proven": true,
+   "tests": 1
+  },
+  "MAJORITY_NEVER_PROMOTES": {
+   "mutants": 1,
+   "proven": true,
+   "tests": 1
+  },
+  "NO_SILENT_REPAIR": {
+   "mutants": 5,
+   "proven": true,
+   "tests": 3
+  },
+  "NO_TELEPATHY": {
+   "mutants": 6,
+   "proven": true,
+   "tests": 2
+  },
+  "PROPOSAL_NE_CANON": {
+   "mutants": 2,
+   "proven": true,
+   "tests": 1
+  },
+  "PROVENANCE_REQUIRED": {
+   "mutants": 21,
+   "proven": true,
+   "tests": 2
+  },
+  "SIMULATION_NE_REALITY": {
+   "mutants": 8,
+   "proven": true,
+   "tests": 2
+  },
+  "STALE_NEVER_PUBLISHED": {
+   "mutants": 1,
+   "proven": true,
+   "tests": 1
+  },
+  "TEMP_NE_CLEARED": {
+   "mutants": 3,
+   "proven": true,
+   "tests": 1
+  },
+  "UNKNOWN_PRESERVED": {
+   "mutants": 17,
+   "proven": true,
+   "tests": 2
+  }
+ },
+ "note": "the Mind auditing its own records on a representative film; not a proof of film logic",
+ "pass": true,
+ "scorecard": {
+  "dimensions": {
+   "audit_findings": {
+    "OUTLIVED_SOURCE": 44
+   },
+   "calibration": {
+    "flags": [],
+    "resolved_predictions": 0
+   },
+   "circularity": {
+    "circular": 0,
+    "lineages_checked": 0
+   },
+   "contradiction_backlog": {
+    "conflicted_facts": 0,
+    "unrepaired_findings": 0
+   },
+   "dissent_preservation": {
+    "dissent_preserved": 0,
+    "majority_promotions": 0,
+    "syntheses": 0
+   },
+   "provenance_coverage": {
+    "conclusions": 48,
+    "ratio": 1.0,
+    "records": 62,
+    "structural_records": 14,
+    "with_provenance": 48
+   },
+   "source_diversity": {
+    "independent_families": 3,
+    "single_source_corroboration": false
+   },
+   "stale_state_count": 44,
+   "test_coverage": {
+    "note": "supply battery/mutant counts from the gate evidence",
+    "truth": "UNKNOWN"
+   },
+   "unknown_preservation": {
+    "records_marked_unknown": 1,
+    "unknown_promoted": 0
+   }
+  },
+  "note": "structured health; a single number would hide which dimension is failing",
+  "single_score": null,
+  "truth": "DERIVED_VIEW"
+ },
+ "truth": "DERIVED_VIEW"
+}
