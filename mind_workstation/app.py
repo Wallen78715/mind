@@ -499,6 +499,16 @@ def create_app(workstation_home=None):
                                               "report": report})
         return redirect(url_for("production_desk", project_id=project_id))
 
+    @app.get("/projects/<project_id>/self-knowledge")
+    def self_knowledge(project_id):
+        """MU-META-01: what MIND knows about its OWN records. The Meta-Mind (meta1/2/3) was entirely
+        unreachable from the product until now."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        return render_template("self_knowledge.html", project=rec, me=q.self_knowledge_view(_platform(rec)))
+
     @app.get("/projects/<project_id>/production")
     def production_desk(project_id):
         """MU-PRODUCTION-01 Step 1. Read-only surface over engines that already work but were unreachable:

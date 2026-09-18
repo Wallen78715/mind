@@ -1456,3 +1456,76 @@ class CoverageReasoningTests(_Base):
         cv = self._coverage(self._project())
         self.assertIn("never a verdict", cv["note"])
         self.assertIn("UNKNOWN", cv["note"])
+
+
+class SelfKnowledgeSurfaceTests(_Base):
+    """MU-META-01. The Meta-Mind (meta1/2/3) — MIND's knowledge about its OWN records — was entirely
+    unreachable from the product: 0 references in the workstation. It answers the directive's own question
+    turned on the system: what do you know, how well, and what don't you know?"""
+
+    def _project(self):
+        r = self.c.post("/demo", follow_redirects=False)
+        return r.headers["Location"].rsplit("/", 1)[-1]
+
+    def _view(self, pid):
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        from mind_workstation import queries as q
+        rec = ProjectRegistry().get(pid)
+        return q.self_knowledge_view(MindPlatform(rec["runtime_root"], rec["project_id"]))
+
+    def test_surface_reaches_the_previously_unreachable_meta_mind(self):
+        pid = self._project()
+        body = self.c.get("/projects/%s/self-knowledge" % pid).data.decode()
+        self.assertIn("What MIND knows about itself", body)
+        self.assertIn("Strongest honest claim", body)
+
+    def test_truth_ceiling_families_come_from_records_not_the_source_registry(self):
+        """A first version of this view built evidence families from the source REGISTRY, counting ONE
+        screenplay as several independent families and INFLATING the ceiling from OBSERVATION to FACT.
+        Inflating MIND's own ceiling is the exact failure this system exists to prevent, so the view must use
+        the Meta-Mind's own definition: families come from record provenance."""
+        import tempfile
+        from mind_universe.platform import MindPlatform
+        from mind_universe.epistemic import make_provenance
+        from mind_workstation import queries as q
+        P = MindPlatform(tempfile.mkdtemp(), "ceiling-honesty")
+        P.ingest("Title: T\n\nINT. STUDY - NIGHT\n\nALEX\nThe boathouse.\n", name="t.fountain")
+        P.register_source("n:", "NOTES", "1", "a", family_prefix=True)
+        pv = make_provenance("n:notes", "NOTES", "ceiling-honesty", "1", "x", source_family="n:")
+        alex = P.universe.resolve_name("ALEX")["candidates"][0]
+        P.universe.assert_fact(alex, "MONEY", "BOATHOUSE", pv, valid_from=1.0)
+        view = q.self_knowledge_view(P)
+        self.assertEqual(view["diversity"]["independent"], 1)
+        self.assertEqual(view["ceiling"]["families"], 1,
+                         "the ceiling counted more families than the Meta-Mind recognises — it is inflated")
+        self.assertEqual(view["ceiling"]["ceiling"], "OBSERVATION",
+                         "a single-family project must not reach FACT")
+
+    def test_single_source_corroboration_is_disclosed(self):
+        import io
+        r = self.import_project("single", b"INT. A - DAY\n\nALEX\nHi.\n", "s.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        body = self.c.get("/projects/%s/self-knowledge" % pid).data.decode()
+        self.assertIn("single source", body)
+        self.assertIn("will not treat it as though it were", body)
+
+    def test_there_is_no_single_vanity_score(self):
+        view = self._view(self._project())
+        self.assertIsNone(view["scorecard"]["single_score"])
+        body = self.c.get("/projects/%s/self-knowledge" % self._project()).data.decode()
+        self.assertIn("no single score", body)
+        self.assertIn("would hide which dimension is failing", body)
+
+    def test_surface_says_it_is_about_mind_not_the_film(self):
+        body = self.c.get("/projects/%s/self-knowledge" % self._project()).data.decode()
+        self.assertIn("not</strong> the\nquality of your film", body.replace("\r", ""))
+
+    def test_counts_are_counts_not_containers(self):
+        """The view labels several fields as counts; an earlier version passed lists/dicts straight through."""
+        view = self._view(self._project())
+        for path in (("stale", "publishable"), ("diversity", "families"),
+                     ("attention", "for_founder"), ("attention", "suppressed"),
+                     ("debt", "epistemic_open"), ("debt", "creative_open")):
+            val = view[path[0]][path[1]]
+            self.assertIsInstance(val, int, "%s.%s is %r, not a count" % (path[0], path[1], type(val).__name__))

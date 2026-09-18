@@ -2061,3 +2061,35 @@ every occurrence must sit inside an explicit negation, never a bare claim.
 
 6 new tests (137 in the workstation suite), 2 new mutants ALL KILLED (ws_coverage_treats_no_shots_as_a_gap,
 ws_coverage_guesses_without_subjects). Battery 1232/1232. **MU-PRODUCTION-01 steps 1-3 complete.**
+
+## MU-META-01 — "What MIND knows about itself": surfacing the Meta-Mind (2026-09-17)
+
+A reachability audit (the pattern that found real work twice before) showed 11/18 engines reached by the
+product. Of the 7 unreached, `hz` and `model` are genuinely blocked (no service, no provider) and
+`decision`/`firewall` are internal. But **meta1/meta2/meta3 — the Meta-Mind — had ZERO product references**,
+and it is the most on-mission capability in the system: MIND's knowledge about its own records, i.e. the
+directive's own question turned on the system (§25: what do you know, how do you know it, what don't you know).
+
+`queries.self_knowledge_view()` + `GET /projects/<id>/self-knowledge`, surfacing:
+  * **the strongest honest claim** the current evidence supports (`meta3.truth_ceiling`) with the engine's own
+    reason, and the note that it rises only with genuinely INDEPENDENT corroboration;
+  * **where the evidence comes from** (`meta1.evidence_diversity`) — with an explicit single-source warning:
+    "corroboration here is not independent, and MIND will not treat it as though it were";
+  * **the epistemic audit** (missing provenance, unsupported confidence) and **stale records** (derived from a
+    source version that has moved on — typically because a new draft was imported);
+  * **health** (`meta2.scorecard`, 10 dimensions, `single_score` None BY DESIGN) and attention/debt.
+
+**A SERIOUS BUG IN MY OWN FIRST VERSION, caught before landing.** I built the truth-ceiling input from the
+source REGISTRY, so one screenplay counted as three independent families and the ceiling read **FACT** when
+the honest answer is **OBSERVATION**. Inflating MIND's own truth ceiling is precisely the failure this whole
+system exists to prevent. Fixed by using the Meta-Mind's own definition of a family (record provenance, not
+the registry); verified the ceiling drops FACT(3 families) -> OBSERVATION(1 family). Mutation-guarded by
+`ws_self_knowledge_inflates_ceiling`, which reintroduces exactly that bug and is KILLED.
+
+Also corrected several fields I had labelled as counts but passed through as lists/dicts; a test now asserts
+each is an int.
+
+6 new tests (143 in the workstation suite), 2 new mutants ALL KILLED (ws_self_knowledge_inflates_ceiling,
+ws_self_knowledge_invents_single_score — which invents the vanity score the scorecard deliberately refuses).
+Battery 1238/1238. Engines reached by the product: 11 -> 14 of 18 (remaining: hz and model are BLOCKED by
+external dependencies; firewall/decision are internal).

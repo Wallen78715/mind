@@ -609,3 +609,55 @@ def coverage_view(P):
             "note": ("coverage is reported only where shots were recorded AND name their subjects; everywhere "
                      "else it is UNKNOWN. A possible gap is an observation about what is on record, never a "
                      "verdict that a scene is uncovered.")}
+
+
+def self_knowledge_view(P):
+    """MU-META-01: what MIND knows about its OWN records — the Meta-Mind, which was entirely unreachable.
+
+    This is the directive's own question turned on the system: what do you know, how well do you know it,
+    and what don't you know? Composition only; every value is a read of an existing Meta-Mind result.
+
+    The honest framing: this reports the QUALITY and LIMITS of what is on record. It is not a score of how
+    good the film is, and `scorecard` deliberately has no single number — a vanity score would hide which
+    dimension is failing.
+    """
+    audit = P.meta1.epistemic_audit()
+    stale = P.meta1.stale_records()
+    diversity = P.meta1.evidence_diversity()
+    scorecard = P.meta2.scorecard()
+    attention = P.meta2.attention()
+    debt = P.meta3.debt_report()
+
+    # The strongest honest claim the CURRENT evidence supports. The evidence items MUST use the same notion of
+    # "family" the Meta-Mind itself uses (provenance.source_family or source_id, taken from real RECORDS) —
+    # an earlier version of this view built families from the source REGISTRY, which counted one screenplay as
+    # several independent families and would have inflated the ceiling. Inflating a ceiling is precisely the
+    # failure this system exists to prevent, so families come from records only.
+    items = []
+    for f in P.universe._load("facts").values():
+        if f.get("superseded_at") is None and f.get("branch") == "main":
+            pv = f.get("provenance") or {}
+            items.append({"truth": f.get("truth"),
+                          "source_family": pv.get("source_family") or pv.get("source_id")})
+    ceiling = P.meta3.truth_ceiling(items)
+
+    return {
+        "audit": {"findings": audit["findings"][:12], "count": audit["count"], "truth": audit.get("truth"),
+                  "note": audit.get("note")},
+        "stale": {"count": stale.get("count", 0), "publishable": len(stale.get("publishable") or []),
+                  "note": stale.get("note")},
+        "diversity": {"families": len(diversity.get("families") or {}), "independent": diversity.get("independent_families"),
+                      "records": diversity.get("records"), "dominant": diversity.get("dominant_family"),
+                      "single_source": diversity.get("single_source_corroboration")},
+        "scorecard": {"single_score": scorecard.get("single_score"), "dimensions": scorecard.get("dimensions"),
+                      "note": scorecard.get("note")},
+        "attention": {"total": attention.get("total_signals", 0),
+                      "for_founder": len(attention.get("for_founder") or []),
+                      "suppressed": len(attention.get("suppressed") or []), "note": attention.get("note")},
+        "ceiling": {"ceiling": ceiling.get("ceiling"), "why": ceiling.get("why"), "families": ceiling.get("families")},
+        "debt": {"epistemic_open": len((debt.get("epistemic") or {}).get("open") or []),
+                 "creative_open": len((debt.get("creative") or {}).get("open") or [])},
+        "truth": "DERIVED_VIEW",
+        "note": ("this describes the quality and limits of MIND's own records — not the quality of the film. "
+                 "There is deliberately no single score: one number would hide which dimension is failing."),
+    }

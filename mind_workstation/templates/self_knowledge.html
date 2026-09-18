@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}What MIND knows about itself &mdash; {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h2>What MIND knows about itself</h2>
+<p class="muted">This describes the quality and limits of MIND's own records &mdash; <strong>not</strong> the
+quality of your film. MIND is reporting on itself here.</p>
+
+<h3>Strongest honest claim</h3>
+<p><span class="pill">{{ me.ceiling.ceiling|lower|replace("_"," ") }}</span>
+  <span class="muted">{{ me.ceiling.why }}</span></p>
+<p class="muted">This is the strongest class MIND's current evidence supports. It rises only with genuinely
+independent corroboration &mdash; not with more records from the same source.</p>
+
+<h3>Where the evidence comes from</h3>
+<p><span class="pill">{{ me.diversity.independent }} independent source famil{{ "y" if me.diversity.independent == 1 else "ies" }}</span>
+  <span class="muted">{{ me.diversity.records }} record(s){% if me.diversity.dominant %}, mostly {{ me.diversity.dominant }}{% endif %}</span></p>
+{% if me.diversity.single_source %}
+<p class="muted"><span class="pill warn">single source</span> Everything on record traces back to one source.
+That is not a fault &mdash; it is usually just early &mdash; but it means corroboration here is not independent,
+and MIND will not treat it as though it were.</p>
+{% endif %}
+
+<h3>Audit</h3>
+{% if me.audit.count %}
+<p><span class="pill warn">{{ me.audit.count }} finding(s)</span></p>
+{% for f in me.audit.findings %}
+<p style="margin:4px 0">{{ f.kind|lower|replace("_"," ") }}{% if f.detail %} &mdash; {{ f.detail }}{% endif %}</p>
+{% endfor %}
+{% else %}
+<p class="muted">No epistemic audit findings: no records missing provenance, no unsupported confidence.</p>
+{% endif %}
+<p class="muted">{{ me.audit.note }}</p>
+
+<h3>Stale records</h3>
+{% if me.stale.count %}
+<p><span class="pill warn">{{ me.stale.count }} stale</span>
+  <span class="muted">{{ me.stale.publishable }} would still be publishable</span></p>
+<p class="muted">These were derived from a source version that has since moved on &mdash; typically because you
+imported a new draft. {{ me.stale.note }}</p>
+{% else %}
+<p class="muted">No stale derived records: nothing on record was derived from a superseded source version.</p>
+{% endif %}
+
+<h3>Health</h3>
+<p><span class="pill">{{ me.scorecard.dimensions|length }} dimension(s)</span>
+  <span class="pill off">no single score</span></p>
+<p class="muted">{{ me.scorecard.note }}</p>
+<p class="muted">Attention: {{ me.attention.total }} signal(s), {{ me.attention.for_founder }} worth your time,
+{{ me.attention.suppressed }} suppressed (still queryable).
+Open debt: {{ me.debt.epistemic_open }} epistemic, {{ me.debt.creative_open }} creative.</p>
+
+<p class="muted" style="margin-top:18px">{{ me.note }}</p>
+{% endblock %}
