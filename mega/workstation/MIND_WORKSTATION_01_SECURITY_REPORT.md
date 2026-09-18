@@ -60,6 +60,35 @@ After the fix the identical attack returns 403 with canon untouched; legitimate 
 8 regression tests and 3 mutants (`ws_cross_site_state_change_allowed`, `ws_forged_host_accepted`,
 `ws_hardening_guard_not_wired`) — all killed.
 
+## §47 update — a DEMONSTRATED denial of service (MU-HARDEN-02, candidate `8703f8a`..`f657189`)
+
+An adversarial pass on the surfaces added after the browser-origin work found a second real defect, and this
+one was a denial of service rather than a confidentiality or integrity issue.
+
+**Demonstrated:** a 100,000-row shot-list CSV — about **600KB, far INSIDE the 16MB upload cap** — hung the
+workstation indefinitely. Characterised rather than guessed: shot-list import is quadratic
+(200/400/800/1600 rows = 0.72 / 2.77 / 9.26 / 35.21 s, ~3.8x per doubling), the same root cause as open
+finding `MU-F-INGEST-QUADRATIC` (a durable whole-store write per record).
+
+**The byte cap was simply the WRONG GUARD.** Cost is driven by ROW and SCENE COUNT, not by bytes, so a small
+file could do unbounded work. The same exposure applied to screenplay and draft import.
+
+**Fix:** bounds enforced at the product boundary before any ingestion work — `MAX_SHOTLIST_ROWS = 5000`,
+`MAX_SCREENPLAY_SCENES = 2000` — refusing with 413 and stating the real reason ("the limit is on ROW COUNT,
+not file size... nothing was imported"). Verified: the attack now returns **413 in 0.01 s** (was: indefinite);
+a 150-row shot list and a 120-scene feature are unaffected. The persistence layer was deliberately NOT touched:
+its durability guarantee is verified load-bearing (640/640 records survive concurrent writes; removing the lock
+loses 173/200), and changing it requires authorisation.
+
+Guarded by `ws_shotlist_row_bound_removed` and `ws_screenplay_scene_bound_removed`, both KILLED. A companion
+test asserts the real bounds stay high enough for a genuine feature, so they cannot be quietly tightened into
+uselessness.
+
+**XSS re-swept at the same time:** hostile markup planted in friction text, requirement values, decision titles,
+object names, shot labels, the uploaded CSV filename, the uploaded draft filename, a project name and a scene
+heading — swept across /production, /self-knowledge, /drafts, /briefing, /story, /objects and the project home.
+**0 surfaces leaked raw markup.**
+
 ## What is NOT claimed
 Not a production web service. Werkzeug's development server is used, correctly scoped for a single local user.
 The hardening above is **not** a CSRF token scheme and **not** authentication: a request with no Origin and no

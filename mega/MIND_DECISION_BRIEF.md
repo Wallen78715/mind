@@ -13,10 +13,10 @@ system connected, nothing frozen ever modified.
 
 | | |
 |---|---|
-| Battery | **1244/1244**, gate ×3 identical digests |
+| Battery | **1257/1257**, gate ×3 identical digests |
 | Mutants | **31 workstation + 12 language + 10 draft + 3 delta**, all killed |
 | Engines filmmaker-reachable | **14 of 18** (was 0 before the workstation programme; `hz` and `model` need external systems) |
-| Live-server proof | 32/32 over a real socket |
+| Live-server proof | 34/34 over a real socket |
 | Frozen anchors | `0358d58`, `332f096`, `21d4ba1` — untouched all session |
 
 **Proven properties** (each with positive/negative controls so none can pass vacuously):

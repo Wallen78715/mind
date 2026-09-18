@@ -2211,3 +2211,24 @@ with no model configured, and the reasoning shown. Battery 1257/1257.
 
 Engines/layers now reachable from the product: everything except `hz` and `model`, which are BLOCKED on
 external systems only the Founder can supply.
+
+## MU-FACTPACK-RECONCILE 4 — applying my own lesson (2026-09-17)
+
+The previous reconciliation recorded the lesson "reconcile at each freeze, not at the end". Two programmes had
+landed since (MU-HARDEN-02, MU-ASK-01), so the pack had drifted again — applied the lesson rather than
+repeating the mistake.
+
+Substantive correction: **the security report had ZERO mention of the demonstrated denial of service.** A
+security document that omits a proven DoS is materially incomplete. Added the finding in full: the 100,000-row
+/ ~600KB CSV that hung the workstation from inside the byte cap, the measured quadratic scaling, the root cause
+(the byte cap was the wrong guard — cost scales with ROW/SCENE COUNT), the bounds now enforced with honest
+413s, the verification (413 in 0.01s, realistic sizes unaffected), the two mutants guarding it, and the
+explicit note that the persistence layer was NOT touched because its durability guarantee is verified
+load-bearing. The XSS re-sweep (0 leaks across 7 surfaces with hostile markup in 9 data paths) is recorded
+alongside.
+
+Also refreshed: CAPABILITY_MATRIX NATURAL_LANGUAGE (11 -> 14 intents, now browser-reachable via Ask MIND, with
+the note that asking in a browser changes no rule); PASSPORT (battery 1257, 34 routes, live proof 34/34, plus
+the new import bounds under security_boundary); DECISION BRIEF figures.
+
+Documentation only; candidate remains 2195316.

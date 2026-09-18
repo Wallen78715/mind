@@ -1,6 +1,6 @@
 {
  "programme": "MU-WORKSTATION-01",
- "candidate": "e80104a",
+ "candidate": "2195316",
  "legend": "BUILT | REACHABLE (has a UI route) | FUNCTIONAL (returns real engine data) | EXPERIENCED (driven by a tested journey + live-server proof) | PROVEN (mutation-guarded where it carries a safety/integrity property) | TRUTH_CEILING",
  "domains": {
   "PROJECT": {
@@ -177,7 +177,7 @@
    "functional": true,
    "experienced": true,
    "proven": true,
-   "truth_ceiling": "governed NL layer (MU-MODEL-01, candidates 0c3afbb/64fe750/61aa914): 11 deterministic intents, explanation layer, honest knowledge-gaps, CLI, safe phrasing seam. PROVIDER-NEUTRAL and MODEL-OPTIONAL \u2014 MODEL_NOT_CONFIGURED is the real state and the layer is fully useful with no model. A provider may only route to a real query and select among MIND-owned phrasing styles; it can NEVER author a fact or drop an epistemic label (mutation-guarded, proven against malicious mock providers). NOT connected to any real provider."
+   "truth_ceiling": "governed NL layer: 14 deterministic intents (MU-MODEL-01 + MU-META-02, which added production, coverage and self-knowledge questions), an explanation layer, honest knowledge-gaps, a CLI, a safe phrasing seam, and since MU-ASK-01 an Ask MIND page in the workstation. PROVIDER-NEUTRAL and MODEL-OPTIONAL \u2014 MODEL_NOT_CONFIGURED is the real state and the layer is fully useful with no model. A provider may only route to a real query and select among MIND-owned phrasing styles; it can NEVER author a fact or drop an epistemic label. Asking in the browser changes no rule: the answer is the engine's, provenance is shown, and an unanswerable question declines rather than guessing."
   },
   "DRAFT": {
    "built": true,
