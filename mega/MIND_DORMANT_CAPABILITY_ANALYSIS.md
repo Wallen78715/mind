@@ -2,9 +2,17 @@
 
 A capability-vs-reachability analysis, derived by running the system at candidate `c5006db`.
 
+> **CORRECTION (issued after this analysis was first written).** The original figure published here was 160.
+> It was **overstated**. The scan looked only at surface files, so any engine method reached *indirectly* —
+> for example through `platform.report("clock")` dispatch — was wrongly counted as unreachable. Following one
+> level of indirection gives the accurate figure: **152 genuinely unreachable, of 238**. Eight were reachable
+> all along, including `cross_checks.heading_clock_consistency`, for which I nearly built a duplicate surface
+> before checking. The headline finding below is unaffected: dialogue integrity was verified dormant by
+> running it, not inferred from a count.
+
 **Headline: MIND can reason about substantially more than the product currently lets a filmmaker enter or
-see — and the gap is not missing code.** Of 237 public engine methods, **160 are never called by any product
-surface.** That number alone would be misleading, so it is broken down honestly below.
+see — and the gap is not missing code.** Of 238 public engine methods, **152 are never reachable from any
+product surface, directly or through platform dispatch.** That number alone would be misleading, so it is broken down honestly below.
 
 ---
 
@@ -12,9 +20,9 @@ surface.** That number alone would be misleading, so it is broken down honestly 
 
 | category | count | what it means |
 |---|---|---|
-| **INPUT** — records or mutates | 66 | needs a data-entry surface that does not exist |
-| **READ** — computes only | 88 | could be displayed today *if its inputs existed* |
-| reached by the product | 77 | working and visible |
+| **INPUT** — records or mutates | ~63 | needs a data-entry surface that does not exist |
+| **READ** — computes only | ~89 | could be displayed today *if its inputs existed* |
+| reached by the product | 86 | 79 directly, 7 through platform dispatch |
 
 The workstation ingests a screenplay and displays derived analysis. It has no general data-entry surface, so
 engines that depend on a human *telling MIND things* (a character's motivation, a shot's intent, a blocking
@@ -42,6 +50,14 @@ may be a missing path."* It surfaces the possibility and leaves the judgement to
 **This is entirely dormant.** `scene_knowledge_audit` iterates `line["claims"]` — the propositions a line
 asserts. Ingestion cannot populate that: a Fountain parser reads words, not claims. Nothing links dialogue to
 meaning, so the audit checks nothing and the capability never fires.
+
+## UPDATE — it has since been woken (MU-CLAIM-01)
+
+This analysis concluded that a model provider would supply the missing claim linkage. True, but incomplete:
+a filmmaker willing to tag claims **by hand had no way to do it either**, because `record_line(claims=...)`
+can only tag a line as it is created. `CharacterMind.record_claim()` and a dialogue-integrity surface now
+close that, so **the capability works today**. A provider would make it fast across a feature rather than make
+it possible. Nothing here is blocked on an external system.
 
 ## What unlocks it
 

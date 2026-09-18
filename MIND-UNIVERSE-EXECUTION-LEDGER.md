@@ -2416,3 +2416,31 @@ nothing is blocked on an external system.
 
 5 new tests (163 in the workstation suite), 2 new mutants KILLED (ws_untagged_line_reads_consistent,
 claim_recorded_without_evidence). Battery 1289/1289, live proof 34/34.
+
+## MU-DORMANT-ANALYSIS CORRECTION — my own published figure was overstated (2026-09-17)
+
+While looking for the next capability to surface, I found `cross_checks.heading_clock_consistency` — a
+genuinely valuable check (a heading says CONTINUOUS but the anchors are hours apart) that my earlier audit had
+listed as unreachable. **It is reachable**, via `platform.report("clock")`, and the scene desk already uses it.
+I was one step from building a duplicate surface for a capability that already shipped.
+
+**The audit was methodologically flawed.** It scanned only surface files, so any engine method reached
+INDIRECTLY through platform dispatch was wrongly counted as unreachable. Corrected by following one level of
+indirection:
+
+  * published figure: 160 unreachable of 237
+  * **accurate figure: 152 unreachable of 238** — 79 reached directly, 7 through platform dispatch
+
+`mega/MIND_DORMANT_CAPABILITY_ANALYSIS.md` now carries the correction at the top, stating the flaw, the revised
+numbers, and the fact that I nearly duplicated an existing capability because of it. The headline finding is
+unaffected and stated as such: dialogue integrity was verified dormant by RUNNING it, not inferred from a count
+— which is exactly why that finding survived and the count did not.
+
+The document also now records that the dormant capability has since been woken by MU-CLAIM-01, so a provider
+would make it fast rather than make it possible.
+
+Verified while correcting: the clock check works correctly — CONTINUOUS with times [1.0, 6.0] is reported as a
+CONTRADICTION, with the engine's own framing that "heading words are source evidence about order; anchors are
+evidence about time; disagreement is reported, not resolved".
+
+Documentation only; no product code changed.
