@@ -3162,6 +3162,27 @@
    "generated_at": 1789744288.8987052,
    "packet": "MU-CONNECT-01 \u2014 every external connection made plug-and-play, without connecting anything fake",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; NOTHING IS CONNECTED"
+  },
+  {
+   "at": "f00cc28",
+   "delta_campaign": "correctly EMPTY \u2014 the only product change was a template link, which no mutant targets",
+   "docs": [
+    "CAPABILITY_MATRIX +CONNECTIONS domain (26 total), stating plug-and-play but NOTHING CONNECTED as the honest state",
+    "PASSPORT adapter contracts and how to set them",
+    "DECISION BRIEF re-costs decisions 1 and 2 as a bounded adapter task now MIND's side is built"
+   ],
+   "finding": "/connections was built and linked from nowhere \u2014 the same 'capability nobody can reach' defect class this session spent nine programmes fixing, committed by me one programme earlier. Found by checking discoverability rather than assuming it.",
+   "fix": "linked from the projects index; SurfaceDiscoverabilityTests now asserts /connections is linked AND that all 14 major project surfaces are reachable by navigation, so an unreachable page cannot recur silently",
+   "gate": {
+    "digest": "4e88e9ac48104dbc",
+    "pass": true,
+    "runs": 3,
+    "tests": 1272
+   },
+   "generated_at": 1789747623.1902823,
+   "packet": "MU-CONNECT-01 follow-up \u2014 an unreachable page shipped and fixed; fact pack reconciled",
+   "self_audit": "PASS",
+   "status": "FOLLOW-UP \u2014 bound by gate + self-audit; product candidate remains 91d9a6c"
   }
  ],
  "defects": {
