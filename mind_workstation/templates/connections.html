@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Connections — MIND{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('index') }}">&larr; projects</a></p>
+<h2>Connections</h2>
+<p class="muted">MIND is <strong>independent by default, connected by contract</strong>. Every connection below
+is optional: MIND works fully without any of them, and nothing is ever fabricated to stand in for one.</p>
+
+{% for name, c in conn.items() %}
+{% if name not in ("truth",) %}
+<h3>{{ name|replace("_"," ") }}</h3>
+{% if c.state == "CONNECTED" %}
+<p><span class="pill">connected</span> <span class="muted">{{ c.configured }}</span></p>
+<p class="muted">Authority: {{ c.authority }}</p>
+{% elif c.state == "NOT_CONFIGURED" %}
+<p><span class="pill off">not configured</span></p>
+<p class="muted">To connect, set <code>{{ c.env }}</code> to <code>package.module:ObjectName</code> —
+{{ c.what_you_supply }}.</p>
+<p class="muted">Authority once connected: {{ c.authority }}</p>
+<p class="muted">{{ c.note }}</p>
+{% elif c.state == "FORBIDDEN" %}
+<p><span class="pill warn">forbidden</span> {{ c.note }}</p>
+{% else %}
+<p><span class="pill warn">refused</span> <span class="muted">{{ c.configured }}</span></p>
+<p class="muted">{{ c.reason }}</p>
+{% if c.problems %}<ul>{% for pr in c.problems %}<li class="muted">{{ pr }}</li>{% endfor %}</ul>{% endif %}
+<p class="muted">MIND refuses a connection that does not satisfy its contract rather than connecting it and
+hoping — a non-conforming adapter is a worse outcome than no adapter.</p>
+{% endif %}
+{% endif %}
+{% endfor %}
+
+<h3>What a connection can never do</h3>
+<p class="muted">Connecting a system does not grant it authority. A model provider may only choose which of
+MIND's real queries to run and which of MIND's own phrasing styles to use — it can never author a fact or drop
+an epistemic label. A Hollywood Zero adapter is read-only; one offering a write or execute method is refused.
+Captain Commander write access stays <strong>forbidden</strong> whatever is configured.</p>
+{% endblock %}

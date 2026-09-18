@@ -2232,3 +2232,42 @@ the note that asking in a browser changes no rule); PASSPORT (battery 1257, 34 r
 the new import bounds under security_boundary); DECISION BRIEF figures.
 
 Documentation only; candidate remains 2195316.
+
+## MU-CONNECT-01 — every external connection made plug-and-play, without connecting anything fake (2026-09-17)
+
+Asked to get the external connections as close to plug-and-play as possible. Built the "connected by contract"
+half of the ecosystem law WITHOUT fabricating a single connection: MIND validates what the Founder supplies and
+refuses what does not conform.
+
+`mind_universe/connections.py` — a governed connection registry. The whole operator story is two lines:
+
+    export MIND_MODEL_PROVIDER="my_package.my_provider:MyProvider"
+    export MIND_HZ_ADAPTER="my_package.hz:MyHollywoodZeroAdapter"
+
+MIND then imports the named object, validates it against that connection's contract, runs a CONFORMANCE PROBE
+that exercises the contract's SAFETY rules (not merely method names), and connects it only if every check
+passes — otherwise REFUSED, with the specific problem listed.
+
+THREE RULES, each mutation-guarded:
+  * **FAIL CLOSED** — no configuration means NOT_CONFIGURED, never "assume it works"; a broken adapter means
+    REFUSED, never "connect it and hope". MIND works fully either way.
+  * **NOTHING FABRICATED** — MIND ships no stand-in for an external system. MODEL_NOT_CONFIGURED stays the
+    honest state until a real provider is supplied.
+  * **AUTHORITY IS NOT GRANTED BY CONNECTION** — Captain write stays FORBIDDEN whatever is configured, and an
+    HZ adapter exposing write/mutate/execute is REFUSED because MIND has no authority to write HZ canon.
+
+Verified by probe: a conforming provider CONNECTS; one that returns prose instead of a routing is REFUSED
+("a provider must propose a routing, never an answer"); one returning prose from select_phrasing is REFUSED;
+one that raises is REFUSED rather than crashing MIND; an HZ adapter with write_canon() is REFUSED; and every
+malformed configuration string is refused with a readable reason instead of a traceback.
+
+Wired through: the Ask surface now uses the CONFIGURED provider when one is connected and the NullProvider
+otherwise — callers need no special-casing — and a connected HOSTILE provider still cannot inject a fact
+(asserted). `GET /connections` shows what is connected, what to supply for each, and what a connection can
+never grant; it leaks no adapter objects. `mega/MIND_CONNECTION_GUIDE.md` gives copy-paste templates.
+
+A guard test (test_all_mu_mutant_anchors_exist_in_source) caught a stale mutant anchor when the Ask line
+changed — exactly what it exists for; updated rather than worked around.
+
+13 new tests, 4 new mutants ALL KILLED (conn_connects_without_validating, conn_hz_write_authority_allowed,
+conn_captain_write_not_forbidden, conn_status_leaks_adapter). Battery 1270/1270.

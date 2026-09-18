@@ -17,6 +17,7 @@ from mind_universe.platform import MindPlatform, PLATFORM_API_VERSION
 from mind_universe import draft_carry, draft_delta
 from mind_language import explain, nl
 from mind_language.provider import NullProvider
+from mind_universe import connections
 from mind_workstation.hardening import check_request
 from mind_workstation.projects import ProjectError, ProjectRegistry
 
@@ -547,6 +548,13 @@ def create_app(workstation_home=None):
                                               "report": report})
         return redirect(url_for("production_desk", project_id=project_id))
 
+    @app.get("/connections")
+    def connections_status():
+        """MU-CONNECT-01: what is connected, what is not, and exactly what to supply for each. Shows no
+        secrets and no adapter internals."""
+        return render_template("connections.html", conn=connections.status(),
+                               contracts=connections.CONTRACTS)
+
     @app.get("/projects/<project_id>/ask")
     def ask_form(project_id):
         try:
@@ -573,7 +581,10 @@ def create_app(workstation_home=None):
             return render_template("error.html", title="Question too long",
                                    detail="Questions are limited to 2000 characters."), 400
         P = _platform(rec)
-        answer = nl.ask(P, question, NullProvider())
+        # MU-CONNECT-01: use the Founder-configured provider if one is connected, else the NullProvider.
+        # Either way the provider may ONLY route and select phrasing — it can never author a fact.
+        provider, conn = connections.model_provider()
+        answer = nl.ask(P, question, provider)
         why = explain.explain(P, answer) if request.form.get("why") else None
         return render_template("ask.html", project=rec, question=question, answer=answer, why=why)
 
