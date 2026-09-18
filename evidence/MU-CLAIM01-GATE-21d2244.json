@@ -1,0 +1,142 @@
+{
+ "battery": {
+  "all_ok": true,
+  "digests_identical": true,
+  "runs": [
+   {
+    "digest": "8deec149d33c0107a4d9bc95b053cebc0f9cfa94ba540fccff8fdbbeca7a0d0d",
+    "ok": true,
+    "ran": 1289,
+    "result_lines": 1289
+   },
+   {
+    "digest": "8deec149d33c0107a4d9bc95b053cebc0f9cfa94ba540fccff8fdbbeca7a0d0d",
+    "ok": true,
+    "ran": 1289,
+    "result_lines": 1289
+   },
+   {
+    "digest": "8deec149d33c0107a4d9bc95b053cebc0f9cfa94ba540fccff8fdbbeca7a0d0d",
+    "ok": true,
+    "ran": 1289,
+    "result_lines": 1289
+   }
+  ],
+  "tests": 1289
+ },
+ "duration_s": 135.8,
+ "forge": {
+  "head": "21d2244d376de813275fa9dbf5ccf2ad19876558",
+  "index_clean": true,
+  "worktree_clean": true
+ },
+ "gate": "MU-M0",
+ "identity": {
+  "branch": "mu-draft-01",
+  "candidate_match": "NOT_PROVIDED",
+  "dirty_paths": 0,
+  "expected_head": null,
+  "expected_root": null,
+  "git": "AVAILABLE",
+  "head": "21d2244d376de813275fa9dbf5ccf2ad19876558",
+  "package_under_root": true,
+  "python": "3.12.3",
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "toplevel_matches_root": true,
+  "tree": "9ca1c997c7ae0b0853ebc2896aa79126dfea9d7b"
+ },
+ "identity_ok": true,
+ "pass": true,
+ "refs": {
+  "after": "772600cf25b405b3",
+  "before": "772600cf25b405b3",
+  "count": 106,
+  "unchanged": true
+ },
+ "repo": "/home/claude/work/forge-mind-universe-01",
+ "source": {
+  "after": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "before": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "clean": true,
+  "root": "/home/claude/work/captain-mind",
+  "unchanged": true
+ },
+ "started_at": 1789754694.2857823,
+ "writers": {
+  "excluded": [
+   948,
+   950
+  ],
+  "holders": [],
+  "no_other_writer": true,
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "same_session": [
+   {
+    "cmd": "/bin/sh -c cd /home/claude/work/forge-mind-universe-01 && timeout 150 python3 rehearsal/workstation_live_server_check.py 2>&1 | tail -2\ncat >> MIND-UNIVERSE-EXECUTION-LEDGER.md <<'EOF'\n\n## MU-CLAIM-01 \u2014 waking the dormant capability, without a provider (2026-09-17)\n\nThe previous analysis found MIND's dialogue-integrity intelligence complete but unable to fire, and said a\nmodel provider would supply the missing claim linkage. That was true but incomplete: **a filmmaker willing to\ntag claims by hand had no way to do it either.** `record_line(claims=...)` can only tag a line as it is\ncreated, and ingestion cannot populate claims \u2014 so every ingested line had an empty claims list forever. The\ncapability was not merely waiting on a provider; it was unreachable by anyone.\n\n**Engine (additive):** `CharacterMind.record_claim(line_id, proposition, evidence_id, provenance)` attaches a\nclaim to an EXISTING line. What a line claims is a reading of the text, so it carries evidence and provenance\nlike any other observation; duplicates and unknown lines are refused. MIND never infers the claim itself \u2014 a\nhuman records it, or a future provider proposes it, and either way the ENGINE judges the result.\n\n**Surface:** `GET/POST /projects/<id>/scenes/<ref>/dialogue`, linked from the scene desk. Shows every line,\nwhat it has been recorded as claiming, and MIND's verdict \u2014 CONSISTENT, SINCERE BUT FALSE (\"believes it; it is\nnot so\"), or POSSIBLE_LIE_OR_ERROR \u2014 plus the engine's own note that a lie may be intentional and an\nunsupported claim may be a missing path.\n\n**The honesty rule that mattered most:** an untagged line is shown as **UNTAGGED, never as CONSISTENT**. \"An\nuntagged line is unchecked, not innocent.\" That is the same 'absence does not mean fine' discipline the\ncoverage surface uses, and it is mutation-guarded (`ws_untagged_line_reads_consistent`).\n\nVerified end to end in the browser: tag Declan's line as claiming LEDGER_LOCATION=BOATHOUSE and MIND reads it\nas SINCERE BUT FALSE \u2014 he believes it, it is not so \u2014 rather than calling him a liar. Cross-site POST refused\n403; an incomplete claim refused 400 (\"MIND will not guess what a line asserts\").\n\n**This changes the provider decision again, in MIND's favour:** the capability now WORKS today by hand. A\nprovider would make it fast across a feature rather than make it possible. That is a better place to be \u2014\nnothing is blocked on an external system.\n\n5 new tests (163 in the workstation suite), 2 new mutants KILLED (ws_untagged_line_reads_consistent,\nclaim_recorded_without_evidence). Battery 1289/1289, live proof 34/34.\nEOF\npython3 -m unittest discover -s tests 2>&1 | tail -3\ngit add mind_universe/character_mind.py mind_workstation/ tests/ scripts/mu_mutation.py MIND-UNIVERSE-EXECUTION-LEDGER.md\ngit -c user.name=\"claude-forge-mu\" -c user.email=\"forge@local\" commit -q -m \"MU-CLAIM-01: woke the dormant dialogue-integrity capability WITHOUT a provider. The previous analysis said a provider would supply the missing claim linkage - true but incomplete: a filmmaker had no way to tag claims either, because record_line can only tag a line at creation and ingestion cannot populate claims. Added CharacterMind.record_claim (additive, evidence+provenance required, duplicates refused) and a dialogue-integrity surface on the scene desk. An untagged line reads UNTAGGED never CONSISTENT - 'unchecked, not innocent' - mutation-guarded. Verified in the browser: Declan's line reads SINCERE BUT FALSE, not a lie. The capability now works today by hand; a provider would make it fast, not possible. 5 tests + 2 mutants killed. Battery 1289/1289\"\necho \"commit $(git rev-parse --short HEAD) clean=$([ -z \"$(git status --porcelain)\" ] && echo YES || echo NO)\"\ntimeout 280 python3 scripts/mu_gate.py --runs 3 --source-root /home/claude/work/captain-mind --evidence /tmp/mu-claim-gate.json 2>&1 | tail -2",
+    "how": "cwd",
+    "pid": 715
+   },
+   {
+    "cmd": "tail -2",
+    "how": "cwd",
+    "pid": 949
+   }
+  ],
+  "session": 0,
+  "unknown": [
+   {
+    "cmd": "/process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --listen-vsock-port 2024 --log-vsock-port 5002",
+    "pid": 1
+   }
+  ]
+ },
+ "wrong_tree": {
+  "claim_without_git": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED an expected candidate was supplied but git is unavailable at the root; the claim cannot be proven and is refused (UNKNOWN \u2260 KNOWN)"
+   ]
+  },
+  "correct_candidate": {
+   "rc": 0,
+   "refused": false,
+   "stderr_tail": []
+  },
+  "correct_root_wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=/tmp/mu-wrongtree-oc8oeksz/copy_with_git, actual head=21d2244d376de813275fa9dbf5ccf2ad19876558 root=/tmp/mu-wrongtree-oc8oeksz/copy_with_git"
+   ]
+  },
+  "missing_marker": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED package is not under the resolved root; refusing to trust battery results from a stray copy: /tmp/mu-wrongtree-oc8oeksz/copy_no_marker"
+   ]
+  },
+  "pass": true,
+  "wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=None, actual head=21d2244d376de813275fa9dbf5ccf2ad19876558 root=/tmp/mu-wrongtree-oc8oeksz/copy_with_git"
+   ]
+  },
+  "wrong_root": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=None root=/home/claude/work/forge-mind-universe-01, actual head=21d2244d376de813275fa9dbf5ccf2ad19876558 root=/tmp/mu-wrongtree-oc8oeksz/copy_with_git"
+   ]
+  }
+ }
+}

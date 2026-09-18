@@ -3266,6 +3266,29 @@
    "packet": "MU-DORMANT-CAPABILITY-ANALYSIS \u2014 what is built but cannot fire, and what unlocks it",
    "status": "ANALYSIS \u2014 bound by gate; NO DEFECT; materially changes the provider decision",
    "tests_added": "4, pinning the dormant capability including that a sincerely-wrong character is NOT called a liar"
+  },
+  {
+   "at": "21d2244",
+   "decision_impact": "the capability now WORKS TODAY by hand. A provider would make it fast across a feature rather than make it possible \u2014 nothing is blocked on an external system.",
+   "engine_change": "CharacterMind.record_claim(line_id, proposition, evidence_id, provenance) \u2014 ADDITIVE; evidence+provenance required; duplicates and unknown lines refused; MIND never infers the claim itself",
+   "gate": {
+    "digest": "8deec149d33c0107",
+    "pass": true,
+    "runs": 3,
+    "tests": 1289
+   },
+   "generated_at": 1789754843.9920056,
+   "honesty_rule": "an untagged line reads UNTAGGED, never CONSISTENT \u2014 'unchecked, not innocent', the same 'absence does not mean fine' discipline the coverage surface uses; mutation-guarded",
+   "live_proof": "34/34",
+   "packet": "MU-CLAIM-01 \u2014 the dormant dialogue-integrity capability woken, without a provider",
+   "status": "CHECKPOINT \u2014 bound by gate; builder-verified; not independently audited",
+   "surface": "GET/POST /projects/<id>/scenes/<ref>/dialogue, linked from the scene desk",
+   "verified": [
+    "tagging Declan's line yields SINCERE BUT FALSE \u2014 he believes it, it is not so \u2014 not an accusation",
+    "cross-site POST refused 403",
+    "incomplete claim refused 400: 'MIND will not guess what a line asserts'"
+   ],
+   "why": "the previous analysis said a provider would supply the missing claim linkage. True but incomplete: a filmmaker willing to tag claims by hand had NO way to do it either \u2014 record_line can only tag a line at creation and ingestion cannot populate claims, so every ingested line had an empty claims list forever. The capability was unreachable by anyone, not merely waiting on a model."
   }
  ],
  "defects": {
