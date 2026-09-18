@@ -2865,6 +2865,77 @@
    "generated_at": 1789696896.9759305,
    "packet": "MU-META-01 \u2014 'What MIND knows about itself': the Meta-Mind surfaced (meta1/2/3 had ZERO product references)",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
+  },
+  {
+   "candidate": {
+    "branch": "mu-draft-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-META-01 checkpoint 8703f8a",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1244
+     },
+     "changed_since": "8703f8a",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 7,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 7
+    },
+    "found_by": "an NL-layer audit: its 11 intents predated production, coverage and self-knowledge, so a filmmaker could not ASK about capabilities MIND already had",
+    "gate": {
+     "digest": "70955353555920909c6521ca704b35269667d17fc57b354fac08331d5066f1a0",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1244
+    },
+    "guards": [
+     "lang_production_drops_scheduling_disclaimer",
+     "lang_production_resolves_contradiction (makes MIND say 'drop the weaker requirement')",
+     "lang_coverage_claims_uncovered (turns the observation into a verdict)"
+    ],
+    "harness_self_test": true,
+    "model_state": "MODEL_NOT_CONFIGURED \u2014 all three answer deterministically with no provider",
+    "principle": "asking in words must not weaken the rules \u2014 each intent preserves its source surface's epistemic framing exactly",
+    "regression_checked": "new matchers verified NOT to steal existing questions (character_knowledge, briefing, who_knows_at_scene, explain_knowledge, unresolved_setups)",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "e80104aea00ffbe34d4fadd9cfc144b17204b34d",
+    "tag": "mu-meta-02-candidate"
+   },
+   "generated_at": 1789705809.2604334,
+   "packet": "MU-META-02 \u2014 the natural-language layer catches up with the product (3 new intents, 14 total)",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
   }
  ],
  "defects": {
@@ -2970,7 +3041,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-META-01 latest 8703f8a (tag mu-meta-01-candidate). 14/18 engines product-reachable. MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-META-02 latest e80104a (tag mu-meta-02-candidate). 14 NL intents; 14/18 engines product-reachable. MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
