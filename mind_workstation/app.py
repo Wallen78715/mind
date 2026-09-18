@@ -218,7 +218,8 @@ def create_app(workstation_home=None):
             abort(404)
         profile = q.character_profile(P, character_id)
         timeline = q.knowledge_timeline(P, character_id)
-        return render_template("character_detail.html", project=rec, profile=profile, timeline=timeline)
+        return render_template("character_detail.html", project=rec, profile=profile, timeline=timeline,
+                               arc=q.character_arc_view(P, character_id))
 
     @app.post("/projects/<project_id>/draft")
     def import_draft(project_id):

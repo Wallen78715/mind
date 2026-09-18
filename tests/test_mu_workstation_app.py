@@ -1771,3 +1771,85 @@ class DialogueIntegritySurfaceTests(_Base):
     def test_dialogue_integrity_is_linked_from_the_scene_desk(self):
         pid, sc, _ = self._story()
         self.assertIn(b"/dialogue", self.c.get("/projects/%s/scenes/%s" % (pid, sc[0]["scene_ref"])).data)
+
+
+class CharacterArcSurfaceTests(_Base):
+    """MU-ARC-01. MIND's arc engine spans seven dimensions; only KNOWLEDGE is derivable from what the
+    workstation collects. The surface must report that dimension AND say plainly it is one of seven — a
+    knowledge arc is not a character arc, and implying otherwise would be the most flattering lie here."""
+
+    def _story(self):
+        import io
+        from mind_universe.platform import MindPlatform
+        from mind_universe.epistemic import make_provenance
+        from mind_workstation.projects import ProjectRegistry
+        script = ("Title: T\n\nINT. OFFICE - NIGHT\n\nMARA\nIn the safe.\n\n"
+                  "EXT. QUAY - DAWN\n\nDECLAN\nThe boathouse.\n\n"
+                  "INT. BOATHOUSE - NIGHT\n\nMARA\nIt was the safe.\n")
+        r = self.import_project("arc", script.encode(), "a.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        sc = sorted(P.report("scenes")["scenes"], key=lambda s: s["screen_order"])
+        P.register_source("n:", "NOTES", "1", "a", family_prefix=True)
+        pv = make_provenance("n:s", "NOTES", rec["project_id"], "1", "x", source_family="n:")
+        for s in sc:
+            P.anchor(s["scene_ref"], float(s["screen_order"]), "n:s")
+        nm = {P.universe.entity(x)["display_name"]: x for s in sc for x in s["characters"]}
+        P.universe.assert_fact(nm["MARA"], "LEDGER_LOCATION", "SAFE", pv, valid_from=1.0)
+        t = P.knowledge.proposition(nm["MARA"], "LEDGER_LOCATION", "SAFE")
+        l = P.knowledge.proposition(nm["MARA"], "LEDGER_LOCATION", "BOATHOUSE")
+        P.knowledge.acquire(nm["MARA"], t, "KNOWS", "OBSERVATION", 1.0, "n:s#1", pv)
+        P.knowledge.acquire(nm["DECLAN"], l, "BELIEVES", "OBSERVATION", 1.5, "n:s#2", pv)
+        P.knowledge.acquire(nm["DECLAN"], t, "KNOWS", "CONVERSATION", 3.0, "n:s#3", pv,
+                            from_character=nm["MARA"])
+        return pid, nm
+
+    def test_the_knowledge_arc_is_derived_from_existing_data(self):
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid, nm = self._story()
+        rec = ProjectRegistry().get(pid)
+        view = q.character_arc_view(MindPlatform(rec["runtime_root"], rec["project_id"]), nm["DECLAN"])
+        self.assertEqual(view["truth"], "OBSERVATION")
+        transitions = {(c["from"], c["to"]) for c in view["changes"]}
+        self.assertIn(("does not know", "false belief"), transitions,
+                      "the step into a false belief was not shown")
+        self.assertIn(("does not know", "knows"), transitions,
+                      "learning the truth was not shown")
+
+    def test_the_surface_states_it_is_one_dimension_of_seven(self):
+        pid, nm = self._story()
+        body = self.c.get("/projects/%s/characters/%s" % (pid, nm["DECLAN"])).data.decode()
+        self.assertIn("1 of 7 dimensions", body)
+        self.assertIn("rather than implying a complete arc", body)
+
+    def test_only_the_characters_own_propositions_are_walked(self):
+        """MIND does not decide what a character's arc is 'about': it walks the propositions that character
+        actually has acquisitions for."""
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid, nm = self._story()
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        mara = q.character_arc_view(P, nm["MARA"])
+        declan = q.character_arc_view(P, nm["DECLAN"])
+        self.assertEqual(mara["propositions_tracked"], 1, "Mara has one acquisition; more were walked")
+        self.assertEqual(declan["propositions_tracked"], 2, "Declan has two; a different count was walked")
+
+    def test_a_character_with_no_knowledge_records_says_so(self):
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid, nm = self._story()
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        pv = None
+        entity = P.universe.create_entity("CHARACTER", "SILENT",
+                                          __import__("mind_universe.epistemic", fromlist=["x"]).make_provenance(
+                                              "n:s", "NOTES", rec["project_id"], "1", "x", source_family="n:"))
+        view = q.character_arc_view(P, entity["entity_id"])
+        self.assertEqual(view["changes"], [])
+        self.assertEqual(view["propositions_tracked"], 0)

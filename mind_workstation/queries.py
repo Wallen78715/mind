@@ -692,3 +692,50 @@ def dialogue_integrity_view(P, scene_ref):
     return {"scene_ref": scene_ref, "lines": rows, "flagged": len(audit["flagged"]),
             "checked": len(audit["checked"]), "untagged": sum(1 for r in rows if r["state"] == "UNTAGGED"),
             "truth": audit["truth"], "note": audit["note"]}
+
+
+def character_arc_view(P, character_id):
+    """MU-ARC-01: how a character's KNOWLEDGE changes across the film.
+
+    MIND's arc engine spans seven dimensions (BELIEF, GOAL, BEHAVIOR, RELATIONSHIP, KNOWLEDGE, EMOTION,
+    AGENCY) but only KNOWLEDGE can be derived from what the workstation collects. The other six need
+    observations a human must record, and nobody has. So this surface reports the knowledge dimension and
+    says plainly that it is ONE dimension of seven — a knowledge arc is not a character arc, and implying
+    otherwise would be the most flattering lie this surface could tell.
+
+    The propositions walked are the ones this character actually has acquisitions for: evidenced, not guessed.
+    MIND does not decide what a character's arc is 'about'."""
+    props, seen = [], set()
+    for a in P.knowledge._load("acquisitions").values():
+        if a["character"] != character_id:
+            continue
+        key = P.knowledge._pkey(a["proposition"])
+        if key not in seen:
+            seen.add(key)
+            props.append(a["proposition"])
+    arc = P.character.arc(character_id, dimensions=("KNOWLEDGE",), propositions=props)
+    dim = arc["dimensions"]["KNOWLEDGE"]
+
+    def _name(eid):
+        try:
+            return P.universe.entity(eid)["display_name"]
+        except Exception:
+            return eid
+
+    headings = {s["scene_ref"]: s["heading"] for s in P.report("scenes")["scenes"]}
+    changes = []
+    for ch in dim.get("changes") or []:
+        p = ch["proposition"]
+        changes.append({"subject": _name(p.get("subject")),
+                        "fact": "%s = %s" % (str(p.get("predicate", "")).lower().replace("_", " "),
+                                             str(p.get("value", "")).lower().replace("_", " ")),
+                        "from": str(ch["from"]).lower().replace("_", " "),
+                        "to": str(ch["to"]).lower().replace("_", " "),
+                        "scene_ref": ch["at_scene"], "heading": headings.get(ch["at_scene"], ch["at_scene"])})
+    return {"character": _name(character_id), "propositions_tracked": len(props), "changes": changes,
+            "truth": dim.get("truth"), "note": arc.get("note"),
+            "dimensions_available": 7, "dimensions_derivable": 1,
+            "undrivable": ["BELIEF", "GOAL", "BEHAVIOR", "RELATIONSHIP", "EMOTION", "AGENCY"],
+            "scope_note": ("this is the KNOWLEDGE dimension only — one of seven. The other six need character "
+                           "observations that nobody has recorded, so MIND says nothing about them rather "
+                           "than implying a complete arc.")}

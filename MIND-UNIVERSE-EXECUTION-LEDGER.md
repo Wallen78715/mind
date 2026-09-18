@@ -2444,3 +2444,33 @@ CONTRADICTION, with the engine's own framing that "heading words are source evid
 evidence about time; disagreement is reported, not resolved".
 
 Documentation only; no product code changed.
+
+## MU-ARC-01 — the knowledge arc, surfaced from data already held (2026-09-17)
+
+Continuing the INPUT->READ pattern that MU-CLAIM-01 established. MIND's arc engine spans SEVEN dimensions
+(BELIEF, GOAL, BEHAVIOR, RELATIONSHIP, KNOWLEDGE, EMOTION, AGENCY) and was entirely dark.
+
+**First finding: it was NOT a defect that arc returned nothing.** `arc()` only walks propositions the CALLER
+supplies — MIND does not decide what a character's arc is 'about'. Passing no propositions correctly yields
+nothing. Checked the implementation rather than filing a bug.
+
+**What that made possible:** the workstation already knows which propositions a character has acquisitions for.
+Passing exactly those is evidenced, not guessed, and produces a real arc with NO new data entry. On the
+rehearsal screenplay, Declan's arc reads:
+
+    ledger location = boathouse : does not know -> false belief   at S2
+    ledger location = safe      : does not know -> knows          at S6
+
+— ignorance, through a false belief, to the truth. Derived entirely from records the workstation collects.
+
+`queries.character_arc_view()` + a Knowledge arc section on the character page.
+
+**THE HONESTY RULE, mutation-guarded:** the surface states it is **1 of 7 dimensions** and that the other six
+need character observations nobody has recorded, "so MIND says nothing about them rather than implying a
+complete arc". A knowledge arc is NOT a character arc, and presenting it as one would be the most flattering
+lie this surface could tell. `ws_arc_implies_a_complete_character_arc` reduces the declared dimension count to
+1 — i.e. claims the part is the whole — and is KILLED.
+
+4 new tests (167 in the workstation suite): the arc derives the false-belief step and the learning step; the
+surface declares its scope; only the character's OWN propositions are walked (Mara 1, Declan 2); and a
+character with no knowledge records says so. Battery 1293/1293, live proof 34/34.

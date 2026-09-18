@@ -47,4 +47,19 @@
   <p class="muted">No knowledge changes are evidenced for {{ profile.name }} across the anchored scenes.</p>
   {% endif %}
 </div>
+
+<h3>Knowledge arc</h3>
+{% if arc.changes %}
+<p><span class="pill">{{ arc.changes|length }} change(s)</span>
+  <span class="muted">across {{ arc.propositions_tracked }} tracked fact(s) · {{ arc.truth|lower|replace("_"," ") }}</span></p>
+{% for c in arc.changes %}
+<p style="margin:4px 0"><strong>{{ c.fact }}</strong> &mdash; {{ c.from }} &rarr; {{ c.to }}
+  <span class="muted">at {{ c.heading }}</span></p>
+{% endfor %}
+{% else %}
+<p class="muted">No knowledge changes on record for this character.</p>
+{% endif %}
+<p class="muted"><span class="pill off">1 of {{ arc.dimensions_available }} dimensions</span>
+{{ arc.scope_note }}</p>
+<p class="muted">{{ arc.note }}</p>
 {% endblock %}
