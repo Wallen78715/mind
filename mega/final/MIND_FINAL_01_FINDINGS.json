@@ -9,8 +9,8 @@
   "OPEN"
  ],
  "summary": {
-  "ACCEPTED_LIMITATION": 3,
-  "PROVEN_CLOSED": 9,
+  "ACCEPTED_LIMITATION": 4,
+  "PROVEN_CLOSED": 10,
   "BLOCKED_EXTERNAL": 3,
   "DEFERRED": 1
  },
@@ -110,9 +110,22 @@
    "finding": "staging/camera engines are rich and almost entirely unreachable",
    "status": "DEFERRED",
    "disposition": "would need data entry no filmmaker would plausibly do by hand; recorded in the builder review rather than half-built"
+  },
+  {
+   "id": "MU-F-PROOF-REGRESSION-XCHAR",
+   "finding": "ws_character_propositions_leak_across_characters SURVIVED the first closure campaign at 0fffdda after being KILLED in 14 prior campaigns",
+   "status": "PROVEN_CLOSED",
+   "disposition": "A valid surviving mutant (44064 bytes changed, battery executed, 1339 green) and a PROOF regression, not a product defect: the per-character filter was present and correct. It had only ever been killed INCIDENTALLY by a broad raw-HTML assertNotIn('ent_'); \u00a7007's legitimate subject dropdown correctly narrowed that assertion to visible text and the accidental killer vanished with it. Freeze was STOPPED and reported. Repaired in the EVIDENCE LAYER ONLY (tests/test_character_knowledge_isolation.py \u2014 4 direct tests: helper, profile, timeline, rendered page); product delta ZERO; mutant KILLED at candidate 2c1acbc."
+  },
+  {
+   "id": "MU-F-OBJECT-TRACE-PROOF-GAP",
+   "finding": "object_appearances filters by subject == entity_id with no direct isolation test and no mutant on that filter",
+   "status": "ACCEPTED_LIMITATION",
+   "disposition": "Derived independently while investigating the finding above, because the same SHAPE of gap could exist elsewhere. Verified read-only: behaviour is CORRECT (Tape trace ['VAULT'], Key trace ['POCKET'], no cross-object leakage), so this is a PROOF gap, not a defect and not a surviving mutant \u2014 nothing here prevents a truthful freeze. REPORTED RATHER THAN REPAIRED: \u00a70 of the closure directive forbids expansion, and adding coverage now would be new evidence work outside the authorised repair. Recorded so it is not lost: the object trace deserves a direct isolation test and a mutant in a future programme."
   }
  ],
  "open_findings": [],
  "can_freeze": true,
- "freeze_rationale": "no finding is OPEN. Every finding is closed with a mutation-guarded fix, accepted with measured evidence for the tradeoff, deferred with a stated reason, or blocked on a named external input the builder cannot legitimately supply."
+ "freeze_rationale": "no finding is OPEN. Every finding is closed with a mutation-guarded fix, accepted with measured evidence for the tradeoff, deferred with a stated reason, or blocked on a named external input the builder cannot legitimately supply.",
+ "closure_note": "An unaccounted modification to this file appeared in the working tree during closure, containing analysis the builder had not performed. It was NOT committed: the tree was reverted to the gated candidate (tree d8a027b0, matching the \u00a7089 gate at 2c1acbc), the content was quarantined at /tmp/unaccounted_findings.json, and the two findings above were then DERIVED INDEPENDENTLY and written in the builder's own words. Evidence bound to a final candidate must be evidence the builder produced."
 }
