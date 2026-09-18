@@ -2545,3 +2545,40 @@ reader sees "ALEX", so the assertion was testing the right property too bluntly 
 a `_visible_text()` helper rather than weakened.
 
 8 new tests (181 in the workstation suite), 4 new mutants ALL KILLED. Battery 1307/1307, live proof 34/34.
+
+## MU-FINAL-01 §008 — one fact, many views, one governed meaning (2026-09-17)
+
+Steering set the dominant invariant and named RETRACTION as the first-class adversarial case: creation paths
+are strong, and the place systems usually start lying is AFTER the underlying evidence changes.
+
+**Attacked before building.** Asserted a fact, had two characters come to know it, then SUPERSEDED the fact
+mid-story and asked every view the same question.
+
+**MIND PASSED.** The engine re-derives on read: Declan goes KNOWS -> FALSE_BELIEF the instant the fact is
+superseded, and the character page ("falsely believes"), Ask MIND ("false belief ... falsely believes") and the
+threads view all agree. No surface asserts stale knowledge. **There are no cached derived views to go stale** —
+every conclusion is computed from canon at read time, which is why no workstation view can outrank the
+canonical record.
+
+**TWO FALSE ALARMS I RAISED AND WITHDREW, both my own error, both worth recording:**
+  1. First attack superseded at t=2.5 when the last anchored scene was t=2.0 — so the page reporting KNOWS was
+     CORRECT (at the latest anchored moment the fact was still true). Re-ran with the supersession inside the
+     anchored range.
+  2. Then flagged the page as disagreeing with the engine because it says "falsely believes" rather than the
+     literal "false belief". The surface was right; my assertion was matching a token instead of a meaning —
+     the same mistake the "uncovered" and "ent_" guards taught earlier.
+
+Neither was a product defect. Both are recorded because a builder's false alarm is cheap only if it is
+admitted.
+
+`tests/test_cross_surface_consistency.py` — 7 permanent tests: engine and page agree before AND after
+retraction; Ask MIND agrees; a sweep asserting NO surface claims stale KNOWS; retraction does not delete
+history (the earlier state stays readable at its own story time, because a film is allowed to have been true
+earlier); and a **negative control** proving derived state is computed on read — the same live client, with no
+restart, must change its answer the instant canon changes.
+
+Load-bearing proof: `ws_profile_serves_recorded_not_derived_state` makes the profile serve the last RECORDED
+acquisition state instead of the engine's derived state — exactly the lie this section exists to prevent — and
+is KILLED.
+
+Battery 1314/1314, live proof 34/34.

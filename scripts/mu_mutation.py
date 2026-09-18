@@ -1325,6 +1325,15 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_arc_implies_a_complete_character_arc", "mind_workstation/queries.py",
      "            \"dimensions_available\": 7, \"dimensions_derivable\": 1,",
      "            \"dimensions_available\": 1, \"dimensions_derivable\": 1,", "PARTIAL_ARC_PRESENTED_AS_COMPLETE"),
+    ("ws_profile_serves_recorded_not_derived_state", "mind_workstation/queries.py",
+     "        st = P.knowledge.state_of(character_id, prop, latest)\n"
+     "        knowledge.append({\"proposition\": _resolve_prop(P, prop), \"state\": st[\"state\"], \"truth\": st[\"truth\"]})",
+     "        st = P.knowledge.state_of(character_id, prop, latest)\n"
+     "        acq = [a for a in P.knowledge._load(\"acquisitions\").values()\n"
+     "               if a[\"character\"] == character_id and P.knowledge._pkey(a[\"proposition\"]) == P.knowledge._pkey(prop)]\n"
+     "        rec_state = sorted(acq, key=lambda a: a[\"at\"])[-1][\"state\"] if acq else st[\"state\"]\n"
+     "        knowledge.append({\"proposition\": _resolve_prop(P, prop), \"state\": rec_state, \"truth\": st[\"truth\"]})",
+     "SURFACE_SERVES_STALE_RECORDED_STATE"),
     ("ws_operator_input_attributed_to_screenplay", "mind_workstation/app.py",
      "    pv = make_provenance(src, \"NOTES\", P.universe_id, \"1\", reason, source_family=\"operator:\")",
      "    scr = [s for s in P.evidence.sources()[\"sources\"] if s[\"kind\"] == \"SCREENPLAY\"]\n"
