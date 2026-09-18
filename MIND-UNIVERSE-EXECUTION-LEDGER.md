@@ -2383,3 +2383,36 @@ model should invent it.
 `mega/MIND_DORMANT_CAPABILITY_ANALYSIS.md` records the full analysis. 4 new tests pin the dormant capability so
 it cannot rot: that the audit finds nothing without linkage, and that with it a sincerely-wrong character is
 NOT called a liar and a flag is analysis rather than an accusation. Battery 1284/1284.
+
+## MU-CLAIM-01 — waking the dormant capability, without a provider (2026-09-17)
+
+The previous analysis found MIND's dialogue-integrity intelligence complete but unable to fire, and said a
+model provider would supply the missing claim linkage. That was true but incomplete: **a filmmaker willing to
+tag claims by hand had no way to do it either.** `record_line(claims=...)` can only tag a line as it is
+created, and ingestion cannot populate claims — so every ingested line had an empty claims list forever. The
+capability was not merely waiting on a provider; it was unreachable by anyone.
+
+**Engine (additive):** `CharacterMind.record_claim(line_id, proposition, evidence_id, provenance)` attaches a
+claim to an EXISTING line. What a line claims is a reading of the text, so it carries evidence and provenance
+like any other observation; duplicates and unknown lines are refused. MIND never infers the claim itself — a
+human records it, or a future provider proposes it, and either way the ENGINE judges the result.
+
+**Surface:** `GET/POST /projects/<id>/scenes/<ref>/dialogue`, linked from the scene desk. Shows every line,
+what it has been recorded as claiming, and MIND's verdict — CONSISTENT, SINCERE BUT FALSE ("believes it; it is
+not so"), or POSSIBLE_LIE_OR_ERROR — plus the engine's own note that a lie may be intentional and an
+unsupported claim may be a missing path.
+
+**The honesty rule that mattered most:** an untagged line is shown as **UNTAGGED, never as CONSISTENT**. "An
+untagged line is unchecked, not innocent." That is the same 'absence does not mean fine' discipline the
+coverage surface uses, and it is mutation-guarded (`ws_untagged_line_reads_consistent`).
+
+Verified end to end in the browser: tag Declan's line as claiming LEDGER_LOCATION=BOATHOUSE and MIND reads it
+as SINCERE BUT FALSE — he believes it, it is not so — rather than calling him a liar. Cross-site POST refused
+403; an incomplete claim refused 400 ("MIND will not guess what a line asserts").
+
+**This changes the provider decision again, in MIND's favour:** the capability now WORKS today by hand. A
+provider would make it fast across a feature rather than make it possible. That is a better place to be —
+nothing is blocked on an external system.
+
+5 new tests (163 in the workstation suite), 2 new mutants KILLED (ws_untagged_line_reads_consistent,
+claim_recorded_without_evidence). Battery 1289/1289, live proof 34/34.

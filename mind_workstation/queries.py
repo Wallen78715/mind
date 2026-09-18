@@ -661,3 +661,34 @@ def self_knowledge_view(P):
         "note": ("this describes the quality and limits of MIND's own records — not the quality of the film. "
                  "There is deliberately no single score: one number would hide which dimension is failing."),
     }
+
+
+def dialogue_integrity_view(P, scene_ref):
+    """MU-CLAIM-01: the dialogue of one scene, what each line has been recorded as CLAIMING, and MIND's
+    verdict on each — CONSISTENT / SINCERE_BUT_FALSE / POSSIBLE_LIE_OR_ERROR.
+
+    Composition only. The verdicts are the engine's; this adds no reasoning. Untagged lines are shown as
+    UNTAGGED, never as CONSISTENT — an unchecked line is not an innocent one, and saying otherwise would be
+    the same 'absence means fine' error the coverage surface refuses to make.
+    """
+    audit = P.cross.scene_knowledge_audit(scene_ref)
+    by_line = {}
+    for row in audit["checked"]:
+        by_line.setdefault(row["line_id"], []).append(row)
+    rows = []
+    for line in sorted((l for l in P.character._load("dialogue").values() if l["scene_ref"] == scene_ref),
+                       key=lambda l: l["recorded_at"]):
+        try:
+            speaker = P.universe.entity(line["character"])["display_name"]
+        except Exception:
+            speaker = line["character"]
+        checks = by_line.get(line["line_id"], [])
+        rows.append({"line_id": line["line_id"], "speaker": speaker, "text": line["text"],
+                     "claims": [{"predicate": str(c.get("predicate", "")).lower().replace("_", " "),
+                                 "value": str(c.get("value", "")).lower().replace("_", " ")}
+                                for c in (line.get("claims") or [])],
+                     "verdicts": [{"verdict": r["verdict"], "speaker_state": r["speaker_state"]} for r in checks],
+                     "state": "UNTAGGED" if not checks else "CHECKED"})
+    return {"scene_ref": scene_ref, "lines": rows, "flagged": len(audit["flagged"]),
+            "checked": len(audit["checked"]), "untagged": sum(1 for r in rows if r["state"] == "UNTAGGED"),
+            "truth": audit["truth"], "note": audit["note"]}

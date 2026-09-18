@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Dialogue integrity {{ scene_ref }} &mdash; {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('scene_desk', project_id=project.project_id, scene_ref=scene_ref) }}">&larr; scene {{ scene_ref }}</a></p>
+<h2>Dialogue integrity &mdash; {{ scene_ref }}</h2>
+<p class="muted">Who is speaking in line with what they actually know. MIND compares a line's
+<strong>claim</strong> against the speaker's recorded knowledge at that moment.
+{% if view.flagged %}<span class="pill warn">{{ view.flagged }} flagged</span>{% endif %}
+<span class="pill">{{ view.checked }} checked</span>
+{% if view.untagged %}<span class="pill off">{{ view.untagged }} untagged</span>{% endif %}</p>
+
+<table>
+  <tr><th>Speaker</th><th>Line</th><th>Claims</th><th>MIND's reading</th></tr>
+  {% for l in view.lines %}
+  <tr>
+    <td>{{ l.speaker }}</td>
+    <td>{{ l.text }}</td>
+    <td>
+      {% if l.claims %}{% for c in l.claims %}{{ c.predicate }} = {{ c.value }}<br>{% endfor %}
+      {% else %}<span class="muted">&mdash;</span>{% endif %}
+    </td>
+    <td>
+      {% if l.state == "UNTAGGED" %}
+        <span class="pill off">untagged</span>
+      {% else %}
+        {% for v in l.verdicts %}
+          {% if v.verdict == "CONSISTENT" %}<span class="pill">consistent</span>
+          {% elif v.verdict == "SINCERE_BUT_FALSE" %}<span class="pill warn">sincere but false</span>
+            <span class="muted">believes it; it is not so</span>
+          {% else %}<span class="pill warn">{{ v.verdict|lower|replace("_"," ") }}</span>
+            <span class="muted">speaker {{ v.speaker_state|lower|replace("_"," ") }}</span>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<p class="muted">{{ view.note }}</p>
+<p class="muted">An <strong>untagged</strong> line is unchecked, not innocent. MIND says nothing about a line
+whose claim has not been recorded &mdash; it does not read meaning out of prose on its own.</p>
+
+<h3>Record what a line claims</h3>
+<p class="muted">Ingestion cannot do this: a screenplay parser reads words, not claims. Tell MIND what a line
+asserts and it will check it against what the speaker knows.</p>
+<form method="post" action="{{ url_for('record_line_claim', project_id=project.project_id, scene_ref=scene_ref) }}">
+  <label>Line</label>
+  <select name="line_id" required>
+    {% for l in view.lines %}<option value="{{ l.line_id }}">{{ l.speaker }}: {{ l.text[:60] }}</option>{% endfor %}
+  </select>
+  <label>Subject (who or what the claim is about)</label>
+  <select name="subject" required>
+    {% for c in characters %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+  </select>
+  <label>Predicate</label><input type="text" name="predicate" placeholder="e.g. LEDGER_LOCATION" required>
+  <label>Value</label><input type="text" name="value" placeholder="e.g. BOATHOUSE" required>
+  <button type="submit">Record claim</button>
+</form>
+{% endblock %}

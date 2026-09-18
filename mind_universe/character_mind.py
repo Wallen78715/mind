@@ -319,6 +319,32 @@ class CharacterMind:
         self._save("dialogue", ls)
         return dict(ls[lid])
 
+    def record_claim(self, line_id, proposition, evidence_id, provenance):
+        """Record that an EXISTING line asserts `proposition` (MU-CLAIM-01).
+
+        Why this exists: `record_line(claims=...)` can only tag a line as it is created, and ingestion cannot
+        populate claims — a Fountain parser reads words, not claims. So every ingested line had an empty
+        `claims` list forever, and MIND's dialogue-integrity analysis (CONSISTENT / SINCERE_BUT_FALSE /
+        POSSIBLE_LIE_OR_ERROR) could never fire on a real screenplay. This is the missing link.
+
+        What a line CLAIMS is a reading of the text, so it carries evidence and provenance like any other
+        recorded observation, and duplicates are refused rather than silently stacked. MIND does not infer the
+        claim itself — a human records it here, or a future provider proposes it; either way the engine judges
+        the result, never the claim."""
+        lines = self._load("dialogue")
+        if line_id not in lines:
+            raise CharacterMindError("unknown line %s" % line_id)
+        self._need(evidence_id, provenance, "CLAIM_SOURCE_REQUIRED", line_id=line_id)
+        line = lines[line_id]
+        key = self.knowledge._pkey(proposition) if hasattr(self, "knowledge") else None
+        for existing in line.get("claims") or []:
+            if existing == proposition:
+                raise CharacterMindError("that claim is already recorded for line %s" % line_id)
+        line.setdefault("claims", []).append(dict(proposition))
+        line.setdefault("claim_evidence", []).append({"evidence_id": evidence_id, "provenance": provenance})
+        self._save("dialogue", lines)
+        return dict(line)
+
     def assert_subtext(self, line_id, intended_meaning, basis, evidence_id, provenance, canonical=False):
         """Subtext usually remains interpretation. `canonical=True` is refused here:
         canon subtext would need the authority pathway, not this engine."""

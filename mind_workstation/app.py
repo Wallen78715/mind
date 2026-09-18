@@ -303,6 +303,53 @@ def create_app(workstation_home=None):
         return render_template("drafts.html", project=rec,
                                transitions=list(reversed(rec.get("draft_transitions", []))))
 
+    @app.get("/projects/<project_id>/scenes/<scene_ref>/dialogue")
+    def dialogue_integrity(project_id, scene_ref):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        try:
+            P.film.scene(scene_ref)
+        except Exception:
+            abort(404)
+        return render_template("dialogue.html", project=rec, scene_ref=scene_ref,
+                               view=q.dialogue_integrity_view(P, scene_ref),
+                               characters=q.character_catalogue(P))
+
+    @app.post("/projects/<project_id>/scenes/<scene_ref>/dialogue")
+    def record_line_claim(project_id, scene_ref):
+        """Record what a line CLAIMS. This is the linkage ingestion cannot supply — a Fountain parser reads
+        words, not claims — and without it MIND's dialogue-integrity analysis can never fire."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        line_id = (request.form.get("line_id") or "").strip()
+        subject = (request.form.get("subject") or "").strip()
+        predicate = (request.form.get("predicate") or "").strip().upper().replace(" ", "_")
+        value = (request.form.get("value") or "").strip().upper().replace(" ", "_")
+        if not (line_id and subject and predicate and value):
+            return render_template("error.html", title="Incomplete claim",
+                                   detail="A claim needs the line, a subject, a predicate and a value. MIND "
+                                          "will not guess what a line asserts."), 400
+        srcs = [s for s in P.evidence.sources()["sources"] if s["kind"] == "SCREENPLAY"]
+        if not srcs:
+            return render_template("error.html", title="No source to attribute this to",
+                                   detail="This project has no registered screenplay source."), 422
+        from mind_universe.epistemic import make_provenance
+        pv = make_provenance(srcs[0]["source_id"], "SCREENPLAY", rec["project_id"], "1",
+                             "claim recorded from the workstation")
+        try:
+            prop = P.knowledge.proposition(subject, predicate, value)
+            P.character.record_claim(line_id, prop, srcs[0]["source_id"], pv)
+        except Exception as e:
+            return render_template("error.html", title="Claim refused",
+                                   detail="%s: %s" % (type(e).__name__, e)), 422
+        return redirect(url_for("dialogue_integrity", project_id=project_id, scene_ref=scene_ref))
+
     @app.get("/projects/<project_id>/scenes/<scene_ref>/who-knows")
     def who_knows(project_id, scene_ref):
         try:

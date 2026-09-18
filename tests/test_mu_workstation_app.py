@@ -1698,3 +1698,76 @@ class SurfaceDiscoverabilityTests(_Base):
                      b"/setup-payoff", b"/edit", b"/sound", b"/threads", b"/what-if",
                      b"/production", b"/self-knowledge", b"/ask", b"/drafts"):
             self.assertIn(path, home, "no link to %s from the project home" % path.decode())
+
+
+class DialogueIntegritySurfaceTests(_Base):
+    """MU-CLAIM-01. MIND could always tell a SINCERELY WRONG speaker from a POSSIBLE LIAR, but the capability
+    was dormant: claims could only be set when a line was created, and ingestion cannot populate them
+    (a screenplay parser reads words, not claims). So every ingested line had an empty claims list forever.
+    This surface supplies the missing linkage — a filmmaker records what a line asserts, and MIND judges."""
+
+    LOCAL = {"Origin": "http://127.0.0.1:5055"}
+
+    def _story(self):
+        import io
+        from mind_universe.platform import MindPlatform
+        from mind_universe.epistemic import make_provenance
+        from mind_workstation.projects import ProjectRegistry
+        script = ("Title: T\n\nINT. OFFICE - NIGHT\n\nMARA\nThe ledger goes in the safe.\n\n"
+                  "EXT. QUAY - DAWN\n\nDECLAN\nShe keeps it in the boathouse.\n")
+        r = self.import_project("story", script.encode(), "s.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        sc = sorted(P.report("scenes")["scenes"], key=lambda s: s["screen_order"])
+        P.register_source("n:", "NOTES", "1", "a", family_prefix=True)
+        pv = make_provenance("n:s", "NOTES", rec["project_id"], "1", "x", source_family="n:")
+        for s in sc:
+            P.anchor(s["scene_ref"], float(s["screen_order"]), "n:s")
+        nm = {P.universe.entity(x)["display_name"]: x for s in sc for x in s["characters"]}
+        P.universe.assert_fact(nm["MARA"], "LEDGER_LOCATION", "SAFE", pv, valid_from=1.0)
+        P.knowledge.acquire(nm["MARA"], P.knowledge.proposition(nm["MARA"], "LEDGER_LOCATION", "SAFE"),
+                            "KNOWS", "OBSERVATION", 1.0, "n:s#1", pv)
+        P.knowledge.acquire(nm["DECLAN"], P.knowledge.proposition(nm["MARA"], "LEDGER_LOCATION", "BOATHOUSE"),
+                            "BELIEVES", "OBSERVATION", 1.5, "n:s#2", pv)
+        return pid, sc, nm
+
+    def test_an_untagged_line_is_shown_as_unchecked_not_innocent(self):
+        pid, sc, _ = self._story()
+        body = self.c.get("/projects/%s/scenes/%s/dialogue" % (pid, sc[0]["scene_ref"])).data.decode()
+        self.assertIn("untagged", body)
+        self.assertIn("unchecked, not innocent", body)
+        self.assertNotIn("consistent", body.lower().split("record what a line claims")[0].replace("untagged",""))
+
+    def test_recording_a_claim_makes_the_dormant_verdict_appear(self):
+        import re
+        pid, sc, nm = self._story()
+        ref = sc[1]["scene_ref"]
+        body = self.c.get("/projects/%s/scenes/%s/dialogue" % (pid, ref)).data.decode()
+        line_id = re.search(r'value="(lin_[a-f0-9]+)"', body).group(1)
+        r = self.c.post("/projects/%s/scenes/%s/dialogue" % (pid, ref),
+                        data={"line_id": line_id, "subject": nm["MARA"],
+                              "predicate": "LEDGER_LOCATION", "value": "BOATHOUSE"}, headers=self.LOCAL)
+        self.assertEqual(r.status_code, 302)
+        after = self.c.get("/projects/%s/scenes/%s/dialogue" % (pid, ref)).data.decode()
+        self.assertIn("sincere but false", after,
+                      "Declan believes the claim, so MIND must read it as sincerely wrong — not a lie")
+
+    def test_an_incomplete_claim_is_refused_never_guessed(self):
+        pid, sc, _ = self._story()
+        r = self.c.post("/projects/%s/scenes/%s/dialogue" % (pid, sc[0]["scene_ref"]),
+                        data={"line_id": "lin_x", "subject": "", "predicate": "", "value": ""},
+                        headers=self.LOCAL)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn(b"will not guess what a line asserts", r.data)
+
+    def test_cross_site_claim_recording_is_refused(self):
+        pid, sc, nm = self._story()
+        r = self.c.post("/projects/%s/scenes/%s/dialogue" % (pid, sc[0]["scene_ref"]),
+                        data={"line_id": "lin_x", "subject": nm["MARA"], "predicate": "P", "value": "V"},
+                        headers={"Origin": "https://evil.example"})
+        self.assertEqual(r.status_code, 403)
+
+    def test_dialogue_integrity_is_linked_from_the_scene_desk(self):
+        pid, sc, _ = self._story()
+        self.assertIn(b"/dialogue", self.c.get("/projects/%s/scenes/%s" % (pid, sc[0]["scene_ref"])).data)

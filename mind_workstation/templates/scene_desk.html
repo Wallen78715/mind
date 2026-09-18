@@ -47,6 +47,7 @@
 <div class="card">
   <p class="muted">The same scene, seen through every kind of cinematic intelligence:</p>
   <p><a href="{{ url_for('who_knows', project_id=project.project_id, scene_ref=scene.scene_ref) }}">Who knows what at this moment &rarr;</a> <span class="muted">— characters, audience, world</span></p>
+<p><a href="{{ url_for('dialogue_integrity', project_id=project.project_id, scene_ref=scene.scene_ref) }}">Dialogue integrity</a> <span class="muted">— who speaks in line with what they know</span></p>
   <p><a href="{{ url_for('director_desk', project_id=project.project_id, scene_ref=scene.scene_ref) }}">Director Desk &rarr;</a> <span class="muted">— coverage, shot necessity, who can see whom</span></p>
   <p><a href="{{ url_for('story', project_id=project.project_id) }}">Story &amp; causality &rarr;</a> <span class="muted">— events and causal links</span></p>
   <p><a href="{{ url_for('setup_payoff', project_id=project.project_id) }}">Setup &amp; Payoff &rarr;</a> <span class="muted">— what's set up and paid off</span></p>
