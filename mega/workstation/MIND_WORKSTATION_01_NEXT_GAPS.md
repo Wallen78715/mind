@@ -26,26 +26,16 @@ Explicitly separate future programmes — none claimed complete here:
 
 ### Still open
 
-- **MU-DRAFT-01** — **PARTIALLY EXISTS (register was wrong).** Verified by live test at `d476c22`: Fountain
-  draft supersession already WORKS (re-ingesting a changed draft produces a real supersession record, retires
-  superseded scenes, keeps draft history), and `draft_diff()` already gives a conservative added/removed/
-  changed/unchanged scene diff with no semantic guessing. FDX supersession is genuinely NOT built (refused
-  loudly as a known limitation).
-  **The real gap is not diffing — it is cross-draft carry-forward.** Measured: after a draft change, anchors
-  keyed to retired scenes are LOST (1 → 0), while knowledge acquisitions and setup/payoff marks survive but
-  now reference retired scene refs, i.e. orphaned rather than carried. In short: *a new draft currently costs
-  the filmmaker their analysis.* Full scoping, hazards and a smallest-first plan: `mega/MU_DRAFT_01_SCOPING.md`.
-- **MU-PRODUCTION-01** — **ENGINE LARGELY BUILT (register was wrong); the gap is REACHABILITY.** Verified by
-  live test at `17031f0`: `continuity_report`, `friction`/`frictions`, `require`+`impossible` (which PROVES
-  formal impossibility — two contradictory hard LOCATION requirements produce a contradiction set),
-  `decision`/`decisions_report`, `blast_radius` and `ShotlistIngestor` all exist and work, and they already
-  enforce the right disciplines (formal domains only; contradictions explained never resolved; provenance
-  required for a decision; shotlist columns never guessed; propagation along evidence-backed dependencies).
-  **But almost none of it is reachable by a filmmaker**: friction, impossible, blast_radius, decisions_report
-  and shotlist are referenced ZERO times in the workstation (only continuity_report is used). This is exactly
-  the MU-DRAFT-01 Step 5 situation — the engine can do it, the product cannot show it. Still genuinely new:
-  coverage reasoning. No fake scheduling/budgeting/call-sheets. Full scoping, hazards and a smallest-first
-  plan: `mega/MU_PRODUCTION_01_SCOPING.md`.
+- ~~**MU-DRAFT-01**~~ — **COMPLETE** (steps 1-5, candidates `4612e67` / `fff119b` / `3e5c3fe` / `17031f0`).
+  Cross-draft carry-forward with honest degradation (CARRIED / NEEDS_REVIEW / MIS_ATTACHED / ORPHANED), the
+  draft delta report ("what did my rewrite touch?" — impact, never a verdict), Final Draft supersession parity,
+  and the draft SURFACE that made it all filmmaker-reachable. Motivated by a measured defect: scene refs are
+  reused positionally, so a setup marked in one scene silently pointed at a different scene after supersession.
+- ~~**MU-PRODUCTION-01**~~ — **COMPLETE** (steps 1-3, candidates `2fbc5ed` / `e93ef26` / `ccc334c`). The
+  production desk (frictions, formally-proven contradiction sets, decisions, blast radius — all previously
+  referenced ZERO times in the workstation), the shot-list import route (columns declared, never guessed), and
+  coverage reasoning (three states, two of them honestly UNKNOWN). It also exposed and fixed a flagship
+  regression: the Executive Briefing had been returning 500 after any draft import.
 - **MU-MODEL-01** — **PARTIALLY DELIVERED.** The governed natural-language layer is BUILT and frozen in three
   candidates (`0c3afbb` seam + deterministic interpreter, `64fe750` explanation/honest-gaps/CLI, `61aa914`
   safe phrasing seam). It is provider-neutral and model-OPTIONAL: `MODEL_NOT_CONFIGURED` is the real state and

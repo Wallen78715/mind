@@ -1,6 +1,6 @@
 {
  "passport_version": "1.0",
- "generated_at_candidate": "d476c22 (mu-adversarial-01-candidate); docs current to da47b84",
+ "generated_at_candidate": "e80104a (mu-meta-02-candidate)",
  "generated_by": "Claude (builder / repository fact authority)",
  "basis": "machine-derived from the repository at this candidate; figures re-run, not quoted",
  "system_identity": {
@@ -52,7 +52,10 @@
   "explanation (WHY) incl. honest DANGLING evidence and honest UNKNOWN",
   "ingestion: Fountain, Final Draft FDX (defusedxml, DTD/entity/external forbidden), shotlist CSV",
   "executive briefing; story-thread / reveal-trace; search by name",
-  "governed natural-language layer: 11 intents, explanation, honest gaps, CLI"
+  "governed natural-language layer: 11 intents, explanation, honest gaps, CLI",
+  "draft intelligence: supersession (Fountain + Final Draft), cross-draft carry-forward with honest degradation, delta reporting",
+  "production intelligence: frictions, formally-proven contradiction sets, decisions, blast radius, shot-list import, coverage reasoning",
+  "self-knowledge: the strongest honest claim, evidence diversity, epistemic audit, stale records, health without a vanity score"
  ],
  "prohibited_capabilities": [
   "writing to any external system (Captain/HZ/other) \u2014 no write path exists",
@@ -65,8 +68,8 @@
  ],
  "api_contracts": {
   "python": "MindPlatform facade (11 operations) + 18 named engines",
-  "cli": "mu (9 commands); mind_language.cli (natural-language, --why/--provenance)",
-  "http": "local workstation, 27 routes, 127.0.0.1 only",
+  "cli": "mu (9 commands); mind_language.cli (14 natural-language intents, --why/--provenance)",
+  "http": "local workstation, 32 routes, 127.0.0.1 only",
   "read_only_query_layer": "mind_workstation.queries \u2014 pure functions, zero reasoning, no Flask coupling",
   "model_provider_contract": "mind_language.provider.ModelProvider \u2014 route() + select_phrasing() ONLY; a provider can never author an answer"
  },
@@ -104,10 +107,10 @@
   "scope_note": "MIND is an intelligence engine, not the owner of cybersecurity policy (that is Whitebox's domain, separately)"
  },
  "evidence_model": {
-  "battery": 1183,
+  "battery": 1244,
   "nl_suite_tests": 32,
-  "language_mutants": 9,
-  "workstation_mutants": 19,
+  "language_mutants": 12,
+  "workstation_mutants": 31,
   "gate": "3 identical digests required per candidate",
   "campaigns": "delta mutation campaigns chained candidate-to-candidate",
   "clean_room": "archive restore + fresh install + battery + live proof, per candidate",
@@ -119,7 +122,10 @@
   ],
   "open_findings": [
    "MU-F-INGEST-QUADRATIC \u2014 confirmed, characterised, deliberately not fixed (fixing trades away a VERIFIED durability/lost-update guarantee); needs authorisation"
-  ]
+  ],
+  "draft_mutants": 10,
+  "delta_mutants": 3,
+  "live_server_proof": "32/32"
  },
  "deployment_model": {
   "supported_today": "local, single user, on the operator's own machine",

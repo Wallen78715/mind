@@ -2119,3 +2119,31 @@ explain_knowledge, unresolved_setups all still route correctly) — a test asser
 lang_production_resolves_contradiction (makes MIND say "drop the weaker requirement"),
 lang_coverage_claims_uncovered (turns the observation into "these scenes are uncovered").
 Battery 1244/1244. Still MODEL_NOT_CONFIGURED — all three answer deterministically with no provider.
+
+## MU-FACTPACK-RECONCILE 3 — the docs went stale again, and were actively false (2026-09-17)
+
+I said I had run out of work and would be "looking for work rather than doing it" if asked to continue. Asked
+to continue, I audited rather than assumed — and found the same defect class recurring, because I had kept
+building: NINE programmes had landed since the last reconciliation at `d476c22`.
+
+**ACTIVELY FALSE, not merely incomplete:** `NEXT_GAPS.md` still listed **MU-DRAFT-01 and MU-PRODUCTION-01 as
+open work**. Both are complete and frozen (steps 1-5 and 1-3 respectively). A reader would have been told the
+two largest delivered programmes were still to do.
+
+Corrected, all figures machine-derived at `e80104a`:
+  * `NEXT_GAPS.md` — MU-DRAFT-01 and MU-PRODUCTION-01 moved out of open work with their candidate SHAs and
+    what each delivered, including the defects each exposed (positional scene-ref mis-attachment; the
+    Executive Briefing 500 after any draft import). Only genuinely-open items remain: MU-MODEL-01's provider,
+    MU-HZ-CONNECT-01, external assurance, filmmaker validation.
+  * `CAPABILITY_MATRIX.json` — three delivered domains were missing entirely: **DRAFT**, **PRODUCTION**,
+    **SELF_KNOWLEDGE** (25 domains total), each with its truth ceiling stated.
+  * `MIND_SYSTEM_PASSPORT.json` — battery 1244, mutants 31 ws + 12 lang + 10 draft + 3 delta, 32 routes,
+    14 NL intents, live proof 32/32, plus the three new capability lines.
+  * `MIND_DECISION_BRIEF.md` — figures refreshed (battery 1183 -> 1244, engines 11 -> 14 of 18, live proof
+    24 -> 32) and decision 3 marked DONE rather than still being offered as a choice.
+
+Documentation only; no product code changed; candidate remains e80104a. Battery 1244/1244.
+
+**Builder note.** This is the third time the fact pack has gone stale mid-session. That is not a documentation
+failure so much as a consequence of building faster than the handoff artifacts are refreshed — worth knowing
+for any future programme: reconcile the pack at each freeze, not at the end.

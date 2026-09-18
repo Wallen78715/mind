@@ -13,10 +13,10 @@ system connected, nothing frozen ever modified.
 
 | | |
 |---|---|
-| Battery | **1183/1183**, gate ×3 identical digests |
-| Mutants | **19 workstation + 9 language**, all killed |
-| Engines filmmaker-reachable | **11 of 18** (was 0 before the workstation programme) |
-| Live-server proof | 24/24 over a real socket |
+| Battery | **1244/1244**, gate ×3 identical digests |
+| Mutants | **31 workstation + 12 language + 10 draft + 3 delta**, all killed |
+| Engines filmmaker-reachable | **14 of 18** (was 0 before the workstation programme; `hz` and `model` need external systems) |
+| Live-server proof | 32/32 over a real socket |
 | Frozen anchors | `0358d58`, `332f096`, `21d4ba1` — untouched all session |
 
 **Proven properties** (each with positive/negative controls so none can pass vacuously):
@@ -48,9 +48,9 @@ careful rebuild of the storage layer. Buys: ingest stops being O(n²) (800 scene
 practical impact is small — a typical 100–200 scene feature already ingests in 0.6–2.2 s. **My recommendation:
 don't, yet.** The guarantee is load-bearing and the pain is theoretical for real scripts.
 
-**3. MU-DRAFT-01 — draft/revision intelligence.**
-Costs: a new programme. Buys: FDX↔FDX supersession, change detection, knowledge/continuity deltas across
-drafts. This is the most *filmmaker-valuable* unbuilt capability, because real screenplays change constantly.
+**3. ~~MU-DRAFT-01~~ — DONE** (steps 1-5, plus MU-PRODUCTION-01 steps 1-3, MU-META-01 and MU-META-02).
+Draft intelligence, production intelligence, coverage and self-knowledge are all built, frozen and reachable.
+Nothing on this line is outstanding.
 
 **4. External assurance.**
 Costs: a genuinely separate evaluator. Buys: the one claim I structurally cannot provide — by the programme's
