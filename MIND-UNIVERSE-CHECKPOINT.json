@@ -2788,6 +2788,83 @@
    "generated_at": 1789693232.6922958,
    "packet": "MU-PRODUCTION-01 Step 3 \u2014 coverage reasoning; programme steps 1-3 COMPLETE",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
+  },
+  {
+   "candidate": {
+    "branch": "mu-draft-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-PRODUCTION-01 Step 3 checkpoint ccc334c",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1238
+     },
+     "changed_since": "ccc334c",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 31,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 31
+    },
+    "engines_reached": "11 -> 14 of 18 (hz and model remain BLOCKED by external dependencies; firewall/decision are internal)",
+    "found_by": "a reachability audit: 11/18 engines reached; meta1/meta2/meta3 had ZERO product references",
+    "gate": {
+     "digest": "9835a258c89d282638857480f83ecd7c7695a3c2a6e838cb71c48f5b8842ab98",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1238
+    },
+    "harness_self_test": true,
+    "own_bug_caught_before_landing": {
+     "defect": "the truth-ceiling input was built from the source REGISTRY, so one screenplay counted as three independent families and the ceiling read FACT instead of the honest OBSERVATION",
+     "fix": "families come from record provenance, the Meta-Mind's own definition; verified FACT(3 families) -> OBSERVATION(1 family)",
+     "guard": "ws_self_knowledge_inflates_ceiling reintroduces exactly this bug and is KILLED",
+     "why_it_matters": "inflating MIND's own truth ceiling is precisely the failure this system exists to prevent \u2014 and it was inside the surface meant to report honesty"
+    },
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "8703f8a140c6e7f17f76db54208ab384e49bc1ea",
+    "surfaces": [
+     "strongest honest claim the evidence supports (meta3.truth_ceiling) with the engine's reason",
+     "evidence diversity with an explicit single-source warning",
+     "epistemic audit (missing provenance, unsupported confidence)",
+     "stale records \u2014 derived from a source version that has moved on, e.g. after a draft import",
+     "health scorecard: 10 dimensions, single_score None BY DESIGN"
+    ],
+    "tag": "mu-meta-01-candidate"
+   },
+   "generated_at": 1789696896.9759305,
+   "packet": "MU-META-01 \u2014 'What MIND knows about itself': the Meta-Mind surfaced (meta1/2/3 had ZERO product references)",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
   }
  ],
  "defects": {
@@ -2893,7 +2970,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-PRODUCTION-01 steps 1-3 COMPLETE, latest ccc334c (tag mu-production-03-candidate). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-META-01 latest 8703f8a (tag mu-meta-01-candidate). 14/18 engines product-reachable. MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",
