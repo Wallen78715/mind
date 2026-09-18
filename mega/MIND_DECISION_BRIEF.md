@@ -40,8 +40,12 @@ Only you can make these. Each line says what it costs and what it buys.
 **1. Connect a real model provider** — *the biggest product unlock, and now a small task.*
 Costs: write a small adapter (two methods) and set one environment variable. **MIND's entire side is built and
 validated** (MU-CONNECT-01): it imports your adapter, checks it against the contract, probes its safety rules,
-and refuses it with a specific reason if it does not conform. Buys: natural-language questions beyond the 14
-bounded intents. Template: `mega/MIND_CONNECTION_GUIDE.md`. I cannot supply the provider itself; fabricating
+and refuses it with a specific reason if it does not conform. Buys: far more than better question-answering. It also **unlocks dormant cinematic intelligence** —
+MIND can already tell a character who is SINCERELY WRONG from one who may be LYING, per line, per
+scene, but the capability never fires because nothing links dialogue to the claims it makes. A provider
+supplies exactly that linkage (it proposes the claim; the engine judges). Also feeds character arc,
+relationship and power analysis, all built and currently UNKNOWN for want of observations. See
+`mega/MIND_DORMANT_CAPABILITY_ANALYSIS.md`. Plus natural-language questions beyond the 14 bounded intents. Template: `mega/MIND_CONNECTION_GUIDE.md`. I cannot supply the provider itself; fabricating
 one would break the standing no-fake-AI law.
 
 **2. Authorise the ingest-persistence fix** — *the one open defect.*

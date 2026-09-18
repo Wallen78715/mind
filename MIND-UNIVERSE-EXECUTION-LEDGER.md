@@ -2350,3 +2350,36 @@ with new information, and the filmmaker is shown both plainly rather than MIND g
 `tests/test_narrative_logic_guarantees.py` — 8 permanent tests pinning all four guarantees (with a positive
 control for the accepted relay), the irony detector in BOTH directions, and the non-retraction characteristic.
 Battery 1280/1280.
+
+## MU-DORMANT-CAPABILITY-ANALYSIS — what is built but cannot fire (2026-09-17)
+
+A finer-grained reachability audit than the module-level one: which public engine METHODS are never called by
+any product surface. Result: **160 of 237**. That number alone would mislead, so it was categorised honestly —
+66 are INPUT methods needing a data-entry surface that does not exist (a product-scope fact, not a defect), and
+88 are READ methods that compute only.
+
+**THE FINDING THAT MATTERS: dialogue integrity is complete and entirely dormant.** MIND can already
+distinguish, for any line: a speaker who knows what they claim (`CONSISTENT`), one who holds a false belief and
+repeats it (`SINCERE_BUT_FALSE` — wrong, not dishonest), and one asserting what they do not hold
+(`POSSIBLE_LIE_OR_ERROR`, flagged with MIND's own note that "a lie may be intentional; an unsupported claim may
+be a missing path"). Verified on the original screenplay: all three verdicts produced correctly.
+
+It never fires because `scene_knowledge_audit` iterates `line["claims"]` — the propositions a line asserts —
+and ingestion cannot populate that. A Fountain parser reads words, not claims. Confirmed by test: without claim
+linkage the audit checks NOTHING; with it, every verdict appears.
+
+**WHY THIS IS DECISION-RELEVANT.** The decision brief costed a model provider as "natural-language questions
+beyond the 14 bounded intents". That undersold it. Claim linkage is exactly what a provider supplies — it reads
+the prose and PROPOSES the claim; the deterministic engine then judges from recorded knowledge states. The
+model reads; MIND judges. That is precisely the division of labour the provider contract was built for, needs
+no change to any governance rule, and additionally feeds character arc/relationship/power analysis which are
+built and sit at UNKNOWN for want of observations. The brief has been corrected.
+
+Honest limits recorded: no provider is connected, so this describes what WOULD be unlocked; a provider
+proposing claims gains no authority; and the INPUT-gated engines (staging, camera intent, production friction,
+character observation) are NOT unlocked by a provider — they need a human to enter production reality, and no
+model should invent it.
+
+`mega/MIND_DORMANT_CAPABILITY_ANALYSIS.md` records the full analysis. 4 new tests pin the dormant capability so
+it cannot rot: that the audit finds nothing without linkage, and that with it a sincerely-wrong character is
+NOT called a liar and a flag is analysis rather than an accusation. Battery 1284/1284.

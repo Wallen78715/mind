@@ -117,3 +117,50 @@ class IronyPositiveControlTests(_Story):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DormantDialogueIntegrityTests(_Story):
+    """A capability-gating finding: MIND can already distinguish a character who is SINCERELY WRONG from one
+    who may be LYING — and it is completely dormant, because nothing links a dialogue line to the proposition
+    it claims. Ingestion cannot know what a line asserts; a Fountain parser reads words, not claims.
+
+    These tests pin the capability so it cannot rot while dormant, and document exactly what unlocks it."""
+
+    def _setup_knowledge(self):
+        self.P.knowledge.acquire(self.MARA, self.truth, "KNOWS", "OBSERVATION", 1.0, "n:s#1", self.pv)
+        self.P.knowledge.acquire(self.DECLAN, self.lie, "BELIEVES", "OBSERVATION", 1.5, "n:s#2", self.pv)
+
+    def test_without_claim_linkage_the_audit_finds_nothing(self):
+        """Ingested dialogue alone produces no audit: the lines are there, but nothing says what they claim."""
+        self._setup_knowledge()
+        audit = self.P.cross.scene_knowledge_audit(self.scenes[0]["scene_ref"])
+        self.assertEqual(audit["checked"], [],
+                         "the audit checked something without claim linkage — re-examine this finding")
+
+    def test_a_truthful_speaker_reads_consistent(self):
+        self._setup_knowledge()
+        self.P.character.record_line(self.MARA, self.scenes[0]["scene_ref"],
+                                     "The ledger goes in the safe.", "n:s#l", self.pv, claims=[self.truth])
+        rows = self.P.cross.scene_knowledge_audit(self.scenes[0]["scene_ref"])["checked"]
+        self.assertEqual([r["verdict"] for r in rows], ["CONSISTENT"])
+
+    def test_a_sincerely_wrong_speaker_is_not_called_a_liar(self):
+        """Declan believes the lie. He is WRONG, not dishonest — and MIND says exactly that."""
+        self._setup_knowledge()
+        self.P.character.record_line(self.DECLAN, self.scenes[1]["scene_ref"],
+                                     "She keeps it in the boathouse.", "n:s#l", self.pv, claims=[self.lie])
+        rows = self.P.cross.scene_knowledge_audit(self.scenes[1]["scene_ref"])["checked"]
+        self.assertEqual([r["verdict"] for r in rows], ["SINCERE_BUT_FALSE"])
+        self.assertEqual(rows[0]["speaker_state"], "FALSE_BELIEF")
+
+    def test_a_speaker_asserting_what_they_do_not_hold_is_FLAGGED_not_accused(self):
+        """The flag is analysis, never an accusation: 'a lie may be intentional; an unsupported claim may be
+        a missing path'. MIND surfaces the possibility and leaves the judgement to the filmmaker."""
+        self._setup_knowledge()
+        self.P.character.record_line(self.MARA, self.scenes[1]["scene_ref"],
+                                     "It's in the boathouse.", "n:s#l", self.pv, claims=[self.lie])
+        audit = self.P.cross.scene_knowledge_audit(self.scenes[1]["scene_ref"])
+        self.assertEqual([r["verdict"] for r in audit["checked"]], ["POSSIBLE_LIE_OR_ERROR"])
+        self.assertEqual(len(audit["flagged"]), 1)
+        self.assertIn("may be intentional", audit["note"])
+        self.assertIn("may be a missing path", audit["note"])
