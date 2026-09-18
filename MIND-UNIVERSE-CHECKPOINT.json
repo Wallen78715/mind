@@ -3233,6 +3233,39 @@
    },
    "status": "REHEARSAL \u2014 bound by gate; NO PRODUCT DEFECT FOUND; still synthetic, NOT filmmaker validation",
    "tests_added": "tests/test_narrative_logic_guarantees.py \u2014 8 permanent tests"
+  },
+  {
+   "at": "d190e77",
+   "audit": {
+    "input_needing_data_entry_surface": 66,
+    "note": "the raw 160 would mislead; INPUT methods being unreachable is a product-scope fact, not a defect",
+    "public_engine_methods": 237,
+    "reached": 77,
+    "read_only_computable": 88,
+    "unreachable_from_any_surface": 160
+   },
+   "decision_impact": "claim linkage is exactly what a model provider supplies \u2014 it proposes the claim, the deterministic engine judges. The model reads; MIND judges. Needs NO change to any governance rule. The decision brief undersold a provider as 'better question-answering' and has been corrected: it unlocks dormant cinematic intelligence, and feeds character arc/relationship/power analysis which are built and sit at UNKNOWN.",
+   "gate": {
+    "digest": "6a36ff232f07ac38",
+    "pass": true,
+    "runs": 3,
+    "tests": 1284
+   },
+   "generated_at": 1789752888.0978541,
+   "headline_finding": {
+    "capability": "dialogue integrity \u2014 CONSISTENT / SINCERE_BUT_FALSE / POSSIBLE_LIE_OR_ERROR per line",
+    "proof": "test: without claim linkage the audit checks NOTHING; with it, all three verdicts appear correctly",
+    "state": "complete, verified on an original screenplay, and ENTIRELY DORMANT",
+    "why_dormant": "scene_knowledge_audit iterates line['claims']; ingestion cannot populate it because a Fountain parser reads words, not claims"
+   },
+   "not_claimed": [
+    "no provider is connected \u2014 this is what WOULD be unlocked",
+    "a provider proposing claims gains no authority; every governance mutant still applies",
+    "INPUT-gated engines (staging, camera intent, production friction, character observation) are NOT unlocked by a provider \u2014 they need a human to enter production reality"
+   ],
+   "packet": "MU-DORMANT-CAPABILITY-ANALYSIS \u2014 what is built but cannot fire, and what unlocks it",
+   "status": "ANALYSIS \u2014 bound by gate; NO DEFECT; materially changes the provider decision",
+   "tests_added": "4, pinning the dormant capability including that a sincerely-wrong character is NOT called a liar"
   }
  ],
  "defects": {
