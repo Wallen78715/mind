@@ -3289,6 +3289,25 @@
     "incomplete claim refused 400: 'MIND will not guess what a line asserts'"
    ],
    "why": "the previous analysis said a provider would supply the missing claim linkage. True but incomplete: a filmmaker willing to tag claims by hand had NO way to do it either \u2014 record_line can only tag a line at creation and ingestion cannot populate claims, so every ingested line had an empty claims list forever. The capability was unreachable by anyone, not merely waiting on a model."
+  },
+  {
+   "at": "0d311f0",
+   "example": "Declan: ledger location=boathouse does-not-know -> false belief at S2; =safe does-not-know -> knows at S6",
+   "first_finding": "arc() returning nothing was NOT a defect \u2014 it only walks propositions the CALLER supplies, because MIND does not decide what a character's arc is 'about'. Checked the implementation rather than filing a bug.",
+   "gate": {
+    "digest": "12f83d5d63ca6dae",
+    "pass": true,
+    "runs": 3,
+    "tests": 1293
+   },
+   "generated_at": 1789758386.5013366,
+   "guard": "ws_arc_implies_a_complete_character_arc (claims the part is the whole) \u2014 KILLED",
+   "honesty_rule": "the surface declares it is 1 of 7 dimensions and that the other six need observations nobody has recorded \u2014 a knowledge arc is NOT a character arc, and presenting it as one would be the most flattering lie available here",
+   "live_proof": "34/34",
+   "packet": "MU-ARC-01 \u2014 the knowledge arc surfaced from data already held",
+   "status": "CHECKPOINT \u2014 bound by gate; builder-verified; not independently audited",
+   "tests_added": 4,
+   "what_that_enabled": "the workstation already knows which propositions a character has acquisitions for; passing exactly those is evidenced, not guessed, and yields a real arc with NO new data entry"
   }
  ],
  "defects": {

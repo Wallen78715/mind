@@ -1,0 +1,142 @@
+{
+ "battery": {
+  "all_ok": true,
+  "digests_identical": true,
+  "runs": [
+   {
+    "digest": "12f83d5d63ca6dae2574deaf969a7b3ecd6e26b9e43b8002a2e411e55cc936a0",
+    "ok": true,
+    "ran": 1293,
+    "result_lines": 1293
+   },
+   {
+    "digest": "12f83d5d63ca6dae2574deaf969a7b3ecd6e26b9e43b8002a2e411e55cc936a0",
+    "ok": true,
+    "ran": 1293,
+    "result_lines": 1293
+   },
+   {
+    "digest": "12f83d5d63ca6dae2574deaf969a7b3ecd6e26b9e43b8002a2e411e55cc936a0",
+    "ok": true,
+    "ran": 1293,
+    "result_lines": 1293
+   }
+  ],
+  "tests": 1293
+ },
+ "duration_s": 141.5,
+ "forge": {
+  "head": "0d311f0c1fd1a7d8a52b0c724bb63ede9d61637f",
+  "index_clean": true,
+  "worktree_clean": true
+ },
+ "gate": "MU-M0",
+ "identity": {
+  "branch": "mu-draft-01",
+  "candidate_match": "NOT_PROVIDED",
+  "dirty_paths": 0,
+  "expected_head": null,
+  "expected_root": null,
+  "git": "AVAILABLE",
+  "head": "0d311f0c1fd1a7d8a52b0c724bb63ede9d61637f",
+  "package_under_root": true,
+  "python": "3.12.3",
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "toplevel_matches_root": true,
+  "tree": "01804f5b3e1f3c04650ff5b3d536bf9a591157e6"
+ },
+ "identity_ok": true,
+ "pass": true,
+ "refs": {
+  "after": "772600cf25b405b3",
+  "before": "772600cf25b405b3",
+  "count": 106,
+  "unchanged": true
+ },
+ "repo": "/home/claude/work/forge-mind-universe-01",
+ "source": {
+  "after": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "before": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "clean": true,
+  "root": "/home/claude/work/captain-mind",
+  "unchanged": true
+ },
+ "started_at": 1789758233.3978148,
+ "writers": {
+  "excluded": [
+   735,
+   737
+  ],
+  "holders": [],
+  "no_other_writer": true,
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "same_session": [
+   {
+    "cmd": "/bin/sh -c cd /home/claude/work/forge-mind-universe-01 && timeout 150 python3 rehearsal/workstation_live_server_check.py 2>&1 | tail -2\ncat >> MIND-UNIVERSE-EXECUTION-LEDGER.md <<'EOF'\n\n## MU-ARC-01 \u2014 the knowledge arc, surfaced from data already held (2026-09-17)\n\nContinuing the INPUT->READ pattern that MU-CLAIM-01 established. MIND's arc engine spans SEVEN dimensions\n(BELIEF, GOAL, BEHAVIOR, RELATIONSHIP, KNOWLEDGE, EMOTION, AGENCY) and was entirely dark.\n\n**First finding: it was NOT a defect that arc returned nothing.** `arc()` only walks propositions the CALLER\nsupplies \u2014 MIND does not decide what a character's arc is 'about'. Passing no propositions correctly yields\nnothing. Checked the implementation rather than filing a bug.\n\n**What that made possible:** the workstation already knows which propositions a character has acquisitions for.\nPassing exactly those is evidenced, not guessed, and produces a real arc with NO new data entry. On the\nrehearsal screenplay, Declan's arc reads:\n\n    ledger location = boathouse : does not know -> false belief   at S2\n    ledger location = safe      : does not know -> knows          at S6\n\n\u2014 ignorance, through a false belief, to the truth. Derived entirely from records the workstation collects.\n\n`queries.character_arc_view()` + a Knowledge arc section on the character page.\n\n**THE HONESTY RULE, mutation-guarded:** the surface states it is **1 of 7 dimensions** and that the other six\nneed character observations nobody has recorded, \"so MIND says nothing about them rather than implying a\ncomplete arc\". A knowledge arc is NOT a character arc, and presenting it as one would be the most flattering\nlie this surface could tell. `ws_arc_implies_a_complete_character_arc` reduces the declared dimension count to\n1 \u2014 i.e. claims the part is the whole \u2014 and is KILLED.\n\n4 new tests (167 in the workstation suite): the arc derives the false-belief step and the learning step; the\nsurface declares its scope; only the character's OWN propositions are walked (Mara 1, Declan 2); and a\ncharacter with no knowledge records says so. Battery 1293/1293, live proof 34/34.\nEOF\npython3 -m unittest discover -s tests 2>&1 | tail -3\ngit add mind_workstation/ tests/ scripts/mu_mutation.py MIND-UNIVERSE-EXECUTION-LEDGER.md\ngit -c user.name=\"claude-forge-mu\" -c user.email=\"forge@local\" commit -q -m \"MU-ARC-01: surfaced the knowledge arc from data already held. First checked that arc() returning nothing was NOT a defect - it only walks propositions the caller supplies, because MIND does not decide what a character's arc is about. The workstation knows which propositions a character has acquisitions for, so passing those is evidenced not guessed: Declan's arc reads does-not-know -> false belief -> knows, with no new data entry. HONESTY RULE mutation-guarded: the surface states it is 1 of 7 dimensions and that the other six are unrecorded, because a knowledge arc is not a character arc. 4 tests + 1 mutant killed. Battery 1293/1293\"\necho \"commit $(git rev-parse --short HEAD) clean=$([ -z \"$(git status --porcelain)\" ] && echo YES || echo NO)\"\ntimeout 280 python3 scripts/mu_gate.py --runs 3 --source-root /home/claude/work/captain-mind --evidence /tmp/mu-arc-gate.json 2>&1 | tail -2",
+    "how": "cwd",
+    "pid": 502
+   },
+   {
+    "cmd": "tail -2",
+    "how": "cwd",
+    "pid": 736
+   }
+  ],
+  "session": 0,
+  "unknown": [
+   {
+    "cmd": "/process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --listen-vsock-port 2024 --log-vsock-port 5002",
+    "pid": 1
+   }
+  ]
+ },
+ "wrong_tree": {
+  "claim_without_git": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED an expected candidate was supplied but git is unavailable at the root; the claim cannot be proven and is refused (UNKNOWN \u2260 KNOWN)"
+   ]
+  },
+  "correct_candidate": {
+   "rc": 0,
+   "refused": false,
+   "stderr_tail": []
+  },
+  "correct_root_wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=/tmp/mu-wrongtree-6r2yrsxe/copy_with_git, actual head=0d311f0c1fd1a7d8a52b0c724bb63ede9d61637f root=/tmp/mu-wrongtree-6r2yrsxe/copy_with_git"
+   ]
+  },
+  "missing_marker": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED package is not under the resolved root; refusing to trust battery results from a stray copy: /tmp/mu-wrongtree-6r2yrsxe/copy_no_marker"
+   ]
+  },
+  "pass": true,
+  "wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=None, actual head=0d311f0c1fd1a7d8a52b0c724bb63ede9d61637f root=/tmp/mu-wrongtree-6r2yrsxe/copy_with_git"
+   ]
+  },
+  "wrong_root": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=None root=/home/claude/work/forge-mind-universe-01, actual head=0d311f0c1fd1a7d8a52b0c724bb63ede9d61637f root=/tmp/mu-wrongtree-6r2yrsxe/copy_with_git"
+   ]
+  }
+ }
+}
