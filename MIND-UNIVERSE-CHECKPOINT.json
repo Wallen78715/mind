@@ -3204,6 +3204,35 @@
    "honest_result": "no defect: the existing tests already detect breakage in all three modules. What was missing was the PROOF, which these mutants now supply. A weaker finding than earlier passes, reported as such.",
    "packet": "MU-MUTANT-COVERAGE-AUDIT \u2014 which modules had nothing proving their tests work",
    "status": "AUDIT \u2014 bound by gate; product candidate remains 91d9a6c; NO DEFECT FOUND"
+  },
+  {
+   "at": "c5006db",
+   "characteristic_recorded": "learning the truth does not silently retract an earlier false belief \u2014 consistent with MIND never inferring what a character did with new information; both are shown plainly rather than MIND guessing",
+   "engine_caught_four_of_my_modelling_errors": [
+    "FALSE_BELIEF cannot be asserted \u2014 it is DERIVED from believing what the world contradicts",
+    "CONVERSATION requires a NAMED source character (no telepathy), firing on realistic data",
+    "a character cannot relay knowledge acquired at the same instant \u2014 temporal causality in relay",
+    "a character cannot relay a proposition they do not hold at that time"
+   ],
+   "fixture_lesson": "the first run reported ZERO dramatic irony. Investigated rather than assumed: the audience had been given the truth at the same moment as the characters, so nobody was ever ahead. A POSITIVE CONTROL with the audience told early produced 9 irony moments. Detector correct; fixture wrong.",
+   "gate": {
+    "digest": "48c5ed09b2be6e61",
+    "pass": true,
+    "runs": 3,
+    "tests": 1280
+   },
+   "generated_at": 1789752127.2698233,
+   "method": "an ORIGINAL screenplay written for the rehearsal: a lie that persists and spreads, asymmetric character knowledge, an object that moves, one setup that pays off and one that does not, and a revision. A real screenplay needs a filmmaker and rights; this is the closest honest approach.",
+   "packet": "MU-REHEARSE-NARRATIVE \u2014 MIND run against an original screenplay with real narrative structure",
+   "result": {
+    "continuity": "flagged the moving ledger \u2014 2 unexplained attribute changes",
+    "drafts": "revision imported; all four carry-forward statuses reported",
+    "natural_language": "answered correctly with no model configured",
+    "setup_payoff": "correct \u2014 'the empty safe' PAID_OFF, 'Declan's four a.m. sighting' POSSIBLY_UNRESOLVED",
+    "surfaces": "14/14 returned 200 on narrative-shaped data"
+   },
+   "status": "REHEARSAL \u2014 bound by gate; NO PRODUCT DEFECT FOUND; still synthetic, NOT filmmaker validation",
+   "tests_added": "tests/test_narrative_logic_guarantees.py \u2014 8 permanent tests"
   }
  ],
  "defects": {

@@ -1,0 +1,142 @@
+{
+ "battery": {
+  "all_ok": true,
+  "digests_identical": true,
+  "runs": [
+   {
+    "digest": "48c5ed09b2be6e61020fd3d413f8d30b46b99d0cd527a7efc1dbb173d7fcf584",
+    "ok": true,
+    "ran": 1280,
+    "result_lines": 1280
+   },
+   {
+    "digest": "48c5ed09b2be6e61020fd3d413f8d30b46b99d0cd527a7efc1dbb173d7fcf584",
+    "ok": true,
+    "ran": 1280,
+    "result_lines": 1280
+   },
+   {
+    "digest": "48c5ed09b2be6e61020fd3d413f8d30b46b99d0cd527a7efc1dbb173d7fcf584",
+    "ok": true,
+    "ran": 1280,
+    "result_lines": 1280
+   }
+  ],
+  "tests": 1280
+ },
+ "duration_s": 119.7,
+ "forge": {
+  "head": "c5006db414c7250a611c12ef8c65779cbe91e3fa",
+  "index_clean": true,
+  "worktree_clean": true
+ },
+ "gate": "MU-M0",
+ "identity": {
+  "branch": "mu-draft-01",
+  "candidate_match": "NOT_PROVIDED",
+  "dirty_paths": 0,
+  "expected_head": null,
+  "expected_root": null,
+  "git": "AVAILABLE",
+  "head": "c5006db414c7250a611c12ef8c65779cbe91e3fa",
+  "package_under_root": true,
+  "python": "3.12.3",
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "toplevel_matches_root": true,
+  "tree": "aa136485be8473bc932d5301d1d522c203566e85"
+ },
+ "identity_ok": true,
+ "pass": true,
+ "refs": {
+  "after": "772600cf25b405b3",
+  "before": "772600cf25b405b3",
+  "count": 106,
+  "unchanged": true
+ },
+ "repo": "/home/claude/work/forge-mind-universe-01",
+ "source": {
+  "after": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "before": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "clean": true,
+  "root": "/home/claude/work/captain-mind",
+  "unchanged": true
+ },
+ "started_at": 1789751991.5959542,
+ "writers": {
+  "excluded": [
+   522,
+   524
+  ],
+  "holders": [],
+  "no_other_writer": true,
+  "root": "/home/claude/work/forge-mind-universe-01",
+  "same_session": [
+   {
+    "cmd": "/bin/sh -c cd /home/claude/work/forge-mind-universe-01 && cat >> MIND-UNIVERSE-EXECUTION-LEDGER.md <<'EOF'\n\n## MU-REHEARSE-NARRATIVE \u2014 MIND run against a story with real structure (2026-09-17)\n\nThe largest standing gap is that MIND has never ingested a real screenplay. A real one needs a filmmaker and\nrights, so this is the closest honest approach: an ORIGINAL screenplay written for the rehearsal, with genuine\nnarrative structure \u2014 a lie that persists and spreads, asymmetric character knowledge, an object that moves,\na setup that pays off and one that does not, and a revision. Clearly still synthetic; NOT filmmaker validation.\n\n**NO PRODUCT DEFECT WAS FOUND.** All 14 surfaces returned 200 on narrative-shaped data; continuity flagged the\nmoving ledger (2 unexplained attribute changes); setup/payoff was exactly right (\"the empty safe\" PAID_OFF,\n\"Declan's four a.m. sighting\" POSSIBLY_UNRESOLVED); the draft revision imported and reported all four\ncarry-forward statuses; the NL layer answered correctly.\n\n**THE VALUABLE PART: the engine caught FOUR modelling errors that I made**, and every refusal was a real\nnarrative-logic guarantee rather than a technicality:\n  1. `acquire()` refuses FALSE_BELIEF \u2014 a false belief is DERIVED from believing what the world contradicts,\n     never asserted. (Verified it then derives correctly.)\n  2. CONVERSATION requires a NAMED source character \u2014 you cannot record that someone came to believe something\n     without saying who told them. NO TELEPATHY, firing on realistic data.\n  3. \"source character acquired it at the same instant; cannot have relayed it yet\" \u2014 temporal causality in\n     relay. This is precisely the kind of narrative-logic error script analysis exists to catch.\n  4. \"source character does not hold the proposition at that time\" \u2014 you cannot relay what you do not hold.\n\n**A FIXTURE LESSON, not a defect.** The first run reported ZERO dramatic irony. Investigated rather than\nassumed: I had the audience learn the truth at the same moment the characters did, so nobody was ever ahead.\nA POSITIVE CONTROL with the audience told early produced 9 irony moments, each against a character in\nDOES_NOT_KNOW. The detector is correct; my fixture was.\n\n**A CHARACTERISTIC recorded, not a defect.** Learning the truth does not silently retract an earlier false\nbelief: a character can hold both on record. That is consistent with MIND never inferring what a character did\nwith new information, and the filmmaker is shown both plainly rather than MIND guessing the lie was abandoned.\n\n`tests/test_narrative_logic_guarantees.py` \u2014 8 permanent tests pinning all four guarantees (with a positive\ncontrol for the accepted relay), the irony detector in BOTH directions, and the non-retraction characteristic.\nBattery 1280/1280.\nEOF\npython3 -m unittest discover -s tests 2>&1 | tail -3\ngit add tests/test_narrative_logic_guarantees.py MIND-UNIVERSE-EXECUTION-LEDGER.md\ngit -c user.name=\"claude-forge-mu\" -c user.email=\"forge@local\" commit -q -m \"MU-REHEARSE-NARRATIVE: ran MIND against an ORIGINAL screenplay with real narrative structure (a lie that spreads, asymmetric knowledge, a moving object, a revision). No product defect found - all 14 surfaces, continuity, setup/payoff, drafts and NL behaved correctly. The valuable part: the engine caught FOUR of MY modelling errors, each a real narrative-logic guarantee (false belief must be derived not asserted; conversation needs a named source; you cannot relay what you learned in the same instant; you cannot relay what you do not hold). Zero irony in the first run was my FIXTURE - a positive control produced 9. 8 permanent tests. Battery 1280/1280\"\necho \"commit $(git rev-parse --short HEAD) clean=$([ -z \"$(git status --porcelain)\" ] && echo YES || echo NO)\"\ntimeout 280 python3 scripts/mu_gate.py --runs 3 --source-root /home/claude/work/captain-mind --evidence /tmp/mu-nr-gate.json 2>&1 | tail -2",
+    "how": "cwd",
+    "pid": 327
+   },
+   {
+    "cmd": "tail -2",
+    "how": "cwd",
+    "pid": 523
+   }
+  ],
+  "session": 0,
+  "unknown": [
+   {
+    "cmd": "/process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --listen-vsock-port 2024 --log-vsock-port 5002",
+    "pid": 1
+   }
+  ]
+ },
+ "wrong_tree": {
+  "claim_without_git": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED an expected candidate was supplied but git is unavailable at the root; the claim cannot be proven and is refused (UNKNOWN \u2260 KNOWN)"
+   ]
+  },
+  "correct_candidate": {
+   "rc": 0,
+   "refused": false,
+   "stderr_tail": []
+  },
+  "correct_root_wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=/tmp/mu-wrongtree-i40d6jbi/copy_with_git, actual head=c5006db414c7250a611c12ef8c65779cbe91e3fa root=/tmp/mu-wrongtree-i40d6jbi/copy_with_git"
+   ]
+  },
+  "missing_marker": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED package is not under the resolved root; refusing to trust battery results from a stray copy: /tmp/mu-wrongtree-i40d6jbi/copy_no_marker"
+   ]
+  },
+  "pass": true,
+  "wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=None, actual head=c5006db414c7250a611c12ef8c65779cbe91e3fa root=/tmp/mu-wrongtree-i40d6jbi/copy_with_git"
+   ]
+  },
+  "wrong_root": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=None root=/home/claude/work/forge-mind-universe-01, actual head=c5006db414c7250a611c12ef8c65779cbe91e3fa root=/tmp/mu-wrongtree-i40d6jbi/copy_with_git"
+   ]
+  }
+ }
+}
