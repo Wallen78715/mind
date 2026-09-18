@@ -2936,6 +2936,77 @@
    "generated_at": 1789705809.2604334,
    "packet": "MU-META-02 \u2014 the natural-language layer catches up with the product (3 new intents, 14 total)",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
+  },
+  {
+   "candidate": {
+    "branch": "mu-draft-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-META-02 checkpoint e80104a",
+     "pass": true
+    },
+    "defect": {
+     "characterised": "shot-list import is quadratic: 200/400/800/1600 rows = 0.72/2.77/9.26/35.21s (~3.8x per doubling)",
+     "class": "denial of service",
+     "demonstrated": "a 100,000-row shot list (~600KB, far INSIDE the 16MB cap) hung the workstation indefinitely",
+     "fix": "MAX_SHOTLIST_ROWS=5000 and MAX_SCREENPLAY_SCENES=2000 enforced at the product boundary with honest 413s; attack now refused in 0.01s; realistic sizes unaffected; persistence layer deliberately untouched",
+     "root_cause": "the BYTE cap was the wrong guard \u2014 cost is driven by ROW/SCENE COUNT, via the durable whole-store write per record (MU-F-INGEST-QUADRATIC)"
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1249
+     },
+     "changed_since": "e80104a",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 12,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 12
+    },
+    "gate": {
+     "digest": "00d13f15bde00cca67553bee8b251431e492bd86f66861e3a7846e41f3ddf2c3",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1249
+    },
+    "harness_self_test": true,
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "f657189283fcd84efd5ddc74a9e8f55aa7e7d6fa",
+    "tag": "mu-harden-02-candidate",
+    "testing_lesson": "the first bound-tests used the real 100k file and the mutation probe returned TIMEOUT rather than KILLED \u2014 a test that hangs is a poor test; rewritten to lower the bound under test so removal fails FAST, and both mutants are now cleanly killed",
+    "xss_sweep": "0 leaks across /production, /self-knowledge, /drafts, /briefing, /story, /objects, home \u2014 hostile markup planted in frictions, requirements, decisions, object names, shot labels, CSV filename, draft filename, project name and scene heading"
+   },
+   "generated_at": 1789734135.3859863,
+   "packet": "MU-HARDEN-02 \u2014 adversarial pass on the four surfaces added since d476c22; denial-of-service found and fixed",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
   }
  ],
  "defects": {
