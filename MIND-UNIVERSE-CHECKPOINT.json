@@ -2715,6 +2715,79 @@
    "generated_at": 1789690322.0958946,
    "packet": "MU-PRODUCTION-01 Step 2 \u2014 the shot-list import route",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
+  },
+  {
+   "candidate": {
+    "branch": "mu-draft-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-PRODUCTION-01 Step 2 checkpoint e93ef26",
+     "pass": true
+    },
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1232
+     },
+     "changed_since": "e93ef26",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 29,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 29
+    },
+    "epistemic_design": {
+     "rule": "a character with no shot naming them is a POSSIBLE gap (observation about what is on record), never a verdict that a scene is uncovered",
+     "states": [
+      "UNKNOWN_NOTHING_ENTERED \u2014 no shots recorded; nobody entered data, NOT 'uncovered'",
+      "UNKNOWN_SUBJECTS_NOT_RECORDED \u2014 shots exist but none names who is in them; a wide shot may cover everyone",
+      "OBSERVED \u2014 shots exist AND name subjects; only here can MIND say anything"
+     ]
+    },
+    "gap_found_in_own_work": "coverage reasoning was built that the import route could not feed \u2014 the shotlist route never mapped 'subjects', so coverage could NEVER reach OBSERVED through the product. Fixed, with an honest note on the form.",
+    "gate": {
+     "digest": "36f7ffaa47ef5a9e0d86f7deb9a73d425870f1e5d6b5cd33b6449acc22e8de26",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1232
+    },
+    "harness_self_test": true,
+    "live_proof": "32/32",
+    "scope": "MU-PRODUCTION-01 steps 1-3 complete: production desk, shot-list import, coverage reasoning.",
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "ccc334c7e92e938c7483c923c5df1f40ce3a2079",
+    "tag": "mu-production-03-candidate"
+   },
+   "generated_at": 1789693232.6922958,
+   "packet": "MU-PRODUCTION-01 Step 3 \u2014 coverage reasoning; programme steps 1-3 COMPLETE",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
   }
  ],
  "defects": {
@@ -2820,7 +2893,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-PRODUCTION-01 Step 2 latest e93ef26 (tag mu-production-02-candidate). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-PRODUCTION-01 steps 1-3 COMPLETE, latest ccc334c (tag mu-production-03-candidate). MODEL_NOT_CONFIGURED. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

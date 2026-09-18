@@ -1,0 +1,13 @@
+{
+ "candidate": "ccc334c7e92e938c7483c923c5df1f40ce3a2079",
+ "evidence": {
+  "base_campaign": "evidence/MU-PRODUCTION02-DELTA-CAMPAIGN-e93ef26.json",
+  "campaign": "evidence/MU-PRODUCTION03-DELTA-CAMPAIGN-ccc334c.json",
+  "gate": "evidence/MU-PRODUCTION03-GATE-ccc334c.json",
+  "self_audit": "evidence/MU-PRODUCTION03-SELF-AUDIT-ccc334c.json",
+  "self_test": "evidence/MU-PRODUCTION03-HARNESS-SELF-TEST-ccc334c.json",
+  "tag": "mu-production-03-candidate"
+ },
+ "findings": [],
+ "pass": true
+}
