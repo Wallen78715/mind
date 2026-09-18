@@ -105,8 +105,9 @@ class FirewallTests(unittest.TestCase):
         for dirpath, _, files in os.walk(root):
             for f in files:
                 if f.endswith(".py"):
-                    self.assertNotIn("lion", open(os.path.join(dirpath, f)).read().lower(),
-                                     "Lion Land appears in %s" % f)
+                    with open(os.path.join(dirpath, f)) as fh:
+                        body = fh.read().lower()
+                    self.assertNotIn("lion", body, "Lion Land appears in %s" % f)
 
 
 if __name__ == "__main__":

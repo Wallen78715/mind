@@ -2645,3 +2645,21 @@ be re-anchored deliberately rather than drifting. Both were the guards working a
 8 new tests (24 in the consistency suite). 3 mutants KILLED: ws_stale_conclusion_published_unmarked,
 ws_derived_state_cached, ws_profile_serves_recorded_not_derived_state (re-anchored).
 Battery 1331/1331, live proof 34/34.
+
+## MU-FINAL-01 §089 — the final gate caught a defect in my own tests (2026-09-17)
+
+The first final gate run FAILED, and not intermittently: all three runs failed identically with
+`ran=1339, matched=1336`. The battery passed when run directly, so the fault was in the gate's stricter
+accounting — which is exactly what that accounting exists for.
+
+Cause: **my new test files leaked open file handles.** `open(...).read()` without closing produced
+`ResourceWarning: unclosed file` lines in verbose output, which broke the one-result-line-per-test invariant
+the gate checks (§061: VACUOUS PASS != PROOF — a run whose result lines cannot be accounted for is not a
+verified run).
+
+Fixed with `with open(...)` in `test_cross_surface_consistency.py` and `test_temporal_and_firewalls.py`.
+Verified the gate's own arithmetic directly: ran=1339, matched=1339, zero ResourceWarnings, OK present.
+
+This is the third guard in this programme to fire on the builder rather than the product (after the frozen
+public surface and the mutant-anchor check), and the third time the right response was to fix my work rather
+than loosen the check.

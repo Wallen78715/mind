@@ -153,8 +153,10 @@ class MisAttachedAnalysisVisibilityTests(unittest.TestCase):
         from mind_workstation.projects import ProjectRegistry
         self.c = create_app().test_client()
         here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        self.orig = open(os.path.join(here, "rehearsal/fixtures/adversary.fountain"), "rb").read()
-        self.rev = open(os.path.join(here, "rehearsal/fixtures/adversary_rev2.fountain"), "rb").read()
+        with open(os.path.join(here, "rehearsal/fixtures/adversary.fountain"), "rb") as fh:
+            self.orig = fh.read()
+        with open(os.path.join(here, "rehearsal/fixtures/adversary_rev2.fountain"), "rb") as fh:
+            self.rev = fh.read()
         r = self.c.post("/projects/new",
                         data={"name": "adv", "screenplay": (io.BytesIO(self.orig), "adversary.fountain")},
                         content_type="multipart/form-data")
@@ -228,8 +230,10 @@ class MisAttachedAnalysisTests(unittest.TestCase):
         from mind_workstation.projects import ProjectRegistry
         os.environ["MIND_WORKSTATION_HOME"] = tempfile.mkdtemp(prefix="misattach-")
         here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        first = open(os.path.join(here, "rehearsal/fixtures/adversary.fountain"), "rb").read()
-        rev = open(os.path.join(here, "rehearsal/fixtures/adversary_rev2.fountain"), "rb").read()
+        with open(os.path.join(here, "rehearsal/fixtures/adversary.fountain"), "rb") as fh:
+            first = fh.read()
+        with open(os.path.join(here, "rehearsal/fixtures/adversary_rev2.fountain"), "rb") as fh:
+            rev = fh.read()
         c = create_app().test_client()
         r = c.post("/projects/new", data={"name": "adv", "screenplay": (io.BytesIO(first), "adversary.fountain")},
                    content_type="multipart/form-data")
