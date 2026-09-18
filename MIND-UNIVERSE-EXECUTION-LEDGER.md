@@ -2030,3 +2030,34 @@ ws_shotlist_silent_empty_import, ws_shotlist_infers_coverage). Live proof extend
 with a declared mapping; unknown scene refused). Battery 1226/1226.
 
 Remaining in this programme: Step 3, coverage reasoning.
+
+## MU-PRODUCTION-01 Step 3 — coverage reasoning (2026-09-17)
+
+The last step of the scoping plan, and the only genuinely NEW intelligence in the programme — so its epistemic
+care mattered most. `queries.coverage_view()` compares recorded shots against the scenes and characters.
+
+**THREE STATES, TWO OF WHICH ARE UNKNOWN**, because most of the time MIND simply has not been told:
+  * `UNKNOWN_NOTHING_ENTERED` — no shots recorded for the scene. The common case; it means nobody entered
+    data, NOT that the scene is uncovered.
+  * `UNKNOWN_SUBJECTS_NOT_RECORDED` — shots exist but none names who is in them, so character coverage is
+    unknowable ("a wide shot may cover everyone").
+  * `OBSERVED` — shots exist AND name their subjects. Only here can MIND say anything, and a character with no
+    shot naming them is a POSSIBLE gap (an observation about what is on record), never a verdict.
+
+Verified end to end: S1 (shots naming ALEX) -> OBSERVED, SAM a possible gap; S2 (shots, no subjects) ->
+UNKNOWN_SUBJECTS_NOT_RECORDED with NO gap claimed; S3 (no shots) -> UNKNOWN_NOTHING_ENTERED. A character named
+in a two-shot is correctly not a gap.
+
+**A REAL GAP IN MY OWN WORK, caught by checking rather than assuming.** I built coverage reasoning that the
+import route could not feed: the shotlist route mapped only scene/label/size/movement, so `subjects` never
+reached the ingestor and coverage could NEVER reach OBSERVED through the product. Fixed by adding the subjects
+column to the route and the form, with an honest note: "Without a subjects column MIND cannot say anything
+about character coverage, and will report it as unknown rather than guess."
+
+**A TEST-DESIGN LESSON, third occurrence.** Asserting the token "uncovered" is absent kept failing against
+MIND's own PROMISES not to claim it ("does not infer that the scene is uncovered", "never a verdict that a
+scene is uncovered"). Replaced token-absence assertions with a shared helper that tests the real property:
+every occurrence must sit inside an explicit negation, never a bare claim.
+
+6 new tests (137 in the workstation suite), 2 new mutants ALL KILLED (ws_coverage_treats_no_shots_as_a_gap,
+ws_coverage_guesses_without_subjects). Battery 1232/1232. **MU-PRODUCTION-01 steps 1-3 complete.**

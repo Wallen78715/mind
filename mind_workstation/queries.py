@@ -541,3 +541,71 @@ def blast_radius_view(P, node_id, max_hops=3):
             "rights_requirements": br.get("rights_requirements", 0),
             "review_decisions": br.get("review_decisions", 0),
             "truth": br.get("truth"), "note": br.get("note")}
+
+
+# -- MU-PRODUCTION-01 Step 3: coverage reasoning -------------------------------------------------
+COVERAGE_UNKNOWN_NO_SHOTS = "UNKNOWN_NOTHING_ENTERED"
+COVERAGE_UNKNOWN_NO_SUBJECTS = "UNKNOWN_SUBJECTS_NOT_RECORDED"
+COVERAGE_OBSERVED = "OBSERVED"
+
+
+def coverage_view(P):
+    """Compare recorded shots against the scenes and characters in the screenplay.
+
+    This is the only genuinely NEW intelligence in MU-PRODUCTION-01, so its epistemic care matters most.
+    Three states, and TWO of them are UNKNOWN — because most of the time MIND simply has not been told:
+
+      UNKNOWN_NOTHING_ENTERED      no shots recorded for the scene. This is the common case and it means
+                                   nobody entered data. It does NOT mean the scene is uncovered, and MIND
+                                   must never say it is.
+      UNKNOWN_SUBJECTS_NOT_RECORDED shots exist for the scene but none names who is in them. Character
+                                   coverage is then unknowable — a wide shot may well cover everyone.
+      OBSERVED                     shots exist AND name their subjects. Only here can MIND say anything,
+                                   and even then a character with no shot naming them is a POSSIBLE gap
+                                   (an observation about what was recorded), never a verdict: a wide shot
+                                   may already cover them, and a character can be present without needing
+                                   their own setup.
+
+    Nothing here is a schedule, a budget or an instruction. MIND reports what is on record.
+    """
+    shots_by_scene = {}
+    for sh in P.camera._load("shots").values():
+        shots_by_scene.setdefault(sh["scene_ref"], []).append(sh)
+
+    def _name(eid):
+        try:
+            return P.universe.entity(eid)["display_name"]
+        except Exception:
+            return eid
+
+    rows, observed, unknown = [], 0, 0
+    for sc in sorted(P.report("scenes")["scenes"], key=lambda s: s["screen_order"]):
+        shots = shots_by_scene.get(sc["scene_ref"], [])
+        present = list(sc["characters"])
+        if not shots:
+            rows.append({"scene_ref": sc["scene_ref"], "heading": sc["heading"], "state": COVERAGE_UNKNOWN_NO_SHOTS,
+                         "shots": 0, "characters_present": len(present), "possible_gaps": [],
+                         "why": "no shots recorded for this scene — nothing has been entered"})
+            unknown += 1
+            continue
+        subjects = set()
+        for sh in shots:
+            subjects.update(sh.get("subjects") or [])
+        if not subjects:
+            rows.append({"scene_ref": sc["scene_ref"], "heading": sc["heading"], "state": COVERAGE_UNKNOWN_NO_SUBJECTS,
+                         "shots": len(shots), "characters_present": len(present), "possible_gaps": [],
+                         "why": "shots are recorded but none names who is in them — a wide shot may cover everyone"})
+            unknown += 1
+            continue
+        gaps = [_name(c) for c in present if c not in subjects]
+        rows.append({"scene_ref": sc["scene_ref"], "heading": sc["heading"], "state": COVERAGE_OBSERVED,
+                     "shots": len(shots), "characters_present": len(present), "possible_gaps": gaps,
+                     "sizes": sorted({sh.get("size") or "UNKNOWN" for sh in shots}),
+                     "why": "shots are recorded and name their subjects"})
+        observed += 1
+    return {"scenes": rows, "observed_scenes": observed, "unknown_scenes": unknown,
+            "possible_gap_count": sum(len(r["possible_gaps"]) for r in rows),
+            "truth": "OBSERVATION" if observed else "UNKNOWN",
+            "note": ("coverage is reported only where shots were recorded AND name their subjects; everywhere "
+                     "else it is UNKNOWN. A possible gap is an observation about what is on record, never a "
+                     "verdict that a scene is uncovered.")}

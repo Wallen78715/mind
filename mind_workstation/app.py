@@ -458,7 +458,7 @@ def create_app(workstation_home=None):
             return render_template("error.html", title="Unsupported file type",
                                    detail="Shot lists are imported as CSV (.csv) only."), 400
         mapping = {}
-        for field in ("scene", "label", "size", "movement"):
+        for field in ("scene", "label", "size", "movement", "subjects"):
             col = (request.form.get("col_" + field) or "").strip()
             if col:
                 mapping[field] = col
@@ -510,7 +510,7 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         node = request.args.get("blast")
         return render_template("production.html", project=rec, prod=q.production_view(P),
-                               shotlist=q.shotlist_view(P, rec),
+                               shotlist=q.shotlist_view(P, rec), coverage=q.coverage_view(P),
                                blast=q.blast_radius_view(P, node) if node else None, blast_node=node)
 
     @app.get("/projects/<project_id>/sound")

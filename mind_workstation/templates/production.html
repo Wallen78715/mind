@@ -93,6 +93,10 @@ your decision, not its.</p>
   <label>Shot label column (required)</label><input type="text" name="col_label" placeholder="e.g. Shot" required>
   <label>Size column (optional)</label><input type="text" name="col_size" placeholder="e.g. Size">
   <label>Movement column (optional)</label><input type="text" name="col_movement" placeholder="e.g. Move">
+  <label>Subjects column (optional &mdash; who is in the shot)</label>
+  <input type="text" name="col_subjects" placeholder="e.g. Who">
+  <p class="muted">Without a subjects column MIND cannot say anything about character coverage, and will
+  report it as unknown rather than guess.</p>
   <button type="submit">Import shot list</button>
 </form>
 
@@ -104,4 +108,36 @@ your decision, not its.</p>
 <p class="muted">A scene with no recorded shots means <strong>nothing has been entered for it</strong> &mdash;
 MIND does not infer that the scene is uncovered, because it has no way to know.</p>
 {% endif %}
+
+<h3>Coverage</h3>
+{% if coverage.observed_scenes %}
+<p><span class="pill">{{ coverage.observed_scenes }} scene(s) with subject-named shots</span>
+  {% if coverage.unknown_scenes %}<span class="pill off">{{ coverage.unknown_scenes }} unknown</span>{% endif %}
+  {% if coverage.possible_gap_count %}<span class="pill warn">{{ coverage.possible_gap_count }} possible gap(s)</span>{% endif %}</p>
+{% else %}
+<p><span class="pill off">coverage unknown</span></p>
+{% endif %}
+<table>
+  <tr><th>Scene</th><th>Shots</th><th>What MIND can say</th></tr>
+  {% for r in coverage.scenes %}
+  <tr>
+    <td>{{ r.heading }}</td>
+    <td>{{ r.shots }}</td>
+    <td>
+      {% if r.state == "OBSERVED" %}
+        {% if r.possible_gaps %}
+          <span class="pill warn">possible gap</span> no recorded shot names {{ r.possible_gaps|join(", ") }}
+        {% else %}
+          every character present is named in a recorded shot
+        {% endif %}
+      {% else %}
+        <span class="pill off">unknown</span> {{ r.why }}
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="muted">{{ coverage.note }}</p>
+<p class="muted">MIND will not tell you a scene is uncovered. A wide shot may already cover a character, and a
+character can be in a scene without needing their own setup &mdash; those are your calls, not MIND's.</p>
 {% endblock %}

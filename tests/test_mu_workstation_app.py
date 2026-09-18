@@ -1142,6 +1142,21 @@ class DraftSurfaceTests(_Base):
         self.assertIn("No new drafts imported yet", body)
 
 
+def _uncovered_claims_are_all_negated(body):
+    """The word "uncovered" legitimately appears in MIND's PROMISES not to claim it. Asserting the token is
+    absent is the wrong test (it has produced three false failures). The real property: every occurrence must
+    sit inside a negating statement, never a bare claim that a scene IS uncovered."""
+    import re as _re
+    flat = _re.sub(r"\s+", " ", body.lower())
+    negations = ("does not infer that the scene is uncovered",
+                 "never a verdict that a scene is uncovered",
+                 "will not tell you a scene is uncovered")
+    stripped = flat
+    for n in negations:
+        stripped = stripped.replace(n, "")
+    return "uncovered" not in stripped, flat
+
+
 class ProductionDeskTests(_Base):
     """MU-PRODUCTION-01 Step 1. The production engines were BUILT and working but unreachable — friction,
     impossible, blast_radius and decisions_report were referenced zero times in the workstation. This desk
@@ -1328,9 +1343,8 @@ class ShotlistImportTests(_Base):
         self._import(pid, {"col_scene": "Scene", "col_label": "Shot"})
         body = self.c.get("/projects/%s/production" % pid).data.decode()
         self.assertIn("nothing has been entered for it", body)
-        # "uncovered" appears ONLY inside the explicit promise not to infer it
-        self.assertIn("does not infer that the scene is uncovered", body)
-        self.assertEqual(body.lower().count("uncovered"), 1)
+        ok, _flat = _uncovered_claims_are_all_negated(body)
+        self.assertTrue(ok, "MIND claimed a scene is uncovered outside an explicit negation")
         for claim in ("missing coverage", "not covered", "coverage gap"):
             self.assertNotIn(claim, body.lower(), "MIND inferred a coverage problem from an absence of entries")
 
@@ -1361,3 +1375,84 @@ class ShotlistImportTests(_Base):
                         content_type="multipart/form-data", headers=self.LOCAL)
         self.assertEqual(r.status_code, 400)
         self.assertNotIn(b"Traceback", r.data)
+
+
+class CoverageReasoningTests(_Base):
+    """MU-PRODUCTION-01 Step 3 — the only genuinely NEW intelligence in this programme, so its epistemic care
+    matters most. TWO of the three states are UNKNOWN, because most of the time MIND simply has not been told.
+    Absence of shot entries must NEVER become a finding."""
+
+    SCREENPLAY = b"INT. STUDY - NIGHT\n\nALEX\nA.\n\nSAM\nB.\n\nEXT. DOCK - DAY\n\nSAM\nC.\n"
+    LOCAL = {"Origin": "http://127.0.0.1:5055"}
+
+    def _project(self, csv=None, mapping=None):
+        import io
+        r = self.import_project("cov", self.SCREENPLAY, "p.fountain")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        if csv is not None:
+            data = {"shotlist": (io.BytesIO(csv), "d.csv")}
+            data.update(mapping or {})
+            self.c.post("/projects/%s/shotlist" % pid, data=data,
+                        content_type="multipart/form-data", headers=self.LOCAL)
+        return pid
+
+    def _coverage(self, pid):
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        from mind_workstation import queries as q
+        rec = ProjectRegistry().get(pid)
+        return q.coverage_view(MindPlatform(rec["runtime_root"], rec["project_id"]))
+
+    def test_no_shots_is_unknown_never_a_finding(self):
+        from mind_workstation import queries as q
+        cv = self._coverage(self._project())
+        self.assertTrue(cv["scenes"])
+        for row in cv["scenes"]:
+            self.assertEqual(row["state"], q.COVERAGE_UNKNOWN_NO_SHOTS)
+            self.assertEqual(row["possible_gaps"], [])
+        self.assertEqual(cv["possible_gap_count"], 0)
+        self.assertEqual(cv["truth"], "UNKNOWN", "with nothing entered, coverage truth must be UNKNOWN")
+
+    def test_shots_without_subjects_leave_character_coverage_unknown(self):
+        from mind_workstation import queries as q
+        pid = self._project(b"Scene,Shot,Size\nS1,wide,WS\n",
+                            {"col_scene": "Scene", "col_label": "Shot", "col_size": "Size"})
+        cv = self._coverage(pid)
+        s1 = [r for r in cv["scenes"] if r["scene_ref"] == "S1"][0]
+        self.assertEqual(s1["state"], q.COVERAGE_UNKNOWN_NO_SUBJECTS)
+        self.assertEqual(s1["possible_gaps"], [],
+                         "a gap was claimed even though no shot records who is in it")
+        self.assertIn("wide shot may cover everyone", s1["why"])
+
+    def test_possible_gap_only_where_subjects_are_recorded(self):
+        from mind_workstation import queries as q
+        pid = self._project(b"Scene,Shot,Size,Who\nS1,wide,WS,ALEX\n",
+                            {"col_scene": "Scene", "col_label": "Shot", "col_size": "Size", "col_subjects": "Who"})
+        cv = self._coverage(pid)
+        s1 = [r for r in cv["scenes"] if r["scene_ref"] == "S1"][0]
+        s2 = [r for r in cv["scenes"] if r["scene_ref"] == "S2"][0]
+        self.assertEqual(s1["state"], q.COVERAGE_OBSERVED)
+        self.assertEqual(s1["possible_gaps"], ["SAM"])
+        self.assertEqual(s2["state"], q.COVERAGE_UNKNOWN_NO_SHOTS, "an unentered scene must stay UNKNOWN")
+
+    def test_a_character_named_in_a_shot_is_not_a_gap(self):
+        pid = self._project(b"Scene,Shot,Size,Who\nS1,two shot,WS,ALEX;SAM\n",
+                            {"col_scene": "Scene", "col_label": "Shot", "col_size": "Size", "col_subjects": "Who"})
+        s1 = [r for r in self._coverage(pid)["scenes"] if r["scene_ref"] == "S1"][0]
+        self.assertEqual(s1["possible_gaps"], [], "a character named in a recorded shot was called a gap")
+
+    def test_the_desk_never_declares_a_scene_uncovered(self):
+        pid = self._project(b"Scene,Shot,Size,Who\nS1,wide,WS,ALEX\n",
+                            {"col_scene": "Scene", "col_label": "Shot", "col_size": "Size", "col_subjects": "Who"})
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        self.assertIn("will not tell you a scene is uncovered", body)
+        self.assertIn("possible gap", body)
+        ok, flat = _uncovered_claims_are_all_negated(body)
+        self.assertTrue(ok, "the coverage surface claimed a scene IS uncovered")
+        for verdict in ("must shoot", "you need a", "missing shot", "coverage gap"):
+            self.assertNotIn(verdict, flat, "the coverage surface stated a verdict: %r" % verdict)
+
+    def test_coverage_note_states_its_own_limits(self):
+        cv = self._coverage(self._project())
+        self.assertIn("never a verdict", cv["note"])
+        self.assertIn("UNKNOWN", cv["note"])
