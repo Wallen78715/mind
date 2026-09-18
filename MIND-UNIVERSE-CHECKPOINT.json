@@ -3183,6 +3183,27 @@
    "packet": "MU-CONNECT-01 follow-up \u2014 an unreachable page shipped and fixed; fact pack reconciled",
    "self_audit": "PASS",
    "status": "FOLLOW-UP \u2014 bound by gate + self-audit; product candidate remains 91d9a6c"
+  },
+  {
+   "added": {
+    "intents_matches_everything": "KILLED \u2014 interpreter made to match every question (routing correctness)",
+    "nullprovider_claims_configured": "KILLED \u2014 NullProvider made to claim a model IS configured",
+    "projects_get_ignores_project_id": "KILLED \u2014 registry made to return another project (isolation)"
+   },
+   "at": "f2b401a",
+   "audited": "43 product modules: 37 had at least one mutant, 6 had none",
+   "deliberately_not_done": "mutants on mind_language/cli.py (thin wrapper already exercised by subprocess tests) and the two demo fixtures \u2014 a mutant on a fixture breaks many tests at once and carries little information; padding the registry would look better and prove less",
+   "gate": {
+    "digest": "4e88e9ac48104dbc",
+    "note": "digest IDENTICAL to before the audit \u2014 proof was added, behaviour unchanged",
+    "pass": true,
+    "runs": 3,
+    "tests": 1272
+   },
+   "generated_at": 1789750823.953274,
+   "honest_result": "no defect: the existing tests already detect breakage in all three modules. What was missing was the PROOF, which these mutants now supply. A weaker finding than earlier passes, reported as such.",
+   "packet": "MU-MUTANT-COVERAGE-AUDIT \u2014 which modules had nothing proving their tests work",
+   "status": "AUDIT \u2014 bound by gate; product candidate remains 91d9a6c; NO DEFECT FOUND"
   }
  ],
  "defects": {
