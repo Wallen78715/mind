@@ -3308,6 +3308,34 @@
    "status": "CHECKPOINT \u2014 bound by gate; builder-verified; not independently audited",
    "tests_added": 4,
    "what_that_enabled": "the workstation already knows which propositions a character has acquisitions for; passing exactly those is evidenced, not guessed, and yields a real arc with NO new data entry"
+  },
+  {
+   "at": "a299377",
+   "defect": {
+    "fix": "MindPlatform.reveal_secret() writes both, at the level that owns both engines rather than coupling them; without a scene_ref MIND states 'story time only' rather than half-recording",
+    "guard": "plat_reveal_skips_screen_order_ledger \u2014 KILLED",
+    "what": "secret_status reported the audience KNOWS while reveal_report reported DOES_NOT_KNOW about the SAME reveal",
+    "why": "MIND keeps two audience ledgers deliberately (knowledge=story time, film=screen order, because a film can reveal out of chronological order), but KnowledgeEngine.reveal(to_audience=True) can only write the story-time one \u2014 the knowledge engine holds no film reference, by design"
+   },
+   "found": "a complete secrets subsystem (define_secret/reveal/secret_status/reveal_report) exercised ONLY by the demo fixture \u2014 secret_status and reveal_report had ZERO references anywhere, so every demo project carried invisible secret data",
+   "gate": {
+    "digest": "ff014ca5695b58fc",
+    "pass": true,
+    "runs": 3,
+    "tests": 1299
+   },
+   "generated_at": 1789759930.8612974,
+   "guards_that_fired_on_me": [
+    "test_surface_is_versioned_and_frozen refused the new public operation until declared deliberately \u2014 PLATFORM_API_VERSION 1.2.0 -> 1.3.0 (additive), frozen list updated with the reason",
+    "test_all_mu_mutant_anchors_exist_in_source caught the surface-drift mutant still anchored on 1.2.0"
+   ],
+   "honesty_rule": "'MIND does not infer that a character must have guessed \u2014 silence is not knowledge', guarded by ws_secrets_infer_unrecorded_knowledge",
+   "live_proof": "34/34",
+   "packet": "MU-SECRET-01 \u2014 secrets surfaced; a two-ledger audience inconsistency found and fixed",
+   "platform_api_version": "1.3.0",
+   "status": "CHECKPOINT \u2014 bound by gate; builder-verified; not independently audited",
+   "surface": "GET /projects/<id>/secrets \u2014 who knows, falsely believes, suspects, is in the dark, whether the audience knows, and where it breaks",
+   "tests_added": 10
   }
  ],
  "defects": {
