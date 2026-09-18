@@ -2474,3 +2474,35 @@ lie this surface could tell. `ws_arc_implies_a_complete_character_arc` reduces t
 4 new tests (167 in the workstation suite): the arc derives the false-belief step and the learning step; the
 surface declares its scope; only the character's OWN propositions are walked (Mara 1, Declan 2); and a
 character with no knowledge records says so. Battery 1293/1293, live proof 34/34.
+
+## MU-SECRET-01 — the secrets subsystem surfaced, and a real ledger inconsistency fixed (2026-09-17)
+
+**Found:** MIND has a complete secrets subsystem — `define_secret`, `reveal`, `secret_status`, `reveal_report`
+— giving exactly what a filmmaker tracks: who holds a secret, who is in the dark, whether the audience knows,
+and where it breaks. It was exercised ONLY by the demo fixture. `secret_status` and `reveal_report` had ZERO
+references anywhere. **Every demo project has carried invisible secret data since the demo was written.**
+
+**A CONFIRMED DEFECT found while probing it.** MIND keeps two audience ledgers on purpose — knowledge tracks
+STORY time, film tracks SCREEN order, because a film can reveal to the audience out of chronological order.
+But `KnowledgeEngine.reveal(to_audience=True)` writes only the story-time ledger: the knowledge engine holds no
+film reference, by design. The result was two surfaces contradicting each other about the SAME reveal —
+`secret_status` said the audience KNOWS while `reveal_report` said DOES_NOT_KNOW.
+
+FIX at the level that owns both engines, not by coupling them: `MindPlatform.reveal_secret()` writes both
+ledgers. Verified: reveal_report now reads DOES_NOT_KNOW -> KNOWS, agreeing with secret_status. Without a
+scene_ref there is no screen position, and MIND says so ("story time only") rather than silently recording half
+the truth.
+
+**Two frozen guards fired on me, and both were right.** `test_surface_is_versioned_and_frozen` refused the new
+public operation until it was declared deliberately — so PLATFORM_API_VERSION went 1.2.0 -> **1.3.0** (additive)
+with the frozen operations list updated and the reason recorded, rather than letting the public surface drift.
+Then `test_all_mu_mutant_anchors_exist_in_source` caught the surface-drift mutant still anchored on "1.2.0".
+Both are exactly the discipline these guards exist for.
+
+**Surface:** `GET /projects/<id>/secrets`, linked from the project home — per secret: the fact, who knows, who
+falsely believes, who suspects, who is in the dark, whether the audience knows, and where it breaks. Honesty
+rule: "MIND does not infer that a character 'must have guessed' — silence is not knowledge", mutation-guarded
+by `ws_secrets_infer_unrecorded_knowledge` (which empties the in-the-dark list, i.e. treats silence as
+knowledge).
+
+10 new tests (173 in the workstation suite), 2 new mutants KILLED. Battery 1299/1299, live proof 34/34.

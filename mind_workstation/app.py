@@ -364,6 +364,16 @@ def create_app(workstation_home=None):
             abort(404)
         return render_template("who_knows.html", project=rec, scene_ref=scene_ref, result=q.who_knows_what(P, scene_ref))
 
+    @app.get("/projects/<project_id>/secrets")
+    def secrets(project_id):
+        """MU-SECRET-01: the secrets subsystem was built and exercised only by the demo fixture — no surface
+        ever showed it, so every demo project carried invisible secret data."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        return render_template("secrets.html", project=rec, view=q.secrets_view(_platform(rec)))
+
     @app.get("/projects/<project_id>/objects")
     def objects(project_id):
         try:

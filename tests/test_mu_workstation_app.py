@@ -1853,3 +1853,87 @@ class CharacterArcSurfaceTests(_Base):
         view = q.character_arc_view(P, entity["entity_id"])
         self.assertEqual(view["changes"], [])
         self.assertEqual(view["propositions_tracked"], 0)
+
+
+class SecretsSurfaceTests(_Base):
+    """MU-SECRET-01. The secrets subsystem was built, works, and was exercised ONLY by the demo fixture —
+    `secret_status` and `reveal_report` had zero references anywhere. Every demo project has carried invisible
+    secret data since the demo was written."""
+
+    def _demo(self):
+        r = self.c.post("/demo", follow_redirects=False)
+        return r.headers["Location"].rsplit("/", 1)[-1]
+
+    def test_the_demos_invisible_secret_is_now_visible(self):
+        pid = self._demo()
+        body = self.c.get("/projects/%s/secrets" % pid).data.decode()
+        self.assertIn("Secrets", body)
+        self.assertIn("in the dark", body)
+
+    def test_who_knows_and_who_does_not_are_both_shown(self):
+        from mind_workstation import queries as q
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._demo()
+        rec = ProjectRegistry().get(pid)
+        view = q.secrets_view(MindPlatform(rec["runtime_root"], rec["project_id"]))
+        self.assertTrue(view["secrets"], "the demo defines a secret; none was reported")
+        s = view["secrets"][0]
+        self.assertTrue(s["knowers"], "nobody is shown as knowing the secret")
+        self.assertIn("audience", s)
+
+    def test_silence_is_not_treated_as_knowledge(self):
+        pid = self._demo()
+        body = self.c.get("/projects/%s/secrets" % pid).data.decode()
+        self.assertIn("silence is not knowledge", body)
+        self.assertIn("does not infer", body)
+
+    def test_secrets_is_linked_from_the_project_home(self):
+        pid = self._demo()
+        self.assertIn(b"/secrets", self.c.get("/projects/%s" % pid).data)
+
+
+class SecretRevealLedgerConsistencyTests(_Base):
+    """A CONFIRMED defect: MIND keeps two audience ledgers on purpose (knowledge = story time, film = screen
+    order), but `KnowledgeEngine.reveal(to_audience=True)` could only write the story-time one — the knowledge
+    engine holds no film reference by design. So `secret_status` reported the audience KNOWS while
+    `reveal_report` reported DOES_NOT_KNOW about the SAME reveal: two surfaces contradicting each other.
+
+    `MindPlatform.reveal_secret()` owns both engines and writes both."""
+
+    def _story(self):
+        import tempfile
+        from mind_universe.platform import MindPlatform
+        from mind_universe.epistemic import make_provenance
+        P = MindPlatform(tempfile.mkdtemp(), "reveal-%d" % id(self))
+        P.ingest("Title: T\n\nINT. A - DAY\n\nMARA\nOne.\n\nINT. B - DAY\n\nDECLAN\nTwo.\n", name="t.fountain")
+        P.register_source("n:", "NOTES", "1", "a", family_prefix=True)
+        pv = make_provenance("n:s", "NOTES", "reveal", "1", "x", source_family="n:")
+        sc = sorted(P.report("scenes")["scenes"], key=lambda s: s["screen_order"])
+        for s in sc:
+            P.anchor(s["scene_ref"], float(s["screen_order"]), "n:s")
+        nm = {P.universe.entity(x)["display_name"]: x for s in sc for x in s["characters"]}
+        P.universe.assert_fact(nm["MARA"], "P", "V", pv, valid_from=1.0)
+        prop = P.knowledge.proposition(nm["MARA"], "P", "V")
+        P.knowledge.acquire(nm["MARA"], prop, "KNOWS", "OBSERVATION", 1.0, "n:s#1", pv)
+        sec = P.knowledge.define_secret(prop, [nm["MARA"]], 1.0, pv, "the thing")
+        return P, sc, nm, prop, sec["secret_id"]
+
+    def test_platform_reveal_keeps_both_audience_ledgers_consistent(self):
+        P, sc, nm, prop, sid = self._story()
+        out = P.reveal_secret(sid, nm["DECLAN"], 2.0, "CONVERSATION", nm["MARA"], "n:s",
+                              scene_ref=sc[1]["scene_ref"], to_audience=True)
+        self.assertTrue(out["audience_screen_order_recorded"])
+        self.assertEqual(P.knowledge.audience_knows(prop, 3.0)["state"], "KNOWS")
+        self.assertEqual(P.knowledge.secret_status(sid, 3.0, [nm["MARA"], nm["DECLAN"]])["audience"], "KNOWS")
+        report = P.film.reveal_report(sid, sc[1]["scene_ref"])
+        self.assertEqual(report["audience_after"], "KNOWS",
+                         "reveal_report still contradicts secret_status about the same reveal")
+
+    def test_without_a_scene_ref_mind_says_the_screen_position_is_missing(self):
+        """Honest degradation: no scene_ref means no screen position, and MIND says so rather than silently
+        recording half the truth."""
+        P, sc, nm, prop, sid = self._story()
+        out = P.reveal_secret(sid, nm["DECLAN"], 2.0, "CONVERSATION", nm["MARA"], "n:s", to_audience=True)
+        self.assertFalse(out["audience_screen_order_recorded"])
+        self.assertIn("story time only", out["note"])

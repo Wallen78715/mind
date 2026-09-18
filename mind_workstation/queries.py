@@ -739,3 +739,50 @@ def character_arc_view(P, character_id):
             "scope_note": ("this is the KNOWLEDGE dimension only — one of seven. The other six need character "
                            "observations that nobody has recorded, so MIND says nothing about them rather "
                            "than implying a complete arc.")}
+
+
+def secrets_view(P):
+    """MU-SECRET-01: every secret on record — who holds it, who is in the dark, whether the audience knows,
+    and where it breaks. The secrets subsystem was built and exercised only by the demo fixture; no surface
+    ever showed it, so every demo project carried invisible secret data.
+
+    Reports at the LATEST anchored moment. Composition only; states are the engine's."""
+    scenes = sorted((s for s in P.report("scenes")["scenes"] if s["story_time"] is not None),
+                    key=lambda s: s["story_time"])
+    at = scenes[-1]["story_time"] if scenes else None
+    headings = {s["scene_ref"]: s["heading"] for s in P.report("scenes")["scenes"]}
+    everyone = [c["id"] for c in character_catalogue(P)]
+
+    def _name(eid):
+        try:
+            return P.universe.entity(eid)["display_name"]
+        except Exception:
+            return eid
+
+    out = []
+    for sid, sec in sorted(P.knowledge._load("secrets").items()):
+        if at is None:
+            out.append({"secret_id": sid, "label": sec.get("label"), "unanchored": True,
+                        "why": "no scene is anchored, so MIND cannot place who knows this when"})
+            continue
+        st = P.knowledge.secret_status(sid, at, everyone)
+        reveals = []
+        for r in sec.get("reveals") or []:
+            reveals.append({"to": _name(r.get("to")), "from": _name(r.get("from")),
+                            "scene_ref": r.get("scene_ref"),
+                            "heading": headings.get(r.get("scene_ref"), r.get("scene_ref") or "—"),
+                            "pathway": str(r.get("pathway", "")).lower()})
+        prop = sec.get("proposition") or {}
+        out.append({
+            "secret_id": sid, "label": sec.get("label"), "unanchored": False,
+            "fact": "%s = %s" % (str(prop.get("predicate", "")).lower().replace("_", " "),
+                                 str(prop.get("value", "")).lower().replace("_", " ")),
+            "knowers": [_name(c) for c in st.get("knowers") or []],
+            "suspecters": [_name(c) for c in st.get("suspecters") or []],
+            "false_believers": [_name(c) for c in st.get("false_believers") or []],
+            "in_the_dark": [_name(c) for c in st.get("non_knowers") or []],
+            "audience": str(st.get("audience", "UNKNOWN")).lower().replace("_", " "),
+            "reveals": reveals, "still_secret": not reveals})
+    return {"secrets": out, "at": at, "count": len(out), "truth": "DERIVED_VIEW" if at is not None else "UNKNOWN",
+            "note": ("who knows a secret is computed from recorded acquisitions at the latest anchored moment. "
+                     "MIND does not infer that a character 'must have guessed' — silence is not knowledge.")}

@@ -16,7 +16,10 @@ from mind_universe.platform import MindPlatform, ModelNotConfigured, PLATFORM_AP
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLE = "Title: THE HARBOUR KEY\n\nINT. HARBOUR OFFICE - NIGHT\n\nALEX\nWhere is it?\n\nSAM\nWhere you left it.\n\nEXT. HARBOUR - CONTINUOUS\n\nMIRA\nDone?\n"
-FROZEN_OPERATIONS = ["anchor", "doctor", "ingest", "register_ingestor", "register_source", "report", "resolve_evidence", "to_json",
+# 1.3.0 added reveal_secret — an ADDITIVE public operation, declared here deliberately rather than
+# allowed to drift. The frozen list exists so a surface change is a decision, not an accident.
+FROZEN_OPERATIONS = ["anchor", "doctor", "ingest", "register_ingestor", "register_source", "report", "resolve_evidence",
+                     "reveal_secret", "to_json",
                      "validate_bridge_request", "validate_bridge_response", "validate_hz_output"]
 
 

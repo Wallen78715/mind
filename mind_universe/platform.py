@@ -35,7 +35,9 @@ from . import cross_checks as xc, decision_mind as dm, editorial_mind as em, epi
 from . import film_mind as fm, frontier_lab as lab, ingest as ig, ingest_finaldraft as igf, ingest_shotlist as igs, knowledge as kn, meta_mind as mm, meta_mind2 as mm2
 from . import meta_mind3 as mm3, ownership as own, production_mind as pm, runtime_root as rr, staging_mind as sm, universe as uv
 
-PLATFORM_API_VERSION = "1.2.0"   # 1.2.0: additive — Final Draft (FDX) built in as a second screenplay format
+PLATFORM_API_VERSION = "1.3.0"   # 1.3.0: additive — reveal_secret(), which keeps BOTH audience ledgers
+                                 #        (knowledge/story-time and film/screen-order) consistent for one reveal.
+                                 # 1.2.0: additive — Final Draft (FDX) built in as a second screenplay format
 PLATFORM_LAWS = ("CAPTAIN namespace write FORBIDDEN", "HOLLYWOOD ZERO NOT CONNECTED", "Layer III OFF by default; outputs LAB_SIMULATION",
                  "no model provider configured by default (MODEL_NOT_CONFIGURED, never manufactured output)",
                  "every result carries a truth label; every write goes through engine refusals",
@@ -164,6 +166,37 @@ class MindPlatform:
             return {"refused": "evidence id does not resolve; register its source first", "resolution": res, "truth": "UNKNOWN"}
         pv = ep.make_provenance(res["source_id"], "NOTES", self.universe_id, res["version"], "story-time anchor")
         return _jsonable(self.film.anchor_story_time(scene_ref, float(story_time), evidence_id, pv, reason=reason, supersede=supersede))
+
+    def reveal_secret(self, secret_id, to_character, at, pathway, from_character, evidence_id, scene_ref=None,
+                      to_audience=False, reason="secret revealed"):
+        """Reveal a secret, keeping BOTH audience ledgers consistent (MU-SECRET-01).
+
+        MIND keeps two audience ledgers on purpose: the knowledge engine tracks what the audience knows in
+        STORY time, the film engine in SCREEN order — a film can reveal something to the audience out of
+        chronological order, which is exactly why both exist.
+
+        `KnowledgeEngine.reveal(to_audience=True)` can only write the story-time ledger: the knowledge engine
+        holds no film reference, by design. So calling it alone left `secret_status` reporting the audience
+        KNOWS while `reveal_report` reported DOES_NOT_KNOW — two surfaces contradicting each other about the
+        same event. This method owns both engines and writes both, making the correct thing the easy thing."""
+        res = self.evidence.resolve(evidence_id)
+        if res["status"] != "RESOLVED":
+            return {"refused": "evidence id does not resolve; register its source first", "resolution": res,
+                    "truth": "UNKNOWN"}
+        pv = ep.make_provenance(res["source_id"], "NOTES", self.universe_id, res["version"], reason)
+        rec = self.knowledge.reveal(secret_id, to_character, float(at), pathway, from_character, evidence_id,
+                                    pv, scene_ref=scene_ref, to_audience=to_audience)
+        film_recorded = False
+        if to_audience and scene_ref:
+            secret = self.knowledge._load("secrets")[secret_id]
+            self.film.audience_learns(secret["proposition"], scene_ref, pv)
+            film_recorded = True
+        out = dict(rec)
+        out["audience_screen_order_recorded"] = film_recorded
+        if to_audience and not scene_ref:
+            out["note"] = ("the audience was told in story time only: without a scene_ref there is no screen "
+                           "position to record, so screen-order surfaces will not show this reveal")
+        return _jsonable(out)
 
     def report(self, kind, **kw):
         if kind == "scenes":
