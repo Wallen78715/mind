@@ -1,0 +1,176 @@
+{
+ "candidate_branch": "mu-final-01",
+ "platform_api": "1.3.0",
+ "generated_from": "machine-derived counts at the time of writing",
+ "totals": {
+  "battery": 1339,
+  "mutants": 435,
+  "live_proof": "34/34",
+  "web_routes": 42,
+  "nl_intents": 14,
+  "engines": 18
+ },
+ "status_taxonomy": [
+  "PROVEN_INTERNAL",
+  "FUNCTIONAL_INTERNAL",
+  "PARTIAL",
+  "DEFERRED",
+  "BLOCKED_EXTERNAL"
+ ],
+ "claims": [
+  {
+   "claim": "MIND ingests Fountain and Final Draft screenplays",
+   "evidence": "tests/test_mu_ingest*.py, test_format_parity_and_determinism.py; 3 registered ingestors",
+   "proof_type": "TEST + LIVE",
+   "limitation": "no real screenplay has ever been ingested; both parsers are exercised on synthetic material only",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "MIND distinguishes what a CHARACTER knows from what the AUDIENCE knows",
+   "evidence": "test_epistemic_scale.py: 9,900 engine queries, 4,000 grid cells, 0 backward leaks, with positive controls",
+   "proof_type": "TEST + MUTATION",
+   "limitation": "the audience model is a bookkeeping model, not audience psychology",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "A character cannot learn something before it is knowable (no telepathy)",
+   "evidence": "knowledge.acquire refuses: unnamed source, same-instant relay, a source who does not hold it; test_narrative_logic_guarantees.py",
+   "proof_type": "TEST + ENGINE REFUSAL",
+   "limitation": "guarantees the RECORD is coherent; it cannot verify the screenplay itself is",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "Knowledge follows STORY time, not screen order",
+   "evidence": "test_temporal_and_firewalls.py NonlinearChronologyTests (screen 1,2,3 / story 3,1,2)",
+   "proof_type": "TEST",
+   "limitation": "requires scenes to be anchored; unanchored scenes are reported UNKNOWN, never guessed",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "MIND analyses a revision and refuses to carry analysis it cannot justify",
+   "evidence": "draft_carry: CARRIED / NEEDS_REVIEW / MIS_ATTACHED / ORPHANED; adversarial film with a removed scene",
+   "proof_type": "TEST + ADVERSARIAL FIXTURE",
+   "limitation": "scene identity is content-based; entity ids are NOT stable across ingests",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "Analysis a revision made untrustworthy is flagged wherever it appears",
+   "evidence": "test_cross_surface_consistency.py MisAttachedAnalysisTests; mutant ws_misattached_analysis_shown_as_current",
+   "proof_type": "TEST + MUTATION",
+   "limitation": "flagged on the setup/payoff desk; other scene-keyed surfaces would need the same treatment if added",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "A conclusion whose basis is superseded is not served as current",
+   "evidence": "RetractionConsistencyTests incl. a compute-on-read negative control; mutants ws_profile_serves_recorded_not_derived_state, ws_derived_state_cached",
+   "proof_type": "TEST + MUTATION + NEGATIVE CONTROL",
+   "limitation": "history is preserved: the earlier state stays readable at its own story time",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "A conclusion built on an outlived source is marked stale, not published silently",
+   "evidence": "EvidenceRetractionTests; mutant ws_stale_conclusion_published_unmarked",
+   "proof_type": "TEST + MUTATION",
+   "limitation": "detects source-version advancement; it does not detect a source that changed without advancing its version",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "A counterfactual never contaminates canon",
+   "evidence": "CounterfactualIsolationTests: canon byte-identical, main branch only, zero leakage across 10 surfaces and Ask MIND",
+   "proof_type": "TEST + FINGERPRINT",
+   "limitation": "proved for event-removal counterfactuals, the only kind the product offers",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "MIND can tell a sincerely wrong speaker from a possible liar",
+   "evidence": "DormantDialogueIntegrityTests: CONSISTENT / SINCERE_BUT_FALSE / POSSIBLE_LIE_OR_ERROR",
+   "proof_type": "TEST",
+   "limitation": "requires a human to record what a line CLAIMS; ingestion cannot extract claims",
+   "status": "FUNCTIONAL_INTERNAL"
+  },
+  {
+   "claim": "MIND reports a knowledge arc and does not present it as a character arc",
+   "evidence": "CharacterArcSurfaceTests; mutant ws_arc_implies_a_complete_character_arc",
+   "proof_type": "TEST + MUTATION",
+   "limitation": "1 of 7 dimensions is derivable; the other six need recorded observations",
+   "status": "PARTIAL"
+  },
+  {
+   "claim": "MIND proves formal contradictions and refuses to resolve them",
+   "evidence": "OperatorInputPathTests: two hand-entered hard requirements produce a proven contradiction",
+   "proof_type": "TEST + LIVE",
+   "limitation": "only FORMAL domains are reasoned over; real-world pressures are frictions and are not proven",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "MIND never infers coverage from an absence of entries",
+   "evidence": "CoverageReasoningTests: 3 states, 2 of them UNKNOWN; mutant ws_coverage_treats_no_shots_as_a_gap",
+   "proof_type": "TEST + MUTATION",
+   "limitation": "coverage is only observable where shots name their subjects",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "What a person asserts stays distinguishable from what the screenplay says",
+   "evidence": "operator: source family; mutant ws_operator_input_attributed_to_screenplay",
+   "proof_type": "TEST + MUTATION",
+   "limitation": "depends on operators using the product rather than the Python API",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "MIND runs entirely locally and makes no network call",
+   "evidence": "run_local.py binds 127.0.0.1; Host and Origin/Referer validation; no outbound call in the engine",
+   "proof_type": "TEST + CODE AUDIT",
+   "limitation": "a future model adapter WOULD make network calls; that is the operator's choice and is documented",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "No model is configured and MIND is fully useful without one",
+   "evidence": "MODEL_NOT_CONFIGURED; 14 deterministic NL intents answer with NullProvider",
+   "proof_type": "TEST + LIVE",
+   "limitation": "a connected provider may only route and select phrasing; it can never author a fact",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "A non-conforming adapter is refused, never connected",
+   "evidence": "connection conformance probe; mutants conn_connects_without_validating, conn_hz_write_authority_allowed",
+   "proof_type": "TEST + MUTATION",
+   "limitation": "probes the contract's safety rules; it cannot audit what a conforming adapter does internally",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "Captain write cannot be granted by any configuration",
+   "evidence": "FirewallTests; mutant conn_captain_write_not_forbidden",
+   "proof_type": "TEST + MUTATION",
+   "limitation": "none",
+   "status": "PROVEN_INTERNAL"
+  },
+  {
+   "claim": "Hollywood Zero is not connected",
+   "evidence": "doctor() reports NOT CONNECTED; an adapter offering write is REFUSED",
+   "proof_type": "TEST",
+   "limitation": "contract validation is not connection",
+   "status": "BLOCKED_EXTERNAL"
+  },
+  {
+   "claim": "MIND has been independently audited",
+   "evidence": "none",
+   "proof_type": "NONE",
+   "limitation": "NOT CLAIMED \u2014 builder testing is not independent review",
+   "status": "BLOCKED_EXTERNAL"
+  },
+  {
+   "claim": "MIND has been validated by a filmmaker",
+   "evidence": "none",
+   "proof_type": "NONE",
+   "limitation": "NOT CLAIMED",
+   "status": "BLOCKED_EXTERNAL"
+  },
+  {
+   "claim": "MIND is production ready",
+   "evidence": "none",
+   "proof_type": "NONE",
+   "limitation": "NOT CLAIMED \u2014 local, single-user, never run elsewhere",
+   "status": "BLOCKED_EXTERNAL"
+  }
+ ]
+}

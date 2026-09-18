@@ -1,0 +1,118 @@
+{
+ "candidate_branch": "mu-final-01",
+ "platform_api": "1.3.0",
+ "taxonomy": [
+  "PROVEN_CLOSED",
+  "ACCEPTED_LIMITATION",
+  "DEFERRED",
+  "BLOCKED_EXTERNAL",
+  "OPEN"
+ ],
+ "summary": {
+  "ACCEPTED_LIMITATION": 3,
+  "PROVEN_CLOSED": 9,
+  "BLOCKED_EXTERNAL": 3,
+  "DEFERRED": 1
+ },
+ "findings": [
+  {
+   "id": "MU-F-INGEST-QUADRATIC",
+   "finding": "ingest cost grows ~3.8x per doubling (whole-store durable write per record)",
+   "status": "ACCEPTED_LIMITATION",
+   "disposition": "the write buys atomicity, durability and cross-process lost-update protection, all measured (640/640 survive; removing the lock loses 173/200). Bounded at the product boundary (MAX_SHOTLIST_ROWS, MAX_SCREENPLAY_SCENES) so an oversized import is refused in 0.01s instead of hanging. At feature scale (100-200 scenes) it costs 0.6-2.2s."
+  },
+  {
+   "id": "MU-F-SETUP-MISATTACH",
+   "finding": "a revision repointed a scene ref and the setup/payoff desk kept showing the old analysis as current",
+   "status": "PROVEN_CLOSED",
+   "disposition": "found by the adversarial film; fixed via untrustworthy_scene_refs(); mutant ws_misattached_analysis_shown_as_current KILLED"
+  },
+  {
+   "id": "MU-F-STALE-PUBLISHED",
+   "finding": "a conclusion built on an outlived source was published with no marker, against the Meta-Mind's own rule",
+   "status": "PROVEN_CLOSED",
+   "disposition": "fixed via stale_proposition_keys(); mutant ws_stale_conclusion_published_unmarked KILLED"
+  },
+  {
+   "id": "MU-F-DOS-IMPORT",
+   "finding": "a ~600KB 100,000-row CSV hung the workstation from inside the byte cap",
+   "status": "PROVEN_CLOSED",
+   "disposition": "the byte cap was the wrong guard; row/scene bounds added; attack now refused in 0.01s; 2 mutants KILLED"
+  },
+  {
+   "id": "MU-F-CSRF-CANON",
+   "finding": "a cross-site POST wrote canon",
+   "status": "PROVEN_CLOSED",
+   "disposition": "Host + Origin/Referer validation; attack now 403; permanent negative control"
+  },
+  {
+   "id": "MU-F-BRIEFING-500",
+   "finding": "the Executive Briefing 500'd after any draft import",
+   "status": "PROVEN_CLOSED",
+   "disposition": "a removed scene is unplaceable, not a crash; guarded"
+  },
+  {
+   "id": "MU-F-AUDIENCE-LEDGERS",
+   "finding": "secret_status and reveal_report disagreed about the same reveal",
+   "status": "PROVEN_CLOSED",
+   "disposition": "MindPlatform.reveal_secret writes both ledgers; mutant plat_reveal_skips_screen_order_ledger KILLED"
+  },
+  {
+   "id": "MU-F-CEILING-INFLATION",
+   "finding": "the self-knowledge surface inflated MIND's own truth ceiling by miscounting evidence families",
+   "status": "PROVEN_CLOSED",
+   "disposition": "families now come from record provenance; mutant ws_self_knowledge_inflates_ceiling KILLED"
+  },
+  {
+   "id": "MU-F-UNREACHABLE-PAGE",
+   "finding": "/connections was built and linked from nowhere",
+   "status": "PROVEN_CLOSED",
+   "disposition": "linked; SurfaceDiscoverabilityTests asserts all 14 major surfaces are reachable by navigation"
+  },
+  {
+   "id": "MU-F-INPUT-CHAINS",
+   "finding": "four desks displayed state with zero product input path",
+   "status": "PROVEN_CLOSED",
+   "disposition": "governed input paths for frictions, requirements, clearance and observations; 4 mutants KILLED"
+  },
+  {
+   "id": "MU-F-ENTITY-IDS-UNSTABLE",
+   "finding": "entity ids are not stable across ingests",
+   "status": "ACCEPTED_LIMITATION",
+   "disposition": "documented; scene identity is content-based precisely because of it; carry-forward degrades honestly"
+  },
+  {
+   "id": "MU-F-ARC-ONE-DIMENSION",
+   "finding": "only 1 of 7 arc dimensions is derivable without human observation",
+   "status": "ACCEPTED_LIMITATION",
+   "disposition": "the other six now have an input path; the surface states '1 of 7' and is mutation-guarded"
+  },
+  {
+   "id": "MU-F-NO-REAL-SCREENPLAY",
+   "finding": "MIND has never ingested a real screenplay",
+   "status": "BLOCKED_EXTERNAL",
+   "disposition": "requires an authorised screenplay; MU-REALFILM-01 prepared but not executed"
+  },
+  {
+   "id": "MU-F-NO-PROVIDER",
+   "finding": "no model provider is connected",
+   "status": "BLOCKED_EXTERNAL",
+   "disposition": "MIND's side complete and validated; fabricating one is forbidden; NOT blocking any capability"
+  },
+  {
+   "id": "MU-F-NO-AUDIT",
+   "finding": "no independent audit has taken place",
+   "status": "BLOCKED_EXTERNAL",
+   "disposition": "cannot be closed by the builder by rule; assurance package prepared"
+  },
+  {
+   "id": "MU-F-STAGING-STARVED",
+   "finding": "staging/camera engines are rich and almost entirely unreachable",
+   "status": "DEFERRED",
+   "disposition": "would need data entry no filmmaker would plausibly do by hand; recorded in the builder review rather than half-built"
+  }
+ ],
+ "open_findings": [],
+ "can_freeze": true,
+ "freeze_rationale": "no finding is OPEN. Every finding is closed with a mutation-guarded fix, accepted with measured evidence for the tradeoff, deferred with a stated reason, or blocked on a named external input the builder cannot legitimately supply."
+}
