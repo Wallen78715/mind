@@ -2093,3 +2093,29 @@ each is an int.
 ws_self_knowledge_invents_single_score — which invents the vanity score the scorecard deliberately refuses).
 Battery 1238/1238. Engines reached by the product: 11 -> 14 of 18 (remaining: hz and model are BLOCKED by
 external dependencies; firewall/decision are internal).
+
+## MU-META-02 — the natural-language layer catches up with the product (2026-09-17)
+
+An audit of the NL layer (the same derive-don't-assume pattern) found its 11 intents PREDATE everything built
+since MU-MODEL-01: production, coverage and self-knowledge were all unanswerable in natural language even
+though MIND computes them. A filmmaker could ask "what does Alex know?" but not "what's blocking us?",
+"what coverage do we have?" or "what can you prove?".
+
+Added 3 intents (14 total) over already-proven engines, each preserving its source surface's epistemic framing
+EXACTLY — the point being that asking in words must not weaken the rules:
+  * `production_status` — recorded frictions ("observations, not scheduling conclusions; MIND has scheduled
+    nothing"), formal contradiction sets ("MIND explains the contradiction; it will not tell you which
+    requirement to drop"), open decisions ("proposals awaiting you — MIND does not decide");
+  * `coverage_status` — keeps BOTH unknown states and refuses the verdict ("MIND will not tell you a scene is
+    uncovered — that is your call");
+  * `self_knowledge` — the strongest honest class with the engine's reason, the single-source warning, stale
+    records, and "10 dimensions, deliberately no single score"; plus "this describes MIND's own records, not
+    the quality of your film".
+
+Verified the new matchers do NOT steal existing questions (character_knowledge, briefing, who_knows_at_scene,
+explain_knowledge, unresolved_setups all still route correctly) — a test asserts each.
+
+6 new tests (38 in the NL suite), 3 new mutants ALL KILLED: lang_production_drops_scheduling_disclaimer,
+lang_production_resolves_contradiction (makes MIND say "drop the weaker requirement"),
+lang_coverage_claims_uncovered (turns the observation into "these scenes are uncovered").
+Battery 1244/1244. Still MODEL_NOT_CONFIGURED — all three answer deterministically with no provider.

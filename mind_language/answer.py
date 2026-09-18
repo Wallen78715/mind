@@ -183,3 +183,75 @@ def render_story_threads(threads):
         lines.append("  - %s: %s = %s" % (subj, prop["predicate"].lower().replace("_", " "),
                      str(prop["value"]).lower().replace("_", " ")))
     return "\n".join(lines)
+
+
+def render_production_status(prod):
+    """Preserves the production desk's framing exactly: friction is an observation, a contradiction is
+    explained never resolved, and empty means nothing entered."""
+    lines = []
+    if prod["frictions"]:
+        lines.append("Recorded frictions:")
+        for f in prod["frictions"]:
+            where = " (%s)" % f["scene_ref"] if f.get("scene_ref") else ""
+            lines.append("  - %s — %s: %s%s" % (f["intent"], str(f["domain"]).lower(), f["collision"], where))
+        lines.append("These are recorded observations, not scheduling conclusions. MIND has scheduled nothing.")
+    else:
+        lines.append("No frictions recorded — an absence of entries, not evidence of a frictionless shoot.")
+    if prod["impossible"]:
+        lines.append("Formally impossible:")
+        for cs in prod["contradiction_sets"]:
+            lines.append("  - %s cannot have %s = %s at once."
+                         % (cs["subject"], cs["predicate"], " and ".join(cs["conflicting_values"])))
+        lines.append("MIND explains the contradiction; it will not tell you which requirement to drop.")
+    else:
+        lines.append("No formal contradictions among recorded requirements (only formal domains are reasoned over).")
+    if prod["decisions"]:
+        lines.append("Open decisions (proposals awaiting you — MIND does not decide):")
+        for d in prod["decisions"][:8]:
+            lines.append("  - %s [%s]" % (d.get("title"), str(d.get("reversibility") or "unknown").lower().replace("_", " ")))
+    return "\n".join(lines)
+
+
+def render_coverage_status(cov):
+    """Preserves the coverage rule: two of the three states are UNKNOWN, and a gap is never a verdict."""
+    if not cov["observed_scenes"]:
+        return ("MIND cannot say anything about coverage yet: no scene has shots recorded that name who is in "
+                "them. That means nothing has been entered — not that anything is uncovered.")
+    lines = ["Coverage, where MIND can actually speak to it:"]
+    for r in cov["scenes"]:
+        if r["state"] != "OBSERVED":
+            continue
+        if r["possible_gaps"]:
+            lines.append("  - %s: no recorded shot names %s (possible gap)" % (r["heading"], ", ".join(r["possible_gaps"])))
+        else:
+            lines.append("  - %s: every character present is named in a recorded shot" % r["heading"])
+    unknown = cov["unknown_scenes"]
+    if unknown:
+        lines.append("%d scene(s) are UNKNOWN — either no shots are recorded, or the shots do not name who is "
+                     "in them. A wide shot may already cover everyone." % unknown)
+    lines.append("A possible gap is an observation about what is on record. MIND will not tell you a scene is "
+                 "uncovered — that is your call.")
+    return "\n".join(lines)
+
+
+def render_self_knowledge(me):
+    """MIND reporting on its OWN records. Never a score of the film; never a single vanity number."""
+    lines = ["What MIND can honestly claim right now:",
+             "  strongest supported class: %s (%s)" % (str(me["ceiling"]["ceiling"]).lower().replace("_", " "),
+                                                       me["ceiling"]["why"]),
+             "  evidence: %d record(s) across %d independent source famil%s"
+             % (me["diversity"]["records"], me["diversity"]["independent"],
+                "y" if me["diversity"]["independent"] == 1 else "ies")]
+    if me["diversity"]["single_source"]:
+        lines.append("  NOTE: everything traces back to one source, so corroboration here is not independent — "
+                     "MIND will not treat it as though it were.")
+    lines.append("  audit findings: %d" % me["audit"]["count"])
+    if me["stale"]["count"]:
+        lines.append("  stale records: %d — derived from a source version that has since moved on "
+                     "(typically a new draft)." % me["stale"]["count"])
+    else:
+        lines.append("  stale records: none.")
+    lines.append("  health: %d dimensions, deliberately no single score — one number would hide which "
+                 "dimension is failing." % len(me["scorecard"]["dimensions"] or {}))
+    lines.append("This describes MIND's own records, not the quality of your film.")
+    return "\n".join(lines)

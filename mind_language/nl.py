@@ -141,6 +141,18 @@ def ask(platform, question, provider=None):
         b = Q.executive_briefing(P)
         return _ok(question, intent, A.render_briefing(b), b, provider, model_routed)
 
+    if intent == "production_status":
+        prod = Q.production_view(P)
+        return _ok(question, intent, A.render_production_status(prod), prod, provider, model_routed)
+
+    if intent == "coverage_status":
+        cov = Q.coverage_view(P)
+        return _ok(question, intent, A.render_coverage_status(cov), cov, provider, model_routed)
+
+    if intent == "self_knowledge":
+        me = Q.self_knowledge_view(P)
+        return _ok(question, intent, A.render_self_knowledge(me), me, provider, model_routed)
+
     if intent == "story_threads":
         th = Q.traceable_threads(P)
         return _ok(question, intent, A.render_story_threads(th), th, provider, model_routed)

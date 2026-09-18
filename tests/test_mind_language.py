@@ -344,3 +344,63 @@ class PhrasingSeamTests(unittest.TestCase):
         from mind_language import phrasing as PH
         with self.assertRaises(KeyError):
             PH.render("character_knowledge", "no-such-style", "X", {"knowledge_at_latest": []})
+
+
+class ExtendedIntentTests(unittest.TestCase):
+    """MU-META-02: the NL layer's 11 intents predated production, coverage and self-knowledge, so a filmmaker
+    could not ASK about capabilities MIND had already been given. Each new intent must preserve its source
+    surface's epistemic framing exactly — the whole point is that asking in words does not weaken the rules."""
+
+    def setUp(self):
+        self.P = _project()
+
+    def test_production_question_is_routed_and_keeps_its_framing(self):
+        a = ask(self.P, "What is impossible?", NullProvider())
+        self.assertEqual(a.intent, "production_status")
+        body = a.prose.lower()
+        self.assertIn("not evidence of a frictionless shoot", body)
+        self.assertIn("only formal domains are reasoned over", body)
+
+    def test_production_never_schedules_or_resolves(self):
+        from mind_universe.epistemic import make_provenance
+        pv = make_provenance("p:notes", "NOTES", "x", "1", "d")
+        self.P.register_source("p:", "NOTES", "1", "a", family_prefix=True)
+        boat = self.P.universe.create_entity("OBJECT", "Boat", pv)["entity_id"]
+        self.P.production.friction("shoot at dock", "SCHEDULE", "tide window", "p:notes#f", pv)
+        self.P.production.require("at dock", "LOCATION", boat, "LOCATION", "DOCK", "p:notes#r1", pv, hard=True)
+        self.P.production.require("in storage", "LOCATION", boat, "LOCATION", "STORAGE", "p:notes#r2", pv, hard=True)
+        a = ask(self.P, "what is blocking us?", NullProvider())
+        body = a.prose.lower()
+        self.assertIn("not scheduling conclusions", body)
+        self.assertIn("will not tell you which requirement to drop", body)
+        self.assertIn("cannot have", body)
+
+    def test_coverage_question_preserves_the_unknown_states(self):
+        a = ask(self.P, "What coverage do we have?", NullProvider())
+        self.assertEqual(a.intent, "coverage_status")
+        body = a.prose.lower()
+        self.assertIn("unknown", body)
+        self.assertIn("will not tell you a scene is uncovered", body)
+
+    def test_self_knowledge_question_reports_on_mind_not_the_film(self):
+        a = ask(self.P, "What can you prove?", NullProvider())
+        self.assertEqual(a.intent, "self_knowledge")
+        body = a.prose
+        self.assertIn("strongest supported class", body)
+        self.assertIn("not the quality of your film", body)
+        self.assertIn("no single score", body)
+
+    def test_new_intents_do_not_steal_existing_questions(self):
+        for question, expected in (("What does Alex know?", "character_knowledge"),
+                                   ("Give me the briefing", "briefing"),
+                                   ("Who knows what at scene S1?", "who_knows_at_scene"),
+                                   ("How does Alex know the money location?", "explain_knowledge"),
+                                   ("What setups are unresolved?", "unresolved_setups")):
+            self.assertEqual(ask(self.P, question, NullProvider()).intent, expected,
+                             "a new intent stole %r" % question)
+
+    def test_new_intents_carry_model_non_involvement_provenance(self):
+        for q in ("What is impossible?", "What coverage do we have?", "What can you prove?"):
+            a = ask(self.P, q, NullProvider())
+            self.assertFalse(a.provenance["model_involved_in_facts"])
+            self.assertEqual(a.provenance["source"], "deterministic-engine")

@@ -30,6 +30,9 @@ CATALOG = [
     ("story_threads", "the facts/reveals worth following across the film", []),
     ("knowledge_gaps", "what a character does NOT know / what MIND cannot place", ["character"]),
     ("explain_knowledge", "how/why MIND says a character knows what it does (the evidence)", ["character"]),
+    ("production_status", "recorded frictions, formally impossible requirements, and open decisions", []),
+    ("coverage_status", "what shot coverage is on record, and where it is simply unknown", []),
+    ("self_knowledge", "what MIND can honestly claim, how good its evidence is, what is stale", []),
 ]
 
 CATALOG_INTENTS = {c[0] for c in CATALOG}
@@ -127,6 +130,22 @@ def interpret(question: str):
     # story threads
     if "thread" in q or ("follow" in q and "fact" in q):
         return {"intent": "story_threads", "params": {}, "matched_text": q}
+
+    # production: frictions / impossible / decisions / blockers
+    if ("impossible" in q or "friction" in q or "blocking" in q or "blocker" in q
+            or ("decision" in q and "shoot" not in q) or "contradiction" in q):
+        return {"intent": "production_status", "params": {}, "matched_text": q}
+
+    # coverage
+    if "coverage" in q or ("covered" in q and ("what" in q or "which" in q)) or "shot list" in q or "shotlist" in q:
+        return {"intent": "coverage_status", "params": {}, "matched_text": q}
+
+    # MIND's knowledge about itself
+    if (("what" in q and "prove" in q) or "how do you know" in q and "character" not in q
+            or "how reliable" in q or "evidence quality" in q or "stale" in q
+            or ("what" in q and "you know" in q and "about yourself" in q)
+            or "truth ceiling" in q or "confident" in q):
+        return {"intent": "self_knowledge", "params": {}, "matched_text": q}
 
     # executive briefing
     if "briefing" in q or "what matters" in q or ("summary" in q and "project" in q):
