@@ -21,6 +21,37 @@ from mind_workstation.projects import ProjectError, ProjectRegistry
 SUPPORTED_FORMATS = {".fountain": "fountain", ".txt": "fountain", ".fdx": "finaldraft"}
 MAX_UPLOAD_BYTES = 16 * 1024 * 1024   # HTTP-layer guard; the canonical ingestors enforce their own limits too
 
+# MU-HARDEN-02: the byte cap is the WRONG guard for these imports. Cost is driven by ROW/SCENE COUNT, not
+# bytes, because each record is written with a durable whole-store write (open finding MU-F-INGEST-QUADRATIC:
+# cost grows ~3.8x per doubling). Measured: 1,600 shot rows take 35s; a ~600KB, 100,000-row CSV — far inside
+# the 16MB cap — would hang the workstation for hours. These bounds refuse loudly instead, and are set well
+# above any real feature (a large shot list is a few thousand rows; a long screenplay a few hundred scenes).
+MAX_SHOTLIST_ROWS = 5000
+MAX_SCREENPLAY_SCENES = 2000
+
+
+
+def _scene_count_guard(raw_bytes, is_fdx):
+    """Return an error tuple if the screenplay has more scenes than MIND will accept in one import.
+
+    Counting is deliberately cheap and approximate (headings for Fountain, Scene Heading paragraphs for FDX):
+    it only has to decide whether the work is plausibly bounded, and it must not itself be expensive."""
+    try:
+        text = raw_bytes.decode("utf-8", errors="replace")
+    except Exception:
+        return None
+    if is_fdx:
+        n = text.count('Type="Scene Heading"')
+    else:
+        n = len([ln for ln in text.splitlines()
+                 if ln[:5].upper() in ("INT. ", "EXT. ", "INT/", "EXT/") or ln[:8].upper().startswith("INT./EXT")])
+    if n > MAX_SCREENPLAY_SCENES:
+        return ("Screenplay too large",
+                "This screenplay has about %d scenes; MIND accepts up to %d in one import. The limit is on "
+                "SCENE COUNT, not file size: each scene is written durably, so a very long document takes "
+                "disproportionately long and would appear to hang. Nothing was imported."
+                % (n, MAX_SCREENPLAY_SCENES))
+    return None
 
 def create_app(workstation_home=None):
     app = Flask(__name__)
@@ -63,6 +94,10 @@ def create_app(workstation_home=None):
         raw = f.read()
         rec = registry.create(name, f.filename, fmt)
         P = _platform(rec)
+        is_fdx = os.path.splitext(f.filename)[1].lower() == ".fdx"
+        guard = _scene_count_guard(raw, is_fdx)
+        if guard is not None:
+            return render_template("error.html", title=guard[0], detail=guard[1]), 413
         try:
             if fmt == "finaldraft":
                 P.ingest(raw, fmt="finaldraft", name=f.filename)
@@ -214,6 +249,9 @@ def create_app(workstation_home=None):
             return render_template("error.html", title="Different format from this project's screenplay",
                                    detail="This project's screenplay is %s. A draft must be the same format, "
                                           "because a universe holds one screenplay document." % doc_name), 409
+        guard = _scene_count_guard(raw, fmt == "finaldraft")
+        if guard is not None:
+            return render_template("error.html", title=guard[0], detail=guard[1]), 413
         try:
             if fmt == "finaldraft":
                 report = P.ingest(raw, fmt="finaldraft", name=doc_name)
@@ -478,6 +516,14 @@ def create_app(workstation_home=None):
             headers = next(_csv.reader(io.StringIO(raw)), [])
         except Exception:
             headers = []
+        row_count = max(0, raw.count("\n") - 1)
+        if row_count > MAX_SHOTLIST_ROWS:
+            return render_template("error.html", title="Shot list too large",
+                                   detail="This file has about %d rows; MIND accepts up to %d in one import. "
+                                          "The limit is on ROW COUNT, not file size: each shot is written "
+                                          "durably, so a very long list takes disproportionately long and "
+                                          "would appear to hang. Split it and import in parts — nothing was "
+                                          "imported." % (row_count, MAX_SHOTLIST_ROWS)), 413
         missing_cols = [c for c in mapping.values() if c not in headers]
         if missing_cols:
             return render_template("error.html", title="Declared column not found",

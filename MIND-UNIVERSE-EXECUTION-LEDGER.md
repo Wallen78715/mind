@@ -2147,3 +2147,39 @@ Documentation only; no product code changed; candidate remains e80104a. Battery 
 **Builder note.** This is the third time the fact pack has gone stale mid-session. That is not a documentation
 failure so much as a consequence of building faster than the handoff artifacts are refreshed — worth knowing
 for any future programme: reconcile the pack at each freeze, not at the end.
+
+## MU-HARDEN-02 — attacking the surfaces added since the last adversarial pass (2026-09-17)
+
+Instructed to build AND harden. The last adversarial sweep was at `d476c22`; FOUR surfaces have been added
+since (drafts, production, self-knowledge, shot-list import) and none had ever been attacked.
+
+**XSS sweep — HELD, 0 leaks.** Planted hostile markup through every NEW data path: friction intent and
+collision text, requirement values, decision titles, object names, shot labels, the uploaded CSV filename and
+the uploaded draft filename, plus a hostile project name and scene heading. Swept /production,
+/self-knowledge, /drafts, /briefing, /story, /objects and the project home. Autoescaping holds everywhere.
+
+**CONFIRMED DENIAL-OF-SERVICE DEFECT, found and fixed.** A 100,000-row shot list — about 600KB, FAR inside the
+16MB upload cap — hung the workstation indefinitely. Characterised rather than guessed: shot-list import is
+quadratic (200/400/800/1600 rows = 0.72/2.77/9.26/35.21s, ~3.8x per doubling), the same root cause as open
+finding MU-F-INGEST-QUADRATIC (a durable whole-store write per record). **The byte cap was simply the WRONG
+GUARD: cost is driven by ROW/SCENE COUNT, not bytes.** The same exposure applied to screenplay and draft
+import.
+
+FIX — bound the work at the product boundary and refuse loudly (413), with the real reason stated:
+`MAX_SHOTLIST_ROWS = 5000`, `MAX_SCREENPLAY_SCENES = 2000`, both set well above any real feature. Verified:
+the 100,000-row attack now returns 413 in **0.01s** (was: indefinite hang) saying "the limit is on ROW COUNT,
+not file size... nothing was imported"; a 3,000-scene screenplay likewise; and realistic sizes are unaffected
+(150-row shot list 302 in 0.42s, 120-scene feature 302). This deliberately does NOT touch the persistence
+layer — that durability guarantee is verified load-bearing and changing it needs authorisation.
+
+**A TESTING LESSON, caught by probing.** My first bound-tests used the real 100,000-row file. The mutation
+probe returned **TIMEOUT, not KILLED** — removing the guard made the battery hang rather than fail. A test
+that hangs is a poor test even when the property is real. Rewritten to lower the bound under test and use a
+20-row file, so removing a guard now fails FAST: both mutants are now cleanly KILLED
+(ws_shotlist_row_bound_removed, ws_screenplay_scene_bound_removed). A companion test asserts the REAL limits
+stay high enough for a genuine feature, so the bound cannot be quietly tightened into uselessness.
+
+Also fixed one of my own errors: the draft-route guard referenced `is_fdx`, which does not exist there (that
+route uses `fmt`) — caught by 5 failing tests before landing.
+
+5 new tests (148 in the workstation suite), 2 new mutants KILLED. Battery 1248/1248, live proof 32/32.

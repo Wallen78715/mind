@@ -1529,3 +1529,88 @@ class SelfKnowledgeSurfaceTests(_Base):
                      ("debt", "epistemic_open"), ("debt", "creative_open")):
             val = view[path[0]][path[1]]
             self.assertIsInstance(val, int, "%s.%s is %r, not a count" % (path[0], path[1], type(val).__name__))
+
+
+class ImportSizeHardeningTests(_Base):
+    """MU-HARDEN-02. The 16MB byte cap was the WRONG guard for these imports: cost is driven by ROW/SCENE
+    COUNT, not bytes, because each record gets a durable whole-store write (open finding
+    MU-F-INGEST-QUADRATIC, ~3.8x per doubling). Measured before the fix: 1,600 shot rows took 35s, and a
+    ~600KB 100,000-row CSV — far INSIDE the byte cap — hung the workstation indefinitely.
+
+    The fix bounds the work at the product boundary and refuses loudly. It deliberately does NOT touch the
+    persistence layer: that durability guarantee is verified load-bearing and changing it needs authorisation."""
+
+    LOCAL = {"Origin": "http://127.0.0.1:5055"}
+
+    def _project(self):
+        r = self.import_project("g", b"INT. A - DAY\n\nALEX\nA.\n", "p.fountain")
+        return r.headers["Location"].rsplit("/", 1)[-1]
+
+    def test_oversized_shotlist_is_refused(self):
+        """The bound is exercised with a LOWERED limit so the test fails FAST if the guard is removed. Using
+        the real 100,000-row file would hang instead of failing, which is the defect itself and makes a poor
+        test — a mutation probe confirmed it produces TIMEOUT rather than a clean kill."""
+        import io
+        from mind_workstation import app as app_module
+        pid = self._project()
+        original = app_module.MAX_SHOTLIST_ROWS
+        app_module.MAX_SHOTLIST_ROWS = 5
+        try:
+            over = b"Scene,Shot\n" + b"".join(b"S1,shot %d\n" % i for i in range(20))
+            r = self.c.post("/projects/%s/shotlist" % pid,
+                            data={"shotlist": (io.BytesIO(over), "x.csv"),
+                                  "col_scene": "Scene", "col_label": "Shot"},
+                            content_type="multipart/form-data", headers=self.LOCAL)
+        finally:
+            app_module.MAX_SHOTLIST_ROWS = original
+        self.assertEqual(r.status_code, 413, "an over-limit shot list was imported instead of refused")
+        self.assertIn(b"ROW COUNT, not file size", r.data, "the refusal does not explain the real reason")
+
+    def test_the_real_limit_is_high_enough_for_a_large_shot_list(self):
+        from mind_workstation import app as app_module
+        self.assertGreaterEqual(app_module.MAX_SHOTLIST_ROWS, 2000,
+                                "the bound is tighter than a real feature's shot list")
+        self.assertGreaterEqual(app_module.MAX_SCREENPLAY_SCENES, 500,
+                                "the bound is tighter than a long screenplay")
+
+    def test_oversized_screenplay_is_refused(self):
+        import io
+        from mind_workstation import app as app_module
+        original = app_module.MAX_SCREENPLAY_SCENES
+        app_module.MAX_SCREENPLAY_SCENES = 5
+        try:
+            over = b"".join(b"INT. LOC%d - DAY\n\nALEX\nx.\n\n" % i for i in range(20))
+            r = self.c.post("/projects/new", data={"name": "h", "screenplay": (io.BytesIO(over), "h.fountain")},
+                            content_type="multipart/form-data")
+        finally:
+            app_module.MAX_SCREENPLAY_SCENES = original
+        self.assertEqual(r.status_code, 413)
+        self.assertIn(b"SCENE COUNT, not file size", r.data)
+
+    def test_oversized_draft_is_refused(self):
+        import io
+        pid = self._project()
+        from mind_workstation import app as app_module
+        original = app_module.MAX_SCREENPLAY_SCENES
+        app_module.MAX_SCREENPLAY_SCENES = 5
+        try:
+            over = b"".join(b"INT. LOC%d - DAY\n\nALEX\nx.\n\n" % i for i in range(20))
+            r = self.c.post("/projects/%s/draft" % pid,
+                            data={"screenplay": (io.BytesIO(over), "p.fountain")},
+                            content_type="multipart/form-data", headers=self.LOCAL)
+        finally:
+            app_module.MAX_SCREENPLAY_SCENES = original
+        self.assertEqual(r.status_code, 413)
+
+    def test_realistic_sizes_are_unaffected(self):
+        import io
+        pid = self._project()
+        ok_csv = b"Scene,Shot\n" + b"".join(b"S1,shot %d\n" % i for i in range(150))
+        r = self.c.post("/projects/%s/shotlist" % pid,
+                        data={"shotlist": (io.BytesIO(ok_csv), "ok.csv"), "col_scene": "Scene", "col_label": "Shot"},
+                        content_type="multipart/form-data", headers=self.LOCAL)
+        self.assertEqual(r.status_code, 302, "a realistic 150-row shot list was refused")
+        feature = b"".join(b"INT. LOC%d - DAY\n\nALEX\nx.\n\n" % i for i in range(120))
+        r2 = self.c.post("/projects/new", data={"name": "ok", "screenplay": (io.BytesIO(feature), "ok.fountain")},
+                         content_type="multipart/form-data")
+        self.assertEqual(r2.status_code, 302, "a realistic 120-scene feature was refused")
