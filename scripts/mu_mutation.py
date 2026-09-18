@@ -1328,6 +1328,9 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_misattached_analysis_looks_current", "mind_workstation/queries.py",
      "    suspect = untrustworthy_scene_refs(project_rec or {})",
      "    suspect = {}", "STALE_ANALYSIS_MASQUERADES_AS_CURRENT"),
+    ("ws_stale_conclusion_published_unmarked", "mind_workstation/queries.py",
+     "    stale = stale_proposition_keys(P)",
+     "    stale = {}", "STALE_DERIVED_STATE_PUBLISHED_AS_CURRENT"),
     ("ws_misattached_analysis_shown_as_current", "mind_workstation/queries.py",
      "    suspect = untrustworthy_scene_refs(project_rec or {})",
      "    suspect = {}", "STALE_ANALYSIS_MASQUERADES_AS_CURRENT"),
@@ -1339,19 +1342,22 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     # a no-op that "survived" for the wrong reason. §060: prove the mutation changes behaviour before
     # counting it.)
     ("ws_derived_state_cached", "mind_workstation/queries.py",
-     "    return {\"id\": character_id, \"name\": ent[\"display_name\"], \"appears_in\": appears_in, \"knowledge_at_latest\": knowledge}",
-     "    _c = character_profile.__dict__.setdefault(\"_cache\", {})\n"
-     "    _c.setdefault(character_id, {\"id\": character_id, \"name\": ent[\"display_name\"], \"appears_in\": appears_in, \"knowledge_at_latest\": knowledge})\n"
-     "    return _c[character_id]",
+     "def character_profile(P, character_id):",
+     "def _cached(fn):\n"
+     "    _c = {}\n"
+     "    def w(P, character_id):\n"
+     "        if character_id not in _c:\n"
+     "            _c[character_id] = fn(P, character_id)\n"
+     "        return _c[character_id]\n"
+     "    return w\n"
+     "\n"
+     "\n"
+     "@_cached\n"
+     "def character_profile(P, character_id):",
      "DERIVED_STATE_CACHED_AND_SERVED_STALE"),
     ("ws_profile_serves_recorded_not_derived_state", "mind_workstation/queries.py",
-     "        st = P.knowledge.state_of(character_id, prop, latest)\n"
-     "        knowledge.append({\"proposition\": _resolve_prop(P, prop), \"state\": st[\"state\"], \"truth\": st[\"truth\"]})",
-     "        st = P.knowledge.state_of(character_id, prop, latest)\n"
-     "        acq = [a for a in P.knowledge._load(\"acquisitions\").values()\n"
-     "               if a[\"character\"] == character_id and P.knowledge._pkey(a[\"proposition\"]) == P.knowledge._pkey(prop)]\n"
-     "        rec_state = sorted(acq, key=lambda a: a[\"at\"])[-1][\"state\"] if acq else st[\"state\"]\n"
-     "        knowledge.append({\"proposition\": _resolve_prop(P, prop), \"state\": rec_state, \"truth\": st[\"truth\"]})",
+     '        st = P.knowledge.state_of(character_id, prop, latest)\n        knowledge.append({"proposition": _resolve_prop(P, prop), "state": st["state"], "truth": st["truth"],\n                          "stale": stale.get(P.knowledge._pkey(prop))})',
+     '        st = P.knowledge.state_of(character_id, prop, latest)\n        acq = [a for a in P.knowledge._load("acquisitions").values()\n               if a["character"] == character_id and P.knowledge._pkey(a["proposition"]) == P.knowledge._pkey(prop)]\n        rec_state = sorted(acq, key=lambda a: a["at"])[-1]["state"] if acq else st["state"]\n        knowledge.append({"proposition": _resolve_prop(P, prop), "state": rec_state, "truth": st["truth"],\n                          "stale": stale.get(P.knowledge._pkey(prop))})',
      "SURFACE_SERVES_STALE_RECORDED_STATE"),
     ("ws_operator_input_attributed_to_screenplay", "mind_workstation/app.py",
      "    pv = make_provenance(src, \"NOTES\", P.universe_id, \"1\", reason, source_family=\"operator:\")",

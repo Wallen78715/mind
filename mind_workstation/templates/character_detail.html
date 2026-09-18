@@ -16,11 +16,16 @@
 
 <h2>What {{ profile.name }} knows &amp; believes</h2>
 <div class="card">
+  {% if profile.stale_count %}
+  <p><span class="pill warn">{{ profile.stale_count }} conclusion(s) built on a source that has since moved on</span></p>
+  <p class="muted">MIND's rule is that stale derived state is never published. These are shown so you can see them,
+  marked so you cannot mistake them for current, and must be re-derived from the current source version.</p>
+  {% endif %}
   {% if profile.knowledge_at_latest %}
   <table>
     <tr><th>About</th><th>State (latest)</th><th></th></tr>
     {% for k in profile.knowledge_at_latest %}
-    <tr><td>{{ prop_text(k.proposition) }}</td><td>{{ state_pill(k.state) }}</td>
+    <tr><td>{{ prop_text(k.proposition) }}{% if k.stale %} <span class="pill warn">stale &mdash; source moved to v{{ k.stale.current_version }}</span>{% endif %}</td><td>{{ state_pill(k.state) }}</td>
       <td><a href="{{ url_for('why_knowledge', project_id=project.project_id, character_id=profile.id, predicate=k.proposition.predicate, value=k.proposition.value) }}">Why?</a></td></tr>
     {% endfor %}
   </table>

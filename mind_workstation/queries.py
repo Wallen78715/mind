@@ -40,6 +40,30 @@ def _character_propositions(P, character_id):
     return list(seen.values())
 
 
+def stale_proposition_keys(P):
+    """MU-FINAL-01 §008 — propositions whose supporting ACQUISITION has outlived its source version.
+
+    The Meta-Mind's own rule is blunt: "stale derived state is never published; re-derive from the current
+    source version." It reports such records precisely (store, record id, recorded vs current version). But a
+    conclusion built on one was still being presented on the character page with no marker — MIND saying one
+    thing about a record and a surface saying another, the same class as the mis-attached defect the
+    adversarial film exposed.
+
+    Returns {proposition_key: {"source":..., "recorded_version":..., "current_version":...}}."""
+    stale = P.meta1.stale_records()
+    acq_ids = {r["record"] for r in (stale.get("stale") or []) if r.get("store") == "acquisitions.json"}
+    if not acq_ids:
+        return {}
+    out = {}
+    for aid, a in P.knowledge._load("acquisitions").items():
+        if aid in acq_ids:
+            rec = next(r for r in stale["stale"] if r["record"] == aid)
+            out[P.knowledge._pkey(a["proposition"])] = {
+                "source": rec.get("source"), "recorded_version": rec.get("recorded_version"),
+                "current_version": rec.get("current_version")}
+    return out
+
+
 def character_profile(P, character_id):
     """§017: appearances, and — for every proposition this character has a stance on — their CURRENT (latest
     story-time) state, computed by the knowledge engine, never inferred here."""
@@ -50,12 +74,16 @@ def character_profile(P, character_id):
     # a large story time to read each proposition's final state (None-anchored scenes are simply not placed)
     anchored_times = [s["story_time"] for s in scenes if s["story_time"] is not None]
     latest = max(anchored_times) if anchored_times else 0.0
+    stale = stale_proposition_keys(P)
     knowledge = []
     for prop in _character_propositions(P, character_id):
         st = P.knowledge.state_of(character_id, prop, latest)
-        knowledge.append({"proposition": _resolve_prop(P, prop), "state": st["state"], "truth": st["truth"]})
+        knowledge.append({"proposition": _resolve_prop(P, prop), "state": st["state"], "truth": st["truth"],
+                          "stale": stale.get(P.knowledge._pkey(prop))})
     knowledge.sort(key=lambda k: (k["proposition"]["predicate"], k["proposition"]["value"]))
-    return {"id": character_id, "name": ent["display_name"], "appears_in": appears_in, "knowledge_at_latest": knowledge}
+    return {"id": character_id, "name": ent["display_name"], "appears_in": appears_in,
+            "knowledge_at_latest": knowledge,
+            "stale_count": sum(1 for k in knowledge if k["stale"])}
 
 
 def knowledge_timeline(P, character_id):

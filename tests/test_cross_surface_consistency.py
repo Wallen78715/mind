@@ -289,3 +289,113 @@ class MisAttachedAnalysisTests(unittest.TestCase):
         for e in view["elements"]:
             if not e["untrustworthy"]:
                 self.assertIsNone(e["untrustworthy_reason"])
+
+
+class EvidenceRetractionTests(unittest.TestCase):
+    """§008 boundary: EVIDENCE RETRACTION. When the source under a conclusion moves on, the Meta-Mind's own
+    rule is blunt — "stale derived state is never published; re-derive from the current source version" — and
+    it identifies the affected record precisely. The character page was publishing such a conclusion with no
+    marker: MIND saying one thing about a record and a surface saying another."""
+
+    def _fixture(self):
+        import io
+        from mind_workstation.app import create_app
+        from mind_workstation.projects import ProjectRegistry
+        os.environ["MIND_WORKSTATION_HOME"] = tempfile.mkdtemp(prefix="stale-")
+        c = create_app().test_client()
+        r = c.post("/projects/new",
+                   data={"name": "s", "screenplay": (io.BytesIO(b"INT. A - NIGHT\n\nVERA\n1.\n\nEXT. B - DAY\n\nTOMAS\n2.\n"), "b.fountain")},
+                   content_type="multipart/form-data")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        sc = sorted(P.report("scenes")["scenes"], key=lambda s: s["screen_order"])
+        P.register_source("n:", "NOTES", "1", "analyst", family_prefix=True)
+        pv = make_provenance("n:s", "NOTES", rec["project_id"], "1", "x", source_family="n:")
+        for s in sc:
+            P.anchor(s["scene_ref"], float(s["screen_order"]), "n:s")
+        nm = {P.universe.entity(x)["display_name"]: x for s in sc for x in s["characters"]}
+        P.universe.assert_fact(nm["VERA"], "TAPE", "VAULT", pv, valid_from=1.0)
+        prop = P.knowledge.proposition(nm["VERA"], "TAPE", "VAULT")
+        P.knowledge.acquire(nm["VERA"], prop, "KNOWS", "OBSERVATION", 1.0, "n:s#1", pv)
+        return c, pid, P, nm["VERA"], prop
+
+    def test_a_fresh_conclusion_is_not_flagged(self):
+        c, pid, P, vera, _ = self._fixture()
+        self.assertNotIn("source moved to", c.get("/projects/%s/characters/%s" % (pid, vera)).data.decode())
+
+    def test_advancing_the_source_flags_the_conclusion_on_the_character_page(self):
+        c, pid, P, vera, _ = self._fixture()
+        P.meta1.advance_source("n:s", "2", "n:s#adv")
+        body = c.get("/projects/%s/characters/%s" % (pid, vera)).data.decode()
+        self.assertIn("source moved to v2", body,
+                      "a conclusion built on an outlived source was published with no marker")
+        self.assertIn("never published", body)
+
+    def test_the_meta_mind_and_the_page_now_agree(self):
+        """The §008 invariant: MIND's own staleness assessment and the surface must not disagree."""
+        from mind_workstation import queries as q
+        c, pid, P, vera, _ = self._fixture()
+        P.meta1.advance_source("n:s", "2", "n:s#adv")
+        self.assertEqual(P.meta1.stale_records()["count"], 1)
+        self.assertEqual(q.character_profile(P, vera)["stale_count"], 1)
+
+    def test_history_stays_inspectable_after_the_source_moves(self):
+        """Retraction must not erase provenance: the source and the record remain readable."""
+        c, pid, P, vera, _ = self._fixture()
+        P.meta1.advance_source("n:s", "2", "n:s#adv")
+        rec = P.meta1.stale_records()["stale"][0]
+        self.assertEqual(rec["recorded_version"], "1")
+        self.assertEqual(rec["current_version"], "2")
+        self.assertTrue(any(s["source_id"].startswith("n:") for s in P.evidence.sources()["sources"]))
+
+
+class CounterfactualIsolationTests(unittest.TestCase):
+    """§008 boundary: a hypothetical world may never leak into canon or into any ordinary surface."""
+
+    LOCAL = {"Origin": "http://127.0.0.1:5055"}
+
+    def _demo(self):
+        from mind_workstation.app import create_app
+        from mind_workstation.projects import ProjectRegistry
+        os.environ["MIND_WORKSTATION_HOME"] = tempfile.mkdtemp(prefix="cfx-")
+        c = create_app().test_client()
+        pid = c.post("/demo", follow_redirects=False).headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        return c, pid, MindPlatform(rec["runtime_root"], rec["project_id"])
+
+    def _run_what_if(self, c, pid):
+        body = c.get("/projects/%s/what-if" % pid).data.decode()
+        m = re.search(r'value="(evt_[a-f0-9]+)"', body)
+        self.assertIsNotNone(m, "the fixture offers no removable event, so this test would be vacuous")
+        r = c.post("/projects/%s/what-if" % pid, data={"event_id": m.group(1)}, headers=self.LOCAL)
+        return r.headers.get("Location", "").rsplit("/", 1)[-1]
+
+    def test_a_what_if_leaves_canon_byte_identical(self):
+        from mind_universe import ownership as own
+        c, pid, P = self._demo()
+        files = [os.path.join(P.universe.store.base, n) for n in ("facts.json", "events.json", "relations.json")]
+        before = own.fingerprint(files)
+        self._run_what_if(c, pid)
+        self.assertEqual(own.fingerprint(files), before, "a what-if mutated MAIN canon")
+
+    def test_no_ordinary_surface_names_the_counterfactual(self):
+        c, pid, P = self._demo()
+        cf = self._run_what_if(c, pid)
+        for path in ("", "/story", "/briefing", "/audience", "/characters", "/threads",
+                     "/production", "/self-knowledge", "/setup-payoff", "/secrets"):
+            body = _visible(c.get("/projects/%s%s" % (pid, path)).data.decode())
+            self.assertNotIn(cf.lower(), body, "%s leaked counterfactual state" % (path or "/home"))
+
+    def test_ask_mind_does_not_answer_from_the_counterfactual(self):
+        c, pid, P = self._demo()
+        self._run_what_if(c, pid)
+        body = _visible(c.post("/projects/%s/ask" % pid, data={"question": "What does ALEX know?"},
+                               headers=self.LOCAL).data.decode())
+        self.assertNotIn("counterfactual", body)
+
+    def test_canon_keeps_only_the_main_branch(self):
+        c, pid, P = self._demo()
+        self._run_what_if(c, pid)
+        branches = {f.get("branch") for f in P.universe._load("facts").values() if f.get("branch")}
+        self.assertEqual(branches, {"main"}, "a non-main branch appeared in the canonical facts store")

@@ -2616,3 +2616,32 @@ KILLED, which confirms the §008 negative control really does catch a cache rath
 4 new tests (20 in the consistency suite), 3 new mutants KILLED: ws_misattached_analysis_shown_as_current,
 ws_untrustworthy_only_reads_mis_attached (silently trusting NEEDS_REVIEW and ORPHANED), ws_derived_state_cached.
 Battery 1323/1323, live proof 34/34.
+
+## MU-FINAL-01 §008 — the three remaining boundaries (2026-09-17)
+
+**EVIDENCE RETRACTION — a real finding, same class as the mis-attached defect.** Advancing a source version
+under a conclusion makes the Meta-Mind report it stale, with its own blunt rule: "stale derived state is never
+published; re-derive from the current source version". It identifies the record precisely (store, record id,
+recorded vs current version). **The character page was publishing such a conclusion with no marker.** MIND
+saying one thing about a record while a surface said another.
+FIX: `queries.stale_proposition_keys()` maps stale acquisitions to the propositions they back;
+`character_profile` marks each affected row and the page shows "stale — source moved to v2" plus the rule
+itself. History stays inspectable: recorded_version 1 / current_version 2 both remain readable.
+
+**COUNTERFACTUAL ISOLATION — PASSED, cleanly.** A what-if left canon BYTE-IDENTICAL, the facts store kept only
+the `main` branch, and the counterfactual id appeared on NONE of ten ordinary surfaces nor in Ask MIND. The
+what-if's own page is the only place it exists.
+
+**DRAFT ISOLATION — PASSED.** A revision retires scenes without leaving them presentable as current, and the
+screenplay surface shows only live scenes.
+
+**§060 DISCIPLINE, TWICE.** Steering asked for a derived-state cache mutant. My first version only READ a cache
+that nothing ever wrote — it could never serve a stale value, so it "survived" for the wrong reason: a no-op to
+repair, not a finding to report. Rewritten as a decorator-wrapped read-write cache; now KILLED, which confirms
+the §008 negative control genuinely detects caching.
+Then `test_all_mu_mutant_anchors_exist_in_source` fired twice as I edited mutated lines, forcing each mutant to
+be re-anchored deliberately rather than drifting. Both were the guards working as designed.
+
+8 new tests (24 in the consistency suite). 3 mutants KILLED: ws_stale_conclusion_published_unmarked,
+ws_derived_state_cached, ws_profile_serves_recorded_not_derived_state (re-anchored).
+Battery 1331/1331, live proof 34/34.
