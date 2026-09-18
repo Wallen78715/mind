@@ -1614,3 +1614,68 @@ class ImportSizeHardeningTests(_Base):
         r2 = self.c.post("/projects/new", data={"name": "ok", "screenplay": (io.BytesIO(feature), "ok.fountain")},
                          content_type="multipart/form-data")
         self.assertEqual(r2.status_code, 302, "a realistic 120-scene feature was refused")
+
+
+class AskMindSurfaceTests(_Base):
+    """MU-ASK-01. The natural-language layer had FOURTEEN intents and was CLI-only: zero references from the
+    workstation, so a filmmaker working in the browser could not ask MIND anything. This surfaces it without
+    weakening any rule — the same governed ask() the CLI uses, with no provider."""
+
+    LOCAL = {"Origin": "http://127.0.0.1:5055"}
+
+    def _project(self):
+        r = self.c.post("/demo", follow_redirects=False)
+        return r.headers["Location"].rsplit("/", 1)[-1]
+
+    def test_a_question_is_answered_from_the_engine(self):
+        pid = self._project()
+        body = self.c.post("/projects/%s/ask" % pid, data={"question": "What does ALEX know?"},
+                           headers=self.LOCAL).data.decode()
+        self.assertIn("ALEX", body)
+        self.assertIn("model involved in these facts: no", body)
+
+    def test_why_shows_the_evidence_chain(self):
+        pid = self._project()
+        body = self.c.post("/projects/%s/ask" % pid, data={"question": "What does ALEX know?", "why": "1"},
+                           headers=self.LOCAL).data.decode()
+        self.assertIn("How MIND reached this", body)
+        self.assertIn("MODEL_NOT_CONFIGURED", body)
+
+    def test_unanswerable_question_declines_honestly(self):
+        pid = self._project()
+        body = self.c.post("/projects/%s/ask" % pid, data={"question": "what is the weather in Paris?"},
+                           headers=self.LOCAL).data.decode()
+        self.assertIn("MIND declined", body)
+        self.assertIn("won&#39;t guess", body.replace("'", "&#39;"))
+        self.assertIn("not a failure", body)
+
+    def test_question_is_escaped_not_executed(self):
+        pid = self._project()
+        data = self.c.post("/projects/%s/ask" % pid, data={"question": "<script>alert(1)</script>"},
+                           headers=self.LOCAL).data
+        self.assertNotIn(b"<script>alert(1)</script>", data)
+
+    def test_cross_site_ask_is_refused(self):
+        pid = self._project()
+        r = self.c.post("/projects/%s/ask" % pid, data={"question": "x"},
+                        headers={"Origin": "https://evil.example"})
+        self.assertEqual(r.status_code, 403)
+
+    def test_overlong_question_is_refused(self):
+        pid = self._project()
+        r = self.c.post("/projects/%s/ask" % pid, data={"question": "x" * 5000}, headers=self.LOCAL)
+        self.assertEqual(r.status_code, 400)
+
+    def test_ask_is_linked_from_the_project_home(self):
+        pid = self._project()
+        self.assertIn(b"/ask", self.c.get("/projects/%s" % pid).data)
+
+    def test_engine_still_does_not_depend_on_the_language_layer(self):
+        """The workstation may depend on mind_language; the ENGINE must not. Separability is the point."""
+        import subprocess, sys, os
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        r = subprocess.run([sys.executable, "-c",
+                            "import mind_universe.platform, sys; "
+                            "assert not any(m.startswith('mind_language') for m in sys.modules); print('clean')"],
+                           capture_output=True, text=True, cwd=root)
+        self.assertIn("clean", r.stdout, "the engine now imports the language layer — separability is broken")

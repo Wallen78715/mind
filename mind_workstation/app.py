@@ -15,6 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from mind_universe import ingest_shotlist
 from mind_universe.platform import MindPlatform, PLATFORM_API_VERSION
 from mind_universe import draft_carry, draft_delta
+from mind_language import explain, nl
+from mind_language.provider import NullProvider
 from mind_workstation.hardening import check_request
 from mind_workstation.projects import ProjectError, ProjectRegistry
 
@@ -544,6 +546,36 @@ def create_app(workstation_home=None):
                                               "unmapped_columns": report["unmapped_columns"],
                                               "report": report})
         return redirect(url_for("production_desk", project_id=project_id))
+
+    @app.get("/projects/<project_id>/ask")
+    def ask_form(project_id):
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        return render_template("ask.html", project=rec, question=None, answer=None, why=None)
+
+    @app.post("/projects/<project_id>/ask")
+    def ask_question(project_id):
+        """MU-ASK-01: the natural-language layer, reachable from the browser. It was CLI-only, so a filmmaker
+        working in the workstation could not ask MIND anything.
+
+        The workstation depends on mind_language; mind_language depends on the engine. The ENGINE still does
+        not depend on either — separability is asserted by a test."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        question = (request.form.get("question") or "").strip()
+        if not question:
+            return render_template("ask.html", project=rec, question=None, answer=None, why=None)
+        if len(question) > 2000:
+            return render_template("error.html", title="Question too long",
+                                   detail="Questions are limited to 2000 characters."), 400
+        P = _platform(rec)
+        answer = nl.ask(P, question, NullProvider())
+        why = explain.explain(P, answer) if request.form.get("why") else None
+        return render_template("ask.html", project=rec, question=question, answer=answer, why=why)
 
     @app.get("/projects/<project_id>/self-knowledge")
     def self_knowledge(project_id):

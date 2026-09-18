@@ -2183,3 +2183,31 @@ Also fixed one of my own errors: the draft-route guard referenced `is_fdx`, whic
 route uses `fmt`) — caught by 5 failing tests before landing.
 
 5 new tests (148 in the workstation suite), 2 new mutants KILLED. Battery 1248/1248, live proof 32/32.
+
+## MU-ASK-01 — the natural-language layer, reachable from the browser (2026-09-17)
+
+The last reachability gap I could find. The NL layer had FOURTEEN intents, an explanation layer and honest
+gap reporting — and **zero references from the workstation**. It was CLI-only, so a filmmaker working in the
+browser could not ask MIND anything at all.
+
+`GET/POST /projects/<id>/ask` + an Ask MIND page, using the SAME governed `nl.ask()` the CLI uses, with
+`NullProvider`. Nothing about the rules changed by putting a box on a page:
+  * the answer is the engine's, and the page states "No language model is involved";
+  * provenance is shown on every answer ("model involved in these facts: no", plus the provider);
+  * an unanswerable question DECLINES, and the page says declining "is an honest result, not a failure —
+    MIND will not invent an answer it cannot support";
+  * `--why` is available as a checkbox, showing the real acquisition chain.
+
+Verified on the first pass: answers correct, why-chain shown, honest decline, cross-site POST refused (403 by
+the existing hardening guard), the question echoed back ESCAPED (no XSS), and over-long questions refused.
+
+**Separability preserved and asserted.** The dependency direction is workstation -> mind_language -> engine.
+The ENGINE still does not import the language layer; a test asserts it, because that separability is what lets
+MIND be deployed without the workstation or the NL layer at all.
+
+8 new tests (156 in the workstation suite), 1 new mutant (ws_ask_claims_model_involved — makes the page claim a
+model was involved in the facts). Live proof extended 32 -> 34 with two real-socket checks: a question answered
+with no model configured, and the reasoning shown. Battery 1257/1257.
+
+Engines/layers now reachable from the product: everything except `hz` and `model`, which are BLOCKED on
+external systems only the Founder can supply.

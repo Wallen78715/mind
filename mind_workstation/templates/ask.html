@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Ask MIND &mdash; {{ project.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('project_home', project_id=project.project_id) }}">&larr; {{ project.name }}</a></p>
+<h2>Ask MIND</h2>
+<p class="muted">Ask in your own words. MIND answers from what it can actually support with evidence, and
+declines rather than guessing. <strong>No language model is involved</strong> &mdash; the answer is computed by
+the engine.</p>
+
+<form method="post" action="{{ url_for('ask_question', project_id=project.project_id) }}">
+  <label>Your question</label>
+  <input type="text" name="question" value="{{ question or '' }}" placeholder="e.g. what does ALEX know?" required>
+  <p style="margin:8px 0"><label style="display:inline"><input type="checkbox" name="why" value="1"
+     {% if why %}checked{% endif %}> also show how MIND reached it</label></p>
+  <button type="submit">Ask</button>
+</form>
+
+{% if answer %}
+<h3>{{ "Answer" if answer.understood else "MIND declined" }}</h3>
+<pre style="white-space:pre-wrap">{{ answer.prose }}</pre>
+{% if why %}
+<h3>How MIND reached this</h3>
+<pre style="white-space:pre-wrap">{{ why }}</pre>
+{% endif %}
+<p class="muted">
+  {% if answer.intent %}<span class="pill">{{ answer.intent|replace("_"," ") }}</span>{% else %}<span class="pill off">not understood</span>{% endif %}
+  <span class="pill off">model involved in these facts: {{ "yes" if answer.provenance.model_involved_in_facts else "no" }}</span>
+  <span class="muted">provider: {{ answer.provenance.provider }}</span>
+</p>
+{% if not answer.understood %}
+<p class="muted">Declining is an honest result, not a failure &mdash; MIND will not invent an answer it cannot
+support.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -269,6 +269,18 @@ def main():
         record("real_http_shotlist_refuses_unknown_scene",
                "row(s) refused" in prod2,
                "a row naming a scene that is not in the screenplay was refused and reported, never invented")
+        # MU-ASK-01: the natural-language layer over a real socket.
+        ask_body = ("question=" + urllib.parse.quote("What does ALEX know?") + "&why=1").encode()
+        ask_req = urllib.request.Request("http://127.0.0.1:%d/projects/%s/ask" % (port, pid), data=ask_body,
+                                         headers={"Content-Type": "application/x-www-form-urlencoded",
+                                                  "Origin": "http://127.0.0.1:%d" % port})
+        ask_html = " ".join(urllib.request.urlopen(ask_req).read().decode().split())
+        record("real_http_ask_mind_answers_without_a_model",
+               "ALEX" in ask_html and "model involved in these facts: no" in ask_html,
+               "a natural-language question was answered over a real socket with NO model configured")
+        record("real_http_ask_mind_shows_its_reasoning",
+               "How MIND reached this" in ask_html,
+               "the answer can show how MIND reached it, grounded in the recorded evidence")
     finally:
         proc.terminate()
         try:
