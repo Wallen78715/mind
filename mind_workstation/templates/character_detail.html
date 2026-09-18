@@ -62,4 +62,19 @@
 <p class="muted"><span class="pill off">1 of {{ arc.dimensions_available }} dimensions</span>
 {{ arc.scope_note }}</p>
 <p class="muted">{{ arc.note }}</p>
+
+<h3>Record an observation</h3>
+<p class="muted">MIND derives the KNOWLEDGE dimension from recorded acquisitions. The other six need a person
+to observe them &mdash; MIND will not invent one. What you record here is <em>your observation</em>, kept as
+such, and change is derived only where consecutive observations differ.</p>
+<form method="post" action="{{ url_for('record_observation', project_id=project.project_id, character_id=profile.id) }}">
+  <label>Scene</label><input type="text" name="scene_ref" placeholder="e.g. S4" required>
+  <label>Dimension</label>
+  <select name="dimension" required>
+    {% for d in enterable_dimensions %}<option value="{{ d }}">{{ d|lower }}</option>{% endfor %}
+  </select>
+  <label>What you observe</label><input type="text" name="value" placeholder="e.g. trusts Declan" required>
+  <label>Note (optional)</label><input type="text" name="note">
+  <button type="submit">Record observation</button>
+</form>
 {% endblock %}

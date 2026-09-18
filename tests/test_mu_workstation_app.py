@@ -1142,6 +1142,18 @@ class DraftSurfaceTests(_Base):
         self.assertIn("No new drafts imported yet", body)
 
 
+def _visible_text(html):
+    """Strip tags and attributes, leaving what a filmmaker actually READS.
+
+    Raw entity ids legitimately appear inside form `value="..."` attributes — that is how a dropdown posts a
+    selection, and the reader sees the display name. The property worth guarding is that an id never appears
+    in VISIBLE TEXT. Asserting on the raw HTML conflates the two (it fired on a correct subject dropdown), so
+    these checks run against visible text only."""
+    import re as _re
+    body = _re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=_re.S | _re.I)
+    return " ".join(_re.sub(r"<[^>]+>", " ", body).split())
+
+
 def _uncovered_claims_are_all_negated(body):
     """The word "uncovered" legitimately appears in MIND's PROMISES not to claim it. Asserting the token is
     absent is the wrong test (it has produced three false failures). The real property: every occurrence must
@@ -1212,7 +1224,8 @@ class ProductionDeskTests(_Base):
         pid = self._project_with_production_data()
         body = self.c.get("/projects/%s/production" % pid).data.decode()
         self.assertIn("Boat", body)
-        self.assertNotIn("ent_", body, "a raw internal id leaked into a filmmaker-facing surface")
+        self.assertNotIn("ent_", _visible_text(body),
+                         "a raw internal id leaked into text a filmmaker reads")
 
     def test_empty_is_reported_as_nothing_entered_not_as_no_problem(self):
         r = self.c.post("/demo", follow_redirects=False)
@@ -1937,3 +1950,116 @@ class SecretRevealLedgerConsistencyTests(_Base):
         out = P.reveal_secret(sid, nm["DECLAN"], 2.0, "CONVERSATION", nm["MARA"], "n:s", to_audience=True)
         self.assertFalse(out["audience_screen_order_recorded"])
         self.assertIn("story time only", out["note"])
+
+
+class OperatorInputPathTests(_Base):
+    """MU-FINAL-01 §007. Four desks displayed state nobody could enter: production frictions, formal
+    requirements, sound clearance and six of the seven arc dimensions. Each had a READ surface and ZERO
+    product input calls, so they could only ever show what a developer inserted via Python.
+
+    The governing rule for the new input paths: what a PERSON asserts must stay distinguishable from what the
+    SCREENPLAY says. Operator input is attributed to an `operator:` source family, never to the screenplay."""
+
+    LOCAL = {"Origin": "http://127.0.0.1:5055"}
+
+    def _project(self):
+        r = self.import_project("ops", b"INT. STUDY - NIGHT\n\nMARA\nA.\n\nEXT. DOCK - DAY\n\nDECLAN\nB.\n", "p.fountain")
+        return r.headers["Location"].rsplit("/", 1)[-1]
+
+    def _subject(self, pid):
+        import re
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        return re.search(r'name="subject" required>\s*<option value="([^"]+)"', body).group(1)
+
+    def test_operator_input_is_attributed_to_an_operator_source_not_the_screenplay(self):
+        """The epistemic point of the whole feature: a later reader must be able to tell a person's assertion
+        from the screenplay's evidence."""
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._project()
+        self.c.post("/projects/%s/production/friction" % pid,
+                    data={"intent": "shoot at dock", "domain": "SCHEDULE", "collision": "tide"},
+                    headers=self.LOCAL)
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        fr = list(P.production._load("frictions").values())[0]
+        fam = (fr["provenance"].get("source_family") or fr["provenance"].get("source_id") or "")
+        self.assertTrue(fam.startswith("operator:"),
+                        "operator input was attributed to %r, not an operator source" % fam)
+
+    def test_a_friction_can_be_recorded_and_stays_an_observation(self):
+        pid = self._project()
+        r = self.c.post("/projects/%s/production/friction" % pid,
+                        data={"intent": "shoot at the dock", "domain": "SCHEDULE",
+                              "collision": "tide window is 40 minutes", "scene_ref": "S2"}, headers=self.LOCAL)
+        self.assertEqual(r.status_code, 302)
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        self.assertIn("tide window is 40 minutes", body)
+        self.assertIn("not scheduling conclusions", body)
+
+    def test_a_non_formal_domain_is_refused_as_a_requirement(self):
+        """Frictions and formal requirements are kept apart on purpose: only formal domains can be reasoned
+        over, which is what lets impossible() PROVE a contradiction instead of guessing."""
+        pid = self._project()
+        r = self.c.post("/projects/%s/production/requirement" % pid,
+                        data={"label": "x", "domain": "SCHEDULE", "subject": self._subject(pid),
+                              "predicate": "P", "value": "V"}, headers=self.LOCAL)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn(b"belong in frictions", r.data)
+
+    def test_contradictory_requirements_entered_by_hand_are_proven_impossible(self):
+        pid = self._project()
+        subj = self._subject(pid)
+        for val in ("DOCK", "STORAGE"):
+            self.c.post("/projects/%s/production/requirement" % pid,
+                        data={"label": "boat at %s" % val, "domain": "LOCATION", "subject": subj,
+                              "predicate": "LOCATION", "value": val, "hard": "1"}, headers=self.LOCAL)
+        body = self.c.get("/projects/%s/production" % pid).data.decode()
+        self.assertIn("cannot have", body)
+        self.assertIn("which requirement to drop", body)
+
+    def test_clearance_vocabulary_is_enforced(self):
+        pid = self._project()
+        r = self.c.post("/projects/%s/sound/clearance" % pid,
+                        data={"cue_id": "x", "clearance": "PROBABLY"}, headers=self.LOCAL)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn(b"never infers it", r.data)
+
+    def test_knowledge_cannot_be_typed_as_an_observation(self):
+        """§010/§011: KNOWLEDGE is DERIVED from recorded acquisitions. Accepting a typed knowledge state would
+        let a person's assertion overwrite evidence."""
+        import re
+        pid = self._project()
+        cid = re.search(rb'/characters/(ent_[a-f0-9]+)', self.c.get("/projects/%s/characters" % pid).data).group(1).decode()
+        r = self.c.post("/projects/%s/characters/%s/observe" % (pid, cid),
+                        data={"scene_ref": "S1", "dimension": "KNOWLEDGE", "value": "knows"}, headers=self.LOCAL)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn(b"overwrite evidence", r.data)
+
+    def test_observations_populate_a_second_arc_dimension(self):
+        import re
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._project()
+        cid = re.search(rb'/characters/(ent_[a-f0-9]+)', self.c.get("/projects/%s/characters" % pid).data).group(1).decode()
+        for ref, val in (("S1", "trusts Declan"), ("S2", "doubts Declan")):
+            self.c.post("/projects/%s/characters/%s/observe" % (pid, cid),
+                        data={"scene_ref": ref, "dimension": "BELIEF", "value": val}, headers=self.LOCAL)
+        rec = ProjectRegistry().get(pid)
+        arc = MindPlatform(rec["runtime_root"], rec["project_id"]).character.arc(cid, dimensions=("BELIEF",))
+        self.assertEqual(arc["dimensions"]["BELIEF"]["truth"], "OBSERVATION")
+        self.assertEqual([(c["from"], c["to"]) for c in arc["dimensions"]["BELIEF"]["changes"]],
+                         [("trusts Declan", "doubts Declan")])
+
+    def test_every_new_input_path_refuses_cross_site(self):
+        import re
+        pid = self._project()
+        cid = re.search(rb'/characters/(ent_[a-f0-9]+)', self.c.get("/projects/%s/characters" % pid).data).group(1).decode()
+        evil = {"Origin": "https://evil.example"}
+        for path, data in (("/production/friction", {"intent": "x", "domain": "SCHEDULE", "collision": "y"}),
+                           ("/production/requirement", {"label": "x", "domain": "LOCATION", "subject": "e",
+                                                        "predicate": "P", "value": "V"}),
+                           ("/sound/clearance", {"cue_id": "x", "clearance": "CLEARED"}),
+                           ("/characters/%s/observe" % cid, {"scene_ref": "S1", "dimension": "BELIEF", "value": "v"})):
+            r = self.c.post("/projects/%s%s" % (pid, path), data=data, headers=evil)
+            self.assertEqual(r.status_code, 403, "%s accepted a cross-site write" % path)

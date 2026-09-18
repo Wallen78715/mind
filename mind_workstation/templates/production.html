@@ -140,4 +140,39 @@ MIND does not infer that the scene is uncovered, because it has no way to know.<
 <p class="muted">{{ coverage.note }}</p>
 <p class="muted">MIND will not tell you a scene is uncovered. A wide shot may already cover a character, and a
 character can be in a scene without needing their own setup &mdash; those are your calls, not MIND's.</p>
+
+<h3>Record a friction</h3>
+<p class="muted">Something real that collides with what you intend. MIND records it as an <strong>observation</strong>
+and draws no scheduling conclusion &mdash; it cannot tell you whether it is solvable.</p>
+<form method="post" action="{{ url_for('record_friction', project_id=project.project_id) }}">
+  <label>What you intend</label><input type="text" name="intent" placeholder="e.g. shoot at the dock" required>
+  <label>Domain it collides with</label>
+  <select name="domain" required>
+    {% for d in friction_domains %}<option value="{{ d }}">{{ d|lower }}</option>{% endfor %}
+  </select>
+  <label>The collision</label><input type="text" name="collision" placeholder="e.g. tide window is 40 minutes" required>
+  <label>Scene (optional)</label><input type="text" name="scene_ref" placeholder="e.g. S12">
+  <button type="submit">Record friction</button>
+</form>
+
+<h3>Record a formal requirement</h3>
+<p class="muted">A requirement MIND can reason over. Only <strong>formal</strong> domains are checkable &mdash;
+that separation is what lets MIND <em>prove</em> a contradiction instead of guessing at one. Real-world
+pressures that are not formally checkable belong in frictions above.</p>
+<form method="post" action="{{ url_for('record_requirement', project_id=project.project_id) }}">
+  <label>Label</label><input type="text" name="label" placeholder="e.g. boat must be at the dock" required>
+  <label>Formal domain</label>
+  <select name="domain" required>
+    {% for d in formal_domains %}<option value="{{ d }}">{{ d|lower }}</option>{% endfor %}
+  </select>
+  <label>Subject</label>
+  <select name="subject" required>
+    {% for o in subjects %}<option value="{{ o.id }}">{{ o.name }}</option>{% endfor %}
+  </select>
+  <label>Predicate</label><input type="text" name="predicate" placeholder="e.g. LOCATION" required>
+  <label>Value</label><input type="text" name="value" placeholder="e.g. DOCK" required>
+  <p style="margin:8px 0"><label style="display:inline"><input type="checkbox" name="hard" value="1" checked>
+    hard requirement (a soft one will not create a contradiction)</label></p>
+  <button type="submit">Record requirement</button>
+</form>
 {% endblock %}

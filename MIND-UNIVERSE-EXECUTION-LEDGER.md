@@ -2506,3 +2506,42 @@ by `ws_secrets_infer_unrecorded_knowledge` (which empties the in-the-dark list, 
 knowledge).
 
 10 new tests (173 in the workstation suite), 2 new mutants KILLED. Battery 1299/1299, live proof 34/34.
+
+## MU-FINAL-01 §007 — closing the four INPUT->READ chain breaks (2026-09-17)
+
+The census found four desks displaying state nobody could enter. Each had a READ surface and ZERO product
+input calls, so it could only ever show what a developer had inserted via Python:
+
+  * production **frictions** (11 read refs, 0 input calls)
+  * formal **requirements** feeding impossible() (7 read refs, 0 input calls)
+  * sound **clearance** — §021's TEMP != CLEARED law, displayed but unsettable (3 read refs, 0 input calls)
+  * character **arc**, six of seven dimensions (22 read refs, 0 input calls)
+
+Four governed input paths added, each with the hardening guard, evidence and provenance, and honest refusals.
+
+**THE GOVERNING RULE: what a PERSON asserts stays distinguishable from what the SCREENPLAY says.** Operator
+input is attributed to an `operator:` source family, never to the screenplay, so a later reader can always tell
+an assertion from the script's own evidence. Mutation-guarded by
+`ws_operator_input_attributed_to_screenplay`, which disguises operator input as screenplay provenance.
+
+Three more rules, each mutation-guarded:
+  * **frictions and formal requirements are kept apart** — only FORMAL domains can be reasoned over, which is
+    what lets impossible() PROVE a contradiction rather than guess. Entering SCHEDULE as a requirement is
+    refused with the reason ("real-world pressures belong in frictions").
+  * **KNOWLEDGE cannot be typed as an observation** (§010/§011) — it is DERIVED from recorded acquisitions,
+    and accepting a typed knowledge state would let a person's assertion overwrite evidence.
+  * **clearance vocabulary enforced** — TEMP / CLEARED / UNKNOWN only; "marking a cue CLEARED is a statement
+    about rights, not about the edit; MIND stores what you assert and never infers it".
+
+Verified end to end through the product: a friction recorded and shown as an observation; TWO contradictory
+hard requirements entered by hand and MIND then PROVING the contradiction ("Boat cannot have location = dock
+and storage at once") while refusing to say which to drop; clearance refused for an invalid state (400) and an
+unknown cue (422); and two BELIEF observations producing a real second arc dimension
+("trusts Declan -> doubts Declan", truth=OBSERVATION). All four refuse cross-site writes.
+
+**An existing guard fired on me and was right to.** `test_contradiction_uses_entity_names_not_raw_ids` failed
+because the new subject dropdown puts entity ids in `<option value="...">`. The ids are form machinery and the
+reader sees "ALEX", so the assertion was testing the right property too bluntly — narrowed to VISIBLE TEXT via
+a `_visible_text()` helper rather than weakened.
+
+8 new tests (181 in the workstation suite), 4 new mutants ALL KILLED. Battery 1307/1307, live proof 34/34.

@@ -56,6 +56,23 @@ def _scene_count_guard(raw_bytes, is_fdx):
                 % (n, MAX_SCREENPLAY_SCENES))
     return None
 
+
+def _operator_evidence(P, reason):
+    """Evidence + provenance for something the OPERATOR records through the workstation.
+
+    MU-FINAL-01 §007: several desks displayed state nobody could enter — frictions, formal requirements,
+    clearance, character observations. Adding input paths means adding a source of truth for them, and MIND
+    requires every record to carry evidence. Operator input is attributed to a registered operator source, so
+    a later reader can always tell what came from the screenplay and what a person asserted."""
+    from mind_universe.epistemic import make_provenance
+    src = "operator:workstation"
+    if not any(s["source_id"].startswith("operator:") for s in P.evidence.sources()["sources"]):
+        P.register_source("operator:", "NOTES", "1", "workstation operator",
+                          description="entered by a person through the MIND workstation", family_prefix=True)
+    pv = make_provenance(src, "NOTES", P.universe_id, "1", reason, source_family="operator:")
+    return src, pv
+
+
 def create_app(workstation_home=None):
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
@@ -218,8 +235,10 @@ def create_app(workstation_home=None):
             abort(404)
         profile = q.character_profile(P, character_id)
         timeline = q.knowledge_timeline(P, character_id)
+        from mind_universe import character_mind as _cm
         return render_template("character_detail.html", project=rec, profile=profile, timeline=timeline,
-                               arc=q.character_arc_view(P, character_id))
+                               arc=q.character_arc_view(P, character_id),
+                               enterable_dimensions=[d for d in _cm.ARC_DIMENSIONS if d != "KNOWLEDGE"])
 
     @app.post("/projects/<project_id>/draft")
     def import_draft(project_id):
@@ -363,6 +382,122 @@ def create_app(workstation_home=None):
         except Exception:
             abort(404)
         return render_template("who_knows.html", project=rec, scene_ref=scene_ref, result=q.who_knows_what(P, scene_ref))
+
+    @app.post("/projects/<project_id>/production/friction")
+    def record_friction(project_id):
+        """§007/§022: record a real-world friction. An OBSERVATION, never a scheduling conclusion."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        intent = (request.form.get("intent") or "").strip()
+        domain = (request.form.get("domain") or "").strip().upper()
+        collision = (request.form.get("collision") or "").strip()
+        scene_ref = (request.form.get("scene_ref") or "").strip() or None
+        from mind_universe import production_mind as _pm
+        if not (intent and collision) or domain not in _pm.FRICTION_DOMAINS:
+            return render_template("error.html", title="Incomplete friction",
+                                   detail="A friction needs what you intend, which domain it collides with "
+                                          "(%s), and what the collision is. MIND records it as an observation "
+                                          "and draws no scheduling conclusion."
+                                          % ", ".join(_pm.FRICTION_DOMAINS)), 400
+        ev, pv = _operator_evidence(P, "friction recorded by the operator")
+        try:
+            P.production.friction(intent, domain, collision, ev, pv, scene_ref=scene_ref)
+        except Exception as e:
+            return render_template("error.html", title="Friction refused",
+                                   detail="%s: %s" % (type(e).__name__, e)), 422
+        return redirect(url_for("production_desk", project_id=project_id))
+
+    @app.post("/projects/<project_id>/production/requirement")
+    def record_requirement(project_id):
+        """§007: record a FORMAL requirement. Only formal domains are reasoned over — that separation is what
+        lets impossible() prove a contradiction rather than guess at one."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        label = (request.form.get("label") or "").strip()
+        domain = (request.form.get("domain") or "").strip().upper()
+        subject = (request.form.get("subject") or "").strip()
+        predicate = (request.form.get("predicate") or "").strip().upper().replace(" ", "_")
+        value = (request.form.get("value") or "").strip().upper().replace(" ", "_")
+        hard = request.form.get("hard") == "1"
+        from mind_universe import production_mind as _pm
+        if not (label and subject and predicate and value) or domain not in _pm.FORMAL_DOMAINS:
+            return render_template("error.html", title="Incomplete requirement",
+                                   detail="A formal requirement needs a label, a formal domain (%s), a "
+                                          "subject, a predicate and a value. Real-world pressures that are "
+                                          "not formally checkable belong in frictions instead — MIND keeps "
+                                          "them apart on purpose." % ", ".join(_pm.FORMAL_DOMAINS)), 400
+        ev, pv = _operator_evidence(P, "requirement recorded by the operator")
+        try:
+            P.production.require(label, domain, subject, predicate, value, ev, pv, hard=hard)
+        except Exception as e:
+            return render_template("error.html", title="Requirement refused",
+                                   detail="%s: %s" % (type(e).__name__, e)), 422
+        return redirect(url_for("production_desk", project_id=project_id))
+
+    @app.post("/projects/<project_id>/sound/clearance")
+    def set_cue_clearance(project_id):
+        """§021: TEMP is not CLEARED. The state was displayed but unsettable, so it could never stop being
+        whatever a developer had inserted."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        cue_id = (request.form.get("cue_id") or "").strip()
+        clearance = (request.form.get("clearance") or "").strip().upper()
+        from mind_universe import editorial_mind as _em
+        if not cue_id or clearance not in _em.CLEARANCE:
+            return render_template("error.html", title="Invalid clearance",
+                                   detail="Clearance must be one of %s. Recording a cue as CLEARED is a "
+                                          "statement about rights, not about the edit — MIND stores what you "
+                                          "assert and never infers it." % ", ".join(_em.CLEARANCE)), 400
+        ev, pv = _operator_evidence(P, "clearance recorded by the operator")
+        try:
+            P.editorial.set_clearance(cue_id, clearance, ev, pv)
+        except Exception as e:
+            return render_template("error.html", title="Clearance refused",
+                                   detail="%s: %s" % (type(e).__name__, e)), 422
+        return redirect(url_for("sound_desk", project_id=project_id))
+
+    @app.post("/projects/<project_id>/characters/<character_id>/observe")
+    def record_observation(project_id, character_id):
+        """§011: the arc engine spans seven dimensions; only KNOWLEDGE is derivable from ingestion. The other
+        six need a human to observe them, and there was no way to. MIND records the observation as given and
+        derives change from consecutive observations — it never invents one."""
+        try:
+            rec = registry.get(project_id)
+        except ProjectError:
+            abort(404)
+        P = _platform(rec)
+        try:
+            P.universe.entity(character_id)
+        except Exception:
+            abort(404)
+        scene_ref = (request.form.get("scene_ref") or "").strip()
+        dimension = (request.form.get("dimension") or "").strip().upper()
+        value = (request.form.get("value") or "").strip()
+        note = (request.form.get("note") or "").strip()
+        from mind_universe import character_mind as _cm
+        enterable = tuple(d for d in _cm.ARC_DIMENSIONS if d != "KNOWLEDGE")
+        if not (scene_ref and value) or dimension not in enterable:
+            return render_template("error.html", title="Incomplete observation",
+                                   detail="An observation needs a scene, one of %s, and what you observed. "
+                                          "KNOWLEDGE is not entered here: MIND derives it from recorded "
+                                          "acquisitions, and accepting a typed knowledge state would let an "
+                                          "assertion overwrite evidence." % ", ".join(enterable)), 400
+        ev, pv = _operator_evidence(P, "character observation recorded by the operator")
+        try:
+            P.character.observe(character_id, scene_ref, dimension, value, ev, pv, note=note)
+        except Exception as e:
+            return render_template("error.html", title="Observation refused",
+                                   detail="%s: %s" % (type(e).__name__, e)), 422
+        return redirect(url_for("character_detail", project_id=project_id, character_id=character_id))
 
     @app.get("/projects/<project_id>/secrets")
     def secrets(project_id):
@@ -666,9 +801,13 @@ def create_app(workstation_home=None):
             abort(404)
         P = _platform(rec)
         node = request.args.get("blast")
+        from mind_universe import production_mind as _pm
+        subjects = q.character_catalogue(P) + q.object_catalogue(P)
         return render_template("production.html", project=rec, prod=q.production_view(P),
                                shotlist=q.shotlist_view(P, rec), coverage=q.coverage_view(P),
-                               blast=q.blast_radius_view(P, node) if node else None, blast_node=node)
+                               blast=q.blast_radius_view(P, node) if node else None, blast_node=node,
+                               friction_domains=_pm.FRICTION_DOMAINS, formal_domains=_pm.FORMAL_DOMAINS,
+                               subjects=subjects)
 
     @app.get("/projects/<project_id>/sound")
     def sound_desk(project_id):
@@ -677,7 +816,9 @@ def create_app(workstation_home=None):
         except ProjectError:
             abort(404)
         P = _platform(rec)
-        return render_template("sound.html", project=rec, sound=q.sound_view(P))
+        from mind_universe import editorial_mind as _em
+        return render_template("sound.html", project=rec, sound=q.sound_view(P),
+                               clearance_states=_em.CLEARANCE)
 
     # ---- Setup & Payoff Desk (§002/§003) ----
     @app.get("/projects/<project_id>/setup-payoff")

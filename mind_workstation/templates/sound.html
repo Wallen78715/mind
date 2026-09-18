@@ -40,4 +40,20 @@ evidence links it; otherwise it stays an observation.</p>
   not clear a cue — only a rights document does. MIND keeps that line firm.</p>
   {% else %}<p class="muted">No music cues recorded for this project.</p>{% endif %}
 </div>
+
+<h3>Record clearance</h3>
+<p class="muted"><strong>TEMP is not CLEARED.</strong> Marking a cue CLEARED is a statement about rights, not
+about the edit &mdash; MIND stores what you assert and never infers it, and it will not treat a temp track as
+licensed because it has been used.</p>
+<form method="post" action="{{ url_for('set_cue_clearance', project_id=project.project_id) }}">
+  <label>Cue</label>
+  <select name="cue_id" required>
+    {% for c in sound.cues %}<option value="{{ c.cue_id }}">{{ c.label }} ({{ c.clearance|lower }})</option>{% endfor %}
+  </select>
+  <label>Clearance</label>
+  <select name="clearance" required>
+    {% for st in clearance_states %}<option value="{{ st }}">{{ st|lower }}</option>{% endfor %}
+  </select>
+  <button type="submit">Record clearance</button>
+</form>
 {% endblock %}
