@@ -2663,3 +2663,29 @@ Verified the gate's own arithmetic directly: ran=1339, matched=1339, zero Resour
 This is the third guard in this programme to fire on the builder rather than the product (after the frozen
 public surface and the mutant-anchor check), and the third time the right response was to fix my work rather
 than loosen the check.
+
+## MU-FINAL-01 CLOSURE REPAIR — a survivor stopped the freeze (2026-09-18)
+
+The final closure campaign produced a SURVIVOR: `ws_character_propositions_leak_across_characters`, a mutant
+KILLED in fourteen prior campaigns. Under the closure directive a survivor is a finding, so the freeze was
+STOPPED, reported, and not tagged around.
+
+**Mutant validity proved before treating it as a finding** (§060): anchor_found=true, syntax_valid=true,
+target_reachable=true, import_crash=false, bytes_changed=44064, battery_executed=true, battery ran 1339 green.
+
+**Reproduced** in an isolated scratch copy (since destroyed): with the filter removed, VERA's profile listed
+TOMAS's proposition — real cross-character knowledge contamination — while the entire 1339-test battery stayed
+green.
+
+**ROOT CAUSE, AND IT WAS MINE.** The mutant had only ever been killed INCIDENTALLY, by an assertion that no raw
+`ent_` id appeared in a page's RAW html. §007 added a legitimate subject dropdown (`<option value="ent_...">`),
+which correctly forced that assertion to narrow to VISIBLE text — and the accidental killer vanished with it.
+
+**Classification: a PROOF regression, not a product defect.** The per-character filter is present and correct;
+no surface leaks anything. What regressed was the evidence.
+
+**Repair (test-only, no product change, no feature):** `tests/test_character_knowledge_isolation.py` — four
+direct tests of the property itself: the helper, the profile, the timeline, and the rendered page. The mutant
+is now KILLED.
+
+The lesson is kept with the test: **a property covered by a side effect is not a property that is tested.**
