@@ -3079,6 +3079,89 @@
    "generated_at": 1789735704.631459,
    "packet": "MU-ASK-01 \u2014 the natural-language layer reachable from the browser; the last reachability gap",
    "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited"
+  },
+  {
+   "candidate": {
+    "branch": "mu-draft-01",
+    "checkpoint_gate": {
+     "chained_to": "MU-ASK-01 checkpoint 2195316",
+     "pass": true
+    },
+    "deliverables": [
+     "mind_universe/connections.py",
+     "GET /connections",
+     "mega/MIND_CONNECTION_GUIDE.md"
+    ],
+    "delta_campaign": {
+     "baseline": {
+      "errors": 0,
+      "failing": [],
+      "failures": 0,
+      "green": true,
+      "ran": 1270
+     },
+     "changed_since": "2195316",
+     "restoration": {
+      "head_unchanged": true,
+      "index_clean": true,
+      "index_restored": true,
+      "tags_unchanged": true,
+      "worktree_clean": true,
+      "worktree_restored": true
+     },
+     "summary": {
+      "HARNESS_ERROR": 0,
+      "INFRA_ERROR": 0,
+      "KILLED": 17,
+      "MALFORMED_MUTANT": 0,
+      "NOT_APPLIED": 0,
+      "SURVIVED": 0,
+      "TIMEOUT": 0
+     },
+     "total": 17
+    },
+    "gate": {
+     "digest": "488b24f8c0a998fe185989768b26e7f7b642c0e1d8e55c0d289adb463c6bc1b3",
+     "digests_identical": true,
+     "pass": true,
+     "tests": 1270
+    },
+    "harness_self_test": true,
+    "operator_story": "export MIND_MODEL_PROVIDER='pkg.mod:Class' / export MIND_HZ_ADAPTER='pkg.mod:Class'; MIND imports, validates against the contract, runs a conformance probe on the SAFETY rules, connects only if it passes",
+    "probe_verified": [
+     "conforming provider CONNECTS",
+     "provider returning prose instead of a routing REFUSED",
+     "provider returning prose as a phrasing style REFUSED",
+     "provider that raises REFUSED, not a crash",
+     "HZ adapter with write_canon() REFUSED",
+     "malformed configuration strings REFUSED with readable reasons",
+     "a CONNECTED hostile provider still cannot inject a fact"
+    ],
+    "rules_mutation_guarded": [
+     "FAIL CLOSED \u2014 no config = NOT_CONFIGURED; non-conforming = REFUSED with the specific problem",
+     "NOTHING FABRICATED \u2014 MIND ships no stand-in for an external system; MODEL_NOT_CONFIGURED stays honest",
+     "AUTHORITY NOT GRANTED BY CONNECTION \u2014 Captain write stays FORBIDDEN whatever is configured; an HZ adapter exposing write/mutate/execute is REFUSED"
+    ],
+    "self_audit": {
+     "architecture_drift_critical": 0,
+     "audit_chain_ok": true,
+     "census_orphans": 0,
+     "contamination_leaks": 0,
+     "dangling_evidence": 0,
+     "epistemic_audit_non_stale_findings": 0,
+     "evidence_ids_checked": 32,
+     "firewall_breaches": 0,
+     "proof_coverage_islands": 0,
+     "proof_coverage_partial": 0,
+     "stale_records_expected_after_source_advance": 44
+    },
+    "sha": "91d9a6c7d4c7db70bcf9f9bfd423d97a24f525f5",
+    "still_the_founders": "supplying a real model provider endpoint and a real Hollywood Zero service; MIND's side is complete",
+    "tag": "mu-connect-01-candidate"
+   },
+   "generated_at": 1789744288.8987052,
+   "packet": "MU-CONNECT-01 \u2014 every external connection made plug-and-play, without connecting anything fake",
+   "status": "CHECKPOINT \u2014 evidence fully bound; builder-verified; not independently audited; NOTHING IS CONNECTED"
   }
  ],
  "defects": {
@@ -3184,7 +3267,7 @@
  "next": "U1 \u2014 UNIVERSE FOUNDATION (epistemic nine-class type + universe types), then U2",
  "packet": "MU-M0 \u2014 PROVENANCE / OWNERSHIP FIREWALL",
  "program": "FORGE-MU",
- "status": "FINAL: MIND CLOSED 332f096; ...; MU-ASK-01 latest 2195316 (tag mu-ask-01-candidate). Every layer product-reachable except hz and model, which are BLOCKED on external systems. MODEL_NOT_CONFIGURED. Lion Land queued, not started",
+ "status": "FINAL: MIND CLOSED 332f096; ...; MU-CONNECT-01 latest 91d9a6c (tag mu-connect-01-candidate). Connections are plug-and-play and validated, but NOTHING IS CONNECTED: MODEL_NOT_CONFIGURED, HZ NOT_CONFIGURED, Captain write FORBIDDEN. Lion Land queued, not started",
  "truth": {
   "AGI": "NOT CLAIMED",
   "CAPTAIN_MIND_WRITE_ACCESS": "FORBIDDEN (fingerprint-proven)",

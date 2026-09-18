@@ -1,0 +1,13 @@
+{
+ "candidate": "91d9a6c7d4c7db70bcf9f9bfd423d97a24f525f5",
+ "evidence": {
+  "base_campaign": "evidence/MU-ASK01-DELTA-CAMPAIGN-2195316.json",
+  "campaign": "evidence/MU-CONNECT01-DELTA-CAMPAIGN-91d9a6c.json",
+  "gate": "evidence/MU-CONNECT01-GATE-91d9a6c.json",
+  "self_audit": "evidence/MU-CONNECT01-SELF-AUDIT-91d9a6c.json",
+  "self_test": "evidence/MU-CONNECT01-HARNESS-SELF-TEST-91d9a6c.json",
+  "tag": "mu-connect-01-candidate"
+ },
+ "findings": [],
+ "pass": true
+}
