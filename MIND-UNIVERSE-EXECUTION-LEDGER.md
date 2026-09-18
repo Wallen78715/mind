@@ -2315,3 +2315,38 @@ logic). A mutant on a demo fixture would break many tests at once and so carries
 the registry to six would look better and prove less, so it was not done.
 
 Battery 1272/1272; 3 new mutants, all KILLED.
+
+## MU-REHEARSE-NARRATIVE — MIND run against a story with real structure (2026-09-17)
+
+The largest standing gap is that MIND has never ingested a real screenplay. A real one needs a filmmaker and
+rights, so this is the closest honest approach: an ORIGINAL screenplay written for the rehearsal, with genuine
+narrative structure — a lie that persists and spreads, asymmetric character knowledge, an object that moves,
+a setup that pays off and one that does not, and a revision. Clearly still synthetic; NOT filmmaker validation.
+
+**NO PRODUCT DEFECT WAS FOUND.** All 14 surfaces returned 200 on narrative-shaped data; continuity flagged the
+moving ledger (2 unexplained attribute changes); setup/payoff was exactly right ("the empty safe" PAID_OFF,
+"Declan's four a.m. sighting" POSSIBLY_UNRESOLVED); the draft revision imported and reported all four
+carry-forward statuses; the NL layer answered correctly.
+
+**THE VALUABLE PART: the engine caught FOUR modelling errors that I made**, and every refusal was a real
+narrative-logic guarantee rather than a technicality:
+  1. `acquire()` refuses FALSE_BELIEF — a false belief is DERIVED from believing what the world contradicts,
+     never asserted. (Verified it then derives correctly.)
+  2. CONVERSATION requires a NAMED source character — you cannot record that someone came to believe something
+     without saying who told them. NO TELEPATHY, firing on realistic data.
+  3. "source character acquired it at the same instant; cannot have relayed it yet" — temporal causality in
+     relay. This is precisely the kind of narrative-logic error script analysis exists to catch.
+  4. "source character does not hold the proposition at that time" — you cannot relay what you do not hold.
+
+**A FIXTURE LESSON, not a defect.** The first run reported ZERO dramatic irony. Investigated rather than
+assumed: I had the audience learn the truth at the same moment the characters did, so nobody was ever ahead.
+A POSITIVE CONTROL with the audience told early produced 9 irony moments, each against a character in
+DOES_NOT_KNOW. The detector is correct; my fixture was.
+
+**A CHARACTERISTIC recorded, not a defect.** Learning the truth does not silently retract an earlier false
+belief: a character can hold both on record. That is consistent with MIND never inferring what a character did
+with new information, and the filmmaker is shown both plainly rather than MIND guessing the lie was abandoned.
+
+`tests/test_narrative_logic_guarantees.py` — 8 permanent tests pinning all four guarantees (with a positive
+control for the accepted relay), the irony detector in BOTH directions, and the non-retraction characteristic.
+Battery 1280/1280.
