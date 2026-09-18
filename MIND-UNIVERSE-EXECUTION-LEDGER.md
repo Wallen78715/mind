@@ -2291,3 +2291,27 @@ re-costs decisions 1 and 2 — connecting a provider or Hollywood Zero is now "w
 environment variable" rather than a programme, because MIND's entire side is built and validated.
 
 2 new tests (158 in the workstation suite). Battery 1272/1272.
+
+## MU-MUTANT-COVERAGE-AUDIT — which product modules had nothing proving their tests work (2026-09-17)
+
+A new audit angle, aimed at this project's own evidence standard: a module with NO mutant has nothing proving
+its tests can detect breakage. Result: 37 of 43 product modules were guarded; **6 were not.**
+
+Three of those six genuinely mattered, and each now has a mutant attacking its real integrity property:
+  * `mind_language/intents.py` (154 loc) — decides WHICH real engine query runs for a question.
+    `intents_matches_everything` makes the interpreter match every question. **KILLED.**
+  * `mind_workstation/projects.py` (105 loc) — project isolation. `projects_get_ignores_project_id` returns
+    some other project regardless of the id asked for. **KILLED.**
+  * `mind_language/provider.py` (78 loc) — the NullProvider's honesty. `nullprovider_claims_configured` makes
+    it report a model IS configured when none is. **KILLED.**
+
+**The honest result: no defect was found.** The existing tests already detect breakage in all three; what was
+missing was the PROOF, and these mutants supply it. That is a weaker finding than the defects earlier passes
+turned up, and it is reported as such rather than dressed up.
+
+The remaining three unguarded modules are `mind_language/cli.py` (a thin wrapper already exercised by
+subprocess tests), `mind_language/demo.py` and `mind_workstation/demo.py` (demonstration fixtures, not product
+logic). A mutant on a demo fixture would break many tests at once and so carries little information; padding
+the registry to six would look better and prove less, so it was not done.
+
+Battery 1272/1272; 3 new mutants, all KILLED.
