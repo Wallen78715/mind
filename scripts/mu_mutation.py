@@ -1325,6 +1325,25 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
     ("ws_arc_implies_a_complete_character_arc", "mind_workstation/queries.py",
      "            \"dimensions_available\": 7, \"dimensions_derivable\": 1,",
      "            \"dimensions_available\": 1, \"dimensions_derivable\": 1,", "PARTIAL_ARC_PRESENTED_AS_COMPLETE"),
+    ("ws_misattached_analysis_looks_current", "mind_workstation/queries.py",
+     "    suspect = untrustworthy_scene_refs(project_rec or {})",
+     "    suspect = {}", "STALE_ANALYSIS_MASQUERADES_AS_CURRENT"),
+    ("ws_misattached_analysis_shown_as_current", "mind_workstation/queries.py",
+     "    suspect = untrustworthy_scene_refs(project_rec or {})",
+     "    suspect = {}", "STALE_ANALYSIS_MASQUERADES_AS_CURRENT"),
+    ("ws_untrustworthy_only_reads_mis_attached", "mind_workstation/queries.py",
+     "        if d.get(\"status\") in (\"MIS_ATTACHED\", \"ORPHANED\", \"NEEDS_REVIEW\"):",
+     "        if d.get(\"status\") in (\"MIS_ATTACHED\",):", "NEEDS_REVIEW_AND_ORPHANED_SILENTLY_TRUSTED"),
+    # A GENUINE cache: the first call computes and stores, every later call serves the stored answer even
+    # after canon changes underneath it. (An earlier version of this mutant only READ a cache nothing wrote —
+    # a no-op that "survived" for the wrong reason. §060: prove the mutation changes behaviour before
+    # counting it.)
+    ("ws_derived_state_cached", "mind_workstation/queries.py",
+     "    return {\"id\": character_id, \"name\": ent[\"display_name\"], \"appears_in\": appears_in, \"knowledge_at_latest\": knowledge}",
+     "    _c = character_profile.__dict__.setdefault(\"_cache\", {})\n"
+     "    _c.setdefault(character_id, {\"id\": character_id, \"name\": ent[\"display_name\"], \"appears_in\": appears_in, \"knowledge_at_latest\": knowledge})\n"
+     "    return _c[character_id]",
+     "DERIVED_STATE_CACHED_AND_SERVED_STALE"),
     ("ws_profile_serves_recorded_not_derived_state", "mind_workstation/queries.py",
      "        st = P.knowledge.state_of(character_id, prop, latest)\n"
      "        knowledge.append({\"proposition\": _resolve_prop(P, prop), \"state\": st[\"state\"], \"truth\": st[\"truth\"]})",

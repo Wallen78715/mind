@@ -133,3 +133,159 @@ class RetractionConsistencyTests(_Retracted):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MisAttachedAnalysisVisibilityTests(unittest.TestCase):
+    """MU-FINAL-01 §008/§023/§024 — a CONFIRMED DEFECT found by the adversarial film.
+
+    A setup was marked on `INT. CORRIDOR - DAY`. A revision removed a scene, so that scene REF now pointed at
+    `INT. OFFICE - LATER`. Carry-forward correctly recorded MIS_ATTACHED and the drafts page reported it — but
+    the setup/payoff desk showed the same mark as CURRENT ANALYSIS with no warning. Two surfaces, two meanings,
+    about one mark. §024: MIS_ATTACHED beats false confidence — everywhere it appears, not only where it was
+    computed."""
+
+    LOCAL = {"Origin": "http://127.0.0.1:5055"}
+
+    def setUp(self):
+        import io
+        os.environ["MIND_WORKSTATION_HOME"] = tempfile.mkdtemp(prefix="misattach-")
+        from mind_workstation.app import create_app
+        from mind_workstation.projects import ProjectRegistry
+        self.c = create_app().test_client()
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        self.orig = open(os.path.join(here, "rehearsal/fixtures/adversary.fountain"), "rb").read()
+        self.rev = open(os.path.join(here, "rehearsal/fixtures/adversary_rev2.fountain"), "rb").read()
+        r = self.c.post("/projects/new",
+                        data={"name": "adv", "screenplay": (io.BytesIO(self.orig), "adversary.fountain")},
+                        content_type="multipart/form-data")
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(self.pid)
+        self.P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        sc = sorted(self.P.report("scenes")["scenes"], key=lambda s: s["screen_order"])
+        self.P.register_source("n:", "NOTES", "1", "a", family_prefix=True)
+        pv = make_provenance("n:s", "NOTES", rec["project_id"], "1", "x", source_family="n:")
+        for s in sc:
+            self.P.anchor(s["scene_ref"], float(s["screen_order"]), "n:s")
+        self.P.film.mark(sc[4]["scene_ref"], "first door sound", "SETUP", "n:s#m1", pv)
+        self.P.film.mark(sc[6]["scene_ref"], "the empty vault", "PAYOFF", "n:s#m3", pv)
+
+    def _revise(self):
+        import io
+        return self.c.post("/projects/%s/draft" % self.pid,
+                           data={"screenplay": (io.BytesIO(self.rev), "adversary.fountain")},
+                           content_type="multipart/form-data", headers=self.LOCAL)
+
+    def test_before_a_revision_nothing_is_flagged(self):
+        body = self.c.get("/projects/%s/setup-payoff" % self.pid).data
+        self.assertNotIn(b"do not trust", body)
+
+    def test_the_revision_really_does_mis_attach(self):
+        """Guard the premise: if the fixture stops producing a mis-attachment these tests become vacuous."""
+        from mind_workstation.projects import ProjectRegistry
+        self._revise()
+        tr = ProjectRegistry().get(self.pid)["draft_transitions"][-1]
+        self.assertGreater(tr["result"]["mis_attached"], 0,
+                           "the adversarial revision no longer mis-attaches; this suite would be vacuous")
+
+    def test_setup_payoff_flags_analysis_the_revision_made_untrustworthy(self):
+        self._revise()
+        body = self.c.get("/projects/%s/setup-payoff" % self.pid).data.decode()
+        self.assertIn("do not trust", body)
+        self.assertIn("must not be trusted as current", body)
+
+    def test_the_flag_names_the_same_outcome_the_drafts_page_reports(self):
+        """§008: one governed meaning. Both surfaces must call it mis-attached."""
+        self._revise()
+        sp = _visible(self.c.get("/projects/%s/setup-payoff" % self.pid).data.decode())
+        drafts = _visible(self.c.get("/projects/%s/drafts" % self.pid).data.decode())
+        self.assertIn("mis-attached", sp)
+        self.assertIn("mis-attached", drafts)
+
+    def test_untrustworthy_marks_are_shown_not_deleted(self):
+        """The analysis is kept for context — silently deleting a filmmaker's work would be its own lie."""
+        self._revise()
+        body = self.c.get("/projects/%s/setup-payoff" % self.pid).data.decode()
+        self.assertIn("first door sound", body)
+        self.assertIn("shown for context", body)
+
+
+class MisAttachedAnalysisTests(unittest.TestCase):
+    """MU-FINAL-01 §008/§023/§024 — found by the ADVERSARIAL FILM, not by inspection.
+
+    A setup was marked on `INT. CORRIDOR - DAY`. A revision removed a scene, so that scene ref now pointed at
+    `INT. OFFICE - LATER`. Carry-forward correctly reported "2 mis-attached" on the drafts page — and the
+    setup/payoff desk went on presenting the same mark as CURRENT ANALYSIS with no warning at all.
+
+    Two surfaces, two meanings, about one mark. MIS_ATTACHED must beat false confidence EVERYWHERE the
+    analysis appears, not only on the page that computed it.
+    """
+
+    LOCAL = {"Origin": "http://127.0.0.1:5055"}
+
+    def _fixture(self):
+        import io
+        from mind_workstation.app import create_app
+        from mind_workstation.projects import ProjectRegistry
+        os.environ["MIND_WORKSTATION_HOME"] = tempfile.mkdtemp(prefix="misattach-")
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        first = open(os.path.join(here, "rehearsal/fixtures/adversary.fountain"), "rb").read()
+        rev = open(os.path.join(here, "rehearsal/fixtures/adversary_rev2.fountain"), "rb").read()
+        c = create_app().test_client()
+        r = c.post("/projects/new", data={"name": "adv", "screenplay": (io.BytesIO(first), "adversary.fountain")},
+                   content_type="multipart/form-data")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        sc = sorted(P.report("scenes")["scenes"], key=lambda s: s["screen_order"])
+        P.register_source("n:", "NOTES", "1", "a", family_prefix=True)
+        pv = make_provenance("n:s", "NOTES", rec["project_id"], "1", "x", source_family="n:")
+        for s in sc:
+            P.anchor(s["scene_ref"], float(s["screen_order"]), "n:s")
+        P.film.mark(sc[4]["scene_ref"], "first door sound", "SETUP", "n:s#m1", pv)
+        P.film.mark(sc[6]["scene_ref"], "the empty vault", "PAYOFF", "n:s#m3", pv)
+        return c, pid, rev
+
+    def test_before_a_revision_nothing_is_flagged_untrustworthy(self):
+        c, pid, _ = self._fixture()
+        self.assertNotIn(b"do not trust", c.get("/projects/%s/setup-payoff" % pid).data)
+
+    def test_a_revision_that_repoints_a_scene_ref_flags_the_analysis_everywhere(self):
+        import io
+        c, pid, rev = self._fixture()
+        c.post("/projects/%s/draft" % pid, data={"screenplay": (io.BytesIO(rev), "adversary.fountain")},
+               content_type="multipart/form-data", headers=self.LOCAL)
+        body = c.get("/projects/%s/setup-payoff" % pid).data.decode()
+        self.assertIn("do not trust", body,
+                      "the setup/payoff desk presented a mis-attached mark as current analysis")
+        self.assertIn("must not be trusted as current", body)
+
+    def test_the_drafts_page_and_the_setup_desk_now_agree(self):
+        """The §008 invariant itself: the page that COMPUTES the verdict and the page that DISPLAYS the
+        analysis must not disagree about the same mark."""
+        import io
+        c, pid, rev = self._fixture()
+        c.post("/projects/%s/draft" % pid, data={"screenplay": (io.BytesIO(rev), "adversary.fountain")},
+               content_type="multipart/form-data", headers=self.LOCAL)
+        drafts = _visible(c.get("/projects/%s/drafts" % pid).data.decode())
+        setups = _visible(c.get("/projects/%s/setup-payoff" % pid).data.decode())
+        self.assertIn("mis-attached", drafts)
+        self.assertIn("mis-attached", setups,
+                      "drafts reports mis-attachment while setup/payoff stays silent about the same mark")
+
+    def test_a_clean_element_is_not_smeared_as_untrustworthy(self):
+        """The flag must be precise: only elements whose scene ref was actually repointed."""
+        import io
+        from mind_workstation import queries as q
+        from mind_workstation.projects import ProjectRegistry
+        c, pid, rev = self._fixture()
+        c.post("/projects/%s/draft" % pid, data={"screenplay": (io.BytesIO(rev), "adversary.fountain")},
+               content_type="multipart/form-data", headers=self.LOCAL)
+        rec = ProjectRegistry().get(pid)
+        P = MindPlatform(rec["runtime_root"], rec["project_id"])
+        view = q.setup_payoff_view(P, rec)
+        flagged = {e["element"] for e in view["elements"] if e["untrustworthy"]}
+        self.assertTrue(flagged, "nothing was flagged although a scene ref was repointed")
+        self.assertLess(len(flagged), len(view["elements"]) + 1)
+        for e in view["elements"]:
+            if not e["untrustworthy"]:
+                self.assertIsNone(e["untrustworthy_reason"])

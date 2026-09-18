@@ -828,7 +828,7 @@ def create_app(workstation_home=None):
         except ProjectError:
             abort(404)
         P = _platform(rec)
-        return render_template("setup_payoff.html", project=rec, sp=q.setup_payoff_view(P))
+        return render_template("setup_payoff.html", project=rec, sp=q.setup_payoff_view(P, rec))
 
     # ---- Story Threads (§017/§018) — one fact across every system ----
     @app.get("/projects/<project_id>/threads")

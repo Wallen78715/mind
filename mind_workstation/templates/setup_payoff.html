@@ -9,10 +9,15 @@ setup. MIND flags possibilities for your judgment; it never says something "must
 
 {% if sp.elements %}
 <div class="card">
-  {% for e in sp.elements %}
+  {% if sp.untrustworthy_count %}
+<p><span class="pill warn">{{ sp.untrustworthy_count }} element(s) made untrustworthy by the last revision</span></p>
+<p class="muted">A revision changed which scene these refs point at, so the analysis below is keyed to the wrong
+scene. It is shown for context and <strong>must not be trusted as current</strong> until reviewed.</p>
+{% endif %}
+{% for e in sp.elements %}
   <div style="margin:12px 0; padding-bottom:10px; border-bottom:1px solid var(--border)">
     <p style="margin:0 0 6px">
-      <strong>{{ e.element }}</strong>
+      <strong>{{ e.element }}{% if e.untrustworthy %} <span class="pill warn">mis-attached &mdash; do not trust</span>{% endif %}</strong>
       {% if e.status == "PAID_OFF" %}<span class="pill ok">set up &amp; paid off</span>
       {% elif e.status == "POSSIBLY_UNRESOLVED" %}<span class="pill warn">possibly unresolved</span>
       {% elif e.status == "PAYOFF_WITHOUT_EVIDENCED_SETUP" %}<span class="pill warn">payoff without an evidenced setup</span>

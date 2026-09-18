@@ -1,0 +1,35 @@
+ingest status: 302
+
+=== WHAT MIND SAW (no analysis entered, nothing anchored) ===
+  S1   INT. COURTROOM - DAY                   story_time=None  chars=COUNSEL,VERA
+  S2   INT. VAULT - NIGHT (FLASHBACK)         story_time=None  chars=TOMAS,VERA
+  S3   EXT. CAR PARK - CONTINUOUS             story_time=None  chars=ISO,TOMAS
+  S4   INT. OFFICE - LATER                    story_time=None  chars=ISO,VERA
+  S5   INT. CORRIDOR - DAY                    story_time=None  chars=ISO,TOMAS
+  S6   INT. CORRIDOR - DAY                    story_time=None  chars=ISO,TOMAS
+  S7   INT. VAULT - DAY                       story_time=None  chars=ISO,VERA
+  S8   INT. COURTROOM - DAY                   story_time=None  chars=COUNSEL,VERA
+
+  duplicate headings handled: 6 unique of 8
+  FLASHBACK marker retained in heading: True
+
+=== EVERY SURFACE, FIRST CONTACT ===
+  surfaces 200: 17 /17 | failures: none
+
+=== WHAT MIND CLAIMS WITH NOTHING ANCHORED (must be honest UNKNOWN, not silence) ===
+  coverage truth: UNKNOWN | unknown scenes: 8
+  self-knowledge ceiling: UNKNOWN | families: 1
+  setup/payoff elements: 0
+  clock check: {"checked": [{"from": "S2", "to": "S3", "heading_relation": "SAME", "status": "UNKNOWN", "note": "one or both scenes are not anchored on the story clo
+
+=== THE TRAP: does the REPEATED corridor line become a 'setup'? (§016 law) ===
+  setup/payoff elements recorded: none — repetition was NOT read as intent
+
+=== REVISION (scene removed + rewritten + inserted) ===
+  draft import -> 302
+   carried        mentioned: True
+   needs review   mentioned: False
+   mis-attached   mentioned: True
+   orphaned       mentioned: True
+  scenes after revision: 8
+  surfaces after revision, failures: none

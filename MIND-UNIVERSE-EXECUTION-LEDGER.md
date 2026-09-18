@@ -2582,3 +2582,37 @@ acquisition state instead of the engine's derived state — exactly the lie this
 is KILLED.
 
 Battery 1314/1314, live proof 34/34.
+
+## MU-FINAL-01 §055/§056/§058 — the adversarial film, and the defect it found (2026-09-17)
+
+Built the mandated adversarial fixture: nonlinear chronology (a FLASHBACK scene), two BYTE-IDENTICAL corridor
+scenes, a repetition that is deliberately NOT a setup, misleading dialogue, a secret, an object that moves, and
+a structural revision that REMOVES one scene, REWRITES another and INSERTS a third.
+
+**FIRST PASS PRESERVED BEFORE ANY REPAIR (§057):** `rehearsal/fixtures/ADVERSARY_FIRST_PASS.txt`.
+First contact: all 8 scenes ingested with duplicate headings handled and the FLASHBACK marker retained; all 17
+surfaces returned 200; with nothing anchored MIND reported honest UNKNOWN everywhere (coverage UNKNOWN, truth
+ceiling UNKNOWN, clock "one or both scenes are not anchored"); and **the trap held — the repeated corridor line
+did NOT become a setup** (§016: REPETITION != INTENTIONAL SETUP).
+
+**THEN THE REAL DEFECT, which only the adversarial revision could expose.** A setup was marked on
+`INT. CORRIDOR - DAY`. The revision removed a scene, so that scene ref now pointed at `INT. OFFICE - LATER`.
+Carry-forward was RIGHT — it reported `carried=6 needs_review=0 mis_attached=2` and the drafts page said so.
+**But the setup/payoff desk went on presenting that mark as current analysis with no warning at all**, reading
+"first door sound — possibly unresolved setup — INT. OFFICE - LATER".
+
+Two surfaces, two meanings, one mark: exactly the §008 invariant violation, and exactly §023's "no stale
+analysis may masquerade as current truth" / §024's "MIS_ATTACHED beats false confidence".
+
+FIX: `queries.untrustworthy_scene_refs()` reads the last revision's decisions, and `setup_payoff_view` flags
+every element whose scene ref was repointed — "mis-attached — do not trust", with "must not be trusted as
+current until reviewed". The flag is precise: elements whose refs were untouched are not smeared.
+
+**A NO-OP MUTANT CAUGHT BY §060.** Steering asked for a derived-state cache mutant. My first version only READ
+a cache that nothing ever wrote, so it could never serve a stale value — it "survived" for the wrong reason.
+That is a no-op mutant to repair, not a finding to report. Repaired into a genuine read-write cache; it is now
+KILLED, which confirms the §008 negative control really does catch a cache rather than merely appearing to.
+
+4 new tests (20 in the consistency suite), 3 new mutants KILLED: ws_misattached_analysis_shown_as_current,
+ws_untrustworthy_only_reads_mis_attached (silently trusting NEEDS_REVIEW and ORPHANED), ws_derived_state_cached.
+Battery 1323/1323, live proof 34/34.

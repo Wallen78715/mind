@@ -396,23 +396,53 @@ def sound_view(P):
     return {"scenes": per_scene, "cues": cues}
 
 
-def setup_payoff_view(P):
+def untrustworthy_scene_refs(project_rec):
+    """MU-FINAL-01 §008/§023/§024: scene refs whose analysis the LAST revision made untrustworthy.
+
+    Found by the adversarial film: a setup marked on `INT. CORRIDOR - DAY` survived a revision that removed a
+    scene, so the same scene ref now pointed at `INT. OFFICE - LATER`. The drafts page correctly reported
+    "2 mis-attached" — but the setup/payoff desk presented that mark as CURRENT ANALYSIS with no warning.
+    Two surfaces, two meanings, about the same mark. MIS_ATTACHED must beat false confidence EVERYWHERE the
+    analysis appears, not only on the page that computed it.
+
+    Returns {scene_ref: reason}. Empty when no revision has been imported."""
+    transitions = project_rec.get("draft_transitions") or []
+    if not transitions:
+        return {}
+    out = {}
+    for d in transitions[-1].get("decisions") or []:
+        if d.get("status") in ("MIS_ATTACHED", "ORPHANED", "NEEDS_REVIEW"):
+            ref = d.get("new_scene_ref") or d.get("old_scene_ref") or d.get("scene_ref")
+            if ref:
+                out[ref] = {"status": d["status"], "reason": d.get("reason", "")}
+    return out
+
+
+def setup_payoff_view(P, project_rec=None):
     """§002/§003: the Setup & Payoff desk over FilmMind.setup_payoff_analysis(). Every verdict is the engine's
     own CREATIVE_JUDGMENT — a setup without a payoff MAY be intentional; repetition is NOT automatically a
     setup. The workstation never upgrades POSSIBLE/AMBIGUOUS/DERIVED into ESTABLISHED FACT. Read-only."""
     scenes = {s["scene_ref"]: s for s in P.report("scenes")["scenes"]}
     analysis = P.film.setup_payoff_analysis()
+    # §023/§024: a revision can leave a mark keyed to a scene ref that now means a DIFFERENT scene. Such a
+    # mark must not be presented as current analysis anywhere — MIS_ATTACHED beats false confidence.
+    suspect = untrustworthy_scene_refs(project_rec or {})
     elements = []
     for el, marks in sorted(analysis["elements"].items()):
         rows = [{"scene_ref": m["scene_ref"], "heading": scenes.get(m["scene_ref"], {}).get("heading", m["scene_ref"]),
-                 "role": m["role"], "screen_order": m["screen_order"]} for m in marks]
+                 "role": m["role"], "screen_order": m["screen_order"],
+                 "untrustworthy": suspect.get(m["scene_ref"])} for m in marks]
         roles = [m["role"] for m in marks]
         status = "PAID_OFF" if ("SETUP" in roles and "PAYOFF" in roles) else \
                  "POSSIBLY_UNRESOLVED" if el in analysis["possible_orphan_setups"] else \
                  "PAYOFF_WITHOUT_EVIDENCED_SETUP" if el in analysis["possible_unsupported_payoffs"] else \
                  "POSSIBLY_OVER_REPEATED" if el in analysis["possible_over_repetition"] else "TRACKED"
-        elements.append({"element": el, "marks": rows, "status": status})
+        flagged = [r for r in rows if r["untrustworthy"]]
+        elements.append({"element": el, "marks": rows, "status": status,
+                         "untrustworthy": bool(flagged),
+                         "untrustworthy_reason": flagged[0]["untrustworthy"]["reason"] if flagged else None})
     return {"elements": elements, "truth": analysis["truth"],
+            "untrustworthy_count": sum(1 for e in elements if e["untrustworthy"]),
             "orphan_count": len(analysis["possible_orphan_setups"]),
             "unsupported_count": len(analysis["possible_unsupported_payoffs"])}
 
