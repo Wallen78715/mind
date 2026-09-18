@@ -13,7 +13,7 @@ system connected, nothing frozen ever modified.
 
 | | |
 |---|---|
-| Battery | **1257/1257**, gate ×3 identical digests |
+| Battery | **1270/1270**, gate ×3 identical digests |
 | Mutants | **31 workstation + 12 language + 10 draft + 3 delta**, all killed |
 | Engines filmmaker-reachable | **14 of 18** (was 0 before the workstation programme; `hz` and `model` need external systems) |
 | Live-server proof | 34/34 over a real socket |
@@ -37,10 +37,12 @@ independently audited, no real screenplay ever ingested, no model connected, no 
 
 Only you can make these. Each line says what it costs and what it buys.
 
-**1. Connect a real model provider** — *the biggest product unlock.*
-Costs: a provider choice + your provider-neutrality decision. Buys: natural-language questions beyond the 11
-bounded intents. Everything needed is built and frozen — contract, validation, provenance, governance tests,
-mutants. I cannot fabricate one; that would break the standing no-fake-AI law.
+**1. Connect a real model provider** — *the biggest product unlock, and now a small task.*
+Costs: write a small adapter (two methods) and set one environment variable. **MIND's entire side is built and
+validated** (MU-CONNECT-01): it imports your adapter, checks it against the contract, probes its safety rules,
+and refuses it with a specific reason if it does not conform. Buys: natural-language questions beyond the 14
+bounded intents. Template: `mega/MIND_CONNECTION_GUIDE.md`. I cannot supply the provider itself; fabricating
+one would break the standing no-fake-AI law.
 
 **2. Authorise the ingest-persistence fix** — *the one open defect.*
 Costs: an explicit decision to trade away part of a **verified** durability + lost-update guarantee, then a
@@ -69,4 +71,5 @@ single frozen draft. **Filmmaker validation (5)** is what would most improve the
 **The provider (1)** is the biggest capability unlock but depends on availability. I'd leave **(2)** alone and
 treat **(4)** as a later gate.
 
-Say a number and I'll start.
+Connecting (1) or (2) is now a bounded adapter-writing task rather than a programme — see
+`mega/MIND_CONNECTION_GUIDE.md`. Say a number and I'll start.

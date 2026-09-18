@@ -1,6 +1,6 @@
 {
  "passport_version": "1.0",
- "generated_at_candidate": "2195316 (mu-ask-01-candidate)",
+ "generated_at_candidate": "91d9a6c (mu-connect-01-candidate)",
  "generated_by": "Claude (builder / repository fact authority)",
  "basis": "machine-derived from the repository at this candidate; figures re-run, not quoted",
  "system_identity": {
@@ -75,14 +75,12 @@
   "natural_language_web": "Ask MIND page in the workstation (same governed ask(); no model required)"
  },
  "adapter_contracts": {
-  "status": "CONTRACT_ONLY \u2014 declared, none live",
-  "available": [
-   "bridge_request",
-   "bridge_response",
-   "audience_lead",
-   "clock_consistency",
-   "and others reported by doctor().contracts"
-  ]
+  "status": "PLUG-AND-PLAY, VALIDATED \u2014 but NOTHING IS CONNECTED",
+  "how": "set MIND_MODEL_PROVIDER / MIND_HZ_ADAPTER to 'package.module:ObjectName'; MIND imports, validates and probes before connecting",
+  "model_provider": "INTERPRET/PRESENT ONLY \u2014 may route to a real query and select a MIND-owned phrasing style; can never author a fact",
+  "hollywood_zero": "READ ONLY \u2014 an adapter exposing write/mutate/execute is REFUSED",
+  "captain": "write FORBIDDEN; no configuration can grant it",
+  "guide": "mega/MIND_CONNECTION_GUIDE.md"
  },
  "dependencies": {
   "runtime": [
@@ -109,7 +107,7 @@
   "import_bounds": "MAX_SHOTLIST_ROWS=5000 and MAX_SCREENPLAY_SCENES=2000, enforced before ingestion. The 16MB byte cap alone was insufficient: a ~600KB 100,000-row CSV hung the workstation because cost scales with ROW/SCENE COUNT, not bytes. Demonstrated and fixed in MU-HARDEN-02."
  },
  "evidence_model": {
-  "battery": 1257,
+  "battery": 1270,
   "nl_suite_tests": 32,
   "language_mutants": 12,
   "workstation_mutants": 31,

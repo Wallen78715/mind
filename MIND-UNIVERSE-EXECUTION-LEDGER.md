@@ -2271,3 +2271,23 @@ changed — exactly what it exists for; updated rather than worked around.
 
 13 new tests, 4 new mutants ALL KILLED (conn_connects_without_validating, conn_hz_write_authority_allowed,
 conn_captain_write_not_forbidden, conn_status_leaks_adapter). Battery 1270/1270.
+
+## MU-CONNECT-01 follow-up — I shipped an unreachable page, and fixed it (2026-09-17)
+
+Reconciling after the freeze (following the recorded lesson) turned up something worth naming: **`/connections`
+was built and linked from nowhere.** That is precisely the defect class this session has spent nine programmes
+fixing — a capability nobody can reach — and I committed it myself one programme earlier. Found by checking
+discoverability rather than assuming it.
+
+Fixed: linked from the projects index, and a new `SurfaceDiscoverabilityTests` asserts BOTH that /connections is
+linked from the index and that all fourteen major project surfaces (screenplay, characters, story, audience,
+briefing, setup-payoff, edit, sound, threads, what-if, production, self-knowledge, ask, drafts) are linked from
+the project home — so an unreachable page cannot recur silently.
+
+Fact pack reconciled at the same time: CAPABILITY_MATRIX gains the **CONNECTIONS** domain (26 total) stating
+plainly that connections are plug-and-play and validated but that NOTHING IS CURRENTLY CONNECTED, which is the
+honest state rather than a gap; PASSPORT records the adapter contracts and how to set them; DECISION BRIEF
+re-costs decisions 1 and 2 — connecting a provider or Hollywood Zero is now "write a small adapter and set one
+environment variable" rather than a programme, because MIND's entire side is built and validated.
+
+2 new tests (158 in the workstation suite). Battery 1272/1272.

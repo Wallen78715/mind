@@ -1679,3 +1679,22 @@ class AskMindSurfaceTests(_Base):
                             "assert not any(m.startswith('mind_language') for m in sys.modules); print('clean')"],
                            capture_output=True, text=True, cwd=root)
         self.assertIn("clean", r.stdout, "the engine now imports the language layer — separability is broken")
+
+
+class SurfaceDiscoverabilityTests(_Base):
+    """A page nobody can reach is the same defect as a capability nobody can reach — and I shipped exactly
+    that: /connections was built and linked from nowhere. These tests assert the major surfaces are reachable
+    by NAVIGATION, not only by typing a URL."""
+
+    def test_connections_is_linked_from_the_index(self):
+        self.assertIn(b"/connections", self.c.get("/").data,
+                      "the connections page exists but nothing links to it")
+
+    def test_every_major_project_surface_is_linked_from_the_project_home(self):
+        r = self.c.post("/demo", follow_redirects=False)
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        home = self.c.get("/projects/%s" % pid).data
+        for path in (b"/screenplay", b"/characters", b"/story", b"/audience", b"/briefing",
+                     b"/setup-payoff", b"/edit", b"/sound", b"/threads", b"/what-if",
+                     b"/production", b"/self-knowledge", b"/ask", b"/drafts"):
+            self.assertIn(path, home, "no link to %s from the project home" % path.decode())

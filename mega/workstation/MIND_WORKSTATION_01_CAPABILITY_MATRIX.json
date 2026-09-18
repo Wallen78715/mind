@@ -1,6 +1,6 @@
 {
  "programme": "MU-WORKSTATION-01",
- "candidate": "2195316",
+ "candidate": "91d9a6c",
  "legend": "BUILT | REACHABLE (has a UI route) | FUNCTIONAL (returns real engine data) | EXPERIENCED (driven by a tested journey + live-server proof) | PROVEN (mutation-guarded where it carries a safety/integrity property) | TRUTH_CEILING",
  "domains": {
   "PROJECT": {
@@ -202,10 +202,18 @@
    "experienced": true,
    "proven": true,
    "truth_ceiling": "MU-META-01. The Meta-Mind surfaced: the strongest honest claim the evidence supports, evidence diversity with a single-source warning, epistemic audit, stale records, and a health scorecard with NO single score by design. Reports on MIND's own records, not the quality of the film."
+  },
+  "CONNECTIONS": {
+   "built": true,
+   "reachable": true,
+   "functional": true,
+   "experienced": true,
+   "proven": true,
+   "truth_ceiling": "MU-CONNECT-01. Every external connection is plug-and-play: the Founder supplies an adapter via an environment variable, MIND imports it, validates it against that connection's contract and runs a conformance probe on the SAFETY rules before connecting. FAILS CLOSED (no config = NOT_CONFIGURED; non-conforming = REFUSED with the specific problem), FABRICATES NOTHING, and GRANTS NO AUTHORITY \u2014 Captain write stays FORBIDDEN whatever is configured and an HZ adapter exposing write/mutate/execute is refused. NOTHING IS CURRENTLY CONNECTED, which is the honest state, not a gap."
   }
  },
  "summary": {
-  "domains_fully_built_and_proven": 25,
+  "domains_fully_built_and_proven": 26,
   "domains_not_yet_built": 0,
   "note": "All directive-named domains plus natural language, draft intelligence, production intelligence and self-knowledge. Remaining work needs authorisation (a real provider, HZ service, external assurance, filmmaker validation) or a decision (the ingest-persistence tradeoff).",
   "not_forced_green": true
