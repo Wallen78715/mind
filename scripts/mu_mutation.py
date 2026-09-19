@@ -1077,7 +1077,7 @@ REALFILM_REPAIR_02_MUTATIONS = [   # MU-REALFILM-REPAIR-02 §011 — one mutant 
      "            if len(fulls) == 1 and token not in ROLE_TITLE_WORDS and token != next(iter(fulls))}",
      "            if len(fulls) == 1 and token != next(iter(fulls))}", "TITLE_TREATED_AS_FIRST_NAME[test_a_role_word_is_never_treated_as_a_first_name]"),
     ("rf2_alias_not_persisted", "mind_universe/ingest.py",
-     "                            self.universe.add_alias(cid, name, kind=kind)",
+     "                            self.universe.add_alias(cid, name, kind=kind, evidence=ev[\"alias\"][\"clause\"])",
      "                            pass", "ALIAS_INVISIBLE_TO_RESOLUTION[test_the_short_name_is_a_recorded_alias_that_resolves]"),
 ]
 
@@ -1125,6 +1125,26 @@ REALFILM_REPAIR_03_MUTATIONS = [
      "INTRO_APPOSITIVE_RE = re.compile(r\"^[A-Za-z][^,]{3,60},\\s+(%s),\\s+(?=[a-z0-9])(.{5,})$\" % NAME_GROUP_RE)",
      "INTRO_APPOSITIVE_RE = re.compile(r\"^[A-Za-z][^,]{3,60},\\s+(%s),\\s+(?=[a-z])(.{5,})$\" % NAME_GROUP_RE)",
      "APPOSITIVE_WITH_AGE_LOST[test_every_catalogue_row_matches_the_parser]"),
+]
+
+# MIND-NEXT-01 slice 1 — cast provenance: every clause of the derivation is load-bearing.
+MIND_NEXT_01_MUTATIONS = [
+    ("mn1_derivation_reverted_to_constant", "mind_universe/ingest.py",
+     "                        derivation, _ = _cast_evidence(sc, ref, name, canonical)\n                        cid = self.universe.create_entity(\n                            \"CHARACTER\", canonical, self._prov(src, derivation))[\"entity_id\"]",
+     "                        cid = self.universe.create_entity(\n                            \"CHARACTER\", canonical, self._prov(src, \"character cue in %s\" % ref))[\"entity_id\"]",
+     "SILENT_CHARACTER_GIVEN_A_CUE[test_a_silent_introduced_character_is_not_said_to_have_a_cue]"),
+    ("mn1_introduction_evidence_omitted", "mind_universe/ingest.py",
+     "            for i in intros_here or intros_any[:1]:\n                parts.append(",
+     "            for i in []:\n                parts.append(",
+     "INTRODUCTION_EVIDENCE_DROPPED[test_both_kinds_of_evidence_are_both_named]"),
+    ("mn1_cue_evidence_omitted", "mind_universe/ingest.py",
+     "            if cue_lines:\n                who = ",
+     "            if False:\n                who = ",
+     "CUE_EVIDENCE_DROPPED[test_a_cue_only_character_is_not_said_to_be_introduced]"),
+    ("mn1_alias_evidence_not_persisted", "mind_universe/universe.py",
+     "        if evidence:   # MIND-NEXT-01: why this alias resolves here, in the caller's words; additive, no authority\n            e.setdefault(\"alias_evidence\", {})[alias] = evidence",
+     "        if False:\n            e.setdefault(\"alias_evidence\", {})[alias] = evidence",
+     "ALIAS_EVIDENCE_LOST[test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction]"),
 ]
 
 EVR_MUTATIONS = [

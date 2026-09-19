@@ -616,6 +616,37 @@ class FountainIngestor:
         # introduction happens to appear first in screen order (both reduce to the same canonical
         # name below, so entity creation order can't change which one "wins").
         alias_of = _short_name_aliases(parsed["introductions"])
+        intros_by_name = {}
+        for intro in parsed["introductions"]:
+            intros_by_name.setdefault(intro["name"], []).append(intro)
+
+        def _cast_evidence(sc_, ref_, name_, canonical_):
+            """MIND-NEXT-01 slice 1: the derivation names every kind of evidence that made this name a
+            character in this scene, and never names evidence that does not exist. Before this, every
+            entity — including a silent, introduced-only one — was persisted as 'character cue in S1'.
+            Returns (derivation string, structured evidence dict)."""
+            cue_lines = [e["line"] for e in sc_["elements"] if e["kind"] == "CUE" and e["character"] == name_]
+            intros_here = [i for i in intros_by_name.get(canonical_, []) if i["scene"] == sc_["index"]]
+            intros_any = intros_by_name.get(canonical_, [])
+            parts, ev = [], {"cue_lines": cue_lines, "introductions": [], "alias": None}
+            if cue_lines:
+                who = (" '%s'" % name_) if name_ != canonical_ else ""
+                parts.append("character cue%s in %s at line %s" % (who, ref_, ", ".join(str(l) for l in cue_lines)))
+            for i in intros_here or intros_any[:1]:
+                parts.append("introduced in S%d at line %d (%s, description: '%s')" % (i["scene"], i["line"], i["form"], i["description"]))
+                ev["introductions"].append({"scene": i["scene"], "line": i["line"], "form": i["form"], "description": i["description"]})
+            if name_ != canonical_:
+                kind = "NAME_VARIANT" if name_ in canonical_.split(" ") else "NICKNAME"
+                src_intro = intros_any[0] if intros_any else None
+                via = ("the introduction in S%d at line %d (%s)" % (src_intro["scene"], src_intro["line"], src_intro["form"])) if src_intro else "an introduction"
+                clause = "'%s' resolved to '%s' as %s of %s" % (name_, canonical_, kind, via)
+                parts.append(clause)
+                ev["alias"] = {"alias": name_, "kind": kind, "via_scene": src_intro["scene"] if src_intro else None,
+                               "via_line": src_intro["line"] if src_intro else None, "clause": clause}
+            if not parts:   # cannot happen for a name in sc["characters"]; say so rather than invent
+                parts.append("listed as a character in %s with no cue or introduction recorded" % ref_)
+            return "; ".join(parts), ev
+
         ent_by_name = {}
         loc_by_name = {}
         for sc in parsed["scenes"]:
@@ -654,18 +685,22 @@ class FountainIngestor:
                         report["ambiguous_names"].append({"name": canonical, "candidates": r["candidates"], "scene": ref})
                         cid = None
                     else:
+                        derivation, _ = _cast_evidence(sc, ref, name, canonical)
                         cid = self.universe.create_entity(
-                            "CHARACTER", canonical, self._prov(src, "character cue in %s" % ref))["entity_id"]
+                            "CHARACTER", canonical, self._prov(src, derivation))["entity_id"]
                         report["characters_created"].append(canonical)
                     ent_by_name[canonical] = cid
                 if name != canonical:
                     ent_by_name[name] = cid
                     if cid and not any(a["short"] == name and a["full"] == canonical for a in report["name_aliases_applied"]):
+                        derivation, ev = _cast_evidence(sc, ref, name, canonical)
+                        kind = ev["alias"]["kind"]
                         if name not in self.universe.entity(cid)["aliases"]:
-                            # one path for every alias, so alias_kinds always records WHY it resolves
-                            kind = "NAME_VARIANT" if name in canonical.split(" ") else "NICKNAME"
-                            self.universe.add_alias(cid, name, kind=kind)
-                        report["name_aliases_applied"].append({"short": name, "full": canonical, "scene": ref})
+                            # one path for every alias, so alias_kinds always records WHY it resolves,
+                            # and (MIND-NEXT-01) alias_evidence records THROUGH WHAT it resolves
+                            self.universe.add_alias(cid, name, kind=kind, evidence=ev["alias"]["clause"])
+                        report["name_aliases_applied"].append({"short": name, "full": canonical, "scene": ref,
+                                                               "kind": kind, "evidence": ev["alias"]["clause"]})
                 if cid:
                     char_ids.append(cid)
             scene_rec = self.film.register_scene(ref, sc["index"], None, self._prov(src, "scene %d heading line %d" % (sc["index"], sc["source_line"])),

@@ -198,7 +198,9 @@ class IdentityTests(unittest.TestCase):
     def test_full_name_introduction_then_first_name_cues_is_one_person(self):
         names, P, rep = cast(INTRO_FIRST)
         self.assertEqual(names, ["MARA QUINN"], "the introduction and the cue became two people")
-        self.assertEqual(rep["name_aliases_applied"], [{"short": "MARA", "full": "MARA QUINN", "scene": "S1"}])
+        # MIND-NEXT-01 slice 1 added kind+evidence to this record; the REPAIR-02 invariant is the projection below.
+        self.assertEqual([{k: a[k] for k in ("short", "full", "scene")} for a in rep["name_aliases_applied"]],
+                         [{"short": "MARA", "full": "MARA QUINN", "scene": "S1"}])
 
     def test_first_name_cue_before_the_introduction_is_the_same_one_person(self):
         """§009 DIALOGUE CUE BEFORE FORMAL INTRODUCTION: order in screen time must not change identity."""

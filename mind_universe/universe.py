@@ -199,13 +199,15 @@ class Universe:
                            "to": new_display_name, "reason": reason})
         return dict(e)
 
-    def add_alias(self, entity_id, alias, kind="ALIAS"):
+    def add_alias(self, entity_id, alias, kind="ALIAS", evidence=None):
         ents = self._load("entities")
         e = ents.get(entity_id)
         if e is None:
             raise UnknownEntity(entity_id)
         e["aliases"] = sorted(set(e["aliases"]) | {alias})
-        e.setdefault("alias_kinds", {})[alias] = kind  # ALIAS / TITLE / TRANSLATION / NICKNAME
+        e.setdefault("alias_kinds", {})[alias] = kind  # ALIAS / TITLE / TRANSLATION / NICKNAME / NAME_VARIANT
+        if evidence:   # MIND-NEXT-01: why this alias resolves here, in the caller's words; additive, no authority
+            e.setdefault("alias_evidence", {})[alias] = evidence
         self._save("entities", ents)
         return dict(e)
 
