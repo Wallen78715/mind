@@ -1,0 +1,59 @@
+{
+  "programme": "MIND-NEXT-01",
+  "ownership": "SOLE_WRITER",
+  "writer": {
+    "model": "Claude Sonnet (Anthropic) \u2014 the actual model; recorded for provenance accuracy",
+    "session": "Founder's builder chat session, 2026-09-19",
+    "git_identity": "claude-forge-mu <forge@local> (repository convention)"
+  },
+  "opened_at": "2026-09-19T21:04:59Z",
+  "base": {
+    "commit": "9a2768a4ba63542b7fc6e9b355c75c4282c01ea3",
+    "tree": "2d802f5a77b991eb07955e6c05d9ccc983b0f6ec",
+    "accepted_as": "MU-REALFILM-REPAIR-03 canonical handoff 9a2768a (bundle MIND-HANDOFF-9a2768a.bundle, sha256 verified)"
+  },
+  "branch": "mind-next-01",
+  "worktree": "/home/claude/mind-next-01",
+  "entry_census": {
+    "index_clean": true,
+    "worktree_clean": true,
+    "untracked_unexplained": 0,
+    "other_writer_processes": 0,
+    "protected": {
+      "frozen_specimen": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
+      "repair01": "47f41a4",
+      "repair02": "80094c2",
+      "repair03": "9a2768a",
+      "refs": [
+        "0358d5896db382a5b7cd56266de3591f33f79549",
+        "332f0962bc76d10d326d64d00d3e3a53e4cd62fd",
+        "21d4ba1e138d0476e8a876ce6844cb4c3c857258"
+      ],
+      "mu_realfilm_02": "de3bf6b1344b0d000299f3c019ac966f962a3829"
+    }
+  },
+  "directive": {
+    "path": "mind_universe/directives/MIND-NEXT-01-DIRECTIVE.txt",
+    "sha256": "024225b438a1219842d59e8ea5702b4664b966ed2aad2cf6e1d7613bc33df3f8"
+  },
+  "governance_ruling": {
+    "path": "mind_universe/directives/GOVERNANCE-WRITER-OWNERSHIP-RULING-2026-09-19.txt",
+    "inherited_from": "MU-REALFILM-REPAIR-03 da51db5"
+  },
+  "firewalls": {
+    "MU-REALFILM-02 \u00a74": "OPEN / BLOCKED_EXTERNAL \u2014 INDEPENDENT SCREENPLAY REQUIRED",
+    "mu-realfilm-repair-03 @ 9a2768a": "CLOSED / HELD \u2014 not written to"
+  },
+  "controls": [
+    "directive preserved+hashed before writer line",
+    "SOLE_WRITER before any product edit",
+    "base commit/tree/branch/worktree recorded",
+    "clean index+worktree+zero untracked required",
+    "explicit-path staging only",
+    "full staged diff inspected",
+    "every staged hunk attributed",
+    "unexplained later write = incident: stop, preserve, classify",
+    "verified foreign work is adopted, never authored"
+  ],
+  "incident_status": "NONE"
+}

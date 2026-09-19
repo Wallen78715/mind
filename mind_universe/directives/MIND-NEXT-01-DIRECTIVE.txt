@@ -1,0 +1,1019 @@
+🟢 MIND — AUTONOMOUS NEXT-BUILD PROGRAMME
+MIND-NEXT-01
+REPOSITORY-LED COMPLETION + INTELLIGENCE EXPANSION
+
+FOUNDER EXECUTION DIRECTIVE
+
+PURPOSE:
+
+Continue building MIND aggressively without reopening or contaminating the
+closed MU-REALFILM-REPAIR-03 line.
+
+The canonical starting point is:
+
+COMMIT:
+9a2768a
+
+HANDOFF:
+MIND-HANDOFF-9a2768a.bundle
+
+MU-REALFILM-REPAIR-03 is CLOSED / HELD.
+
+Do not add more repair work to that line.
+
+The unresolved MU-REALFILM-02 §4 remains dependent on a genuinely independent
+screenplay and MUST remain open until such external evidence exists.
+
+That external blocker does NOT prevent other legitimate MIND development.
+
+======================================================================
+§001 — FIRST PRINCIPLE
+======================================================================
+
+Do not ask:
+
+"What should I invent next?"
+
+Ask:
+
+"Given the exact MIND repository, what important internal capability,
+integration, proof, productization or intelligence frontier is actually next?"
+
+Repository evidence leads.
+
+Chat memory does not.
+
+Do not recreate functionality that already exists.
+
+Do not manufacture work merely to remain busy.
+
+======================================================================
+§002 — OPEN A NEW CONTROLLED LINE
+======================================================================
+
+Do not write on mu-realfilm-repair-03.
+
+Create a new controlled programme line from the exact canonical handoff.
+
+Suggested programme identity:
+
+MIND-NEXT-01
+
+Suggested branch:
+
+mind-next-01
+
+Use the established hermetic/content-addressed discipline where available:
+
+exact trusted base
+→ reviewed change
+→ exact staged tree
+→ exact commit tree
+→ test
+→ source immutability
+→ recovery
+→ checkpoint.
+
+Preserve this directive verbatim before implementation.
+
+Hash it.
+
+Bind it to the programme record.
+
+======================================================================
+§003 — START WITH A MACHINE-DERIVED MIND CENSUS
+======================================================================
+
+Before choosing implementation work, inventory the actual MIND system.
+
+Determine mechanically:
+
+- exact HEAD / tree / branch
+- frozen / protected references
+- package/module census
+- engine/class census
+- public API surface
+- CLI/platform surface
+- stores and persistence
+- epistemic classes
+- authority boundaries
+- ingestion pipeline
+- Universe layer
+- Cinematic Mind layer
+- character intelligence
+- staging intelligence
+- camera / coverage / grammar
+- editorial / rhythm / sound / music
+- continuity / constraints / friction
+- causality
+- knowledge / belief / secrets
+- audience information / dramatic irony
+- assumptions / taste / ideas
+- counterfactuals
+- explanation / briefing
+- provider seams
+- model seams
+- recovery / export / import
+- bridge / HZ contracts
+- Captain contracts if present
+- capability registry
+- deferred / blocked / experimental capabilities
+- test floors
+- mutation floors
+- known findings
+- accepted limitations
+- open research programmes
+- external blockers.
+
+Do not rely on old totals.
+
+Recompute.
+
+======================================================================
+§004 — CLASSIFY EVERYTHING
+======================================================================
+
+Every meaningful capability should be classified using evidence.
+
+Use states such as:
+
+ABSENT
+
+DESIGNED
+
+BUILT
+
+REACHABLE
+
+FUNCTIONAL
+
+PROVEN
+
+FROZEN
+
+EXPERIMENTAL
+
+DEFERRED
+
+BLOCKED_EXTERNAL
+
+NOT_CONFIGURED
+
+where repository terminology supports them.
+
+Do not collapse these states.
+
+======================================================================
+§005 — KEEP THE REAL-FILM FRONTIER HONEST
+======================================================================
+
+MU-REALFILM-02 §4 remains open.
+
+Do not close it using:
+
+synthetic fixtures;
+
+self-generated screenplay material;
+
+the same builder acting as "independent";
+
+a second prompt persona;
+
+a second local worktree;
+
+a renamed self-audit.
+
+Only genuinely independent real-film / screenplay evidence may close it.
+
+Record:
+
+BLOCKED_EXTERNAL / INDEPENDENT SCREENPLAY REQUIRED
+
+or the repository's established equivalent.
+
+Then continue with other internal work.
+
+======================================================================
+§006 — FIND THE NEXT REAL FRONTIER
+======================================================================
+
+From the census, identify the highest-value internal frontier that:
+
+1. is not already solved;
+2. does not depend on the independent screenplay;
+3. does not require inventing an external system;
+4. materially improves MIND as a filmmaking intelligence system;
+5. can be proven from repository evidence.
+
+Candidate categories MAY include, only if the census supports them:
+
+- stronger film-state reasoning
+- richer causal reasoning
+- character knowledge / belief reasoning
+- contradiction detection
+- continuity intelligence
+- setup / payoff intelligence
+- dramatic irony
+- audience knowledge modelling
+- scene purpose / consequence reasoning
+- editorial intelligence
+- staging / geography reasoning
+- camera / coverage intelligence
+- sound / music reasoning
+- assumptions / uncertainty
+- counterfactual branches
+- decision briefing
+- provenance
+- ingestion robustness
+- screenplay structure understanding
+- feature-film scale
+- cross-module consistency
+- recovery / reproducibility
+- platform / CLI productization
+- provider neutrality
+- cost / latency architecture
+- local model readiness
+- explanation / WHY MIND THINKS THIS
+- cognitive orchestration across existing MIND engines
+- experimental research modules.
+
+These are candidate families, not instructions to duplicate existing modules.
+
+======================================================================
+§007 — DO NOT BUILD BY MODULE COUNT
+======================================================================
+
+MIND does not become more intelligent because it contains more classes.
+
+Every new module must have a distinct reason to exist.
+
+For each proposed capability ask:
+
+WHAT NEW QUESTION CAN MIND ANSWER?
+
+WHAT EXISTING QUESTION DOES IT ANSWER BETTER?
+
+WHAT EVIDENCE DOES IT CONSUME?
+
+WHAT EPISTEMIC TYPE DOES IT PRODUCE?
+
+WHAT AUTHORITY DOES IT HAVE?
+
+WHAT DOES IT PERSIST?
+
+WHAT HAPPENS IF IT FAILS?
+
+HOW WILL WE PROVE IT ADDS VALUE?
+
+If those questions have weak answers:
+
+do not build it.
+
+======================================================================
+§008 — MIND EPISTEMIC LAW
+======================================================================
+
+Preserve the existing epistemic constitution.
+
+Do not silently convert:
+
+MODEL OUTPUT
+into
+FACT.
+
+Do not convert:
+
+HYPOTHESIS
+into
+CANON.
+
+Do not convert:
+
+COUNTERFACTUAL
+into
+REAL STATE.
+
+Do not convert:
+
+CHARACTER BELIEF
+into
+WORLD TRUTH.
+
+Do not convert:
+
+AUDIENCE KNOWLEDGE
+into
+CHARACTER KNOWLEDGE.
+
+Do not convert:
+
+CONFIDENCE
+into
+EVIDENCE.
+
+NO TELEPATHY.
+
+NO SILENT CANON MUTATION.
+
+UNKNOWN must remain possible.
+
+======================================================================
+§009 — FILM WORLD / KNOWLEDGE SEPARATION
+======================================================================
+
+Maintain strict separation where the architecture supports it between:
+
+WORLD STATE
+
+CHARACTER KNOWLEDGE
+
+CHARACTER BELIEF
+
+AUDIENCE KNOWLEDGE
+
+SYSTEM KNOWLEDGE
+
+SECRETS
+
+REVEALS
+
+COUNTERFACTUAL STATE
+
+CANON STATE.
+
+Attack cross-contamination directly.
+
+Examples:
+
+a character learns something without a reveal;
+
+audience knowledge leaks into a character;
+
+counterfactual state mutates canon;
+
+a false belief becomes world truth;
+
+a deleted scene leaves impossible knowledge behind.
+
+======================================================================
+§010 — CAUSAL INTELLIGENCE
+======================================================================
+
+Strengthen causal reasoning only where evidence supports it.
+
+MIND should distinguish:
+
+SEQUENCE
+from
+CAUSE.
+
+CORRELATION
+from
+CAUSE.
+
+AUTHORIAL INTENT
+from
+OBSERVED CONSEQUENCE.
+
+SETUP
+from
+PAYOFF.
+
+POSSIBLE CONSEQUENCE
+from
+CANON CONSEQUENCE.
+
+Attack fabricated causal links.
+
+If causality is not supported:
+
+UNKNOWN / UNRESOLVED is preferable.
+
+======================================================================
+§011 — CHARACTER INTELLIGENCE
+======================================================================
+
+Where gaps remain, reason about:
+
+goals;
+
+beliefs;
+
+knowledge;
+
+secrets;
+
+relationships;
+
+emotional state where text supports it;
+
+intentions;
+
+choices;
+
+consequences;
+
+contradictions;
+
+character arcs;
+
+knowledge transitions.
+
+Do not infer private mental state beyond what evidence supports.
+
+Preserve provenance for every derived claim.
+
+======================================================================
+§012 — SCENE INTELLIGENCE
+======================================================================
+
+Where supported, MIND should be able to explain:
+
+what changes in the scene;
+
+what information changes hands;
+
+who knows what before;
+
+who knows what after;
+
+what conflict exists;
+
+what is set up;
+
+what is paid off;
+
+what causal consequence follows;
+
+what remains unresolved;
+
+what the audience learns;
+
+what characters incorrectly believe.
+
+Do not score or judge artistic quality as fact.
+
+======================================================================
+§013 — CINEMATIC REASONING
+======================================================================
+
+Where architecture already contains staging/camera/editorial/sound systems,
+develop them as governed reasoning rather than arbitrary taste generators.
+
+Distinguish:
+
+FACTUAL CONSTRAINT
+
+FILMMAKING OPTION
+
+AESTHETIC PROPOSAL
+
+DIRECTORIAL CHOICE
+
+FOUNDER / HUMAN DECISION.
+
+MIND may propose.
+
+MIND does not become the director.
+
+======================================================================
+§014 — COUNTERFACTUAL UNIVERSE
+======================================================================
+
+If the repository supports counterfactual work:
+
+branch without mutating canon.
+
+Every branch must know:
+
+base canon identity;
+
+branch point;
+
+changed assumption;
+
+derived consequences;
+
+unsupported consequences;
+
+what rejoins canon;
+
+what cannot be merged automatically.
+
+COUNTERFACTUAL
+≠
+CANON.
+
+======================================================================
+§015 — CONTINUITY DETECTIVE
+======================================================================
+
+Where useful, attack:
+
+knowledge continuity;
+
+prop continuity;
+
+location continuity;
+
+timeline continuity;
+
+character presence;
+
+cause/effect continuity;
+
+setup/payoff continuity;
+
+scene-state transitions;
+
+impossible information;
+
+contradictory facts;
+
+unresolved dependencies.
+
+A detected inconsistency may be:
+
+ERROR
+
+INTENTIONAL
+
+UNKNOWN
+
+or
+REQUIRES HUMAN DECISION.
+
+Do not auto-repair canon without authority.
+
+======================================================================
+§016 — FEATURE-FILM SCALE
+======================================================================
+
+MIND should not only work on toy scenes.
+
+Without pretending §4 is independently closed, test internal scalability using
+the strongest permitted repository fixtures and synthetic corpora.
+
+Measure:
+
+ingestion stability;
+
+entity stability;
+
+memory/state growth;
+
+graph growth;
+
+query latency;
+
+reasoning consistency;
+
+cross-scene continuity;
+
+recovery;
+
+determinism where expected;
+
+resource usage.
+
+Clearly label synthetic scale tests as synthetic.
+
+======================================================================
+§017 — MIND ORCHESTRATION
+======================================================================
+
+If the repository contains many specialised MIND engines, investigate whether
+a governed orchestration layer is justified.
+
+Its role would be:
+
+identify the type of film question;
+
+select relevant existing engines;
+
+avoid unnecessary engines;
+
+preserve provenance;
+
+preserve disagreement;
+
+surface failures;
+
+compose results without promoting them to fact.
+
+Do NOT create a giant autonomous agent swarm.
+
+Do NOT give orchestration authority over canon.
+
+======================================================================
+§018 — MIND COUNCIL / MULTI-PERSPECTIVE REASONING
+======================================================================
+
+If architecturally justified, allow different film reasoning perspectives to
+challenge one another.
+
+Examples:
+
+CHARACTER
+
+CONTINUITY
+
+CAUSALITY
+
+EDITORIAL
+
+CAMERA
+
+AUDIENCE
+
+STAGING
+
+SECURITY / PROVENANCE
+
+COUNTERFACTUAL.
+
+Do not use majority vote as truth.
+
+Preserve disagreement.
+
+Aesthetics may legitimately have multiple defensible answers.
+
+======================================================================
+§019 — WHY MIND THINKS THIS
+======================================================================
+
+For consequential analyses, provide structured explainability from evidence:
+
+- source scene / screenplay evidence
+- entities
+- relevant events
+- knowledge state
+- assumptions
+- causal path
+- contradictions
+- reasoning modules involved
+- uncertainty
+- alternative interpretation
+- what evidence would change the answer.
+
+Do not expose or depend on private chain-of-thought.
+
+Use operational, inspectable evidence.
+
+======================================================================
+§020 — PROVIDER NEUTRALITY
+======================================================================
+
+MIND must not become dependent on one AI vendor merely because one model is
+available today.
+
+Where model inference exists:
+
+keep provider contracts explicit;
+
+keep local / remote distinction visible;
+
+keep NOT_CONFIGURED truthful;
+
+keep deterministic machinery usable without remote inference where appropriate;
+
+do not claim capability merely because a socket exists.
+
+======================================================================
+§021 — EXTERNAL SYSTEMS
+======================================================================
+
+Hollywood Zero, Captain Commander and WHITEBOXX remain separate systems unless
+actual repository artifacts and a separately authorized integration programme
+establish otherwise.
+
+Do not invent integration.
+
+Do not fabricate adapters.
+
+Do not merge repositories merely for convenience.
+
+If contracts already exist:
+
+classify them accurately:
+
+SPECIFIED
+NOT CONNECTED
+
+or whatever the repository proves.
+
+======================================================================
+§022 — SECURITY / AUTHORITY
+======================================================================
+
+MIND reasoning does not create authority.
+
+MIND may:
+
+observe;
+
+model;
+
+reason;
+
+challenge;
+
+simulate;
+
+propose.
+
+MIND may not silently:
+
+rewrite canon;
+
+accept a decision;
+
+change protected state;
+
+connect external systems;
+
+promote experimental output;
+
+claim external assurance.
+
+======================================================================
+§023 — RESEARCH LAB
+======================================================================
+
+New high-risk or speculative intelligence belongs in a quarantined research
+area.
+
+Potential experiments can include:
+
+novel film-structure reasoning;
+
+latent pattern discovery;
+
+alternate scene structures;
+
+counterfactual story universes;
+
+story compression;
+
+narrative dependency graphs;
+
+multi-perspective interpretation;
+
+director-assistant reasoning;
+
+cinematic rehearsal;
+
+novel continuity detection.
+
+But:
+
+LAB SUCCESS
+≠
+PRODUCT CAPABILITY.
+
+Promotion requires proof.
+
+======================================================================
+§024 — BUILD METHOD
+======================================================================
+
+For each new slice:
+
+INSPECT
+
+FORM HYPOTHESIS
+
+DEFINE INVARIANT
+
+BUILD SMALLEST COHERENT DELTA
+
+TEST
+
+ATTACK
+
+MUTATE
+
+RUN INHERITED REGRESSION
+
+CHECK PROVENANCE
+
+CHECK SOURCE IMMUTABILITY
+
+CHECK PROTECTED LINEAGE
+
+COMMIT
+
+CONTINUE.
+
+New work should attack assumptions created by old work.
+
+======================================================================
+§025 — MUTATION STANDARD
+======================================================================
+
+A mutant only counts if:
+
+the mutation applies;
+
+reachable relevant behavior changes;
+
+the intended property is violated;
+
+the expected killer observes it.
+
+No-op mutant
+≠
+kill.
+
+Incidental failure
+≠
+causal proof.
+
+Evidence-format limitations must be stated.
+
+======================================================================
+§026 — REAL-FILM REPAIR LINE FIREWALL
+======================================================================
+
+MU-REALFILM-REPAIR-03 at:
+
+9a2768a
+
+is CLOSED.
+
+Do not modify it.
+
+Do not append cleanup.
+
+Do not use it as the new development branch.
+
+Canonical handoff:
+
+MIND-HANDOFF-9a2768a.bundle
+
+Anything further branches from the canonical state into a NEW programme.
+
+======================================================================
+§027 — OPEN REAL-FILM §4
+======================================================================
+
+Maintain explicitly:
+
+MU-REALFILM-02 §4
+=
+OPEN / BLOCKED ON GENUINELY INDEPENDENT SCREENPLAY INPUT.
+
+Do not allow unrelated progress elsewhere in MIND to make this disappear from
+the register.
+
+======================================================================
+§028 — AUTONOMOUS EXECUTION
+======================================================================
+
+The Founder authorizes autonomous internal MIND development under this
+programme.
+
+Do not return for routine decisions.
+
+Do not stop because one slice is complete if the next internal slice is
+clearly authorized by this directive and supported by repository evidence.
+
+Repair ordinary confirmed defects autonomously.
+
+======================================================================
+§029 — TRUE STOP CONDITIONS
+======================================================================
+
+Stop only if:
+
+1. a protected/frozen specimen would need modification;
+
+2. a genuinely external contract would need invention;
+
+3. canon/authority architecture requires a new Founder decision;
+
+4. independent evidence is required for a claim;
+
+5. repository evidence contradicts the intended architecture in a way that
+   cannot be resolved internally;
+
+6. safe writer/provenance control fails;
+
+7. the next step crosses into another separately governed product/system.
+
+Otherwise:
+
+solve it and continue.
+
+======================================================================
+§030 — FIRST REPORT
+======================================================================
+
+Return first with:
+
+- exact HEAD / tree / new branch
+- confirmation that 9a2768a remains untouched
+- directive path + hash
+- full MIND capability census
+- open findings
+- blocked external items
+- existing experimental systems
+- the highest-value internal frontier selected
+- why that frontier was selected from repository evidence
+- first implementation slice
+- what remains explicitly OUT OF SCOPE.
+
+Then proceed automatically unless a true stop condition exists.
+
+======================================================================
+§031 — NORTH STAR
+======================================================================
+
+MIND should become an increasingly powerful computational filmmaking
+intelligence capable of understanding:
+
+WORLD
+
+CHARACTERS
+
+KNOWLEDGE
+
+BELIEF
+
+SECRETS
+
+CAUSALITY
+
+SCENES
+
+STAGING
+
+CAMERA
+
+EDITING
+
+SOUND
+
+CONTINUITY
+
+AUDIENCE
+
+SETUP / PAYOFF
+
+COUNTERFACTUALS
+
+CONSTRAINTS
+
+DECISIONS
+
+while remaining:
+
+epistemically disciplined;
+
+provenance-aware;
+
+canon-safe;
+
+recoverable;
+
+testable;
+
+provider-neutral;
+
+modular;
+
+human-directed.
+
+The goal is not:
+
+MORE AI.
+
+The goal is:
+
+BETTER CINEMATIC UNDERSTANDING THAT CAN BE EXAMINED, CHALLENGED AND PROVEN.
+
+======================================================================
+§032 — FINAL COMMAND
+======================================================================
+
+Preserve this directive.
+
+Open MIND-NEXT-01 from the canonical 9a2768a state.
+
+Census the machine.
+
+Find the strongest legitimate next frontier.
+
+Build it.
+
+Attack it.
+
+Prove it.
+
+Continue autonomously.
+
+Keep MU-REALFILM-02 §4 open until genuine independent evidence arrives.
+
+Do not wait idle merely because that one external frontier is blocked.
+
+🔴 END MIND-NEXT-01 FOUNDER EXECUTION DIRECTIVE
