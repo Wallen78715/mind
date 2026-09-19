@@ -1,0 +1,114 @@
+MIND — MU-REALFILM-REPAIR-01
+SILENT CHARACTER REPRESENTATION + CHARACTER INTRODUCTION REPAIR
+CONTROLLED REPAIR PROGRAMME FROM MU-REALFILM-01 FINDINGS
+
+§0 PURPOSE — MIND failed not merely because Captain Commander was silent, but because it ignored a
+conventional screenplay introduction signal ("CAPTAIN COMMANDER, a majestic AI lion..."). The screenplay
+contained evidence-backed characterhood and MIND ignored it. Widen character recognition beyond dialogue cues
+WITHOUT admitting phantom all-caps entities. Do not reopen MU-FINAL-01; do not edit the frozen specimen; do
+not repair engines MU-REALFILM-01 showed working when given correct inputs.
+PRIMARY TARGET: characterhood representation. SECONDARY: unparsed material visibility.
+OUT OF SCOPE: speaker-change detection, causal engine, dramatic irony engine, setup/payoff, briefing rewrite
+beyond truth propagation, beautification, external integration, HZ bridge, Whitebox federation.
+
+§1 STARTING FACTS — frozen specimen 2c1acbc0fab6ceec4c081864147f6441fd7ae40f. MU-REALFILM-01: diagnostic
+complete, 0 product files modified, 13 evidence artifacts, screenplay by hash. The missing protagonist HAS
+conventional introduction evidence; the phantom signboard is preceded by "A sign reads:". DO NOT IMPLEMENT
+"ALL-CAPS in action = character" — known to admit SQUEAK. ROOOAAAR! ACHOO. MOON TALENT SHOW. TITLE CARD:
+END. and signboard text.
+
+§2 PROVENANCE BEFORE WORK — preserve and hash this directive; bind to the register; record HEAD, tree, branch,
+frozen candidate, protected refs, cleanliness, MU-REALFILM-01 evidence identity, screenplay hash, findings.
+State: MU-FINAL-01 immutable; this is a new controlled repair line; repair limited to reproduced findings;
+speaker-change detection out of scope unless separately authorized.
+
+§3 REPAIR LAW — repair the representation layer, not the reasoning engines. Fix character representation
+first, then rerun the screenplay and mutation evidence to see what downstream systems recover naturally.
+
+§4 CHARACTERHOOD DEFINITION — characterhood may be supported by: dialogue cue; line-initial introduction
+(NAME, description); appositive introduction (description, NAME, action); action-line participation; repeated
+named reference; victim/object-of-conflict role; possession/body/voice/object relation; nonverbal
+communication; scene presence without speech; story-central referenced entity. EVERY class must be evidence
+typed. Recommended types: DIALOGUE_CUE, INTRO_LINE_INITIAL, INTRO_APPOSITIVE, ACTION_PARTICIPANT,
+NAMED_REFERENCE, NONVERBAL_AGENT, VICTIM_OF_ACTION, OBJECT_OF_CONFLICT, STORY_CENTRAL_ENTITY,
+AMBIGUOUS_ENTITY, DISPLAY_TEXT, SIGNAGE, TITLE_CARD, SOUND_EFFECT, UNKNOWN.
+
+§5 INTRODUCTION PATTERNS — implement BOTH forms: (A) line-initial "NAME, description"; (B) appositive
+"description, NAME, action". Do not inherit the builder's earlier blind spot of detecting only form A.
+
+§6 PHANTOM PREVENTION — reject or separately classify all-caps text that is not characterhood: signs, banners,
+title cards, case titles, sound effects, scene labels, book titles, button labels, posters, displayed
+commands, end cards, teasers. Required distinction: CAPTAIN COMMANDER (lion) != CAPTAIN COMMANDER MYSTERY
+AGENCY (sign) != CAPTAIN COMMANDER (title-card display text). If uncertain, classify AMBIGUOUS_ENTITY or
+DISPLAY_TEXT, never confirmed character.
+
+§7 SIGNAGE / DISPLAY CONTEXT — add context awareness for display-introducing phrases ("A sign reads:",
+"A banner reads:", "A poster reads:", "A title card reads:", "A label reads:", "A button labeled:",
+"A message appears:", "A new clue appears:", "TITLE CARD:"). Subsequent all-caps text is not a character cue
+without stronger evidence.
+
+§8 SILENT PROTAGONIST — Captain Commander must be recoverable with zero dialogue cues, via introduction line,
+repeated action presence, named references, nonverbal communication, gesture, writing, squeak/roar as
+sound/action, victim of the central theft, object of the central proposition, story centrality. His lack of
+dialogue must be represented as silent/nonverbal, NOT as absent.
+
+§9 NONVERBAL COMMUNICATION — points, nods, writes, gestures, squeaks, roars, smiles, places a paw should
+support presence, agency, knowledge participation and continuity. SQUEAK and ROAR are sound/action events
+associated with him, not dialogue cues.
+
+§10 CENTRAL PROPOSITION RECOVERY — "Nova took/borrowed Captain Commander's roar" expressible without
+object-centric distortion: Nova = actor, Captain Commander = victim/affected character, roar = object taken.
+Minimum target: the proposition can NAME Captain Commander as a character participant.
+
+§11 UNPARSED MATERIAL VISIBILITY — independent slice. Imperfectly parsed, unsupported or ignored material must
+remain visible as UNPARSED / PARTIALLY_PARSED / DISPLAY_TEXT / SOUND_EFFECT / UNKNOWN_SYNTAX /
+UNSUPPORTED_FORMAT / IGNORED_WITH_REASON. Do not silently drop screenplay material.
+
+§12 SPEAKER-CHANGE OUT OF SCOPE — RFM-04 belongs to draft-diff/carry-forward machinery. Document as remaining
+open or delegated; do not expand into diff machinery unless a direct dependency emerges and is reported.
+
+§13 TEST REQUIREMENTS — 15 direct tests: silent character from action; line-initial form; appositive form;
+dialogue cue still works; sign/banner/title-card/sound-effect/button-poster-book-title NOT characters; Captain
+Commander not replaced by the signboard; silent character persists across scenes; nonverbal actions attach;
+people separated from devices/display text; ambiguous entities stay classified; unparsed material visible.
+Observe each property directly; do not rely on accidental downstream failure.
+
+§14 MUTATION REQUIREMENTS — meaningful causal mutants: remove introduction detector; remove appositive
+detector; treat all-caps action as character; treat sign text as character; drop nonverbal-only characters;
+merge signboard Captain with lion Captain; hide unparsed material; promote ambiguous display text; ignore
+display context; make dialogue cues the sole source again. Each with ID, property, mutation, expected killer,
+observed killer, result. No decorative mutants.
+
+§15 REGRESSION — rerun the Captain Commander screenplay and compare with the MU-REALFILM-01 baseline.
+Required improvements: Captain Commander appears; the signboard is no longer the protagonist; signage
+classified separately; downstream pollution reduced; central proposition can name him; unparsed visible.
+Required NON-regressions: ingestion still succeeds; unknowns honest; setup/payoff works; sequel hook not
+falsely an error; heading/anchor detection intact; draft carry-forward unbroken; no invention; frozen
+MU-FINAL-01 unmodified.
+
+§16 CLAIM CEILINGS — do NOT claim understanding of all real screenplays, solved character ontology,
+generalisation to independent scripts, repaired speaker-change/causality/sound, or independent assurance.
+Allowed if proven: recognizes characterhood from TESTED introduction forms; no longer requires dialogue cues
+for TESTED silent characters; distinguishes TESTED display/signage contexts; exposes TESTED unparsed material.
+
+§17 FINDING DISPOSITION — classify each MU-REALFILM-01 finding FIXED / PARTIALLY_FIXED / UNCHANGED /
+DELEGATED / OUT_OF_SCOPE / NEW_FINDING / UNKNOWN. Do not mark fixed unless the old failure is REPRODUCED and
+then KILLED.
+
+§18 EVIDENCE PACKAGE — directive+hash, baseline identity, changed files, product delta, tests, mutations,
+realfilm regression, finding disposition, claim ceilings, remaining frontier, reproducibility manifest.
+Screenplay protected; referenced by hash.
+
+§19 FINAL REPORT — what definition changed; which evidence classes create characterhood; which are excluded;
+did Captain Commander return; did the signboard stop impersonating him; are appositive introductions
+supported; did the repair create phantoms; is unparsed material visible; which findings fixed; which remain
+open; were reasoning engines touched; were frozen specimens untouched; how many tests/mutations; what scope
+can be truthfully claimed.
+
+§20 STOP CONDITIONS — stop if repair would modify the frozen specimen; screenplay/hash missing; introduction
+evidence not reproducible; broad parser rewrite required; speaker-change becomes necessary; architecture
+conflict; Founder decision needed; or repair completes with evidence ready.
+
+§21 CLOSING — Repair the definition. Do not repair what was not broken. Do not let signs become lions. Do not
+let silence erase a protagonist. Do not trade one missing character for nineteen ghosts. Preserve evidence.
+Attack the repair. Prove the old failure dies. Stop with a clean repair report.

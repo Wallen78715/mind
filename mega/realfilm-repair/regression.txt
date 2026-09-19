@@ -1,0 +1,21 @@
+=== §15 REGRESSION vs MU-REALFILM-01 BASELINE ===
+
+  REQUIRED IMPROVEMENTS
+   Captain Commander appears:            True   (was: absent)
+   signboard no longer the protagonist:  True   (was: present)
+   cast now: ['CAPTAIN COMMANDER', 'COMMAND TABLE', 'LIBRARY SIGN', 'LILA', 'MILO', 'NOVA', 'PIP', 'PROFESSOR HOO']
+   signage classified separately:        True
+
+   CENTRAL PROPOSITION can now name him: True
+     recorded as: Captain Commander ROAR_TAKEN_BY Nova  (no object-centric distortion)
+     secret in_the_dark now: ['CAPTAIN COMMANDER', 'COMMAND TABLE', 'LIBRARY SIGN', 'PROFESSOR HOO']
+     >>> the VICTIM is represented: True
+
+   irony moments: 11 | against signage/devices: 2  (was: 3 of 6)
+
+  REQUIRED NON-REGRESSIONS
+   ingestion still succeeds:             True (11 scenes, 104 dialogue)
+   setup/payoff still works:             [('the moonberry pie', 'POSSIBLY_UNRESOLVED'), ('the silver feather', 'PAID_OFF')]
+   sequel hook not called an error:      True
+   surfaces still 200:                   True
+   coverage still honest UNKNOWN:        True

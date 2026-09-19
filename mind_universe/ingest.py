@@ -34,6 +34,57 @@ HEADING_RE = re.compile(r"^(?P<prefix>INT\./EXT\.|INT/EXT\.|INT\.|EXT\.|EST\.|I/
 TRANSITION_RE = re.compile(r"^[A-Z0-9 .,'\-]+TO:$")
 EXTENSION_RE = re.compile(r"\s*\((V\.O\.|O\.S\.|O\.C\.|CONT'D|CONT’D|OFF|ON PHONE|INTO PHONE)\)\s*$", re.I)
 CUE_RE = re.compile(r"^[A-Z0-9][A-Z0-9 .'\-]*$")
+
+# -- MU-REALFILM-REPAIR-01 -------------------------------------------------------------------------
+# A real screenplay proved the old definition wrong: a character was anything that spoke, so a silent
+# protagonist vanished and a signboard joined the cast. Two evidence-typed additions repair that, and
+# NEITHER is "all-caps in action = character" — that naive rule was measured to admit 19 phantoms
+# (SQUEAK. / ROOOAAAR! / MOON TALENT SHOW. / TITLE CARD: / END. ...) on an 11-scene short.
+#
+# (a) DISPLAY CONTEXT: text introduced by a display phrase is signage, not speech.
+DISPLAY_INTRO_RE = re.compile(
+    r"(?:^|\b)(?:a|the|another|new)?\s*(?:sign|signs|banner|poster|label|card|title card|message|note|"
+    r"plaque|screen|monitor|marquee|headline|inscription|button)\b[^.]*\b"
+    r"(?:reads?|reading|says?|shows?|displays?|appears?|changes?|labell?ed|blinks?)\b\s*:?\s*$", re.I)
+DISPLAY_LITERAL_RE = re.compile(r"^(?:TITLE CARD|END TITLE|SUPER|SUPERIMPOSE|INSERT|CHYRON|CAPTION)\s*:?\s*$", re.I)
+
+# (b) INTRODUCTION FORMS. Both are required: an earlier draft of this repair detected only form A, which
+#     would have missed NOVA and PROFESSOR HOO. The discriminator is the DESCRIPTION, never the capitals.
+INTRO_LINE_INITIAL_RE = re.compile(r"^([A-Z][A-Z'\-]*(?: [A-Z][A-Z'\-]*){0,3}),\s+(?=[a-z0-9])(.{8,})$")
+INTRO_APPOSITIVE_RE = re.compile(r"^[A-Za-z][^,]{3,60},\s+([A-Z][A-Z'\-]*(?: [A-Z][A-Z'\-]*){0,3}),\s+(?=[a-z])(.{5,})$")
+
+# Names that are never people even when they carry a description-shaped tail.
+NOT_A_PERSON = re.compile(r"^(?:INT|EXT|FADE|CUT|TITLE CARD|END|THE END|SUPER|INSERT)\b", re.I)
+
+
+def _display_context(lines, idx):
+    """True when the nearest preceding non-blank line introduces DISPLAY TEXT rather than speech."""
+    j = idx - 1
+    while j >= 0 and not lines[j].strip():
+        j -= 1
+    if j < 0:
+        return False
+    prev = lines[j].strip()
+    return bool(DISPLAY_INTRO_RE.search(prev) or DISPLAY_LITERAL_RE.match(prev))
+
+
+def _introductions(text_lines):
+    """Character introductions found in ACTION text, with the form that evidenced each one."""
+    found = []
+    for n, raw in text_lines:
+        line = raw.strip()
+        if not line or NOT_A_PERSON.match(line):
+            continue
+        m = INTRO_LINE_INITIAL_RE.match(line)
+        if m and not NOT_A_PERSON.match(m.group(1)):
+            found.append({"name": m.group(1).strip(), "form": "INTRO_LINE_INITIAL",
+                          "line": n, "description": m.group(2).strip()[:80]})
+            continue
+        m = INTRO_APPOSITIVE_RE.match(line)
+        if m and not NOT_A_PERSON.match(m.group(1)):
+            found.append({"name": m.group(1).strip(), "form": "INTRO_APPOSITIVE",
+                          "line": n, "description": m.group(2).strip()[:80]})
+    return found
 TITLE_KEYS = ("title", "credit", "author", "authors", "source", "draft date", "date", "contact", "notes", "copyright")
 
 
@@ -81,6 +132,7 @@ def parse_fountain(text):
     text, notes, boneyard = _strip_non_story(text)
     lines = text.split("\n")
     out = {"title_page": {}, "scenes": [], "transitions": [], "unparsed": [], "characters": {}, "line_count": len(lines),
+           "display_text": [], "introductions": [],
            "notes": notes, "boneyard": boneyard, "structure": [], "page_breaks": []}
     i = 0
     # title page: Key: value lines until the first blank line
@@ -163,6 +215,18 @@ def parse_fountain(text):
             ext = em.group(1).upper()
             cue = cue[:em.start()].strip()
         if prev_blank and nxt and CUE_RE.match(cue) and not cue.endswith(":") and len(cue) <= 40 and any(ch.isalpha() for ch in cue):
+            if _display_context(lines, i):
+                # §6/§7: signage, banners and title cards are written exactly like a cue. They are recorded
+                # as DISPLAY_TEXT and remain VISIBLE (§11) — never silently dropped, never a speaker.
+                blk, j = [], i
+                while j < len(lines) and lines[j].strip():
+                    blk.append(lines[j].strip())
+                    j += 1
+                scene["elements"].append({"kind": "DISPLAY_TEXT", "text": "\n".join(blk), "line": i + 1})
+                out["display_text"].append({"line": i + 1, "text": "\n".join(blk),
+                                            "reason": "introduced by display context; not a character cue"})
+                i = j
+                continue
             # character cue + dialogue block
             name = cue.strip()
             j = i + 1
@@ -198,6 +262,16 @@ def parse_fountain(text):
         line_no += 1
         scene["elements"].append({"kind": "ACTION", "text": s, "line": i + 1, "n": line_no})
         i += 1
+    # §5: character introductions, scanned over ACTION text only (never dialogue, never headings).
+    # A silent character is established here — this is what returns Captain Commander to the cast.
+    for sc_ in out["scenes"]:
+        action_lines = [(e.get("line"), e.get("text", "")) for e in sc_["elements"] if e.get("kind") == "ACTION"]
+        for intro in _introductions(action_lines):
+            intro["scene"] = sc_["index"]
+            out["introductions"].append(intro)
+            if intro["name"] not in sc_["characters"]:
+                sc_["characters"].append(intro["name"])
+
     return out
 
 

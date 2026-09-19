@@ -1,0 +1,107 @@
+{
+ "programme": "MU-REALFILM-REPAIR-01",
+ "directive_sha256": "eff826caf45d93ccbe742943034b50102466384f6b24fddd741c75157b39e8cc",
+ "branch": "mu-realfilm-repair-01",
+ "frozen_specimen_untouched": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
+ "definition_changed": "A character was: anything producing a dialogue cue. A character is now: anything evidenced by a dialogue cue OR a conventional screenplay introduction (line-initial 'NAME, description' or appositive 'description, NAME, action'), with the evidence form recorded. Text introduced by display context (a sign/banner/poster/label/title card reads...) is DISPLAY_TEXT and never a speaker.",
+ "evidence_classes_creating_characterhood": [
+  "DIALOGUE_CUE",
+  "INTRO_LINE_INITIAL",
+  "INTRO_APPOSITIVE"
+ ],
+ "evidence_classes_excluded": [
+  "DISPLAY_TEXT / signage / banners / title cards / button labels",
+  "bare all-caps in action (measured to admit 19 phantoms on this 11-scene short)"
+ ],
+ "files_changed": [
+  "mind_universe/ingest.py (parser only)"
+ ],
+ "reasoning_engines_touched": "NONE \u2014 knowledge, causality, irony, setup/payoff, briefing untouched",
+ "tests_added": 18,
+ "mutants_added": 6,
+ "mutants_killed": 6,
+ "battery": {
+  "before": 1343,
+  "after": 1361,
+  "result": "OK"
+ },
+ "regression_vs_realfilm_01": {
+  "captain_commander_in_cast": true,
+  "signboard_in_cast": false,
+  "central_proposition_names_him": true,
+  "victim_in_secret": true,
+  "irony_noise": "3 of 6 -> 2 of 11",
+  "dialogue_units": "106 -> 104 (the 2 signboard lines were never dialogue)",
+  "setup_payoff": "unchanged and correct",
+  "sequel_hook": "still not called an error",
+  "surfaces": "all 200",
+  "coverage": "still honest UNKNOWN for 11 scenes",
+  "invention": "none"
+ },
+ "finding_disposition": {
+  "RF-F1 signage as character": {
+   "status": "FIXED",
+   "evidence": "both signboard blocks now DISPLAY_TEXT; 'CAPTAIN COMMANDER MYSTERY AGENCY' absent from the cast; mutant rf_display_context_ignored KILLED"
+  },
+  "RF-F2 silent protagonist absent": {
+   "status": "FIXED",
+   "evidence": "CAPTAIN COMMANDER now in the cast via INTRO_LINE_INITIAL with zero dialogue cues; mutants rf_intro_detector_removed and rf_introductions_not_registered KILLED"
+  },
+  "RF-F3 devices/signs as characters": {
+   "status": "PARTIALLY_FIXED",
+   "evidence": "COMMAND TABLE and LIBRARY SIGN remain characters because they genuinely speak in the screenplay. The repair separates DISPLAY text from speech; it does not yet separate persons from speaking devices. \u00a717 predicted exactly this."
+  },
+  "RF-F5 irony polluted": {
+   "status": "PARTIALLY_FIXED",
+   "evidence": "noise fell from 3-of-6 to 2-of-11; the phantom is gone and the protagonist now participates. The residual 2 are the speaking devices of RF-F3."
+  },
+  "RF-F6 victim absent from the secret": {
+   "status": "FIXED",
+   "evidence": "secret 'who took the roar' now lists CAPTAIN COMMANDER among those in the dark \u2014 the victim is represented"
+  },
+  "RF-F7 central proposition unexpressible": {
+   "status": "FIXED",
+   "evidence": "recorded directly as CAPTAIN COMMANDER ROAR_TAKEN_BY NOVA; the object-centric workaround is no longer required"
+  },
+  "RF-F8 causal spine not reached": {
+   "status": "OUT_OF_SCOPE",
+   "evidence": "unchanged: 0 events. Representation repair did not reach it, as \u00a717 anticipated."
+  },
+  "RF-F10 unparsed not visible": {
+   "status": "PARTIALLY_FIXED",
+   "evidence": "display text is now recorded with a reason AND kept in the scene; single-line ambiguous all-caps was ALREADY routed to the unparsed register by MU-FINAL-01 with an explicit reason. Corrupted headings and malformed cues still become action silently \u2014 unchanged."
+  },
+  "RFM-04 speaker change missed": {
+   "status": "DELEGATED",
+   "evidence": "\u00a712: belongs to draft-diff/carry-forward, not representation. Not touched."
+  },
+  "RFM-10 signboard impersonates the lion": {
+   "status": "FIXED",
+   "evidence": "direct test: a sign reading exactly 'CAPTAIN COMMANDER' produces no speaker of that name"
+  }
+ },
+ "claim_ceiling_\u00a716": {
+  "may_claim": [
+   "recognises characterhood from the TWO TESTED introduction forms",
+   "no longer requires dialogue cues for TESTED silent characters",
+   "distinguishes TESTED display/signage contexts from character cues",
+   "records suppressed display text visibly with a reason"
+  ],
+  "may_NOT_claim": [
+   "understands all real screenplays",
+   "solved character ontology",
+   "generalises to independently authored scripts",
+   "repaired speaker-change detection",
+   "repaired causality or sound analysis",
+   "passed independent assurance"
+  ]
+ },
+ "remaining_frontier": [
+  "RF-F3/RF-F5 residual: persons vs speaking devices",
+  "RF-F8 causal spine: no event input path",
+  "sound spine: no cue input path",
+  "RFM-04 speaker change: delegated to draft-diff",
+  "corrupted headings still absorbed silently",
+  "generalisation: still ONE screenplay, authored in this conversation"
+ ]
+}
