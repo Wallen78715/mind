@@ -83,6 +83,20 @@ INTRO_APPOSITIVE_RE = re.compile(r"^[A-Za-z][^,]{3,60},\s+(%s),\s+(?=[a-z])(.{5,
 INTRO_APPOSITIVE_DASH_RE = re.compile(
     r"^[A-Za-z][^,\-\u2014\u2013]{3,60}\s*(?:--|\u2014|\u2013)\s*(%s),\s+(?=[a-z])(.{5,})$" % NAME_GROUP_RE)
 
+# MU-REALFILM-REPAIR-03 §008 — two more line-initial forms, both still anchored on a DESCRIPTION so the
+# capitals are never the evidence on their own (the rule REPAIR-01 set and every form since has kept):
+#   INTRO_LINE_INITIAL_DASH:  HALE -- a weathered detective -- waits.   /   HALE -- forty and tired.
+#   INTRO_LINE_INITIAL_PAREN: HALE (40s) leans on the rail.   /   MRS. VALE (60s, the archivist) looks up.
+# Measured exposure, stated rather than hidden: a line-initial ALL-CAPS non-person followed by a dash or
+# parenthetical and a description-shaped tail ("THUD -- the door slams shut.", "DRIFT BAY -- a town of four
+# hundred -- sleeps.") parses as an introduction. The comma form has had the identical exposure since
+# REPAIR-01 ("DRIFT BAY, a town of four hundred, sleeps." matches INTRO_LINE_INITIAL_RE today), so these
+# forms add no new false-positive class; the class itself is pinned by a characterisation test.
+INTRO_LINE_INITIAL_DASH_RE = re.compile(
+    r"^(%s)\s*(?:--|\u2014|\u2013)\s*(?=[a-z0-9])(.{3,})$" % NAME_GROUP_RE)
+INTRO_LINE_INITIAL_PAREN_RE = re.compile(
+    r"^(%s)\s*\(([^()]{1,60})\)\s*(?=[a-z])(.{3,})$" % NAME_GROUP_RE)
+
 # Names that are never people even when they carry a description-shaped tail.
 NOT_A_PERSON = re.compile(r"^(?:INT|EXT|FADE|CUT|TITLE CARD|END|THE END|SUPER|INSERT)\b", re.I)
 
@@ -143,6 +157,16 @@ def _introductions(text_lines):
         if m and not NOT_A_PERSON.match(m.group(1)):
             found.append({"name": m.group(1).strip(), "form": "INTRO_APPOSITIVE_DASH",
                           "line": n, "description": m.group(2).strip()[:80]})
+            continue
+        m = INTRO_LINE_INITIAL_DASH_RE.match(line)
+        if m and not NOT_A_PERSON.match(m.group(1)):
+            found.append({"name": m.group(1).strip(), "form": "INTRO_LINE_INITIAL_DASH",
+                          "line": n, "description": m.group(2).strip()[:80]})
+            continue
+        m = INTRO_LINE_INITIAL_PAREN_RE.match(line)
+        if m and not NOT_A_PERSON.match(m.group(1)):
+            found.append({"name": m.group(1).strip(), "form": "INTRO_LINE_INITIAL_PAREN",
+                          "line": n, "description": (m.group(2) + " " + m.group(3)).strip()[:80]})
     return found
 
 

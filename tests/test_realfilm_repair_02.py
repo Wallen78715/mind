@@ -172,10 +172,13 @@ class IntroductionFormTests(unittest.TestCase):
         self.assertEqual(intro_names("INT. ROOM - DAY\n\nA LOCAL FISHERMAN, ODD JAN, mutters to anyone who will listen.\n"), [("ODD JAN", "INTRO_APPOSITIVE")])
         self.assertEqual(intro_names("INT. ROOM - DAY\n\nA well-known captain enters, JOHN SMITH, tired.\n"), [("JOHN SMITH", "INTRO_APPOSITIVE")])
 
-    def test_dash_both_sides_no_comma_is_still_not_matched_RESIDUAL(self):
-        """Characterisation of a KNOWN, UNCLAIMED gap (RF2-F3): dash on both sides, no comma to anchor
-        the name against. Recorded so that closing it is a deliberate act, not an accident."""
-        self.assertEqual(intro_names("INT. ROOM - DAY\n\nHALE -- a weathered detective -- lights a cigarette.\n"), [])
+    def test_dash_both_sides_no_comma_was_a_pinned_residual_and_is_now_matched(self):
+        """Was `..._RESIDUAL`: characterisation of a KNOWN, UNCLAIMED gap (RF2-F3) — dash on both sides,
+        no comma to anchor the name against — recorded by REPAIR-02 so that closing it would be a
+        deliberate act, not an accident. MU-REALFILM-REPAIR-03 §008 closed it deliberately
+        (INTRO_LINE_INITIAL_DASH, description-anchored like every other form); this pin is retired by
+        that programme and now asserts the closure. Retirement recorded in the REPAIR-03 commit."""
+        self.assertEqual(intro_names("INT. ROOM - DAY\n\nHALE -- a weathered detective -- lights a cigarette.\n"), [("HALE", "INTRO_LINE_INITIAL_DASH")])
 
     def test_all_caps_action_is_still_not_an_introduction(self):
         """§012: no repair by 'arbitrary capitals = character'."""

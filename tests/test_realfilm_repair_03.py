@@ -190,5 +190,108 @@ class LastBeachRegressionTests(unittest.TestCase):
         self.assertEqual(demoted(text), [])   # every Last Beach speaker has evidence; the rule fires nowhere here
 
 
+# ---------------------------------------------------------------------------------------------------
+# Family B — RF2-F3, residual introduction forms (§008/§009)
+# ---------------------------------------------------------------------------------------------------
+
+def intro_forms(text):
+    return [(i["name"], i["form"]) for i in parsed(text)["introductions"]]
+
+
+# §009: the catalogue, machine-readable, asserted against the real parser below so it cannot drift.
+# Classification vocabulary is the directive's own. Every example is synthetic (§017).
+#   SUPPORTED     — parses to exactly the listed names, by the listed form.
+#   UNSUPPORTED   — does not parse; no conservative structural evidence exists (stated why).
+#   AMBIGUOUS     — does not parse; evidence exists but cannot be separated from a false-positive class.
+#   OUT_OF_SCOPE  — does not parse; not a screenplay character-introduction convention at all.
+INTRODUCTION_FORM_CATALOGUE = [
+    ("B01", "NAME, description",              "HALE, a weathered detective, waits.",                       "SUPPORTED",    [("HALE", "INTRO_LINE_INITIAL")], "REPAIR-01"),
+    ("B02", "NAME, age, description",         "MARA QUINN, 40s, the harbor manager, waits.",               "SUPPORTED",    [("MARA QUINN", "INTRO_LINE_INITIAL")], "REPAIR-01"),
+    ("B03", "description, NAME, action",      "A LOCAL FISHERMAN, ODD JAN, mutters.",                      "SUPPORTED",    [("ODD JAN", "INTRO_APPOSITIVE")], "REPAIR-01"),
+    ("B04", "HONORIFIC. NAME, description",   "MRS. VALE, 60s, the archivist, looks up.",                  "SUPPORTED",    [("MRS. VALE", "INTRO_LINE_INITIAL")], "REPAIR-02"),
+    ("B05", "description -- NAME, description", "An older man pushes through -- MAYOR FINCH, immaculate.", "SUPPORTED",    [("MAYOR FINCH", "INTRO_APPOSITIVE_DASH")], "REPAIR-02"),
+    ("B06", "NAME -- description -- action",  "HALE -- a weathered detective -- waits by the rail.",       "SUPPORTED",    [("HALE", "INTRO_LINE_INITIAL_DASH")], "REPAIR-03"),
+    ("B07", "NAME -- description.",           "HALE -- forty, tired, and soaked to the skin.",             "SUPPORTED",    [("HALE", "INTRO_LINE_INITIAL_DASH")], "REPAIR-03"),
+    ("B08", "NAME (age) action",              "HALE (40s) leans on the rail, unimpressed.",                "SUPPORTED",    [("HALE", "INTRO_LINE_INITIAL_PAREN")], "REPAIR-03"),
+    ("B09", "HONORIFIC. NAME (description) action", "MRS. VALE (60s, the archivist) looks up from her desk.", "SUPPORTED", [("MRS. VALE", "INTRO_LINE_INITIAL_PAREN")], "REPAIR-03"),
+    ("B10", "NAME verb. (no description)",    "MARIA enters.",                                             "UNSUPPORTED",  [], "no description; capitals alone are not evidence (SILENCE falls. / RAIN hammers the roof.)"),
+    ("B11", "NAME inside prose",              "The door opens and DETECTIVE HALE steps in, soaked.",       "AMBIGUOUS",    [], "indistinguishable from emphasis/sound capitals mid-sentence (a loud BANG, she SLAMS the door)"),
+    ("B12", "NAME inside prose, comma-description", "The door opens and DETECTIVE HALE, a weathered man, steps in.", "AMBIGUOUS", [], "description exists but 'She SLAMS the door, furious.' has the same shape; deferred, not built"),
+    ("B13", "Mixed-Case Group",               "The Harbor Crew gathers at the pier.",                      "OUT_OF_SCOPE", [], "not a character-introduction convention; a proper-noun group, not a person"),
+    ("B14", "all-caps action sentence",       "THE WHOLE ROOM GOES SILENT.",                               "OUT_OF_SCOPE", [], "shouted action, no name, no description"),
+]
+
+
+class IntroductionFormCatalogueTests(unittest.TestCase):
+    """§009: the catalogue is asserted, not described. A SUPPORTED row that stops parsing, or an
+    UNSUPPORTED/AMBIGUOUS/OUT_OF_SCOPE row that starts parsing, fails here — so any change to coverage
+    has to be a deliberate catalogue edit with a stated reason."""
+
+    def test_every_catalogue_row_matches_the_parser(self):
+        for form_id, shape, example, status, expected, note in INTRODUCTION_FORM_CATALOGUE:
+            got = intro_forms(H + example + "\n")
+            if status == "SUPPORTED":
+                self.assertEqual(got, expected, "%s %s: %s" % (form_id, shape, note))
+            else:
+                self.assertEqual(got, [], "%s %s should NOT parse (%s): %s" % (form_id, shape, status, note))
+
+    def test_catalogue_coverage_is_nine_of_fourteen_and_says_so(self):
+        supported = [r for r in INTRODUCTION_FORM_CATALOGUE if r[3] == "SUPPORTED"]
+        self.assertEqual(len(supported), 9)
+        self.assertEqual(len(INTRODUCTION_FORM_CATALOGUE), 14)
+        self.assertEqual(sorted({r[3] for r in INTRODUCTION_FORM_CATALOGUE}), ["AMBIGUOUS", "OUT_OF_SCOPE", "SUPPORTED", "UNSUPPORTED"])
+
+
+class RF2F3NewFormTests(unittest.TestCase):
+    def test_dash_form_accepts_unicode_dashes(self):
+        for d in ("--", "\u2014", "\u2013"):
+            self.assertEqual(intro_forms(H + "HALE %s a weathered detective %s waits.\n" % (d, d)), [("HALE", "INTRO_LINE_INITIAL_DASH")], d)
+
+    def test_paren_form_with_a_two_word_name(self):
+        self.assertEqual(intro_forms(H + "MARA QUINN (40s) commands the volunteers.\n"), [("MARA QUINN", "INTRO_LINE_INITIAL_PAREN")])
+
+    def test_paren_form_requires_an_action_after_the_parenthetical(self):
+        # "(cont'd)"-style trailing parentheticals are not introductions.
+        self.assertEqual(intro_forms(H + "HALE (40s)\n"), [])
+
+    def test_the_new_forms_still_need_a_lowercase_description(self):
+        # capitals alone, on either side of the dash, are not evidence (§008 forbids capitals = character)
+        self.assertEqual(intro_forms(H + "HALE -- DETECTIVE -- waits.\n"), [])
+
+    def test_a_cue_after_a_new_form_introduction_is_the_same_entity(self):
+        self.assertEqual(entities(H + "HALE (40s) leans on the rail.\n\nHALE\nWell.\n"), ["HALE"])
+        self.assertEqual(entities(H + "HALE -- a weathered detective -- waits.\n\nHALE\nWell.\n"), ["HALE"])
+
+    def test_order_independence_with_the_first_word_alias_rule(self):
+        # §012: a paren introduction with a full name and a first-name cue, in either order, is one person.
+        a = H + "MARA QUINN (40s) commands the volunteers.\n\nMARA\nBack from the edge.\n"
+        b = H + "MARA\nBack from the edge.\n\nMARA QUINN (40s) commands the volunteers.\n"
+        self.assertEqual(entities(a), ["MARA QUINN"])
+        self.assertEqual(entities(b), ["MARA QUINN"])
+
+    def test_not_a_person_exclusion_still_applies_to_the_new_forms(self):
+        for line in ("SUPER -- the year is 1943.", "INT (cont) the room.", "CUT -- to black."):
+            self.assertEqual(intro_forms(H + line + "\n"), [], line)
+
+
+class IntroductionFalsePositiveClassTests(unittest.TestCase):
+    """§008 asks what false-positive class a repair creates. Measured answer: none new. A line-initial
+    ALL-CAPS non-person followed by a description-shaped tail has parsed as an introduction since
+    REPAIR-01's comma form; the dash and parenthetical forms inherit that exact exposure. Pinned as a
+    characterised class (KNOWN, UNCLAIMED), so it is neither hidden nor accidentally 'fixed' by a
+    capitals-based rule that would break real introductions."""
+
+    def test_the_exposure_predates_repair_03_in_the_comma_form_CHARACTERISED(self):
+        self.assertEqual(intro_forms(H + "DRIFT BAY, a town of four hundred, sleeps.\n"), [("DRIFT BAY", "INTRO_LINE_INITIAL")])
+        self.assertEqual(intro_forms(H + "THUD, the door slams shut and rattles.\n"), [("THUD", "INTRO_LINE_INITIAL")])
+
+    def test_the_new_forms_share_the_same_class_and_add_no_other_CHARACTERISED(self):
+        self.assertEqual(intro_forms(H + "DRIFT BAY -- a town of four hundred -- sleeps.\n"), [("DRIFT BAY", "INTRO_LINE_INITIAL_DASH")])
+        self.assertEqual(intro_forms(H + "THUD (off) rattles the frame.\n"), [("THUD", "INTRO_LINE_INITIAL_PAREN")])
+        # and the classes the new forms do NOT open: mid-prose emphasis, all-caps action, super
+        for line in ("She SLAMS the door, furious.", "THE WHOLE ROOM GOES SILENT.", "SUPER -- the year is 1943."):
+            self.assertEqual(intro_forms(H + line + "\n"), [], line)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1103,6 +1103,15 @@ REALFILM_REPAIR_03_MUTATIONS = [
      "                out[\"unparsed\"].append({\"line\": el[\"line\"], \"text\": \"\\n\".join(lines),\n                                        \"reason\": \"all-caps block with only all-caps lines after it and no other evidence of this \"\n                                                  \"speaker anywhere: sound effect / visual text or shouted cue? not guessed\"})",
      "                pass",
      "DEMOTED_BLOCK_INVISIBLE[test_the_demoted_block_is_visible_not_dropped]"),
+    # Family B (§008) — each new introduction form is load-bearing on its own.
+    ("rf3_dash_intro_form_dropped", "mind_universe/ingest.py",
+     "        m = INTRO_LINE_INITIAL_DASH_RE.match(line)\n        if m and not NOT_A_PERSON.match(m.group(1)):",
+     "        m = None\n        if m and not NOT_A_PERSON.match(m.group(1)):",
+     "DASH_INTRODUCTION_LOST[test_dash_form_accepts_unicode_dashes]"),
+    ("rf3_paren_intro_form_dropped", "mind_universe/ingest.py",
+     "        m = INTRO_LINE_INITIAL_PAREN_RE.match(line)\n        if m and not NOT_A_PERSON.match(m.group(1)):",
+     "        m = None\n        if m and not NOT_A_PERSON.match(m.group(1)):",
+     "PAREN_INTRODUCTION_LOST[test_paren_form_with_a_two_word_name]"),
 ]
 
 EVR_MUTATIONS = [
