@@ -1,0 +1,17 @@
+{
+ "candidate": "c8b0bd7aa4a8bb5f62c359819c07ce44b5d7e8b5",
+ "evidence": {
+  "base_campaign": "evidence/MU-SECRET01-GATE-a299377.json",
+  "campaign": "evidence/MU-FINAL01-DELTA-CAMPAIGN-c8b0bd7.json",
+  "gate": "evidence/MU-FINAL01-GATE-c8b0bd7.json",
+  "self_audit": "evidence/MU-FINAL01-SELF-AUDIT-c8b0bd7.json",
+  "self_test": "evidence/MU-FINAL01-HARNESS-SELF-TEST-c8b0bd7.json",
+  "tag": "mind-internal-complete-01-candidate"
+ },
+ "findings": [
+  "campaign evidence head 2c1acbc0fab6 does not bind to candidate c8b0bd7aa4a8",
+  "base campaign evidence malformed: 'head'",
+  "tag mind-internal-complete-01-candidate -> None does not point at candidate c8b0bd7aa4a8"
+ ],
+ "pass": false
+}
