@@ -1,0 +1,194 @@
+"""MU-REALFILM-REPAIR-03 — direct tests.
+
+Family A (RF2-F2): a bare multi-line ALL-CAPS block with no introducing line takes the cue+dialogue
+shape and, before this programme, became a phantom character. The repair demotes such a block to the
+existing `unparsed` class only when three things hold together: every line after the cue is itself a
+cue-shaped all-caps line (containing a word), the speaker is never introduced in action text anywhere
+in the document, and the speaker never speaks a non-cue-shaped line anywhere in the document.
+
+Every fixture here is synthetic (§017) and says so by existing in this file; nothing here is
+independent screenplay evidence and MU-REALFILM-02 §4 is not touched by any of it.
+"""
+import os
+import tempfile
+import unittest
+
+from mind_universe import ingest as ig
+from mind_universe.platform import MindPlatform
+
+H = "INT. ROOM - DAY\n\n"
+
+
+def parsed(text):
+    return ig.parse_fountain(text)
+
+
+def characters(text):
+    return sorted(parsed(text)["characters"])
+
+
+def demoted(text):
+    return [u["text"] for u in parsed(text)["unparsed"] if "no other evidence of this speaker" in u["reason"]]
+
+
+def entities(text):
+    tmp = tempfile.mkdtemp(prefix="mu-r03-")
+    P = MindPlatform(os.path.join(tmp, "runtime"), "f")
+    P.ingest(text, fmt="fountain", name="t.fountain")
+    return sorted(e["display_name"] for e in P.universe._load("entities").values()
+                  if e["kind"] == "CHARACTER" and not e["retired"])
+
+
+class RF2F2ReproductionTests(unittest.TestCase):
+    """The defect, minimal, and the repair observed on the exact shapes REPAIR-02 measured open."""
+
+    def test_precondition_the_shape_really_is_cue_shaped(self):
+        # §016: the attack must verify its own premise — these lines match the parser's cue pattern.
+        for line in ("THUD THUD", "THUD.", "BANG BANG BANG.", "WELCOME TO DRIFT BAY"):
+            self.assertTrue(ig.CUE_RE.match(line), line)
+
+    def test_bare_multiline_sound_effect_is_not_a_character(self):
+        text = H + "Silence.\n\nTHUD THUD\nTHUD.\n\nShe freezes.\n"
+        self.assertEqual(characters(text), [])
+        self.assertEqual(demoted(text), ["THUD THUD\nTHUD."])
+        self.assertEqual(entities(text), [])
+
+    def test_the_demoted_block_is_visible_not_dropped(self):
+        p = parsed(H + "He fires.\n\nBANG\nBANG BANG BANG.\n\nSmoke.\n")
+        rec = [u for u in p["unparsed"] if u["text"].startswith("BANG")]
+        self.assertEqual(len(rec), 1)
+        self.assertEqual(rec[0]["line"], 5)
+        self.assertIn("not guessed", rec[0]["reason"])   # same epistemic class as the single-line case (§007)
+
+    def test_two_different_sound_effect_lines_are_not_a_character(self):
+        self.assertEqual(characters(H + "Wind.\n\nWHOOSH\nCRACK.\n\nThe mast falls.\n"), [])
+
+    def test_bare_two_line_sign_with_no_lead_in_is_not_a_character(self):
+        text = H + "They pass the town limit.\n\nWELCOME TO DRIFT BAY\nPOPULATION 400\n\nBen waves.\n"
+        self.assertEqual(characters(text), [])
+        self.assertEqual(demoted(text), ["WELCOME TO DRIFT BAY\nPOPULATION 400"])
+
+    def test_single_line_sound_effect_path_is_unchanged(self):
+        p = parsed(H + "Silence.\n\nWHUMMMP.\n\nThe crowd screams.\n")
+        self.assertEqual(sorted(p["characters"]), [])
+        self.assertEqual([u["text"] for u in p["unparsed"]], ["WHUMMMP."])
+        self.assertEqual(demoted(H + "Silence.\n\nWHUMMMP.\n\nThe crowd screams.\n"), [])  # not this rule's doing
+
+
+class RF2F2NegativeControlTests(unittest.TestCase):
+    """§007: legitimate speakers remain speakers — each of the listed attack cases, plus the
+    §013 firewall that display text and dialogue stay distinct."""
+
+    def test_introduced_speaker_keeps_a_terse_all_caps_line(self):
+        text = H + "MARA QUINN, 40s, the harbor manager, waits.\n\nMARA\nBack from the edge, please.\n\nA beat.\n\nMARA\nNO.\n"
+        self.assertEqual(entities(text), ["MARA QUINN"])
+        self.assertEqual(demoted(text), [])
+
+    def test_introduction_alone_is_enough_evidence(self):
+        # MAYOR FINCH is introduced (dash form) and speaks only one all-caps word: stays a character.
+        text = H + "An older man pushes through -- MAYOR FINCH, immaculate even on sand.\n\nMAYOR FINCH\nNO.\n"
+        self.assertEqual(characters(text), ["MAYOR FINCH"])
+        self.assertEqual(demoted(text), [])
+
+    def test_mixed_case_speech_elsewhere_alone_is_enough_evidence(self):
+        # GUARD is never introduced but speaks a real sentence once; the later shout stays his line.
+        text = H + "Footsteps.\n\nGUARD\nHalt there, both of you.\n\nThey run.\n\nGUARD\nHALT.\n"
+        self.assertEqual(characters(text), ["GUARD"])
+        self.assertEqual(demoted(text), [])
+        p = parsed(text)
+        self.assertEqual(sum(1 for sc in p["scenes"] for e in sc["elements"] if e["kind"] == "CUE"), 2)
+
+    def test_generic_and_role_cues_with_real_dialogue_remain_characters(self):
+        for cue, line in (("CHILD", "Captain! I found this."), ("CAPTAIN", "Hold the line."),
+                          ("DOCTOR", "Hold still."), ("MOTHER", "Come here."), ("MRS. VALE", "Again.")):
+            text = H + "A beat.\n\n%s\n%s\n" % (cue, line)
+            self.assertEqual(characters(text), [cue], cue)
+            self.assertEqual(demoted(text), [], cue)
+
+    def test_shouted_dialogue_with_punctuation_is_not_cue_shaped(self):
+        # "!" and "?" are outside CUE_RE, so these are ordinary dialogue lines by the parser's own rule.
+        for line in ("STOP THE TRUCK!", "WHAT?! NO -- WAIT."):
+            text = H + "Captain races in.\n\nCAPTAIN COMMANDER\n%s\n" % line
+            self.assertEqual(characters(text), ["CAPTAIN COMMANDER"], line)
+
+    def test_dialogue_after_ordinary_action_and_after_a_transition(self):
+        text = H + "Rain.\n\nNIA\nWe should go.\n\nCUT TO:\n\nEXT. PIER - NIGHT\n\nNIA\nOVER HERE.\n\nBen turns.\n"
+        self.assertEqual(characters(text), ["NIA"])
+        self.assertEqual(demoted(text), [])
+
+    def test_letterless_and_single_letter_lines_are_not_all_caps_evidence(self):
+        # Boundary found by the inherited fixtures ("1.", "A."): a line with no all-caps WORD is not
+        # evidence of a sound effect or visual text, so these speakers are untouched by this rule.
+        for line in ("1.", "A.", "B.", "2026"):
+            text = H + "A beat.\n\nALEX\n%s\n" % line
+            self.assertEqual(characters(text), ["ALEX"], line)
+
+    def test_display_text_with_a_lead_in_is_still_display_text_not_unparsed(self):
+        # §013 firewall: the REPAIR-02 display-context rule is untouched and takes precedence.
+        p = parsed(H + "A painted sign points toward the door:\n\nWELCOME HOME\nEVERYONE IS LATE\n\nMara enters.\n")
+        self.assertEqual([d["text"] for d in p["display_text"]], ["WELCOME HOME\nEVERYONE IS LATE"])
+        self.assertEqual([u for u in p["unparsed"] if "no other evidence" in u["reason"]], [])
+
+    def test_a_real_speaker_is_not_demoted_because_someone_else_is(self):
+        text = H + "Silence.\n\nTHUD THUD\nTHUD.\n\nSAM\nWhat was that?\n"
+        self.assertEqual(characters(text), ["SAM"])
+        self.assertEqual(demoted(text), ["THUD THUD\nTHUD."])
+
+
+class RF2F2AcceptedLimitationTests(unittest.TestCase):
+    """The one identified cost, pinned so it cannot drift or be mis-claimed (§023: ACCEPTED LIMITATION).
+    A speaker who is never introduced and whose every line in the whole screenplay is a cue-shaped
+    all-caps word is recorded as unparsed with the rule's reason — visible, never a confident false
+    character, never silently dropped. §007 asks for exactly this failure mode."""
+
+    def test_never_introduced_all_caps_only_speaker_is_unparsed_ACCEPTED_LIMITATION(self):
+        text = H + "Footsteps.\n\nGUARD\nHALT.\n\nThey stop.\n"
+        self.assertEqual(characters(text), [])
+        self.assertEqual(demoted(text), ["GUARD\nHALT."])
+
+    def test_the_limitation_is_visible_in_the_ingest_report(self):
+        tmp = tempfile.mkdtemp(prefix="mu-r03-")
+        P = MindPlatform(os.path.join(tmp, "runtime"), "f")
+        rep = P.ingest(H + "Footsteps.\n\nGUARD\nHALT.\n\nThey stop.\n", fmt="fountain", name="t.fountain")
+        self.assertEqual(rep["characters_created"], [])
+        self.assertTrue(any("no other evidence of this speaker" in u["reason"] for u in rep["unparsed"]))
+
+
+class RF2F2OrderIndependenceTests(unittest.TestCase):
+    """§012: evidence is gathered over the whole document before any demotion, so screen order
+    cannot change identity."""
+
+    def test_all_caps_block_before_the_introduction_is_still_the_character(self):
+        text = H + "MARA\nNO.\n\nLater.\n\nMARA QUINN, 40s, the harbor manager, waits.\n"
+        self.assertEqual(entities(text), ["MARA QUINN"])
+        self.assertEqual(demoted(text), [])
+
+    def test_all_caps_block_before_the_mixed_case_speech_is_still_the_character(self):
+        early = H + "GUARD\nHALT.\n\nThey run.\n\nGUARD\nHalt there, both of you.\n"
+        late = H + "GUARD\nHalt there, both of you.\n\nThey run.\n\nGUARD\nHALT.\n"
+        self.assertEqual(characters(early), characters(late))
+        self.assertEqual(demoted(early), demoted(late))
+        self.assertEqual(characters(early), ["GUARD"])
+
+    def test_a_phantom_is_demoted_wherever_it_appears(self):
+        first = H + "THUD THUD\nTHUD.\n\nSAM\nWhat was that?\n"
+        last = H + "SAM\nWhat was that?\n\nTHUD THUD\nTHUD.\n"
+        self.assertEqual(characters(first), characters(last))
+        self.assertEqual(demoted(first), demoted(last))
+
+
+class LastBeachRegressionTests(unittest.TestCase):
+    """Last Beach stays a regression artefact for defects already exposed (§018). INDEPENDENCE: NONE."""
+
+    PATH = os.path.join(os.path.dirname(__file__), "..", "mega", "realfilm", "input", "last_beach_RAW.fountain")
+
+    def test_repair_03_does_not_change_the_last_beach_cast(self):
+        with open(self.PATH, encoding="utf-8") as f:
+            text = f.read()
+        self.assertEqual(entities(text), ["BEN", "CAPTAIN COMMANDER", "CHILD", "ELIAS REED", "MARA QUINN", "MAYOR FINCH",
+                                          "MRS. VALE", "NIA", "ODD JAN", "SAM"])
+        self.assertEqual(demoted(text), [])   # every Last Beach speaker has evidence; the rule fires nowhere here
+
+
+if __name__ == "__main__":
+    unittest.main()

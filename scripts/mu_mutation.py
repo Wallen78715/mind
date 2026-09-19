@@ -1081,6 +1081,30 @@ REALFILM_REPAIR_02_MUTATIONS = [   # MU-REALFILM-REPAIR-02 §011 — one mutant 
      "                            pass", "ALIAS_INVISIBLE_TO_RESOLUTION[test_the_short_name_is_a_recorded_alias_that_resolves]"),
 ]
 
+# MU-REALFILM-REPAIR-03 §015 — one causal mutant per load-bearing clause of the RF2-F2 rule.
+REALFILM_REPAIR_03_MUTATIONS = [
+    ("rf3_demotion_disabled", "mind_universe/ingest.py",
+     "    _demote_evidenceless_allcaps_blocks(out)\n    return out",
+     "    return out",
+     "BARE_ALLCAPS_BLOCK_BECOMES_CHARACTER[test_bare_multiline_sound_effect_is_not_a_character]"),
+    ("rf3_intro_evidence_ignored", "mind_universe/ingest.py",
+     "            has_intro = name in intro_names or alias_of.get(name, name) in intro_names",
+     "            has_intro = False",
+     "INTRODUCED_SPEAKER_DEMOTED[test_introduction_alone_is_enough_evidence]"),
+    ("rf3_mixed_speech_evidence_ignored", "mind_universe/ingest.py",
+     "            if all_cue_shaped and not has_intro and name not in speakers_with_mixed_speech:",
+     "            if all_cue_shaped and not has_intro:",
+     "SPEAKING_CHARACTER_DEMOTED[test_mixed_case_speech_elsewhere_alone_is_enough_evidence]"),
+    ("rf3_word_requirement_dropped", "mind_universe/ingest.py",
+     "        return bool(CUE_RE.match(text)) and re.search(r\"[A-Z]{2,}\", text) is not None",
+     "        return bool(CUE_RE.match(text)) and any(ch.isalpha() for ch in text)",
+     "LONE_LETTER_TREATED_AS_ALLCAPS_WORD[test_letterless_and_single_letter_lines_are_not_all_caps_evidence]"),
+    ("rf3_demoted_block_dropped_silently", "mind_universe/ingest.py",
+     "                out[\"unparsed\"].append({\"line\": el[\"line\"], \"text\": \"\\n\".join(lines),\n                                        \"reason\": \"all-caps block with only all-caps lines after it and no other evidence of this \"\n                                                  \"speaker anywhere: sound effect / visual text or shouted cue? not guessed\"})",
+     "                pass",
+     "DEMOTED_BLOCK_INVISIBLE[test_the_demoted_block_is_visible_not_dropped]"),
+]
+
 EVR_MUTATIONS = [
     ("evr_internal_ids_swept_as_citations", "mind_universe/evidence.py",
      "            ids = [e for e in ids if \":\" in e]",

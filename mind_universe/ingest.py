@@ -360,7 +360,73 @@ def parse_fountain(text):
             if intro["name"] not in sc_["characters"]:
                 sc_["characters"].append(intro["name"])
 
+    _demote_evidenceless_allcaps_blocks(out)
     return out
+
+
+def _demote_evidenceless_allcaps_blocks(out):
+    """MU-REALFILM-REPAIR-03 §006 (RF2-F2): a bare multi-line ALL-CAPS block with no introducing line
+    ("THUD THUD" / "THUD.") takes the exact cue+dialogue shape, so cue detection — which is purely
+    structural and must stay that way — cannot tell it from "MARA" / "NO.". Measured on the §006 probe:
+    line shape alone separates nothing; what separates every phantom from every legitimate speaker is
+    EVIDENCE, and the parser already has it by the end of the document. A cue block is demoted when
+    ALL THREE hold:
+      (1) every line after the cue is itself cue-shaped (CUE_RE) — real dialogue is overwhelmingly
+          mixed case; an all-cue-shaped block is the anomalous shape;
+      (2) the speaker is never introduced in action text anywhere in the document (directly, or via
+          the same conservative alias rule identity resolution already uses — nothing looser);
+      (3) the speaker never speaks a non-cue-shaped line anywhere in the document.
+    Whole-document evidence first, then demotion, so screen order cannot change the outcome (§012).
+
+    Demotion goes to the EXISTING `unparsed` class with the existing reason style (§007: no new
+    epistemic class): visible, never silently dropped, never a speaker. This deliberately prefers
+    UNPARSED over a confident false character, and it has exactly one identified cost, stated here
+    and pinned as an accepted limitation in tests: a real speaker who is never introduced and whose
+    every line in the whole screenplay is a cue-shaped all-caps shout ("GUARD" / "HALT.") is recorded
+    as unparsed with this reason rather than as a character. That is the failure mode §007 asks for.
+    """
+    def _cue_shaped(text):
+        # The parser's own definition of cue-shaped (see the cue path above): CUE_RE and at least one
+        # letter. A line with no letters ("1.", "2026") is not an all-caps line in any meaningful sense
+        # and is no evidence of a sound effect or visual text — it must not trigger demotion.
+        # Boundary found by the inherited fixtures (ALEX / "A."), not derived a priori, and recorded as
+        # such: a lone letter is not an all-caps WORD either — it is typographically ambiguous (initial,
+        # list marker, placeholder). Every phantom this rule targets and every realistic terse shout
+        # ("NO.", "HALT.", "THUD.") carries a word of two or more letters; requiring one excludes only
+        # the degenerate case and weakens nothing on real material.
+        return bool(CUE_RE.match(text)) and re.search(r"[A-Z]{2,}", text) is not None
+
+    intro_names = {i["name"] for i in out["introductions"]}
+    alias_of = _short_name_aliases(out["introductions"])
+    speakers_with_mixed_speech = set()
+    for sc in out["scenes"]:
+        for el in sc["elements"]:
+            if el["kind"] == "CUE" and any(b["kind"] == "DIALOGUE" and not _cue_shaped(b["text"]) for b in el["block"]):
+                speakers_with_mixed_speech.add(el["character"])
+    for sc in out["scenes"]:
+        kept = []
+        for el in sc["elements"]:
+            if el["kind"] != "CUE":
+                kept.append(el)
+                continue
+            name = el["character"]
+            dlg = [b for b in el["block"] if b["kind"] == "DIALOGUE"]
+            all_cue_shaped = bool(dlg) and all(_cue_shaped(b["text"]) for b in dlg)
+            has_intro = name in intro_names or alias_of.get(name, name) in intro_names
+            if all_cue_shaped and not has_intro and name not in speakers_with_mixed_speech:
+                lines = [name] + [b["text"] for b in el["block"] if b["kind"] in ("DIALOGUE", "PARENTHETICAL")]
+                out["unparsed"].append({"line": el["line"], "text": "\n".join(lines),
+                                        "reason": "all-caps block with only all-caps lines after it and no other evidence of this "
+                                                  "speaker anywhere: sound effect / visual text or shouted cue? not guessed"})
+                continue
+            kept.append(el)
+        sc["elements"] = kept
+        still_speaking = {e["character"] for e in kept if e["kind"] == "CUE"}
+        sc["characters"] = [n for n in sc["characters"] if n in still_speaking or n in intro_names]
+    surviving = {e["character"] for sc in out["scenes"] for e in sc["elements"] if e["kind"] == "CUE"}
+    for name in list(out["characters"]):
+        if name not in surviving:
+            del out["characters"][name]
 
 
 class IngestError(Exception):
