@@ -24,26 +24,26 @@
   ],
   "tests": 1343
  },
- "duration_s": 150.2,
+ "duration_s": 153.9,
  "forge": {
-  "head": "c8b0bd7aa4a8bb5f62c359819c07ce44b5d7e8b5",
+  "head": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
   "index_clean": true,
   "worktree_clean": true
  },
  "gate": "MU-M0",
  "identity": {
-  "branch": "mu-final-01",
+  "branch": "HEAD",
   "candidate_match": "NOT_PROVIDED",
   "dirty_paths": 0,
   "expected_head": null,
   "expected_root": null,
   "git": "AVAILABLE",
-  "head": "c8b0bd7aa4a8bb5f62c359819c07ce44b5d7e8b5",
+  "head": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
   "package_under_root": true,
   "python": "3.12.3",
-  "root": "/home/claude/work/forge-mind-universe-01",
+  "root": "/tmp/mu-frozen-final",
   "toplevel_matches_root": true,
-  "tree": "a61e8c400ed053c49a31f59dea9fffffdf4145e1"
+  "tree": "d8a027b026719da11d04c108d63a1157a69bc845"
  },
  "identity_ok": true,
  "pass": true,
@@ -53,7 +53,7 @@
   "count": 106,
   "unchanged": true
  },
- "repo": "/home/claude/work/forge-mind-universe-01",
+ "repo": "/tmp/mu-frozen-final",
  "source": {
   "after": {
    "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
@@ -67,25 +67,25 @@
   "root": "/home/claude/work/captain-mind",
   "unchanged": true
  },
- "started_at": 1789776564.7222428,
+ "started_at": 1789776835.5456996,
  "writers": {
   "excluded": [
-   1033,
-   1035
+   1898,
+   1900
   ],
   "holders": [],
   "no_other_writer": true,
-  "root": "/home/claude/work/forge-mind-universe-01",
+  "root": "/tmp/mu-frozen-final",
   "same_session": [
    {
-    "cmd": "/bin/sh -c cd /home/claude/work/forge-mind-universe-01 && echo \"=== \u00a73 FINAL CANDIDATE VERIFICATION @ $(git rev-parse --short HEAD) ===\"\ntimeout 285 python3 scripts/mu_gate.py --runs 3 --source-root /home/claude/work/captain-mind --evidence /tmp/final-gate.json 2>&1 | tail -2",
+    "cmd": "/bin/sh -c cd /tmp/mu-frozen-final && echo \"at $(git rev-parse --short HEAD) clean=$([ -z \"$(git status --porcelain)\" ] && echo YES || echo NO)\"\ntimeout 285 python3 scripts/mu_gate.py --runs 3 --source-root /home/claude/work/captain-mind --evidence /tmp/cand-gate.json 2>&1 | tail -2",
     "how": "cwd",
-    "pid": 1031
+    "pid": 1894
    },
    {
     "cmd": "tail -2",
     "how": "cwd",
-    "pid": 1034
+    "pid": 1899
    }
   ],
   "session": 0,
@@ -113,14 +113,14 @@
    "rc": 2,
    "refused": true,
    "stderr_tail": [
-    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=/tmp/mu-wrongtree-o_iq1aok/copy_with_git, actual head=c8b0bd7aa4a8bb5f62c359819c07ce44b5d7e8b5 root=/tmp/mu-wrongtree-o_iq1aok/copy_with_git"
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=/tmp/mu-wrongtree-__t1caa5/copy_with_git, actual head=2c1acbc0fab6ceec4c081864147f6441fd7ae40f root=/tmp/mu-wrongtree-__t1caa5/copy_with_git"
    ]
   },
   "missing_marker": {
    "rc": 2,
    "refused": true,
    "stderr_tail": [
-    "TARGET_IDENTITY_REFUSED package is not under the resolved root; refusing to trust battery results from a stray copy: /tmp/mu-wrongtree-o_iq1aok/copy_no_marker"
+    "TARGET_IDENTITY_REFUSED package is not under the resolved root; refusing to trust battery results from a stray copy: /tmp/mu-wrongtree-__t1caa5/copy_no_marker"
    ]
   },
   "pass": true,
@@ -128,14 +128,14 @@
    "rc": 2,
    "refused": true,
    "stderr_tail": [
-    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=None, actual head=c8b0bd7aa4a8bb5f62c359819c07ce44b5d7e8b5 root=/tmp/mu-wrongtree-o_iq1aok/copy_with_git"
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=None, actual head=2c1acbc0fab6ceec4c081864147f6441fd7ae40f root=/tmp/mu-wrongtree-__t1caa5/copy_with_git"
    ]
   },
   "wrong_root": {
    "rc": 2,
    "refused": true,
    "stderr_tail": [
-    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=None root=/home/claude/work/forge-mind-universe-01, actual head=c8b0bd7aa4a8bb5f62c359819c07ce44b5d7e8b5 root=/tmp/mu-wrongtree-o_iq1aok/copy_with_git"
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=None root=/tmp/mu-frozen-final, actual head=2c1acbc0fab6ceec4c081864147f6441fd7ae40f root=/tmp/mu-wrongtree-__t1caa5/copy_with_git"
    ]
   }
  }
