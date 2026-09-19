@@ -1,0 +1,59 @@
+GOVERNANCE RULING — WRITER OWNERSHIP AND FOREIGN / UNATTRIBUTED WORK
+Adopted for every MIND programme from MU-REALFILM-REPAIR-03 onward.
+
+PROVENANCE OF THIS RECORD
+Issued by programme steering (ChatGPT) in the Founder's steering conversation on 2026-09-19,
+forwarded verbatim by the Founder into the builder session, acknowledged and adopted by the
+builder in that session, and now bound to MU-REALFILM-REPAIR-03 by its §001. Preserved here
+so that it is repository state rather than chat memory. The ruling text below is verbatim as
+forwarded; nothing has been added to or removed from it.
+
+---------------------------------------------------------------------- RULING (verbatim)
+
+Yes — I'm making the governance call for the next programme:
+
+MU-REALFILM-REPAIR-02 stays accepted as a completed, provenance-qualified handoff. The sole-writer breach does not erase the work, because the report explicitly records the unsigned material, treats it as untrusted input, and verifies it before incorporation rather than pretending authorship. The report also keeps the scientific boundary intact: Last Beach is not independent evidence, MU-REALFILM-02 remains open, and the independent screenplay is still required.
+
+The technical result itself is strong: the report records the commit-bound delta campaign at 37/37 killed, 0 survived, with all changed mutants affecting reachable bytes, and the inherited anchor still remaining effective. It also explicitly preserves the remaining limitations rather than closing them by implication.
+
+But the next MIND programme must not inherit this writer-line operating model. My decision is:
+
+NEW PROGRAMME = NEW CLEAN WORKTREE + NEW BRANCH + OWNERSHIP BEFORE FIRST PRODUCT BYTE.
+
+And one extra rule now becomes permanent: if unexplained files or commits appear on that new line after ownership has been established, do not normalize them by "verify and continue" indefinitely. Preserve them, stop that writer line, and move to a clean continuation only after classifying the event as an environment-level isolation failure.
+
+For the next programme I want Fabel to enforce these controls from the first second:
+
+preserve and hash the execution directive before opening the writer line;
+
+establish SOLE_WRITER ownership before any implementation edit;
+
+record exact base commit/tree/worktree/branch;
+
+require clean index + clean worktree + zero unexplained untracked files;
+
+stage only explicit paths;
+
+inspect the full staged diff, not merely the path list;
+
+fail the commit if a staged hunk cannot be attributed;
+
+treat any later unexplained write as a provenance incident immediately;
+
+never count unsigned recovered work as authored work, even when technically correct.
+
+The deeper rule is now:
+
+VERIFIED FOREIGN WORK MAY BECOME ADOPTED WORK, BUT IT NEVER BECOMES AUTHORED WORK RETROACTIVELY.
+
+And importantly, the next programme should branch from the accepted final REPAIR-02 checkpoint, not from one of the unsigned intermediate states. The completed repair becomes the historical base; its provenance exceptions stay visible in the handoff forever.
+
+So I would mark this programme:
+
+MU-REALFILM-REPAIR-02 — COMPLETE / BUILDER-VERIFIED / PROVENANCE-QUALIFIED / HANDED OFF
+
+—not independently assured, and not sufficient to close MU-REALFILM-02 §4.
+
+The next MIND line starts clean. No ambiguity carried forward.
+
+---------------------------------------------------------------------- END RULING

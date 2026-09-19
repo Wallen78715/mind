@@ -1,0 +1,55 @@
+{
+  "programme": "MU-REALFILM-REPAIR-03",
+  "ownership": "SOLE_WRITER",
+  "writer": {
+    "model": "Claude Sonnet (Anthropic) \u2014 the directive addresses OPUS/Fabel; recorded here as the actual model for provenance accuracy",
+    "session": "Founder's builder chat session, 2026-09-19",
+    "git_identity": "claude-forge-mu <forge@local> (repository convention)"
+  },
+  "opened_at": "2026-09-19T17:01:02Z",
+  "base": {
+    "commit": "80094c291ed3f6ee4acab22650037d6061dd6e06",
+    "tree": "cfcea7d24477d2862a0759c4a1069c489fa24392",
+    "accepted_as": "MU-REALFILM-REPAIR-02 handoff checkpoint 80094c2"
+  },
+  "branch": "mu-realfilm-repair-03",
+  "worktree": "/home/claude/mind-repair-03",
+  "entry_census": {
+    "index_clean": true,
+    "worktree_clean": true,
+    "untracked_unexplained": 0,
+    "other_writer_processes": 0,
+    "secrets_baseline_credential_hits": 0,
+    "protected_refs": {
+      "frozen_specimen": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
+      "repair01_checkpoint": "47f41a4",
+      "repair02_checkpoint": "80094c2",
+      "refs": [
+        "0358d5896db382a5b7cd56266de3591f33f79549",
+        "332f0962bc76d10d326d64d00d3e3a53e4cd62fd",
+        "21d4ba1e138d0476e8a876ce6844cb4c3c857258"
+      ],
+      "mu_realfilm_02": "de3bf6b1344b0d000299f3c019ac966f962a3829"
+    }
+  },
+  "directive": {
+    "path": "mind_universe/directives/MU-REALFILM-REPAIR-03-DIRECTIVE.txt",
+    "sha256": "9b66d0c08ef047a52b3d98e5e3819ce0b738648fff39a05ad659ac3267b63cff"
+  },
+  "governance_ruling": {
+    "path": "mind_universe/directives/GOVERNANCE-WRITER-OWNERSHIP-RULING-2026-09-19.txt",
+    "sha256": "691df6745a9a8d9c9e23231dfff933bd2e780e2d6eceaeb4d23cd287e2f93d3b"
+  },
+  "controls": [
+    "directive preserved+hashed before writer line",
+    "SOLE_WRITER before any product edit",
+    "base commit/tree/branch/worktree recorded",
+    "clean index+worktree+zero untracked required",
+    "explicit-path staging only",
+    "full staged diff inspected",
+    "every staged hunk attributed",
+    "unexplained later write = incident: stop, preserve, classify",
+    "verified foreign work is adopted, never authored"
+  ],
+  "incident_status": "NONE"
+}

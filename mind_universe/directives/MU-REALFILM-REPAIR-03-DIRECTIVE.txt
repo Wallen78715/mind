@@ -1,0 +1,905 @@
+🟢 OPUS EXECUTION DIRECTIVE — AUTHORISED
+
+MIND UNIVERSE
+MU-REALFILM-REPAIR-03
+
+RESIDUAL SCREENPLAY GRAMMAR + CHARACTER IDENTITY HARDENING
+CONTROLLED CONTINUATION WHILE MU-REALFILM-02 §4 AWAITS INDEPENDENT MATERIAL
+
+FOUNDER AUTHORISATION:
+PROCEED AUTONOMOUSLY.
+
+======================================================================
+§000 — PURPOSE
+======================================================================
+
+MU-REALFILM-REPAIR-02 is complete and handed off at:
+
+80094c2
+
+The next programme is authorised:
+
+MU-REALFILM-REPAIR-03
+
+Its purpose is NOT to close MU-REALFILM-02 §4.
+
+Its purpose is to investigate and, where evidence permits, harden the
+specific parser/identity residuals that REPAIR-02 measured and left open.
+
+MU-REALFILM-02 §4 continues to require genuinely independent screenplay
+material.
+
+Synthetic tests, Last Beach, or any other AI-authored material MUST NOT
+be represented as satisfying that requirement.
+
+======================================================================
+§001 — PROVENANCE BEFORE WRITER LINE
+======================================================================
+
+Before implementation:
+
+preserve this directive verbatim in the repository;
+
+compute SHA-256;
+
+bind it to the programme register;
+
+preserve the previously adopted governance ruling governing writer
+ownership and foreign/unattributed work.
+
+Then create:
+
+NEW PROGRAMME
+NEW BRANCH
+NEW CLEAN WORKTREE
+
+from the accepted REPAIR-02 checkpoint:
+
+80094c2
+
+Do not continue development directly on the handoff branch.
+
+Suggested branch:
+
+mu-realfilm-repair-03
+
+Use repository conventions where appropriate.
+
+======================================================================
+§002 — WRITER-LINE ENTRY GATE
+======================================================================
+
+Before the first product byte changes, mechanically establish:
+
+exact HEAD
+
+exact tree
+
+branch
+
+worktree
+
+index clean
+
+worktree clean
+
+zero unexplained untracked files
+
+writer/process census
+
+protected-reference census
+
+secrets baseline
+
+ownership artefact.
+
+READ THE RESULTS.
+
+If any unexplained content exists:
+
+do not stage;
+
+do not normalize;
+
+do not inherit it.
+
+Investigate first.
+
+======================================================================
+§003 — PERMANENT WRITER CONTROL
+======================================================================
+
+This programme operates under:
+
+ONE WRITER
+ONE CONTROLLED LINE.
+
+Every commit requires:
+
+1. intended paths identified;
+2. working diff inspected;
+3. explicit-path staging only;
+4. staged file list inspected;
+5. FULL STAGED DIFF inspected;
+6. every staged hunk attributable;
+7. relevant tests green;
+8. commit;
+9. resulting tree/worktree verified.
+
+Permanent law:
+
+VERIFIED FOREIGN WORK MAY BECOME ADOPTED WORK,
+BUT IT NEVER BECOMES AUTHORED WORK RETROACTIVELY.
+
+If unexplained writes appear after ownership is established:
+
+STOP THE WRITER LINE.
+
+Preserve.
+
+Classify.
+
+Do not simply verify-and-continue.
+
+======================================================================
+§004 — PROGRAMME BASELINE
+======================================================================
+
+Reproduce REPAIR-02 from the machine.
+
+Do not trust chat totals.
+
+Verify the accepted base and determine:
+
+current test census;
+
+current mutation census;
+
+protected refs;
+
+open findings;
+
+parser architecture;
+
+identity architecture;
+
+introduction grammar;
+
+display-text grammar;
+
+existing negative controls.
+
+The repository is authoritative.
+
+======================================================================
+§005 — SCOPE
+======================================================================
+
+REPAIR-03 investigates THREE residual families:
+
+A. RF2-F2
+BARE MULTI-LINE ALL-CAPS NON-DIALOGUE CONTENT
+
+B. RF2-F3
+RESIDUAL CHARACTER INTRODUCTION FORMS
+
+C. CHARACTER MENTION / IDENTITY RESIDUALS
+not covered by the first-word canonicalization rule.
+
+Do not broaden into unrelated MIND architecture merely because something
+interesting is discovered.
+
+New discoveries should be classified and recorded separately.
+
+======================================================================
+§006 — RF2-F2
+======================================================================
+
+Current measured residual:
+
+a bare multi-line ALL-CAPS block with no introducing line can still take
+the cue+dialogue shape and become a phantom character.
+
+Example shape:
+
+THUD THUD
+THUD.
+
+There is no colon/display lead-in for REPAIR-02's display-context rule to
+observe.
+
+Investigate from first principles.
+
+Do NOT solve this using:
+
+arbitrary ALL-CAPS = display text
+
+or
+
+arbitrary ALL-CAPS = not a character.
+
+That would destroy genuine screenplay cues.
+
+Find discriminating structural evidence.
+
+Potential signals may be investigated, not assumed:
+
+cue shape;
+
+following-line shape;
+
+punctuation;
+
+lexical form;
+
+scene context;
+
+repetition;
+
+speaker continuity;
+
+introduction evidence;
+
+known entity resolution;
+
+dialogue syntax;
+
+screenplay formatting relationships.
+
+The actual repair must emerge from measured evidence.
+
+======================================================================
+§007 — RF2-F2 NEGATIVE CONTROLS
+======================================================================
+
+Any RF2-F2 repair must actively prove that legitimate speakers remain
+speakers.
+
+Attack cases such as:
+
+CHILD
+
+CAPTAIN
+
+GUARD
+
+DOCTOR
+
+MOTHER
+
+MAYOR FINCH
+
+MRS. VALE
+
+and other repository-supported generic/role/full-name cues.
+
+Also test:
+
+real dialogue after ordinary action;
+
+real dialogue after transitions;
+
+short dialogue;
+
+shouted dialogue;
+
+punctuation-heavy dialogue;
+
+single-line sound effects;
+
+multi-line visual text;
+
+ambiguous ALL-CAPS forms.
+
+Uncertainty must remain possible.
+
+If available evidence cannot distinguish a case safely:
+
+UNPARSED / AMBIGUOUS is preferable to a confident false character where
+consistent with architecture.
+
+Do not invent a new epistemic class without examining existing parser
+semantics first.
+
+======================================================================
+§008 — RF2-F3
+======================================================================
+
+REPAIR-02 narrowed but did not close introduction grammar.
+
+Repository-measured residual examples include forms such as:
+
+HALE -- a weathered detective -- waits.
+
+HALE (40s) leans on the rail.
+
+MARIA enters.
+
+capitalized names embedded in prose;
+
+mixed-case groups.
+
+Treat this as a grammar/evidence problem.
+
+Do not implement:
+
+capitalized-looking text = character.
+
+For each candidate form determine:
+
+what constitutes evidence of an introduction;
+
+whether that evidence is structurally distinguishable;
+
+whether the form can be parsed conservatively;
+
+what false-positive class the repair creates.
+
+======================================================================
+§009 — INTRODUCTION FORM CATALOGUE
+======================================================================
+
+Build a machine-readable or test-derived catalogue of introduction forms.
+
+For every form classify:
+
+SUPPORTED
+
+UNSUPPORTED
+
+AMBIGUOUS
+
+OUT_OF_SCOPE
+
+or repository-equivalent terminology.
+
+Do not claim RF2-F3 closed simply because more examples pass.
+
+Closure requires a defined property and evidence supporting its
+boundary.
+
+If the programme can safely move coverage from ~6 forms upward without
+overgeneralising, do so.
+
+If some forms cannot be handled safely, pin them as residuals.
+
+======================================================================
+§010 — CHARACTER IDENTITY RESIDUALS
+======================================================================
+
+REPAIR-02 established conservative first-word aliasing only when:
+
+one unique introduced full name begins with the word;
+
+and the word is not a role/title.
+
+That rule remains protected.
+
+Investigate residual identity references separately:
+
+surname-only cues;
+
+explicit nicknames;
+
+parenthetical cue aliases;
+
+renamed characters;
+
+quoted aliases;
+
+later-described identity;
+
+other screenplay-standard reference forms actually supported by
+evidence.
+
+Do not turn this into fuzzy name matching.
+
+Forbidden shortcut:
+
+SIMILAR STRING
+⇒
+SAME PERSON.
+
+======================================================================
+§011 — IDENTITY EVIDENCE LAW
+======================================================================
+
+Entity merging requires positive evidence.
+
+Examples of evidence that may be investigated:
+
+explicit screenplay notation;
+
+unique introduction relationship;
+
+explicit alias syntax;
+
+name history;
+
+canonical rename evidence;
+
+existing Universe alias mechanisms.
+
+Never merge merely because:
+
+names share a token;
+
+strings are similar;
+
+one name is a prefix;
+
+two characters never appear together;
+
+an LLM thinks they are probably the same person.
+
+AMBIGUITY MUST REMAIN AMBIGUITY.
+
+======================================================================
+§012 — ORDER INDEPENDENCE
+======================================================================
+
+Where identity relationships are legitimately inferred from the complete
+document, prove that screenplay order does not silently change identity.
+
+Where order IS semantically relevant, document why.
+
+Attack:
+
+cue before introduction;
+
+introduction before cue;
+
+alias before full name;
+
+full name before alias;
+
+same first name used by multiple people;
+
+same surname used by multiple people;
+
+role/title overlapping with a name.
+
+======================================================================
+§013 — DISPLAY TEXT / DIALOGUE / IDENTITY FIREWALL
+======================================================================
+
+The programme must preserve at least these distinctions:
+
+VISIBLE TEXT ≠ CHARACTER
+
+SOUND EFFECT ≠ CHARACTER
+
+CHARACTER CUE ≠ INTRODUCTION EVIDENCE
+
+INTRODUCTION STRING ≠ AUTOMATIC IDENTITY MERGE
+
+ALIAS POSSIBILITY ≠ ALIAS FACT
+
+SIMILARITY ≠ IDENTITY.
+
+Each repaired dimension must have negative controls proving it did not
+damage the others.
+
+======================================================================
+§014 — ROOT CAUSE BEFORE REPAIR
+======================================================================
+
+For every confirmed defect write:
+
+OBSERVED FAILURE
+
+MINIMAL REPRODUCTION
+
+ROOT CAUSE
+
+WRONG ASSUMPTION
+
+AFFECTED PROPERTY
+
+BLAST RADIUS
+
+REPAIR
+
+DIRECT TEST
+
+NEGATIVE CONTROL
+
+MUTATION
+
+REGRESSION RESULT
+
+RESIDUAL LIMITATION.
+
+Do not report seven examples as seven root causes if they share one
+assumption.
+
+Do not collapse different assumptions merely because they produce the
+same symptom.
+
+======================================================================
+§015 — MUTATION DISCIPLINE
+======================================================================
+
+Every new important rule receives a causal mutation where practical.
+
+A mutant counts only if:
+
+mutation applied;
+
+reachable bytes changed;
+
+code remains valid where intended;
+
+the target property is actually violated;
+
+the named expected killer observes it.
+
+No-op mutation:
+NOT A KILL.
+
+Killed only by an unrelated anchor test:
+NOT SUFFICIENT EVIDENCE OF THE TARGET PROPERTY.
+
+Preserve named killers.
+
+Run the inherited mutation campaign for every changed product module.
+
+The programme must prove that new repairs do not weaken inherited kills.
+
+======================================================================
+§016 — TEST THE TESTS
+======================================================================
+
+Campaign/test defects are expected to be possible.
+
+Attack preconditions should verify themselves.
+
+Examples:
+
+target pattern really exists;
+
+mutated branch is actually exercised;
+
+selected file is the intended artefact;
+
+baseline genuinely passes;
+
+expected behavior is reachable.
+
+If a test is wrong:
+
+classify TEST DEFECT.
+
+Do not blame product code.
+
+======================================================================
+§017 — SYNTHETIC MATERIAL
+======================================================================
+
+Synthetic screenplay minima are permitted for:
+
+reproduction;
+
+negative controls;
+
+mutation killers;
+
+boundary testing.
+
+Their provenance must remain explicit.
+
+They do NOT constitute independent screenplay generalisation evidence.
+
+======================================================================
+§018 — LAST BEACH
+======================================================================
+
+Last Beach may remain a regression artefact for defects already exposed.
+
+Its provenance remains:
+
+INDEPENDENCE: NONE.
+
+Do not use it to claim MU-REALFILM-02 §4 passed.
+
+Do not quietly replace the independent-screenplay requirement with a
+larger AI-generated corpus.
+
+======================================================================
+§019 — OPTIONAL INTERNAL CORPUS
+======================================================================
+
+If useful, build a controlled adversarial screenplay-form corpus from
+synthetic minima.
+
+Its purpose is grammar characterization, not real-world generalisation.
+
+Each sample should identify:
+
+property attacked;
+
+expected classification;
+
+why it is synthetic;
+
+which rule it loads.
+
+This may help prevent future grammar repairs from cycling between false
+positives and false negatives.
+
+======================================================================
+§020 — NO LLM-AS-PARSER SHORTCUT
+======================================================================
+
+Do not solve parser ambiguity by silently sending screenplay content to
+an LLM and treating its answer as truth.
+
+The deterministic/structured parser remains authoritative according to
+existing architecture.
+
+Any experimental intelligence-assisted parser would require separate
+architecture and truth rules.
+
+Not this programme.
+
+======================================================================
+§021 — PRODUCT DELTA
+======================================================================
+
+Keep the product delta minimal.
+
+Do not rewrite ingest.py wholesale unless root cause proves the existing
+architecture cannot support the property.
+
+Prefer the smallest correct abstraction.
+
+But:
+
+SMALLEST CORRECT ABSTRACTION
+≠
+SMALLEST NUMBER OF LINES.
+
+======================================================================
+§022 — REGRESSION
+======================================================================
+
+After every coherent repair:
+
+run direct tests;
+
+negative controls;
+
+affected inherited tests;
+
+mutations;
+
+then full regression at appropriate checkpoints.
+
+Before candidate/handoff:
+
+run complete inherited regression.
+
+No freeze/handoff candidate may be based only on targeted tests.
+
+======================================================================
+§023 — FINDING STATUS
+======================================================================
+
+Do not force closure.
+
+Possible legitimate outcomes include:
+
+CLOSED
+
+NARROWED
+
+OPEN
+
+NOT REPRODUCED
+
+ACCEPTED LIMITATION
+
+DEFERRED
+
+BLOCKED BY INSUFFICIENT EVIDENCE.
+
+A programme that accurately narrows a problem without overgeneralising
+may be successful.
+
+======================================================================
+§024 — MU-REALFILM-02 FIREWALL
+======================================================================
+
+Permanent:
+
+MU-REALFILM-REPAIR-03
+≠
+MU-REALFILM-02 independent-real-screenplay proof.
+
+Even a perfect synthetic campaign cannot close §4.
+
+The independent screenplay remains a separate human/external input.
+
+======================================================================
+§025 — PROTECTED LINEAGE
+======================================================================
+
+Preserve:
+
+MU-FINAL-01 frozen specimen at 2c1acbc0;
+
+REPAIR-01 accepted checkpoint 47f41a4;
+
+REPAIR-02 accepted checkpoint 80094c2;
+
+mu-realfilm-02 line;
+
+all other protected refs identified by the repository.
+
+Do not rewrite historical evidence.
+
+======================================================================
+§026 — REPORTING
+======================================================================
+
+At meaningful checkpoints report machine-derived:
+
+HEAD
+
+TREE
+
+BRANCH
+
+WORKTREE
+
+PRODUCT DELTA
+
+TEST CENSUS
+
+MUTATION CENSUS
+
+FINDINGS
+
+OPEN RESIDUALS
+
+PROTECTED REFS
+
+SECRETS RESULT
+
+WRITER OWNERSHIP
+
+UNATTRIBUTED-WRITE STATUS.
+
+Do not provide fake percentages.
+
+======================================================================
+§027 — INCIDENT RULE
+======================================================================
+
+If unexplained material appears after sole-writer ownership:
+
+STOP PRODUCT EDITING.
+
+Preserve exact bytes, hashes, mtimes, diff and process/worktree evidence.
+
+Classify.
+
+Do not continue merely because the content looks correct.
+
+Do not open endless replacement branches without determining whether
+writer isolation itself is broken.
+
+======================================================================
+§028 — PROGRAMME COMPLETION
+======================================================================
+
+REPAIR-03 completes when:
+
+the authorized residual families have been systematically investigated;
+
+confirmed repairs are proven;
+
+negative controls hold;
+
+changed product modules preserve inherited mutation strength;
+
+full regression is green;
+
+writer provenance is clean;
+
+protected refs are unchanged;
+
+all remaining limitations are explicit;
+
+a reproducible handoff/checkpoint is produced.
+
+Completion does NOT require pretending every residual is solved.
+
+======================================================================
+§029 — HANDOFF
+======================================================================
+
+At completion produce:
+
+exact commit/tree;
+
+programme directive/hash;
+
+root-cause report;
+
+finding reconciliation;
+
+test evidence;
+
+mutation evidence;
+
+residual catalogue;
+
+provenance/writer evidence;
+
+reproduction commands;
+
+bundle/handoff where consistent with repository practice;
+
+digest.
+
+Do not automatically call it independent assurance.
+
+======================================================================
+§030 — AUTONOMY
+======================================================================
+
+Proceed autonomously through the programme.
+
+Do not ask the Founder for routine parser decisions, regex details,
+fixtures, mutation mechanics or ordinary repairs.
+
+Stop only if:
+
+a protected/frozen specimen must change;
+
+the approved identity semantics must fundamentally change;
+
+a genuine Founder/canon decision is required;
+
+writer isolation fails;
+
+repository evidence contradicts this directive materially;
+
+or external/independent evidence would have to be invented.
+
+Otherwise:
+
+ROOT-CAUSE IT.
+BUILD IT.
+ATTACK IT.
+PROVE IT.
+CONTINUE.
+
+======================================================================
+§031 — FIRST ACTION
+======================================================================
+
+Preserve this directive.
+
+Open the clean controlled REPAIR-03 writer line from 80094c2.
+
+Run the entry census.
+
+Then report briefly:
+
+exact start identity;
+
+writer ownership;
+
+protected refs;
+
+measured REPAIR-02 baseline;
+
+exact residual catalogue recovered from repository evidence;
+
+proposed first attack.
+
+Then proceed without waiting unless a genuine stop condition fires.
+
+🔴 END OPUS EXECUTION DIRECTIVE
