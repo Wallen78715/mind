@@ -1,0 +1,48 @@
+{
+ "programme": "MU-REALFILM-01",
+ "phase": "\u00a79 first pass, raw input, no repair",
+ "specimen": "2c1acbc",
+ "screenplay_sha256": "54e4c071224ffa83a45dea5a29fe3fd1f47974250e585eac8c20cf3fceba986e",
+ "ingestion": {
+  "http": 302,
+  "runtime_s": 0.258,
+  "scenes": 11,
+  "headings_in_file": 11,
+  "entities": 16,
+  "characters_extracted": 8,
+  "dialogue_units": 106,
+  "errors": 0,
+  "crash": false
+ },
+ "findings": [
+  {
+   "id": "RF-F1",
+   "title": "Signage text ingested as a speaking character",
+   "class": "PARSER_LIMITATION",
+   "evidence": "scene 1 action contains the sign text 'CAPTAIN COMMANDER MYSTERY AGENCY' followed by 'WE SOLVE WITH COURAGE, KINDNESS, AND CLUES.'. MIND created an entity named CAPTAIN COMMANDER MYSTERY AGENCY with 2 dialogue units: that line, and 'CASE TWO: THE PIEPRINT PROBLEM' from the closing TITLE CARD.",
+   "why": "In Fountain an all-caps line followed by text is a character cue. Signage, banners and title cards are written exactly that way. The parser has no way to distinguish a sign from a speaker without either Fountain forcing syntax (!, @, >) or semantic judgment.",
+   "severity": "HIGH for character analysis: it injects a non-existent character into every downstream surface",
+   "product_defect": false,
+   "note": "the screenplay is validly formatted; this is an inherent ambiguity the parser resolves wrongly"
+  },
+  {
+   "id": "RF-F2",
+   "title": "The protagonist is absent from the character list",
+   "class": "REPRESENTATION_GAP",
+   "evidence": "'Captain Commander' appears 39 times in ACTION lines and 0 times as a character cue, because the story's premise is that he has lost his voice. MIND extracts characters from dialogue cues only, so the protagonist does not exist as an entity.",
+   "why": "A character who never speaks is invisible to a cue-driven extractor. This is not a parsing bug; it is a representational assumption \u2014 'character' is defined as 'thing that speaks'.",
+   "severity": "CRITICAL for this screenplay: every knowledge, arc, irony and continuity question about the lead character is unanswerable, and the absence is silent",
+   "product_defect": false,
+   "note": "The irony is exact: MU-FINAL-01's own builder review predicted 'entity resolution' as a likely first-contact failure. The real failure was stranger \u2014 not mis-merging names, but a silent-lead."
+  },
+  {
+   "id": "RF-F3",
+   "title": "Devices and signs become characters",
+   "class": "SOURCE_AMBIGUITY",
+   "evidence": "COMMAND TABLE (3 units) and LIBRARY SIGN (2 units) extracted as characters.",
+   "why": "These genuinely do speak in the screenplay, so the parse is defensible. But they are not persons, and MIND offers no character/device distinction.",
+   "severity": "MEDIUM \u2014 pollutes character analysis but is arguably faithful to the text",
+   "product_defect": false
+  }
+ ]
+}

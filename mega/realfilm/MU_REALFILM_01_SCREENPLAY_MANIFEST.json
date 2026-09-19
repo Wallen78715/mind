@@ -1,0 +1,44 @@
+{
+ "artifact": "missing_roar_RAW.fountain",
+ "sha256": "54e4c071224ffa83a45dea5a29fe3fd1f47974250e585eac8c20cf3fceba986e",
+ "bytes": 12557,
+ "lines": 850,
+ "source_class": "FOUNDER-OWNED / FOUNDER-AUTHORIZED",
+ "authorization_basis": "the Founder's covering message states 'I am providing an authorized screenplay'; the artifact header reads 'Written for: Ebrahim / Lion Brand Studios'; the material is the Founder's own IP (Captain Commander, Lion Land)",
+ "authorization_fields_left_blank": [
+  "rights/authorization class",
+  "who may see it",
+  "completeness"
+ ],
+ "builder_assumption_recorded": "proceeding on the covering statement of authorization. The three bracketed fields were template placeholders and were NOT filled in. Completeness is DERIVED as apparently-complete (FADE IN: ... END.) rather than stated; visibility is assumed LOCAL-ONLY and the screenplay text is NOT reproduced in public-facing summaries.",
+ "\u00a78_INPUT_TRANSFORM_DISCLOSURE": {
+  "delivery_mode": "CONVERSATION TEXT \u2014 no file was uploaded",
+  "transform_performed": "TRANSCRIPTION by the builder from the message into a .fountain file",
+  "transform_class": "NON-SEMANTIC, but NOT byte-verifiable against an original",
+  "preserved": "line structure, scene headings, character cues, dialogue, action, (CONT'D), (V.O.), em-dash U+2014 and en-dash U+2013 all present",
+  "KNOWN RISK": "typographic apostrophes and quotation marks in the Founder's original may have been rendered as ASCII ' and \" in transcription. The file contains NO U+2018/U+2019/U+201C/U+201D. If the Founder's original used curly quotes, this transcription differs from it in those bytes.",
+  "information_added": "none",
+  "information_lost": "possibly typographic quote/apostrophe forms; nothing semantic",
+  "how_to_eliminate_this_risk": "upload the original file; its sha256 can then be compared to this one",
+  "why_this_matters": "\u00a78 forbids silent helping. A transcription is a transform even when faithful, and an un-verifiable one must be declared before any result is reported."
+ },
+ "structure_observed_before_ingestion": {
+  "scene_headings": 11,
+  "transitions": 2,
+  "cont_d": 11,
+  "v_o": 1,
+  "CONTINUOUS_headings": 2,
+  "MOMENTS_LATER_or_LATER": 2,
+  "TITLE_CARD": 1,
+  "duplicate_headings": [
+   "INT. MOONBERRY LIBRARY - UPPER SHELVES - CONTINUOUS appears twice (scenes 7 and 8)"
+  ],
+  "census_flags_hit": [
+   "(CONT'D) \u2014 census said UNKNOWN, never tested",
+   "(V.O.) \u2014 census said UNKNOWN, never tested",
+   "parentheticals \u2014 census said UNKNOWN",
+   "transitions \u2014 census said UNKNOWN",
+   "title block \u2014 behaviour on a 6-line title block unmeasured"
+  ]
+ }
+}

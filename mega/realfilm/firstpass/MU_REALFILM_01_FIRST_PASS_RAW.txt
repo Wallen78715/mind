@@ -1,0 +1,66 @@
+=== §9 INGESTION PHASE — FROZEN MIND vs REAL SCREENPLAY (FIRST PASS, RAW INPUT) ===
+  specimen: MU-FINAL-01 candidate 2c1acbc | platform API 1.3.0
+  input: missing_roar_RAW.fountain | 12557 bytes | sha256 54e4c071...
+  entry point: POST /projects/new (the product path a filmmaker uses)
+
+  HTTP status: 302 | runtime 0.258s
+
+=== WHAT MIND PARSED ===
+  scenes:      11   (raw file has 11 INT./EXT. headings)
+  entities:    16
+  characters:  8
+  dialogue:    106 units
+
+  scenes as MIND sees them:
+   S1   EXT. LION LAND - MORNING                             story_time=None  chars=['CAPTAIN COMMANDER MYSTERY AGENCY']
+   S2   INT. MYSTERY AGENCY - COMMAND ROOM - MORNING         story_time=None  chars=['COMMAND TABLE', 'LILA', 'MILO', 'PIP']
+   S3   INT. MYSTERY AGENCY - COMMAND ROOM - MOMENTS LATER   story_time=None  chars=['COMMAND TABLE', 'LILA', 'MILO', 'PIP']
+   S4   EXT. LION LAND - PATH TO MOONBERRY LIBRARY - MORNING story_time=None  chars=['LILA', 'MILO', 'PIP']
+   S5   EXT. MOONBERRY LIBRARY - MORNING                     story_time=None  chars=['LIBRARY SIGN', 'LILA', 'MILO']
+   S6   INT. MOONBERRY LIBRARY - MAIN HALL - MORNING         story_time=None  chars=['LILA', 'MILO', 'PIP', 'PROFESSOR HOO']
+   S7   INT. MOONBERRY LIBRARY - UPPER SHELVES - CONTINUOUS  story_time=None  chars=['LILA', 'MILO', 'NOVA', 'PIP']
+   S8   INT. MOONBERRY LIBRARY - UPPER SHELVES - CONTINUOUS  story_time=None  chars=['LIBRARY SIGN', 'LILA', 'MILO', 'NOVA', 'PIP', 'PROFESSOR HOO']
+   S9   EXT. MOONBERRY STAGE - EVENING                       story_time=None  chars=['LILA', 'MILO', 'NOVA', 'PROFESSOR HOO']
+   S10  EXT. MOONBERRY STAGE - LATER                         story_time=None  chars=['COMMAND TABLE', 'LILA', 'MILO', 'NOVA', 'PIP']
+   S11  EXT. MYSTERY AGENCY - NIGHT                          story_time=None  chars=['CAPTAIN COMMANDER MYSTERY AGENCY', 'MILO', 'PROFESSOR HOO']
+
+  characters MIND extracted (alphabetical):
+    CAPTAIN COMMANDER MYSTERY AGENCY
+    COMMAND TABLE
+    LIBRARY SIGN
+    LILA
+    MILO
+    NOVA
+    PIP
+    PROFESSOR HOO
+
+=== WHAT DID THE INVENTED 'CHARACTER' SAY? ===
+   CAPTAIN COMMANDER MYSTERY AGENCY   scene S1   : 'WE SOLVE WITH COURAGE, KINDNESS, AND CLUES.'
+   CAPTAIN COMMANDER MYSTERY AGENCY   scene S11  : 'CASE TWO: THE PIEPRINT PROBLEM'
+
+=== dialogue counts per extracted character ===
+   MILO                                30 units
+   LILA                                24 units
+   NOVA                                19 units
+   PIP                                 16 units
+   PROFESSOR HOO                       10 units
+   COMMAND TABLE                        3 units
+   CAPTAIN COMMANDER MYSTERY AGENCY     2 units
+   LIBRARY SIGN                         2 units
+
+=== IS THE PROTAGONIST PRESENT ANYWHERE? ===
+   entity named exactly 'CAPTAIN COMMANDER': NONE
+   entities containing 'CAPTAIN': ['CAPTAIN COMMANDER MYSTERY AGENCY']
+   raw screenplay mentions of 'Captain Commander' in ACTION: 39
+   raw screenplay CHARACTER CUES for him: 0
+
+=== non-speaking / device 'characters' MIND created ===
+   CAPTAIN COMMANDER MYSTERY AGENCY   NOT A CHARACTER — signage text
+   COMMAND TABLE                      device/sign (speaks in the screenplay)
+   LIBRARY SIGN                       device/sign (speaks in the screenplay)
+
+=== §9 classification of the ingestion result ===
+   PARSED:            11 scenes, 106 dialogue units, 8 'characters'
+   MIS-ATTRIBUTED:    signage read as a character cue
+   ABSENT:            the protagonist (no dialogue cue anywhere in the screenplay)
+   story_time:        None for every scene (nothing anchored — correct, not a defect)
