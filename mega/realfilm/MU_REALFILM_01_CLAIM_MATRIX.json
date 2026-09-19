@@ -1,0 +1,151 @@
+{
+ "programme": "MU-REALFILM-01",
+ "specimen": "2c1acbc",
+ "scope_limit": "ONE screenplay, authored inside this conversation by the Founder. Real authored material, but NOT independent third-party evidence. No claim generalises beyond this artifact.",
+ "claims": [
+  {
+   "id": "RFC-1",
+   "claim": "MIND ingests a real authored Fountain screenplay without error",
+   "evidence": "11/11 headings, 106 dialogue units, 16 entities, 0 errors, 0.258s",
+   "system": "INGESTION",
+   "support": "OBSERVED",
+   "contradictions": "none",
+   "uncertainty": "scoped to ONE screenplay authored inside this conversation",
+   "verified_by_test": "YES",
+   "mutation_attacked": "YES",
+   "status": "PROVEN_FOR_THIS_ARTIFACT"
+  },
+  {
+   "id": "RFC-2",
+   "claim": "MIND extracts the correct cast",
+   "evidence": "5 real characters extracted, 2 devices, 1 phantom, PROTAGONIST ABSENT",
+   "system": "INGESTION",
+   "support": "REFUTED",
+   "contradictions": "RF-F1, RF-F2, RF-F3",
+   "uncertainty": "the lead of the film is not in the cast",
+   "verified_by_test": "YES",
+   "mutation_attacked": "YES",
+   "status": "REFUTED"
+  },
+  {
+   "id": "RFC-3",
+   "claim": "MIND refuses to merge similar character names",
+   "evidence": "LILA/LILAH and PIP/PIPPIN kept separate",
+   "system": "ENTITY RESOLUTION",
+   "support": "OBSERVED",
+   "contradictions": "no alias candidate is surfaced either (RF-F11)",
+   "uncertainty": "tested on 2 pairs",
+   "verified_by_test": "YES",
+   "mutation_attacked": "YES",
+   "status": "PROVEN_FOR_THIS_ARTIFACT"
+  },
+  {
+   "id": "RFC-4",
+   "claim": "MIND detects conflict between scene headings and story-time anchors",
+   "evidence": "2 CONTRADICTIONS reported for CONTINUOUS scenes against sequential anchors (RF-F4)",
+   "system": "CLOCK CHECK",
+   "support": "OBSERVED",
+   "contradictions": "none",
+   "uncertainty": "caught the BUILDER's own error",
+   "verified_by_test": "YES",
+   "mutation_attacked": "NO",
+   "status": "PROVEN_FOR_THIS_ARTIFACT"
+  },
+  {
+   "id": "RFC-5",
+   "claim": "MIND detects when a revision undermines recorded analysis",
+   "evidence": "draft import: 10 CARRIED / 1 NEEDS_REVIEW; setup flagged untrustworthy; delta named RESTS_ON_CHANGED_SCENE at S3",
+   "system": "DRAFT CARRY-FORWARD",
+   "support": "OBSERVED",
+   "contradictions": "none",
+   "uncertainty": "tested on one deletion",
+   "verified_by_test": "YES",
+   "mutation_attacked": "YES",
+   "status": "PROVEN_FOR_THIS_ARTIFACT"
+  },
+  {
+   "id": "RFC-6",
+   "claim": "MIND's setup/payoff analysis is correct on real material",
+   "evidence": "silver feather PAID_OFF; moonberry pie POSSIBLY_UNRESOLVED (the sequel hook, correctly not called an error)",
+   "system": "SETUP/PAYOFF",
+   "support": "OBSERVED",
+   "contradictions": "depends on operator marks",
+   "uncertainty": "2 elements",
+   "verified_by_test": "YES",
+   "mutation_attacked": "YES",
+   "status": "PROVEN_FOR_THIS_ARTIFACT"
+  },
+  {
+   "id": "RFC-7",
+   "claim": "MIND's dramatic irony output is trustworthy on real material",
+   "evidence": "6 moments, 3 against a sign / a table / a phantom",
+   "system": "DRAMATIC IRONY",
+   "support": "REFUTED",
+   "contradictions": "RF-F5",
+   "uncertainty": "50% noise, inherited from ingestion",
+   "verified_by_test": "YES",
+   "mutation_attacked": "NO",
+   "status": "REFUTED"
+  },
+  {
+   "id": "RFC-8",
+   "claim": "MIND can represent the central proposition of this film",
+   "evidence": "'Nova took Captain Commander's roar' unexpressible; reframed object-centrically",
+   "system": "KNOWLEDGE",
+   "support": "REFUTED",
+   "contradictions": "RF-F7",
+   "uncertainty": "the subject does not exist as an entity",
+   "verified_by_test": "YES",
+   "mutation_attacked": "NO",
+   "status": "REFUTED"
+  },
+  {
+   "id": "RFC-9",
+   "claim": "MIND reaches the causal spine the screenplay states aloud",
+   "evidence": "0 events, 0 links; the stated chain no roar->no birds->no bells->no song never reached the engine",
+   "system": "CAUSALITY",
+   "support": "REFUTED",
+   "contradictions": "RF-F8",
+   "uncertainty": "no product path to enter events",
+   "verified_by_test": "YES",
+   "mutation_attacked": "NO",
+   "status": "NOT_REACHED"
+  },
+  {
+   "id": "RFC-10",
+   "claim": "MIND notices a change of speaker on the film's key line",
+   "evidence": "confession moved NOVA->MILO produced identical output",
+   "system": "DIALOGUE OWNERSHIP",
+   "support": "REFUTED",
+   "contradictions": "RF-F12",
+   "uncertainty": "invisible without claim tagging",
+   "verified_by_test": "YES",
+   "mutation_attacked": "YES",
+   "status": "REFUTED"
+  },
+  {
+   "id": "RFC-11",
+   "claim": "MIND makes unparsed material visible",
+   "evidence": "a corrupted heading and a malformed cue were silently absorbed as action",
+   "system": "INGESTION",
+   "support": "REFUTED",
+   "contradictions": "RF-F10",
+   "uncertainty": "no unparsed-span report exists",
+   "verified_by_test": "YES",
+   "mutation_attacked": "YES",
+   "status": "REFUTED"
+  },
+  {
+   "id": "RFC-12",
+   "claim": "MIND invents nothing when it cannot parse or has no data",
+   "evidence": "truncation produced a shorter film, not an inferred ending; coverage UNKNOWN for 11 scenes; ceiling UNKNOWN",
+   "system": "WHOLE SYSTEM",
+   "support": "OBSERVED",
+   "contradictions": "none",
+   "uncertainty": "the central honesty property held throughout",
+   "verified_by_test": "YES",
+   "mutation_attacked": "YES",
+   "status": "PROVEN_FOR_THIS_ARTIFACT"
+  }
+ ]
+}

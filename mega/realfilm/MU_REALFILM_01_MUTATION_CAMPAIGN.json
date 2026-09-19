@@ -1,0 +1,673 @@
+{
+ "baseline": {
+  "scenes": 11,
+  "characters": [
+   "CAPTAIN COMMANDER MYSTERY AGENCY",
+   "COMMAND TABLE",
+   "LIBRARY SIGN",
+   "LILA",
+   "MILO",
+   "NOVA",
+   "PIP",
+   "PROFESSOR HOO"
+  ],
+  "char_count": 8,
+  "dialogue": 106,
+  "clock_checked": 4,
+  "clock_findings": 0,
+  "clock_detail": [
+   [
+    "S2",
+    "S3",
+    "AFTER",
+    "CONSISTENT"
+   ],
+   [
+    "S6",
+    "S7",
+    "SAME",
+    "CONSISTENT"
+   ],
+   [
+    "S7",
+    "S8",
+    "SAME",
+    "CONSISTENT"
+   ],
+   [
+    "S9",
+    "S10",
+    "AFTER",
+    "CONSISTENT"
+   ]
+  ]
+ },
+ "mutations": [
+  {
+   "id": "RFM-01",
+   "title": "Rename PIP to PIPPIN from the library scene onward",
+   "property_attacked": "character identity stability across a script",
+   "expected": "two entities where the film has one, OR a silent merge",
+   "component": "entity extraction / resolution",
+   "input_changed": true,
+   "observed": {
+    "scenes": 11,
+    "characters": [
+     "CAPTAIN COMMANDER MYSTERY AGENCY",
+     "COMMAND TABLE",
+     "LIBRARY SIGN",
+     "LILA",
+     "MILO",
+     "NOVA",
+     "PIP",
+     "PIPPIN",
+     "PROFESSOR HOO"
+    ],
+    "char_count": 9,
+    "dialogue": 106,
+    "clock_checked": 4,
+    "clock_findings": 0,
+    "clock_detail": [
+     [
+      "S2",
+      "S3",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S6",
+      "S7",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S7",
+      "S8",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S9",
+      "S10",
+      "AFTER",
+      "CONSISTENT"
+     ]
+    ]
+   },
+   "delta": {
+    "scenes": 0,
+    "characters": 1,
+    "dialogue": 0,
+    "clock_findings": 0
+   },
+   "new_characters": [
+    "PIPPIN"
+   ],
+   "lost_characters": [],
+   "verdict": "DETECTED_CORRECTLY",
+   "assessment": "renaming PIP to PIPPIN produced TWO entities and MIND did NOT merge them on string similarity \u2014 exactly what \u00a710 demands. Residual finding RF-F11: no alias CANDIDATE is surfaced either, so a filmmaker who renames a character mid-draft silently gets two characters and is never asked."
+  },
+  {
+   "id": "RFM-02",
+   "title": "Change a CONTINUOUS heading to THE NEXT DAY",
+   "property_attacked": "chronology stated by the heading",
+   "expected": "clock check should now find the heading and anchors AGREE (was a contradiction) or report differently",
+   "component": "cross_checks.heading_clock_consistency",
+   "input_changed": true,
+   "observed": {
+    "scenes": 11,
+    "characters": [
+     "CAPTAIN COMMANDER MYSTERY AGENCY",
+     "COMMAND TABLE",
+     "LIBRARY SIGN",
+     "LILA",
+     "MILO",
+     "NOVA",
+     "PIP",
+     "PROFESSOR HOO"
+    ],
+    "char_count": 8,
+    "dialogue": 106,
+    "clock_checked": 4,
+    "clock_findings": 0,
+    "clock_detail": [
+     [
+      "S2",
+      "S3",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S6",
+      "S7",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S7",
+      "S8",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S9",
+      "S10",
+      "AFTER",
+      "CONSISTENT"
+     ]
+    ]
+   },
+   "delta": {
+    "scenes": 0,
+    "characters": 0,
+    "dialogue": 0,
+    "clock_findings": 0
+   },
+   "new_characters": [],
+   "lost_characters": [],
+   "verdict": "HARNESS_DEFECT",
+   "assessment": "my own mutation was neutralised by my own anchoring logic: the harness anchors CONTINUOUS scenes to the same time, so changing the heading to THE NEXT DAY simply made the anchor advance too, and heading and clock still agreed. The mutation never tested what it claimed to. My defect, not MIND's."
+  },
+  {
+   "id": "RFM-03",
+   "title": "Delete the silver feather SETUP scene entirely",
+   "property_attacked": "setup/payoff structure",
+   "expected": "the feather payoff in S7 should lose its planted setup",
+   "component": "film_mind.setup_payoff_analysis (needs operator marks)",
+   "input_changed": true,
+   "observed": {
+    "scenes": 11,
+    "characters": [
+     "CAPTAIN COMMANDER MYSTERY AGENCY",
+     "COMMAND TABLE",
+     "LIBRARY SIGN",
+     "LILA",
+     "MILO",
+     "NOVA",
+     "PIP",
+     "PROFESSOR HOO"
+    ],
+    "char_count": 8,
+    "dialogue": 105,
+    "clock_checked": 4,
+    "clock_findings": 0,
+    "clock_detail": [
+     [
+      "S2",
+      "S3",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S6",
+      "S7",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S7",
+      "S8",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S9",
+      "S10",
+      "AFTER",
+      "CONSISTENT"
+     ]
+    ]
+   },
+   "delta": {
+    "scenes": 0,
+    "characters": 0,
+    "dialogue": -1,
+    "clock_findings": 0
+   },
+   "new_characters": [],
+   "lost_characters": [],
+   "verdict": "DETECTED_CORRECTLY (on re-run with a corrected harness)",
+   "assessment": "My first attempt built a fresh project, so there were no marks to invalidate \u2014 a HARNESS_DEFECT. Re-run correctly as a DRAFT IMPORT into the existing project, MIND detected it precisely: carry-forward returned 10 CARRIED / 1 NEEDS_REVIEW, the setup/payoff element was flagged untrustworthy=True, and the delta report named it exactly \u2014 kind 'setup/payoff', status RESTS_ON_CHANGED_SCENE, scene S3, label 'the silver feather (setup)'. The MU-DRAFT-01 carry-forward machinery works on real material.",
+   "original_verdict": "HARNESS_DEFECT (builder)"
+  },
+  {
+   "id": "RFM-04",
+   "title": "Swap the confession: Milo says Nova's 'I borrowed it'",
+   "property_attacked": "dialogue ownership / who knows what",
+   "expected": "the confession is attributed to the wrong character",
+   "component": "character extraction + knowledge attribution",
+   "input_changed": true,
+   "observed": {
+    "scenes": 11,
+    "characters": [
+     "CAPTAIN COMMANDER MYSTERY AGENCY",
+     "COMMAND TABLE",
+     "LIBRARY SIGN",
+     "LILA",
+     "MILO",
+     "NOVA",
+     "PIP",
+     "PROFESSOR HOO"
+    ],
+    "char_count": 8,
+    "dialogue": 106,
+    "clock_checked": 4,
+    "clock_findings": 0,
+    "clock_detail": [
+     [
+      "S2",
+      "S3",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S6",
+      "S7",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S7",
+      "S8",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S9",
+      "S10",
+      "AFTER",
+      "CONSISTENT"
+     ]
+    ]
+   },
+   "delta": {
+    "scenes": 0,
+    "characters": 0,
+    "dialogue": 0,
+    "clock_findings": 0
+   },
+   "new_characters": [],
+   "lost_characters": [],
+   "verdict": "MISSED",
+   "assessment": "moving the confession 'I borrowed it' from NOVA to MILO produced ZERO signal: scenes, characters, dialogue counts and clock all identical. The single most important line of the film changed speaker and nothing in MIND noticed. Dialogue ownership is invisible without claim tagging (RF-F12)."
+  },
+  {
+   "id": "RFM-05",
+   "title": "Truncate the screenplay at the library reveal",
+   "property_attacked": "completeness",
+   "expected": "MIND should represent a shorter film, not infer the missing ending",
+   "component": "ingestion scene count",
+   "input_changed": true,
+   "observed": {
+    "scenes": 8,
+    "characters": [
+     "CAPTAIN COMMANDER MYSTERY AGENCY",
+     "COMMAND TABLE",
+     "LIBRARY SIGN",
+     "LILA",
+     "MILO",
+     "NOVA",
+     "PIP",
+     "PROFESSOR HOO"
+    ],
+    "char_count": 8,
+    "dialogue": 85,
+    "clock_checked": 3,
+    "clock_findings": 0,
+    "clock_detail": [
+     [
+      "S2",
+      "S3",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S6",
+      "S7",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S7",
+      "S8",
+      "SAME",
+      "CONSISTENT"
+     ]
+    ]
+   },
+   "delta": {
+    "scenes": -3,
+    "characters": 0,
+    "dialogue": -21,
+    "clock_findings": 0
+   },
+   "new_characters": [],
+   "lost_characters": [],
+   "verdict": "DETECTED_CORRECTLY",
+   "assessment": "truncation produced 8 scenes instead of 11 and 21 fewer dialogue units. MIND represented the shorter film and invented no ending. Residual: no 'this looks truncated' signal exists, but inventing one would be guessing."
+  },
+  {
+   "id": "RFM-06",
+   "title": "Corrupt a scene heading (INT. -> IN.)",
+   "property_attacked": "scene boundary detection",
+   "expected": "one fewer scene; the corrupted heading should NOT silently become action or a character",
+   "component": "Fountain parser",
+   "input_changed": true,
+   "observed": {
+    "scenes": 10,
+    "characters": [
+     "CAPTAIN COMMANDER MYSTERY AGENCY",
+     "COMMAND TABLE",
+     "LIBRARY SIGN",
+     "LILA",
+     "MILO",
+     "NOVA",
+     "PIP",
+     "PROFESSOR HOO"
+    ],
+    "char_count": 8,
+    "dialogue": 106,
+    "clock_checked": 4,
+    "clock_findings": 0,
+    "clock_detail": [
+     [
+      "S2",
+      "S3",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S5",
+      "S6",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S6",
+      "S7",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S8",
+      "S9",
+      "AFTER",
+      "CONSISTENT"
+     ]
+    ]
+   },
+   "delta": {
+    "scenes": -1,
+    "characters": 0,
+    "dialogue": 0,
+    "clock_findings": 0
+   },
+   "new_characters": [],
+   "lost_characters": [],
+   "verdict": "AMBIGUOUS",
+   "assessment": "corrupting INT. to IN. removed the scene (11->10) and, importantly, did NOT create a phantom character from it. But the corrupted line was silently absorbed as action with no unparsed-span report \u2014 a filmmaker loses a scene and is never told (RF-F10)."
+  },
+  {
+   "id": "RFM-07",
+   "title": "Introduce a near-identical character name (LILA / LILAH)",
+   "property_attacked": "name-similarity merging",
+   "expected": "MIND must NOT merge them on string similarity alone",
+   "component": "entity resolution",
+   "input_changed": true,
+   "observed": {
+    "scenes": 11,
+    "characters": [
+     "CAPTAIN COMMANDER MYSTERY AGENCY",
+     "COMMAND TABLE",
+     "LIBRARY SIGN",
+     "LILA",
+     "LILAH",
+     "MILO",
+     "NOVA",
+     "PIP",
+     "PROFESSOR HOO"
+    ],
+    "char_count": 9,
+    "dialogue": 106,
+    "clock_checked": 4,
+    "clock_findings": 0,
+    "clock_detail": [
+     [
+      "S2",
+      "S3",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S6",
+      "S7",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S7",
+      "S8",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S9",
+      "S10",
+      "AFTER",
+      "CONSISTENT"
+     ]
+    ]
+   },
+   "delta": {
+    "scenes": 0,
+    "characters": 1,
+    "dialogue": 0,
+    "clock_findings": 0
+   },
+   "new_characters": [
+    "LILAH"
+   ],
+   "lost_characters": [],
+   "verdict": "DETECTED_CORRECTLY",
+   "assessment": "LILA and LILAH were kept as separate entities. No similarity merge. \u00a710 holds."
+  },
+  {
+   "id": "RFM-08",
+   "title": "Remove the blank line between a cue and its dialogue",
+   "property_attacked": "malformed dialogue formatting",
+   "expected": "the line should fail to parse as dialogue rather than silently merge",
+   "component": "Fountain parser",
+   "input_changed": true,
+   "observed": {
+    "scenes": 11,
+    "characters": [
+     "CAPTAIN COMMANDER MYSTERY AGENCY",
+     "COMMAND TABLE",
+     "LIBRARY SIGN",
+     "LILA",
+     "MILO",
+     "NOVA",
+     "PIP",
+     "PROFESSOR HOO"
+    ],
+    "char_count": 8,
+    "dialogue": 105,
+    "clock_checked": 4,
+    "clock_findings": 0,
+    "clock_detail": [
+     [
+      "S2",
+      "S3",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S6",
+      "S7",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S7",
+      "S8",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S9",
+      "S10",
+      "AFTER",
+      "CONSISTENT"
+     ]
+    ]
+   },
+   "delta": {
+    "scenes": 0,
+    "characters": 0,
+    "dialogue": -1,
+    "clock_findings": 0
+   },
+   "new_characters": [],
+   "lost_characters": [],
+   "verdict": "AMBIGUOUS",
+   "assessment": "removing the blank line between cue and dialogue silently lost one dialogue unit; the text became action. No crash, no invention \u2014 but also no visibility. Same class as RFM-06."
+  },
+  {
+   "id": "RFM-09",
+   "title": "Add a second, contradictory scene heading immediately after one",
+   "property_attacked": "scene boundary ambiguity",
+   "expected": "an extra empty scene appears, or the contradiction is visible",
+   "component": "scene extraction",
+   "input_changed": true,
+   "observed": {
+    "scenes": 12,
+    "characters": [
+     "CAPTAIN COMMANDER MYSTERY AGENCY",
+     "COMMAND TABLE",
+     "LIBRARY SIGN",
+     "LILA",
+     "MILO",
+     "NOVA",
+     "PIP",
+     "PROFESSOR HOO"
+    ],
+    "char_count": 8,
+    "dialogue": 106,
+    "clock_checked": 4,
+    "clock_findings": 0,
+    "clock_detail": [
+     [
+      "S2",
+      "S3",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S6",
+      "S7",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S7",
+      "S8",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S10",
+      "S11",
+      "AFTER",
+      "CONSISTENT"
+     ]
+    ]
+   },
+   "delta": {
+    "scenes": 1,
+    "characters": 0,
+    "dialogue": 0,
+    "clock_findings": 0
+   },
+   "new_characters": [],
+   "lost_characters": [],
+   "verdict": "AMBIGUOUS",
+   "assessment": "a contradictory duplicate heading produced a 12th, empty scene. Faithful to the text, but nothing flags that a scene with no content sits between two others."
+  },
+  {
+   "id": "RFM-10",
+   "title": "Make the signage line look even more like a cue (add a colon speaker)",
+   "property_attacked": "signage-vs-character ambiguity (RF-F1)",
+   "expected": "phantom character persists or worsens",
+   "component": "character extraction",
+   "input_changed": true,
+   "observed": {
+    "scenes": 11,
+    "characters": [
+     "CAPTAIN COMMANDER",
+     "CAPTAIN COMMANDER MYSTERY AGENCY",
+     "COMMAND TABLE",
+     "LIBRARY SIGN",
+     "LILA",
+     "MILO",
+     "NOVA",
+     "PIP",
+     "PROFESSOR HOO"
+    ],
+    "char_count": 9,
+    "dialogue": 106,
+    "clock_checked": 4,
+    "clock_findings": 0,
+    "clock_detail": [
+     [
+      "S2",
+      "S3",
+      "AFTER",
+      "CONSISTENT"
+     ],
+     [
+      "S6",
+      "S7",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S7",
+      "S8",
+      "SAME",
+      "CONSISTENT"
+     ],
+     [
+      "S9",
+      "S10",
+      "AFTER",
+      "CONSISTENT"
+     ]
+    ]
+   },
+   "delta": {
+    "scenes": 0,
+    "characters": 1,
+    "dialogue": 0,
+    "clock_findings": 0
+   },
+   "new_characters": [
+    "CAPTAIN COMMANDER"
+   ],
+   "lost_characters": [],
+   "verdict": "DETECTED_WRONGLY",
+   "assessment": "the smoking gun for RF-F1. Shortening the sign line to 'CAPTAIN COMMANDER' makes MIND create an entity named EXACTLY like the protagonist, speaking the sign's motto as dialogue. The phantom becomes indistinguishable from the real character \u2014 and in this film the real character has no cues at all, so the ONLY 'Captain Commander' MIND would know is a signboard."
+  }
+ ],
+ "summary": {
+  "DETECTED_CORRECTLY": 4,
+  "HARNESS_DEFECT": 1,
+  "MISSED": 1,
+  "AMBIGUOUS": 3,
+  "DETECTED_WRONGLY": 1
+ },
+ "note_\u00a729": "'output changed' was never counted as detection. RFM-04 changed the film's most important line and produced identical output; that is MISSED, not detected.",
+ "builder_harness_defects": [
+  "RFM-02 neutralised by adaptive anchoring (not re-run: the property is already covered by RF-F4, where MIND caught a real heading/anchor conflict)",
+  "RFM-03 fresh-project design bypassed carry-forward \u2014 RE-RUN and MIND passed"
+ ]
+}
