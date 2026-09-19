@@ -1,0 +1,105 @@
+{
+ "programme": "MU-REALFILM-01",
+ "specimen": "2c1acbc (frozen, untouched)",
+ "film": "CAPTAIN COMMANDER: MYSTERY AGENCY \u2014 The Case of the Missing Roar",
+ "screenplay_sha256": "54e4c071224ffa83a45dea5a29fe3fd1f47974250e585eac8c20cf3fceba986e",
+ "legend": {
+  "EXERCISED_CORRECT": "ran and produced output that matches the screenplay",
+  "EXERCISED_POLLUTED": "ran, but output is corrupted by an upstream ingestion error",
+  "EXERCISED_EMPTY": "ran and honestly reported nothing, because nothing was entered",
+  "BLOCKED": "could not be exercised at all",
+  "NOT_REACHED": "requires input the product offers no path for"
+ },
+ "systems": {
+  "ingestion (Fountain)": {
+   "status": "EXERCISED_CORRECT",
+   "detail": "11/11 headings, 106 dialogue units, 0 errors, 0.258s"
+  },
+  "scene extraction": {
+   "status": "EXERCISED_CORRECT",
+   "detail": "including 2 CONTINUOUS and a duplicate heading pair"
+  },
+  "character extraction": {
+   "status": "EXERCISED_POLLUTED",
+   "detail": "8 'characters': 5 real, 2 devices that do speak, 1 phantom from signage. The PROTAGONIST is absent.",
+   "damage_source": "RF-F1, RF-F2, RF-F3"
+  },
+  "chronology / clock": {
+   "status": "EXERCISED_CORRECT",
+   "detail": "caught 2 real contradictions between CONTINUOUS headings and the operator's anchors (RF-F4) \u2014 MIND caught the builder"
+  },
+  "character knowledge": {
+   "status": "EXERCISED_POLLUTED",
+   "detail": "4 of 8 entities hold propositions; the 4 without include 3 non-characters and exclude the lead"
+  },
+  "audience knowledge": {
+   "status": "EXERCISED_CORRECT",
+   "detail": "audience learns at scene 7, as the mystery structure requires"
+  },
+  "secrets": {
+   "status": "EXERCISED_POLLUTED",
+   "detail": "'who took the roar' \u2014 in_the_dark list is 3/4 furniture and omits the victim entirely (RF-F6)"
+  },
+  "dramatic irony": {
+   "status": "EXERCISED_POLLUTED",
+   "detail": "6 moments, 3 against a sign / a table / a phantom. 50% noise (RF-F5)"
+  },
+  "setup/payoff": {
+   "status": "EXERCISED_CORRECT",
+   "detail": "silver feather PAID_OFF; moonberry pie POSSIBLY_UNRESOLVED \u2014 correctly refused to call a deliberate sequel hook an error (RF-F9)"
+  },
+  "causality": {
+   "status": "NOT_REACHED",
+   "detail": "0 events, 0 links. The screenplay STATES its causal chain in dialogue (no roar -> no Lantern Birds -> no school bells -> no breakfast song) and none of it reached the causal engine (RF-F8)"
+  },
+  "continuity": {
+   "status": "EXERCISED_EMPTY",
+   "detail": "0 findings \u2014 no continuity observations were entered"
+  },
+  "staging/geography": {
+   "status": "NOT_REACHED",
+   "detail": "no product input path (matches baseline census)"
+  },
+  "camera/coverage": {
+   "status": "EXERCISED_CORRECT",
+   "detail": "11 scenes UNKNOWN \u2014 correct: no shot list exists, and MIND said so rather than inferring"
+  },
+  "editorial/rhythm": {
+   "status": "EXERCISED_EMPTY",
+   "detail": "10 transitions, 0 with evidenced axes"
+  },
+  "sound/music": {
+   "status": "EXERCISED_EMPTY",
+   "detail": "0 cues \u2014 though the screenplay is FULL of sound (SQUEAK, ROAR, ACHOO, CLINK, breakfast song, school bells). None reachable from ingestion."
+  },
+  "counterfactuals": {
+   "status": "EXERCISED_EMPTY",
+   "detail": "requires events; none exist"
+  },
+  "self-knowledge": {
+   "status": "EXERCISED_CORRECT",
+   "detail": "ceiling UNKNOWN, 1 evidence family \u2014 correctly refused to claim more"
+  },
+  "executive briefing": {
+   "status": "EXERCISED_POLLUTED",
+   "detail": "reports 6 irony moments without disclosing that 3 are against non-characters"
+  },
+  "workstation surfaces": {
+   "status": "EXERCISED_CORRECT",
+   "detail": "17/17 returned 200 on real material"
+  }
+ },
+ "headline": "MIND ingested a real screenplay flawlessly and then reasoned about the wrong cast. Nothing crashed; nothing was invented; every honest UNKNOWN was honest. But the single ingestion assumption 'a character is a thing that speaks' silently removed the protagonist and admitted a sign, and that one error propagated into knowledge, secrets, irony and the briefing.",
+ "propagation_of_RF_F2": [
+  "central proposition unexpressible as written (RF-F7)",
+  "victim absent from the secret about him (RF-F6)",
+  "no knowledge state, arc, or irony for the lead",
+  "executive briefing silently omits him"
+ ],
+ "counts": {
+  "systems_exercised_correct": 9,
+  "systems_polluted": 5,
+  "systems_empty": 4,
+  "systems_not_reached": 2
+ }
+}

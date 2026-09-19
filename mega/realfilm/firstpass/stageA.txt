@@ -1,0 +1,16 @@
+  chronology (clock check)   EXERCISED  checked=4 findings=0 truth=DERIVED_VIEW
+  character knowledge        EXERCISED  propositions tracked=0
+  causality                  EXERCISED  events=0 links=0 contradictions=0
+  continuity                 EXERCISED  findings=0
+  dramatic irony             EXERCISED  irony=0 truth=none found
+  setup/payoff               EXERCISED  elements=0
+  staging/geography          EXERCISED  findings=0
+  camera/coverage            EXERCISED  observed scenes=0 unknown=11
+  editorial/rhythm           EXERCISED  transitions=10 known=0
+  sound/music                EXERCISED  scenes with sound=0 cues=0
+  secrets                    EXERCISED  secrets=0
+  self-knowledge             EXERCISED  ceiling=UNKNOWN families=1
+  executive briefing         EXERCISED  events=0 irony=0 continuity_risks=0
+
+  surfaces returning 200:
+   17/17 | failures: none

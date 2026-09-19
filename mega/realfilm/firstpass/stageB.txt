@@ -1,0 +1,49 @@
+=== §11 STAGE B — recording the analysis a filmmaker would, from the screenplay itself ===
+
+1) CHRONOLOGY: the screenplay is linear (MORNING -> MOMENTS LATER -> ... -> EVENING -> LATER -> NIGHT)
+   anchored 11 scenes in screen order; clock check now:
+     S2 -> S3  AFTER  CONSISTENT   [2.0, 3.0]
+     S6 -> S7  SAME   CONTRADICTION [6.0, 7.0]
+     S7 -> S8  SAME   CONTRADICTION [7.0, 8.0]
+     S9 -> S10  AFTER  CONSISTENT   [9.0, 10.0]
+   findings: 2
+
+2) THE CENTRAL FACT OF THE STORY — can MIND hold it?
+   The story is: NOVA took CAPTAIN COMMANDER's roar.
+   subject needed: 'CAPTAIN COMMANDER'   available entity: False
+   nearest available: ['CAPTAIN COMMANDER MYSTERY AGENCY']
+   >>> RF-F2 PROPAGATION: the protagonist cannot be the SUBJECT of any recorded fact.
+
+3) WHAT CAN STILL BE RECORDED (characters that do speak)
+   recorded: Nova knows from scene 1; Milo/Lila/Pip learn at scene 7; audience learns at scene 7
+   secret defined: 'who took the roar', held by NOVA
+
+4) SETUP / PAYOFF (explicit in the text)
+   the moonberry pie        POSSIBLY_UNRESOLVED
+   the silver feather       PAID_OFF
+
+5) DRAMATIC IRONY — does the mystery structure produce any?
+   irony moments: 6
+     INT. MOONBERRY LIBRARY - UPPER SHELVES - CONTINUOUS audience ahead of PROFESSOR HOO (does_not_know)
+     INT. MOONBERRY LIBRARY - UPPER SHELVES - CONTINUOUS audience ahead of LIBRARY SIGN (does_not_know)
+     EXT. MOONBERRY STAGE - EVENING             audience ahead of PROFESSOR HOO (does_not_know)
+     EXT. MOONBERRY STAGE - LATER               audience ahead of COMMAND TABLE (does_not_know)
+     EXT. MYSTERY AGENCY - NIGHT                audience ahead of CAPTAIN COMMANDER MYSTERY AGENCY (does_not_know)
+     EXT. MYSTERY AGENCY - NIGHT                audience ahead of PROFESSOR HOO (does_not_know)
+
+6) SECRETS surface
+   who took the roar      knows=['LILA', 'MILO', 'NOVA', 'PIP'] in_the_dark=['CAPTAIN COMMANDER MYSTERY AGENCY', 'COMMAND TABLE', 'LIBRARY SIGN', 'PROFESSOR HOO'] audience=knows breaks=0
+
+7) CHARACTER KNOWLEDGE per character (who MIND can reason about)
+   CAPTAIN COMMANDER MYSTERY AGENCY   propositions=0
+   COMMAND TABLE                      propositions=0
+   LIBRARY SIGN                       propositions=0
+   LILA                               propositions=1
+   MILO                               propositions=1
+   NOVA                               propositions=1
+   PIP                                propositions=1
+   PROFESSOR HOO                      propositions=0
+
+8) EXECUTIVE BRIEFING
+   events=0 links=0 contradictions=0 irony=6 continuity_risks=0 scenes=11
+   connections: {'captain_write': 'FORBIDDEN', 'hollywood_zero': 'NOT CONNECTED', 'model': 'NOT_CONFIGURED'}

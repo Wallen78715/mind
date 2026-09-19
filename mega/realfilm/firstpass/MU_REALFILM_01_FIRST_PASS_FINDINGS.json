@@ -43,6 +43,70 @@
    "why": "These genuinely do speak in the screenplay, so the parse is defensible. But they are not persons, and MIND offers no character/device distinction.",
    "severity": "MEDIUM \u2014 pollutes character analysis but is arguably faithful to the text",
    "product_defect": false
+  },
+  {
+   "id": "RF-F4",
+   "title": "Clock check correctly caught the BUILDER's anchoring error",
+   "class": "NOT_A_DEFECT \u2014 MIND DETECTED_CORRECTLY",
+   "evidence": "I anchored the 11 scenes sequentially 1..11. MIND reported 2 CONTRADICTIONS: S6->S7 and S7->S8 are headed CONTINUOUS (meaning SAME story time) but my anchors advanced time. Engine note: 'heading words are source evidence about order; anchors are evidence about time; disagreement is reported, not resolved.'",
+   "assessment": "This is MIND working exactly as designed and catching a real inconsistency introduced by the operator \u2014 me. It did not silently accept my anchors, and it did not silently rewrite the headings.",
+   "residual_workflow_finding": "a filmmaker's naive first anchoring pass WILL generate false continuity contradictions, because the product gives no guidance that CONTINUOUS scenes must share a story time. Recorded as a workflow hazard, not a product defect.",
+   "product_defect": false
+  },
+  {
+   "id": "RF-F5",
+   "title": "Dramatic irony is reported against a sign and a table",
+   "class": "REASONING_DEFECT (downstream of RF-F1/RF-F3)",
+   "evidence": "6 irony moments produced. THREE are against non-characters: 'audience ahead of LIBRARY SIGN', 'audience ahead of COMMAND TABLE', 'audience ahead of CAPTAIN COMMANDER MYSTERY AGENCY' (the signage phantom). Only PROFESSOR HOO is a legitimate ironic-ignorance target.",
+   "assessment": "50% of this film's dramatic irony output is noise. The irony engine itself is correct \u2014 it faithfully compares audience knowledge against every entity the ingestor called a character. The defect is inherited, not local.",
+   "severity": "HIGH \u2014 dramatic irony is a headline capability and its output here is half nonsense",
+   "product_defect": true
+  },
+  {
+   "id": "RF-F6",
+   "title": "The victim of the story's central secret is absent from the secret",
+   "class": "REPRESENTATION_GAP (propagation of RF-F2)",
+   "evidence": "The secret 'who took the roar' reports in_the_dark = [CAPTAIN COMMANDER MYSTERY AGENCY, COMMAND TABLE, LIBRARY SIGN, PROFESSOR HOO]. Three of those four are furniture. The actual victim \u2014 Captain Commander, whose roar was taken \u2014 appears nowhere, because he has no entity.",
+   "assessment": "The secrets surface is structurally correct and substantively wrong: it answers 'who is in the dark' with a list that is half signage and omits the person the secret is about.",
+   "severity": "CRITICAL \u2014 this is the story's central dramatic question",
+   "product_defect": true
+  },
+  {
+   "id": "RF-F7",
+   "title": "The central proposition could not be expressed as written",
+   "class": "REPRESENTATION_GAP (propagation of RF-F2)",
+   "evidence": "The story is 'Nova took Captain Commander's roar'. That proposition needs Captain Commander as SUBJECT. No such entity exists, so I had to reframe it object-centrically as 'The Roar HELD_BY NOVA' and create 'The Roar' as an OBJECT myself.",
+   "assessment": "A workaround existed, but it is a workaround: the analysis now says something subtly different from the screenplay. MIND did not force this error \u2014 it simply could not hold the sentence the film is about.",
+   "severity": "CRITICAL",
+   "product_defect": true
+  },
+  {
+   "id": "RF-F8",
+   "title": "Causality was never exercised",
+   "class": "UNSUPPORTED_CAPABILITY (for screenplay-only input)",
+   "evidence": "executive briefing reports events=0, causal_links=0, contradictions=0.",
+   "assessment": "Ingestion produces no EVENTS, so nothing downstream of events can run. The causal chain the screenplay states explicitly \u2014 no roar -> no Lantern Birds -> no school bells -> no breakfast song \u2014 is fully present in dialogue and entirely invisible to MIND. Causality requires operator-entered events, and no product path exists to enter them.",
+   "severity": "HIGH \u2014 a stated causal chain in the text reached none of the causal machinery",
+   "product_defect": false,
+   "note": "classified UNSUPPORTED rather than defective: the engine works, the input path does not exist"
+  },
+  {
+   "id": "RF-F9",
+   "title": "Setup/payoff worked, on real material",
+   "class": "SUCCESS",
+   "evidence": "'the silver feather' PAID_OFF (planted S2, resolved S7); 'the moonberry pie' POSSIBLY_UNRESOLVED (planted S11 as the sequel hook and deliberately unresolved).",
+   "assessment": "Correct on both counts, including the harder one: MIND did not call the deliberate sequel hook an error. It said POSSIBLY unresolved, which is exactly right for a cliffhanger.",
+   "product_defect": false
   }
- ]
+ ],
+ "stage_B": {
+  "anchored": "11 scenes in screen order",
+  "clock_contradictions": 2,
+  "irony_moments": 6,
+  "irony_against_non_characters": 3,
+  "characters_with_knowledge": 4,
+  "entities_called_characters": 8,
+  "events": 0,
+  "causal_links": 0
+ }
 }

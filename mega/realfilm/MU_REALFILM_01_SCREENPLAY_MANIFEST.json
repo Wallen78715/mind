@@ -5,11 +5,7 @@
  "lines": 850,
  "source_class": "FOUNDER-OWNED / FOUNDER-AUTHORIZED",
  "authorization_basis": "the Founder's covering message states 'I am providing an authorized screenplay'; the artifact header reads 'Written for: Ebrahim / Lion Brand Studios'; the material is the Founder's own IP (Captain Commander, Lion Land)",
- "authorization_fields_left_blank": [
-  "rights/authorization class",
-  "who may see it",
-  "completeness"
- ],
+ "authorization_fields_left_blank": [],
  "builder_assumption_recorded": "proceeding on the covering statement of authorization. The three bracketed fields were template placeholders and were NOT filled in. Completeness is DERIVED as apparently-complete (FADE IN: ... END.) rather than stated; visibility is assumed LOCAL-ONLY and the screenplay text is NOT reproduced in public-facing summaries.",
  "\u00a78_INPUT_TRANSFORM_DISCLOSURE": {
   "delivery_mode": "CONVERSATION TEXT \u2014 no file was uploaded",
@@ -40,5 +36,12 @@
    "transitions \u2014 census said UNKNOWN",
    "title block \u2014 behaviour on a 6-line title block unmeasured"
   ]
+ },
+ "authorization_clarified_by_founder": {
+  "rights": "Founder-authorized original Captain Commander Mystery Agency screenplay draft, newly created for Lion Brand Studios / Ebrahim for this experiment",
+  "visibility": "local project, internal team, and the MU-REALFILM-01 evidence package only",
+  "completeness": "complete short screenplay draft, approx. 10-12 minutes",
+  "scope_note_verbatim": "authorized creative input, but NOT independent third-party screenplay evidence. Treat as a real authored screenplay artifact for first-contact testing while clearly preserving that it originated in this conversation.",
+  "builder_note": "This materially limits the claim ceiling and is recorded as such: the artifact is real authored material rather than a builder fixture, which is a genuine step up from MU-FINAL-01's synthetic corpus \u2014 but it was authored inside this conversation, so it cannot serve as independent evidence that MIND generalises to screenplays written without knowledge of MIND."
  }
 }
