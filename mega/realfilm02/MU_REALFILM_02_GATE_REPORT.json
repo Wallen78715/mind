@@ -75,6 +75,17 @@
    "severity": "MEDIUM-HIGH \u2014 this is the closest thing to overfit found: not overfit to names or punctuation, but to the SHAPE of the first film's sound effects",
    "repaired": false,
    "note": "\u00a723 prohibits repair; recorded for MU-REALFILM-REPAIR-02"
+  },
+  {
+   "id": "RF2-F3",
+   "title": "The repaired introduction grammar covers 4 of 15 common forms",
+   "class": "INTRODUCTION_PATTERN_GAP",
+   "evidence": "\u00a710 catalogue run against the repaired logic. DETECTED: line-initial all-caps + description; appositive all-caps + description; YOUNG-prefixed name (incidental \u2014 still line-initial); possessive appositive ('HALE's daughter, TOBY, waits'). NOT DETECTED (11): name capitalised inside prose ('The door opens and JUNO steps through'); mixed-case group ('The CHILDREN, ragged and loud, swarm'); name alone ('MARIA enters.'); parenthetical age ('HALE (40s) leans'); em-dash description ('HALE \u2014 a weathered detective \u2014 lights'); hyphen description; age before name ('Forty and tired, HALE opens'); quoted nickname ('JAMES \"SPIDER\" HALE'); parenthetical alias; we-see construction ('We see MARA, breathless'); stands-across construction ('Across the street stands ELIAS, motionless').",
+   "assessment": "This is NOT overfit in the sense \u00a716 tested for \u2014 there is no semantic hardcoding and no dependence on the first film's punctuation or whitespace. It is NARROWNESS: the repair implements exactly the two grammatical forms the Captain Commander screenplay happened to use. Several undetected forms (parenthetical age, em-dash description, name-alone) are extremely common in professional screenplays.",
+   "severity": "HIGH for generalisation. If the independent screenplay favours any undetected form, the repair will fail on it \u2014 and that failure would be a true result, not a surprise.",
+   "prediction_recorded_before_the_test": "stated in advance so it cannot be claimed afterwards: I expect PARTIAL generalisation (directive \u00a726 outcome B), not clean success and not gross overfit.",
+   "repaired": false,
+   "note": "\u00a710 says catalogue only; \u00a723 prohibits repair"
   }
  ],
  "what_is_needed_to_proceed": {
@@ -109,6 +120,31 @@
    "a rewritten Captain Commander",
    "anything I write",
    "anything written to pass these tests"
+  ]
+ },
+ "\u00a718_false_negative_campaign": {
+  "note": "capability inspection, NOT generalisation evidence",
+  "represented": [
+   "silent character introduced in action",
+   "character acting before first dialogue",
+   "voice-over speaker (V.O.)",
+   "off-screen speaker (O.S.)",
+   "late first speech",
+   "unnamed but described ('A THIN MAN, coughing')",
+   "non-human named entity",
+   "dual-dialogue caret marker"
+  ],
+  "lost": [
+   {
+    "case": "mixed-case group ('The CHILDREN, ragged and loud, swarm the gate.')",
+    "cause": "the detector requires the NAME to be the line-initial token in all caps; here 'The' precedes it",
+    "class": "INTRODUCTION_PATTERN_GAP (same root as RF2-F3)"
+   },
+   {
+    "case": "referenced-only name ('Where is Delacroix?')",
+    "cause": "a name mentioned in dialogue is not evidence of presence",
+    "class": "CORRECT BEHAVIOUR \u2014 \u00a79 forbids promoting weak evidence silently; recorded as a non-defect"
+   }
   ]
  }
 }
