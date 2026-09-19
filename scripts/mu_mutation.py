@@ -974,7 +974,7 @@ ING_MUTATIONS = [
      "            scene_rec = self.film.register_scene(ref, sc[\"index\"], None, self._prov(src, \"scene %d heading line %d\" % (sc[\"index\"], sc[\"source_line\"])),",
      "            scene_rec = self.film.register_scene(ref, sc[\"index\"], float(sc[\"index\"]), self._prov(src, \"scene %d heading line %d\" % (sc[\"index\"], sc[\"source_line\"])),", "CLOCK_COLLAPSE"),
     ("ing_ambiguous_name_resolved_silently", "mind_universe/ingest.py",
-     "                    elif r[\"resolution\"] == \"AMBIGUOUS\":\n                        report[\"ambiguous_names\"].append({\"name\": name, \"candidates\": r[\"candidates\"], \"scene\": ref})\n                        cid = None",
+     "                    elif r[\"resolution\"] == \"AMBIGUOUS\":\n                        report[\"ambiguous_names\"].append({\"name\": canonical, \"candidates\": r[\"candidates\"], \"scene\": ref})\n                        cid = None",
      "                    elif r[\"resolution\"] == \"AMBIGUOUS\":\n                        cid = r[\"candidates\"][0]", "ALIAS_CONFUSION"),
     ("ing_provenance_version_not_hash", "mind_universe/ingest.py",
      "        return make_provenance(src[\"source_id\"], \"SCREENPLAY\", self.universe.universe_id, src[\"source_version\"],",
@@ -1045,6 +1045,40 @@ INHERITED_REPAIR_MUTATIONS = [
     ("mu_inh_4b_adversarial_injection_cleaned_fixed", "captain_mind/cognitive_research_04b.py",
      "            current = dominant_taint(current, step)",
      "            current = \"CAPTAIN\"", "INHERITED_REPAIR"),
+]
+
+REALFILM_REPAIR_02_MUTATIONS = [   # MU-REALFILM-REPAIR-02 §011 — one mutant per repaired property; expected killer named in the family
+    # A. display text: the structural (colon) signal
+    ("rf2_colon_lead_in_ignored", "mind_universe/ingest.py",
+     "    if COLON_LEAD_IN_RE.search(prev) and not TRANSITION_RE.match(prev):",
+     "    if False:", "MULTILINE_SIGNAGE_SPEAKS_AGAIN[test_colon_led_multiline_sign_with_unlisted_verb_is_display_text]"),
+    ("rf2_transition_colon_unguarded", "mind_universe/ingest.py",
+     "    if COLON_LEAD_IN_RE.search(prev) and not TRANSITION_RE.match(prev):",
+     "    if COLON_LEAD_IN_RE.search(prev):", "POST_TRANSITION_CUE_LOST[test_a_cue_directly_after_a_transition_is_still_a_character]"),
+    ("rf2_plural_nouns_reverted", "mind_universe/ingest.py",
+     "    r\"(?:^|\\b)(?:a|the|another|new)?\\s*(?:signs?|banners?|posters?|labels?|cards?|title cards?|messages?|\"",
+     "    r\"(?:^|\\b)(?:a|the|another|new)?\\s*(?:signs?|banner|poster|label|card|title card|message|\"",
+     "PLURAL_DISPLAY_NOUN_REJECTED[test_plural_noun_without_a_colon_is_display_text_by_vocabulary_alone]"),
+    # B. introduction forms
+    ("rf2_honorific_dropped", "mind_universe/ingest.py",
+     "HONORIFIC_RE = r\"(?:MRS?|MS|MX|DR|PROF|CAPT|LT|SGT|REV|GEN|SEN|REP|GOV|PRES|COL|MAJ|FR|ST)\\.\"",
+     "HONORIFIC_RE = r\"(?!)\"", "HONORIFIC_INTRODUCTION_UNRECOGNISED[test_honorific_with_period_is_an_introduction]"),
+    ("rf2_dash_appositive_dropped", "mind_universe/ingest.py",
+     "        m = INTRO_APPOSITIVE_DASH_RE.match(line)",
+     "        m = None", "DASH_APPOSITIVE_INTRODUCTION_LOST[test_dash_before_name_comma_after_is_an_introduction]"),
+    # C. identity: the conservative alias rule and its two guards
+    ("rf2_alias_map_disabled", "mind_universe/ingest.py",
+     "        alias_of = _short_name_aliases(parsed[\"introductions\"])",
+     "        alias_of = {}", "ONE_PERSON_BECOMES_TWO[test_full_name_introduction_then_first_name_cues_is_one_person]"),
+    ("rf2_alias_merges_when_ambiguous", "mind_universe/ingest.py",
+     "            if len(fulls) == 1 and short not in ROLE_TITLE_WORDS}",
+     "            if short not in ROLE_TITLE_WORDS}", "AMBIGUOUS_FIRST_NAME_SILENTLY_MERGED[test_two_people_sharing_a_first_name_stay_distinct_and_bare_first_name_is_not_merged]"),
+    ("rf2_alias_role_words_unguarded", "mind_universe/ingest.py",
+     "            if len(fulls) == 1 and short not in ROLE_TITLE_WORDS}",
+     "            if len(fulls) == 1}", "TITLE_TREATED_AS_FIRST_NAME[test_a_role_word_is_never_treated_as_a_first_name]"),
+    ("rf2_alias_not_persisted", "mind_universe/ingest.py",
+     "                            self.universe.add_alias(cid, name, kind=\"NAME_VARIANT\")",
+     "                            pass", "ALIAS_INVISIBLE_TO_RESOLUTION[test_the_short_name_is_a_recorded_alias_that_resolves]"),
 ]
 
 EVR_MUTATIONS = [

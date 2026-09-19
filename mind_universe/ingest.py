@@ -42,30 +42,84 @@ CUE_RE = re.compile(r"^[A-Z0-9][A-Z0-9 .'\-]*$")
 # (SQUEAK. / ROOOAAAR! / MOON TALENT SHOW. / TITLE CARD: / END. ...) on an 11-scene short.
 #
 # (a) DISPLAY CONTEXT: text introduced by a display phrase is signage, not speech.
+# MU-REALFILM-REPAIR-02 §007: the noun list already treated "sign"/"signs" as equally valid evidence
+# but had never applied that same plural to any of its other nouns ("banner" but not "banners", etc.)
+# -- an internal inconsistency, not a deliberate choice. Pluralizing the whole list is a consistency
+# fix, not new "bag of words" scope: every noun here was already judged sufficient evidence singular.
 DISPLAY_INTRO_RE = re.compile(
-    r"(?:^|\b)(?:a|the|another|new)?\s*(?:sign|signs|banner|poster|label|card|title card|message|note|"
-    r"plaque|screen|monitor|marquee|headline|inscription|button)\b[^.]*\b"
+    r"(?:^|\b)(?:a|the|another|new)?\s*(?:signs?|banners?|posters?|labels?|cards?|title cards?|messages?|"
+    r"notes?|plaques?|screens?|monitors?|marquees?|headlines?|inscriptions?|buttons?)\b[^.]*\b"
     r"(?:reads?|reading|says?|shows?|displays?|appears?|changes?|labell?ed|blinks?)\b\s*:?\s*$", re.I)
 DISPLAY_LITERAL_RE = re.compile(r"^(?:TITLE CARD|END TITLE|SUPER|SUPERIMPOSE|INSERT|CHYRON|CAPTION)\s*:?\s*$", re.I)
+# MU-REALFILM-REPAIR-02 §007/§016: a line ending in a literal colon is a general, structural signal
+# that what follows is a quoted/displayed block -- independent of which noun or verb the writer used
+# to introduce it ("a final handwritten entry:", "Banners read:", "a sign points toward the door:").
+# This is what generalises the fix instead of growing DISPLAY_INTRO_RE's word list forever: every
+# colon-led display case found in RF2-F1, the Last Beach run, and this file's own docstring examples
+# shares this one structural property, regardless of vocabulary. A transition line ("CUT TO:") also
+# ends in a colon, so TRANSITION_RE is checked first wherever this is used, never the reverse.
+COLON_LEAD_IN_RE = re.compile(r":\s*$")
 
 # (b) INTRODUCTION FORMS. Both are required: an earlier draft of this repair detected only form A, which
 #     would have missed NOVA and PROFESSOR HOO. The discriminator is the DESCRIPTION, never the capitals.
-INTRO_LINE_INITIAL_RE = re.compile(r"^([A-Z][A-Z'\-]*(?: [A-Z][A-Z'\-]*){0,3}),\s+(?=[a-z0-9])(.{8,})$")
-INTRO_APPOSITIVE_RE = re.compile(r"^[A-Za-z][^,]{3,60},\s+([A-Z][A-Z'\-]*(?: [A-Z][A-Z'\-]*){0,3}),\s+(?=[a-z])(.{5,})$")
+#
+# MU-REALFILM-REPAIR-02 §005/§009: a name-word was defined as bare capital letters, which silently
+# excluded any honorific written with a period (MRS. VALE) -- not a deliberate choice, just a gap. An
+# honorific is a small, closed grammatical class (the same kind of closed set EXTENSION_RE already
+# hard-codes for V.O./O.S./CONT'D above), so naming it explicitly is a grammar fix, not a growing bag
+# of story-specific words -- unlike DISPLAY_INTRO_RE's nouns, which describe open-ended objects.
+HONORIFIC_RE = r"(?:MRS?|MS|MX|DR|PROF|CAPT|LT|SGT|REV|GEN|SEN|REP|GOV|PRES|COL|MAJ|FR|ST)\."
+NAME_WORD_RE = r"[A-Z][A-Z'\-]*"
+NAME_GROUP_RE = r"(?:%s\s+)?%s(?: %s){0,3}" % (HONORIFIC_RE, NAME_WORD_RE, NAME_WORD_RE)
+INTRO_LINE_INITIAL_RE = re.compile(r"^(%s),\s+(?=[a-z0-9])(.{8,})$" % NAME_GROUP_RE)
+INTRO_APPOSITIVE_RE = re.compile(r"^[A-Za-z][^,]{3,60},\s+(%s),\s+(?=[a-z])(.{5,})$" % NAME_GROUP_RE)
+# A second appositive shape: the lead-in is separated from the name by a dash rather than a comma
+# ("An older man pushes through the crowd -- MAYOR FINCH, immaculate even on sand."). Kept as its own
+# pattern rather than folded into INTRO_APPOSITIVE_RE, because letting one shared lead-in class accept
+# both "," and a dash made the lead-in greedily swallow the dash itself on real input (verified while
+# building this fix) -- two narrow patterns proved more correct than one broad, ambiguous one. This
+# does NOT cover the dash-on-both-sides form ("HALE -- a weathered detective -- waits.", no comma at
+# all); that shape has no comma to anchor a name against and remains open (RF2-F3 residual).
+INTRO_APPOSITIVE_DASH_RE = re.compile(
+    r"^[A-Za-z][^,\-\u2014\u2013]{3,60}\s*(?:--|\u2014|\u2013)\s*(%s),\s+(?=[a-z])(.{5,})$" % NAME_GROUP_RE)
 
 # Names that are never people even when they carry a description-shaped tail.
 NOT_A_PERSON = re.compile(r"^(?:INT|EXT|FADE|CUT|TITLE CARD|END|THE END|SUPER|INSERT)\b", re.I)
 
+# MU-REALFILM-REPAIR-02 §004/§009/§017: a rank/role word is not safe to treat as a first name when
+# deciding whether a short cue abbreviates a longer introduction (see _short_name_aliases below).
+# "CAPTAIN COMMANDER" is the only introduced name starting with CAPTAIN in a given screenplay does
+# NOT mean a bare "CAPTAIN" cue elsewhere is the same person -- it is exactly as likely to be a
+# distinct, separately titled role (a ship's captain, say) that the writer never happened to give a
+# prose introduction to. Closed, bounded class, same shape as HONORIFIC_RE above -- not a name list.
+ROLE_TITLE_WORDS = frozenset("""
+    CAPTAIN COLONEL MAJOR GENERAL SERGEANT LIEUTENANT OFFICER DETECTIVE AGENT CHIEF COACH JUDGE
+    DOCTOR PROFESSOR PRESIDENT SENATOR GOVERNOR MAYOR KING QUEEN PRINCE PRINCESS FATHER SISTER
+    BROTHER NURSE
+""".split())
+
 
 def _display_context(lines, idx):
-    """True when the nearest preceding non-blank line introduces DISPLAY TEXT rather than speech."""
+    """True when the nearest preceding non-blank line introduces DISPLAY TEXT rather than speech.
+
+    Two independent signals, either sufficient alone (MU-REALFILM-REPAIR-02 §007):
+      (a) VOCABULARY -- DISPLAY_INTRO_RE / DISPLAY_LITERAL_RE, kept for phrasing with no trailing
+          colon ("a sign reads WELCOME").
+      (b) STRUCTURE -- the line ends with a colon (COLON_LEAD_IN_RE). General on purpose: it does
+          not depend on which noun or verb the writer chose. Excludes TRANSITION_RE lines ("CUT
+          TO:") explicitly, since those also end in a colon but introduce a scene break, not text.
+    """
     j = idx - 1
     while j >= 0 and not lines[j].strip():
         j -= 1
     if j < 0:
         return False
     prev = lines[j].strip()
-    return bool(DISPLAY_INTRO_RE.search(prev) or DISPLAY_LITERAL_RE.match(prev))
+    if DISPLAY_LITERAL_RE.match(prev) or DISPLAY_INTRO_RE.search(prev):
+        return True
+    if COLON_LEAD_IN_RE.search(prev) and not TRANSITION_RE.match(prev):
+        return True
+    return False
 
 
 def _introductions(text_lines):
@@ -84,7 +138,41 @@ def _introductions(text_lines):
         if m and not NOT_A_PERSON.match(m.group(1)):
             found.append({"name": m.group(1).strip(), "form": "INTRO_APPOSITIVE",
                           "line": n, "description": m.group(2).strip()[:80]})
+            continue
+        m = INTRO_APPOSITIVE_DASH_RE.match(line)
+        if m and not NOT_A_PERSON.match(m.group(1)):
+            found.append({"name": m.group(1).strip(), "form": "INTRO_APPOSITIVE_DASH",
+                          "line": n, "description": m.group(2).strip()[:80]})
     return found
+
+
+def _short_name_aliases(introductions):
+    """MU-REALFILM-REPAIR-02 §004/§009: map a bare first-word cue (MARA) to the one introduced full
+    name it can safely be said to abbreviate (MARA QUINN), for names introduced in THIS screenplay.
+
+    Deliberately conservative, per §004 ("do not implement 'first name matches => merge' as a global
+    rule") and the adversarial control this repair was tested against (MARY CHEN / MARY OSEI, a bare
+    MARY must stay unresolved, not guess): a short token only maps to a full name when
+      (a) it is the first word of EXACTLY ONE introduced full name in this screenplay -- two people
+          sharing a first word leave that word out of the map entirely, both stay fully distinct; and
+      (b) that first word is not a role/rank/title (ROLE_TITLE_WORDS) -- CAPTAIN COMMANDER being the
+          only introduced "CAPTAIN ..." name does not license treating a bare CAPTAIN cue elsewhere
+          as the same person; a title is not a first name.
+    Where evidence is insufficient the short form is left out of the map on purpose, so it resolves
+    exactly as before this repair: its own distinct entity, per Universe.resolve_name's own "never
+    picks silently" rule -- this function narrows a known-safe subset, it doesn't replace that rule.
+    """
+    first_word_owners = {}
+    for intro in introductions:
+        full = intro["name"]
+        first, _, rest = full.partition(" ")
+        if not rest:
+            continue   # already a single-word name; nothing to abbreviate
+        first_word_owners.setdefault(first, set()).add(full)
+    return {short: next(iter(fulls)) for short, fulls in first_word_owners.items()
+            if len(fulls) == 1 and short not in ROLE_TITLE_WORDS}
+
+
 TITLE_KEYS = ("title", "credit", "author", "authors", "source", "draft date", "date", "contact", "notes", "copyright")
 
 
@@ -411,7 +499,13 @@ class FountainIngestor:
                   "ambiguous_names": [], "locations_created": [], "lines": 0, "unparsed": parsed["unparsed"],
                   "transitions": len(parsed["transitions"]), "title_page": parsed["title_page"],
                   "story_time": "UNKNOWN for every scene (a script gives screen order, not story time)",
-                  "supersession": supersession, "truth": "OBSERVATION", "promoted": []}
+                  "supersession": supersession, "truth": "OBSERVATION", "promoted": [],
+                  "name_aliases_applied": []}
+        # MU-REALFILM-REPAIR-02 §004: computed once, over every scene's introductions, BEFORE any
+        # entity is created -- so it applies identically whether the short cue or the full
+        # introduction happens to appear first in screen order (both reduce to the same canonical
+        # name below, so entity creation order can't change which one "wins").
+        alias_of = _short_name_aliases(parsed["introductions"])
         ent_by_name = {}
         loc_by_name = {}
         for sc in parsed["scenes"]:
@@ -435,20 +529,32 @@ class FountainIngestor:
             # characters
             char_ids = []
             for name in sc["characters"]:
-                if name in ent_by_name:
-                    cid = ent_by_name[name]
+                # MU-REALFILM-REPAIR-02 §004: resolve under the CANONICAL name for this name's
+                # cluster (itself, unless alias_of says a fuller introduced name owns it), so "MARA"
+                # and "MARA QUINN" create/resolve to one entity regardless of which is seen first.
+                canonical = alias_of.get(name, name)
+                if canonical in ent_by_name:
+                    cid = ent_by_name[canonical]
                 else:
-                    r = self.universe.resolve_name(name)
+                    r = self.universe.resolve_name(canonical)
                     if r["resolution"] == "UNIQUE" and self.universe.entity(r["candidates"][0])["kind"] == "CHARACTER":
                         cid = r["candidates"][0]
-                        report["characters_resolved"].append(name)
+                        report["characters_resolved"].append(canonical)
                     elif r["resolution"] == "AMBIGUOUS":
-                        report["ambiguous_names"].append({"name": name, "candidates": r["candidates"], "scene": ref})
+                        report["ambiguous_names"].append({"name": canonical, "candidates": r["candidates"], "scene": ref})
                         cid = None
                     else:
-                        cid = self.universe.create_entity("CHARACTER", name, self._prov(src, "character cue in %s" % ref))["entity_id"]
-                        report["characters_created"].append(name)
+                        cid = self.universe.create_entity(
+                            "CHARACTER", canonical, self._prov(src, "character cue in %s" % ref))["entity_id"]
+                        report["characters_created"].append(canonical)
+                    ent_by_name[canonical] = cid
+                if name != canonical:
                     ent_by_name[name] = cid
+                    if cid and not any(a["short"] == name and a["full"] == canonical for a in report["name_aliases_applied"]):
+                        if name not in self.universe.entity(cid)["aliases"]:
+                            # one path for every alias, so alias_kinds always records WHY it resolves
+                            self.universe.add_alias(cid, name, kind="NAME_VARIANT")
+                        report["name_aliases_applied"].append({"short": name, "full": canonical, "scene": ref})
                 if cid:
                     char_ids.append(cid)
             scene_rec = self.film.register_scene(ref, sc["index"], None, self._prov(src, "scene %d heading line %d" % (sc["index"], sc["source_line"])),

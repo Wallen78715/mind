@@ -1,0 +1,16 @@
+last_beach_RAW.fountain — PROVENANCE (MU-REALFILM-REPAIR-02 §003/§014)
+
+sha256  ee756e7951eb0ab6a64a26e6a2d0f7da02356faadcacdaca3f9735332607786c
+class   INDEPENDENCE: NONE — AI-generated (ChatGPT) on 2026-09-19 at the Founder's request,
+        with full knowledge of MIND, the RF2 findings and this programme. Captain Commander universe
+        material (Founder-owned IP). Written in Fountain, delivered as a file, byte-for-byte unchanged.
+
+status  NOT the MU-REALFILM-02 independent validation specimen. Disqualified under MU-REALFILM-02 §1/§4
+        twice over (AI-authored with knowledge of the repair; Captain Commander universe). Held here ONLY
+        as the regression artefact for the REPAIR-02 parser findings it reproducibly exposed. Nothing
+        derived from this file may be cited as generalisation evidence. §4 of MU-REALFILM-02 remains
+        open and waiting for a genuinely independent screenplay.
+
+use     tests/test_realfilm_repair_02.py::LastBeachRegressionTests reads this file, verifies the hash
+        above before parsing (any edit invalidates the test on purpose), and asserts the repaired
+        parser's behaviour on it. The file is never edited to make a test pass.
