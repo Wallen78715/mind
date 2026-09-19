@@ -72,7 +72,9 @@ HONORIFIC_RE = r"(?:MRS?|MS|MX|DR|PROF|CAPT|LT|SGT|REV|GEN|SEN|REP|GOV|PRES|COL|
 NAME_WORD_RE = r"[A-Z][A-Z'\-]*"
 NAME_GROUP_RE = r"(?:%s\s+)?%s(?: %s){0,3}" % (HONORIFIC_RE, NAME_WORD_RE, NAME_WORD_RE)
 INTRO_LINE_INITIAL_RE = re.compile(r"^(%s),\s+(?=[a-z0-9])(.{8,})$" % NAME_GROUP_RE)
-INTRO_APPOSITIVE_RE = re.compile(r"^[A-Za-z][^,]{3,60},\s+(%s),\s+(?=[a-z])(.{5,})$" % NAME_GROUP_RE)
+# MU-REALFILM-REPAIR-03: post-name lookahead is [a-z0-9] as in INTRO_LINE_INITIAL_RE — found while probing
+# identity residuals: "The woman, MARA QUINN, 40s, lowers her hood." was missed only because 40s starts with a digit.
+INTRO_APPOSITIVE_RE = re.compile(r"^[A-Za-z][^,]{3,60},\s+(%s),\s+(?=[a-z0-9])(.{5,})$" % NAME_GROUP_RE)
 # A second appositive shape: the lead-in is separated from the name by a dash rather than a comma
 # ("An older man pushes through the crowd -- MAYOR FINCH, immaculate even on sand."). Kept as its own
 # pattern rather than folded into INTRO_APPOSITIVE_RE, because letting one shared lead-in class accept
@@ -81,7 +83,7 @@ INTRO_APPOSITIVE_RE = re.compile(r"^[A-Za-z][^,]{3,60},\s+(%s),\s+(?=[a-z])(.{5,
 # does NOT cover the dash-on-both-sides form ("HALE -- a weathered detective -- waits.", no comma at
 # all); that shape has no comma to anchor a name against and remains open (RF2-F3 residual).
 INTRO_APPOSITIVE_DASH_RE = re.compile(
-    r"^[A-Za-z][^,\-\u2014\u2013]{3,60}\s*(?:--|\u2014|\u2013)\s*(%s),\s+(?=[a-z])(.{5,})$" % NAME_GROUP_RE)
+    r"^[A-Za-z][^,\-\u2014\u2013]{3,60}\s*(?:--|\u2014|\u2013)\s*(%s),\s+(?=[a-z0-9])(.{5,})$" % NAME_GROUP_RE)
 
 # MU-REALFILM-REPAIR-03 §008 — two more line-initial forms, both still anchored on a DESCRIPTION so the
 # capitals are never the evidence on their own (the rule REPAIR-01 set and every form since has kept):
@@ -92,6 +94,12 @@ INTRO_APPOSITIVE_DASH_RE = re.compile(
 # hundred -- sleeps.") parses as an introduction. The comma form has had the identical exposure since
 # REPAIR-01 ("DRIFT BAY, a town of four hundred, sleeps." matches INTRO_LINE_INITIAL_RE today), so these
 # forms add no new false-positive class; the class itself is pinned by a characterisation test.
+# MU-REALFILM-REPAIR-03 §010/§011 — explicit alias notation INSIDE an introduction line is positive
+# evidence ("MARA QUINN, 40s, aka \"THE QUEEN\", waits." / "ODD JAN, a fisherman known as JANNY, mutters.").
+# Only these explicit markers, only an ALL-CAPS alias (the cue convention), only on a line that already
+# parsed as an introduction — so every alias is bound to exactly one introduced entity, never inferred.
+ALIAS_NOTATION_RE = re.compile(
+    r"\b(?:a\.?k\.?a\.?|also known as|known as|called|nicknamed)\s+\"?([A-Z][A-Z'\-]*(?: [A-Z][A-Z'\-]*){0,3})\"?(?=[,.;:)\s]|$)")
 INTRO_LINE_INITIAL_DASH_RE = re.compile(
     r"^(%s)\s*(?:--|\u2014|\u2013)\s*(?=[a-z0-9])(.{3,})$" % NAME_GROUP_RE)
 INTRO_LINE_INITIAL_PAREN_RE = re.compile(
@@ -109,8 +117,8 @@ NOT_A_PERSON = re.compile(r"^(?:INT|EXT|FADE|CUT|TITLE CARD|END|THE END|SUPER|IN
 ROLE_TITLE_WORDS = frozenset("""
     CAPTAIN COLONEL MAJOR GENERAL SERGEANT LIEUTENANT OFFICER DETECTIVE AGENT CHIEF COACH JUDGE
     DOCTOR PROFESSOR PRESIDENT SENATOR GOVERNOR MAYOR KING QUEEN PRINCE PRINCESS FATHER SISTER
-    BROTHER NURSE
-""".split())
+    BROTHER NURSE COMMANDER
+""".split())   # COMMANDER added by REPAIR-03 §010: a rank, surfaced as a last word
 
 
 def _display_context(lines, idx):
@@ -167,6 +175,10 @@ def _introductions(text_lines):
         if m and not NOT_A_PERSON.match(m.group(1)):
             found.append({"name": m.group(1).strip(), "form": "INTRO_LINE_INITIAL_PAREN",
                           "line": n, "description": (m.group(2) + " " + m.group(3)).strip()[:80]})
+    for intro in found:
+        raw = next(t for n, t in text_lines if n == intro["line"]).strip()
+        intro["aliases"] = [a.strip() for a in ALIAS_NOTATION_RE.findall(raw)
+                            if a.strip() != intro["name"] and not NOT_A_PERSON.match(a)]
     return found
 
 
@@ -186,15 +198,23 @@ def _short_name_aliases(introductions):
     exactly as before this repair: its own distinct entity, per Universe.resolve_name's own "never
     picks silently" rule -- this function narrows a known-safe subset, it doesn't replace that rule.
     """
-    first_word_owners = {}
+    owners = {}   # token -> set of introduced full names that could be meant by it
     for intro in introductions:
         full = intro["name"]
-        first, _, rest = full.partition(" ")
-        if not rest:
-            continue   # already a single-word name; nothing to abbreviate
-        first_word_owners.setdefault(first, set()).add(full)
-    return {short: next(iter(fulls)) for short, fulls in first_word_owners.items()
-            if len(fulls) == 1 and short not in ROLE_TITLE_WORDS}
+        words = full.split(" ")
+        if len(words) >= 2:
+            # MU-REALFILM-REPAIR-03 §010: first word AND last word are candidates. Uniqueness is checked over
+            # the union, which is STRICTER than REPAIR-02: "QUINN MARA" introduced elsewhere now blocks a bare
+            # MARA from resolving to "MARA QUINN" (found while probing: REPAIR-02 checked first words only).
+            # Last-word resolution is what lets "DETECTIVE HALE, 40s..." be addressed as HALE — the first
+            # word is a title and correctly excluded, the surname is not.
+            for token in {words[0], words[-1]}:
+                owners.setdefault(token, set()).add(full)
+        # §011 explicit notation: an alias written into the introduction itself, bound to that entity.
+        for alias in intro.get("aliases", ()):
+            owners.setdefault(alias, set()).add(full)
+    return {token: next(iter(fulls)) for token, fulls in owners.items()
+            if len(fulls) == 1 and token not in ROLE_TITLE_WORDS and token != next(iter(fulls))}
 
 
 TITLE_KEYS = ("title", "credit", "author", "authors", "source", "draft date", "date", "contact", "notes", "copyright")
@@ -643,7 +663,8 @@ class FountainIngestor:
                     if cid and not any(a["short"] == name and a["full"] == canonical for a in report["name_aliases_applied"]):
                         if name not in self.universe.entity(cid)["aliases"]:
                             # one path for every alias, so alias_kinds always records WHY it resolves
-                            self.universe.add_alias(cid, name, kind="NAME_VARIANT")
+                            kind = "NAME_VARIANT" if name in canonical.split(" ") else "NICKNAME"
+                            self.universe.add_alias(cid, name, kind=kind)
                         report["name_aliases_applied"].append({"short": name, "full": canonical, "scene": ref})
                 if cid:
                     char_ids.append(cid)

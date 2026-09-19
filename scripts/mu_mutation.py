@@ -1071,13 +1071,13 @@ REALFILM_REPAIR_02_MUTATIONS = [   # MU-REALFILM-REPAIR-02 §011 — one mutant 
      "        alias_of = _short_name_aliases(parsed[\"introductions\"])",
      "        alias_of = {}", "ONE_PERSON_BECOMES_TWO[test_full_name_introduction_then_first_name_cues_is_one_person]"),
     ("rf2_alias_merges_when_ambiguous", "mind_universe/ingest.py",
-     "            if len(fulls) == 1 and short not in ROLE_TITLE_WORDS}",
-     "            if short not in ROLE_TITLE_WORDS}", "AMBIGUOUS_FIRST_NAME_SILENTLY_MERGED[test_two_people_sharing_a_first_name_stay_distinct_and_bare_first_name_is_not_merged]"),
+     "            if len(fulls) == 1 and token not in ROLE_TITLE_WORDS and token != next(iter(fulls))}",
+     "            if token not in ROLE_TITLE_WORDS and token != next(iter(fulls))}", "AMBIGUOUS_FIRST_NAME_SILENTLY_MERGED[test_two_people_sharing_a_first_name_stay_distinct_and_bare_first_name_is_not_merged]"),
     ("rf2_alias_role_words_unguarded", "mind_universe/ingest.py",
-     "            if len(fulls) == 1 and short not in ROLE_TITLE_WORDS}",
-     "            if len(fulls) == 1}", "TITLE_TREATED_AS_FIRST_NAME[test_a_role_word_is_never_treated_as_a_first_name]"),
+     "            if len(fulls) == 1 and token not in ROLE_TITLE_WORDS and token != next(iter(fulls))}",
+     "            if len(fulls) == 1 and token != next(iter(fulls))}", "TITLE_TREATED_AS_FIRST_NAME[test_a_role_word_is_never_treated_as_a_first_name]"),
     ("rf2_alias_not_persisted", "mind_universe/ingest.py",
-     "                            self.universe.add_alias(cid, name, kind=\"NAME_VARIANT\")",
+     "                            self.universe.add_alias(cid, name, kind=kind)",
      "                            pass", "ALIAS_INVISIBLE_TO_RESOLUTION[test_the_short_name_is_a_recorded_alias_that_resolves]"),
 ]
 
@@ -1112,6 +1112,19 @@ REALFILM_REPAIR_03_MUTATIONS = [
      "        m = INTRO_LINE_INITIAL_PAREN_RE.match(line)\n        if m and not NOT_A_PERSON.match(m.group(1)):",
      "        m = None\n        if m and not NOT_A_PERSON.match(m.group(1)):",
      "PAREN_INTRODUCTION_LOST[test_paren_form_with_a_two_word_name]"),
+    # Family C (§010/§011) — each identity-evidence clause is load-bearing on its own.
+    ("rf3_last_word_resolution_dropped", "mind_universe/ingest.py",
+     "            for token in {words[0], words[-1]}:",
+     "            for token in {words[0]}:",
+     "SURNAME_CUE_SPLITS_ENTITY[test_surname_only_cue_is_the_introduced_person]"),
+    ("rf3_explicit_alias_notation_ignored", "mind_universe/ingest.py",
+     "        for alias in intro.get(\"aliases\", ()):",
+     "        for alias in ():",
+     "AKA_ALIAS_SPLITS_ENTITY[test_explicit_aka_notation_is_a_nickname_alias]"),
+    ("rf3_appositive_age_lookahead_reverted", "mind_universe/ingest.py",
+     "INTRO_APPOSITIVE_RE = re.compile(r\"^[A-Za-z][^,]{3,60},\\s+(%s),\\s+(?=[a-z0-9])(.{5,})$\" % NAME_GROUP_RE)",
+     "INTRO_APPOSITIVE_RE = re.compile(r\"^[A-Za-z][^,]{3,60},\\s+(%s),\\s+(?=[a-z])(.{5,})$\" % NAME_GROUP_RE)",
+     "APPOSITIVE_WITH_AGE_LOST[test_every_catalogue_row_matches_the_parser]"),
 ]
 
 EVR_MUTATIONS = [

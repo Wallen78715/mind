@@ -214,6 +214,7 @@ INTRODUCTION_FORM_CATALOGUE = [
     ("B07", "NAME -- description.",           "HALE -- forty, tired, and soaked to the skin.",             "SUPPORTED",    [("HALE", "INTRO_LINE_INITIAL_DASH")], "REPAIR-03"),
     ("B08", "NAME (age) action",              "HALE (40s) leans on the rail, unimpressed.",                "SUPPORTED",    [("HALE", "INTRO_LINE_INITIAL_PAREN")], "REPAIR-03"),
     ("B09", "HONORIFIC. NAME (description) action", "MRS. VALE (60s, the archivist) looks up from her desk.", "SUPPORTED", [("MRS. VALE", "INTRO_LINE_INITIAL_PAREN")], "REPAIR-03"),
+    ("B15", "description, NAME, age, action",  "The woman, MARA QUINN, 40s, lowers her hood.",              "SUPPORTED",    [("MARA QUINN", "INTRO_APPOSITIVE")], "REPAIR-03: found while probing identity residuals; the appositive lookahead had refused a digit"),
     ("B10", "NAME verb. (no description)",    "MARIA enters.",                                             "UNSUPPORTED",  [], "no description; capitals alone are not evidence (SILENCE falls. / RAIN hammers the roof.)"),
     ("B11", "NAME inside prose",              "The door opens and DETECTIVE HALE steps in, soaked.",       "AMBIGUOUS",    [], "indistinguishable from emphasis/sound capitals mid-sentence (a loud BANG, she SLAMS the door)"),
     ("B12", "NAME inside prose, comma-description", "The door opens and DETECTIVE HALE, a weathered man, steps in.", "AMBIGUOUS", [], "description exists but 'She SLAMS the door, furious.' has the same shape; deferred, not built"),
@@ -235,10 +236,10 @@ class IntroductionFormCatalogueTests(unittest.TestCase):
             else:
                 self.assertEqual(got, [], "%s %s should NOT parse (%s): %s" % (form_id, shape, status, note))
 
-    def test_catalogue_coverage_is_nine_of_fourteen_and_says_so(self):
+    def test_catalogue_coverage_is_ten_of_fifteen_and_says_so(self):
         supported = [r for r in INTRODUCTION_FORM_CATALOGUE if r[3] == "SUPPORTED"]
-        self.assertEqual(len(supported), 9)
-        self.assertEqual(len(INTRODUCTION_FORM_CATALOGUE), 14)
+        self.assertEqual(len(supported), 10)
+        self.assertEqual(len(INTRODUCTION_FORM_CATALOGUE), 15)
         self.assertEqual(sorted({r[3] for r in INTRODUCTION_FORM_CATALOGUE}), ["AMBIGUOUS", "OUT_OF_SCOPE", "SUPPORTED", "UNSUPPORTED"])
 
 
@@ -295,3 +296,109 @@ class IntroductionFalsePositiveClassTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------------------------------------------
+# Family C — character mention / identity residuals (§010/§011/§012)
+# ---------------------------------------------------------------------------------------------------
+
+def aliased(text):
+    tmp = tempfile.mkdtemp(prefix="mu-r03-")
+    P = MindPlatform(os.path.join(tmp, "runtime"), "f")
+    rep = P.ingest(text, fmt="fountain", name="t.fountain")
+    ents = [e for e in P.universe._load("entities").values() if e["kind"] == "CHARACTER" and not e["retired"]]
+    return sorted((e["display_name"], sorted(e["aliases"])) for e in ents), rep
+
+
+class IdentityEvidenceTests(unittest.TestCase):
+    """Positive evidence only (§011): a unique introduction relationship (first OR last word of exactly
+    one introduced full name, not a role word) or explicit alias notation inside the introduction."""
+
+    def test_surname_only_cue_is_the_introduced_person(self):
+        ents, _ = aliased(H + "MARA QUINN, 40s, the harbor manager, waits.\n\nQUINN\nBack from the edge.\n")
+        self.assertEqual(ents, [("MARA QUINN", ["QUINN"])])
+
+    def test_title_surname_introduction_addressed_by_surname(self):
+        # the first word is a role (excluded); the surname is the evidence — the common real-world case
+        ents, _ = aliased(H + "DETECTIVE HALE, 40s, weathered, waits.\n\nHALE\nWell.\n")
+        self.assertEqual(ents, [("DETECTIVE HALE", ["HALE"])])
+
+    def test_explicit_aka_notation_is_a_nickname_alias(self):
+        ents, _ = aliased(H + 'MARA QUINN, 40s, the harbor manager, aka "THE QUEEN", waits.\n\nTHE QUEEN\nBack from the edge.\n')
+        self.assertEqual(ents, [("MARA QUINN", ["THE QUEEN"])])
+
+    def test_known_as_and_called_inside_an_introduction(self):
+        ents, _ = aliased(H + "ODD JAN, a fisherman known as JANNY to the crew, mutters.\n\nJANNY\nHm.\n")
+        self.assertEqual(ents, [("ODD JAN", ["JANNY"])])
+        ents, _ = aliased(H + "ELIAS REED, 50s, the foreman everyone called REEDY, nods.\n\nREEDY\nHm.\n")
+        self.assertEqual(ents, [("ELIAS REED", ["REEDY"])])
+
+    def test_alias_kind_records_why_it_resolves(self):
+        _, rep = aliased(H + 'MARA QUINN, 40s, aka "THE QUEEN", waits.\n\nQUINN\nOne.\n\nTHE QUEEN\nTwo.\n')
+        self.assertEqual(sorted(a["short"] for a in rep["name_aliases_applied"]), ["QUINN", "THE QUEEN"])
+
+
+class IdentityNegativeControlTests(unittest.TestCase):
+    """§011: never merge on token sharing, similarity, prefix, or absence — ambiguity stays ambiguity."""
+
+    def test_two_people_sharing_a_surname_leave_the_bare_surname_distinct(self):
+        ents, _ = aliased(H + "MARY CHEN, 30s, an engineer, waves.\n\nALEX CHEN, 40s, her brother, waves back.\n\nCHEN\nHi.\n")
+        self.assertEqual(ents, [("ALEX CHEN", []), ("CHEN", []), ("MARY CHEN", [])])
+
+    def test_a_token_that_is_first_word_of_one_name_and_last_word_of_another_is_ambiguous(self):
+        # STRICTER than REPAIR-02, which checked first words only and merged MARA here.
+        ents, _ = aliased(H + "MARA QUINN, 40s, a manager, waits.\n\nQUINN MARA, 50s, a stranger, watches.\n\nMARA\nHello.\n")
+        self.assertEqual(ents, [("MARA", []), ("MARA QUINN", []), ("QUINN MARA", [])])
+
+    def test_a_role_word_as_surname_is_not_an_alias(self):
+        ents, _ = aliased(H + "JOHN CAPTAIN, 30s, a sailor, waves.\n\nCAPTAIN\nHalt.\n")
+        self.assertEqual(ents, [("CAPTAIN", []), ("JOHN CAPTAIN", [])])
+        ents, _ = aliased(H + "CAPTAIN COMMANDER, the lion, watches.\n\nCOMMANDER\nLook again.\n")
+        self.assertEqual(ents, [("CAPTAIN COMMANDER", []), ("COMMANDER", [])])
+
+    def test_an_alias_claimed_by_two_introductions_binds_to_neither(self):
+        ents, _ = aliased(H + 'MARA QUINN, 40s, aka "BOSS", waits.\n\nELIAS REED, 50s, also known as BOSS, nods.\n\nBOSS\nHm.\n')
+        self.assertEqual(ents, [("BOSS", []), ("ELIAS REED", []), ("MARA QUINN", [])])
+
+    def test_alias_markers_in_ordinary_prose_are_not_aliases(self):
+        # "called" as a verb, outside any introduction line, binds nothing
+        ents, _ = aliased(H + "MARA QUINN, 40s, waits.\n\nShe called out to BEN across the sand.\n\nBEN\nWhat?\n")
+        self.assertEqual(ents, [("BEN", []), ("MARA QUINN", [])])
+
+    def test_a_middle_word_is_not_evidence(self):
+        ents, _ = aliased(H + "MARA QUINN SMITH, 40s, a manager, waits.\n\nQUINN\nHello.\n")
+        self.assertEqual(ents, [("MARA QUINN SMITH", []), ("QUINN", [])])
+
+    def test_similar_surnames_do_not_merge(self):
+        ents, _ = aliased(H + "MARA QUINN, 40s, a manager, waits.\n\nQUINNE\nHello.\n")
+        self.assertEqual(ents, [("MARA QUINN", []), ("QUINNE", [])])
+
+
+class IdentityOrderIndependenceTests(unittest.TestCase):
+    """§012: the evidence is document-wide, so order cannot change identity."""
+
+    def test_surname_cue_before_the_introduction(self):
+        a, _ = aliased(H + "QUINN\nBack.\n\nMARA QUINN, 40s, the harbor manager, waits.\n")
+        b, _ = aliased(H + "MARA QUINN, 40s, the harbor manager, waits.\n\nQUINN\nBack.\n")
+        self.assertEqual(a, b)
+        self.assertEqual(a, [("MARA QUINN", ["QUINN"])])
+
+    def test_nickname_cue_before_the_introduction(self):
+        a, _ = aliased(H + 'THE QUEEN\nOne.\n\nMARA QUINN, 40s, aka "THE QUEEN", waits.\n')
+        b, _ = aliased(H + 'MARA QUINN, 40s, aka "THE QUEEN", waits.\n\nTHE QUEEN\nOne.\n')
+        self.assertEqual(a, b)
+        self.assertEqual(a, [("MARA QUINN", ["THE QUEEN"])])
+
+
+class IdentityResidualTests(unittest.TestCase):
+    """Pinned as residual (§023): the link needs semantics the parser does not have."""
+
+    def test_later_identified_generic_role_is_not_linked_RESIDUAL(self):
+        # "the woman" <-> "WOMAN" is a semantic equation, not structural evidence. BLOCKED BY INSUFFICIENT EVIDENCE.
+        ents, _ = aliased(H + "A WOMAN in a raincoat watches.\n\nWOMAN\nNot yet.\n\nThe woman, MARA QUINN, 40s, lowers her hood.\n")
+        self.assertEqual(ents, [("MARA QUINN", []), ("WOMAN", [])])
+
+    def test_parenthetical_cue_alias_is_not_a_convention_RESIDUAL(self):
+        # a non-extension parenthetical on a cue has no standard meaning; it is not treated as an alias
+        ents, _ = aliased(H + "MARA QUINN, 40s, waits.\n\nTHE STRANGER (MARA)\nNot yet.\n")
+        self.assertNotIn(("MARA QUINN", ["THE STRANGER"]), ents)

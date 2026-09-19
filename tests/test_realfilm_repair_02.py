@@ -251,10 +251,15 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(rep["name_aliases_applied"], [])
 
     def test_alias_map_is_computed_from_introductions_only(self):
-        """Unit view of the rule: exactly-one owner, whole first word, not a role word."""
+        """Unit view of the rule: exactly-one owner, whole word, not a role word. MU-REALFILM-REPAIR-03 §010
+        extended the rule from first words to first-OR-last words with uniqueness over the union; the
+        REPAIR-02 behaviour is unchanged (MARA/ELIAS resolve; MARY shared -> excluded; CAPTAIN a role ->
+        excluded) and surnames now resolve too (CHEN/OSEI are each unique as last words; COMMANDER is a rank)."""
         intros = [{"name": "MARA QUINN"}, {"name": "ELIAS REED"}, {"name": "MARY CHEN"}, {"name": "MARY OSEI"},
                   {"name": "CAPTAIN COMMANDER"}, {"name": "NIA"}]
-        self.assertEqual(ingest._short_name_aliases(intros), {"MARA": "MARA QUINN", "ELIAS": "ELIAS REED"})
+        self.assertEqual(ingest._short_name_aliases(intros),
+                         {"MARA": "MARA QUINN", "QUINN": "MARA QUINN", "ELIAS": "ELIAS REED", "REED": "ELIAS REED",
+                          "CHEN": "MARY CHEN", "OSEI": "MARY OSEI"})
 
     def test_a_second_ingest_of_a_new_draft_still_resolves_the_alias(self):
         """The alias is persisted on the entity, so a later draft's MARA cue resolves, not re-creates."""
