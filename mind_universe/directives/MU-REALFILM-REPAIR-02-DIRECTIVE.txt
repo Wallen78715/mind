@@ -1,0 +1,588 @@
+MIND — SCREENPLAY INGEST ROBUSTNESS REPAIR
+CONTROLLED REPAIR PROGRAMME — AUTHORISED
+
+PURPOSE
+
+Start repairing the screenplay-ingestion defects now exposed by:
+
+1. the existing RF2 findings; and
+2. the informal CAPTAIN COMMANDER: MYSTERY AGENCY — THE LAST BEACH run.
+
+IMPORTANT:
+
+THE LAST BEACH IS NOT MU-REALFILM-02 INDEPENDENT VALIDATION EVIDENCE.
+
+It is AI-written Captain Commander material created with knowledge of this programme.
+
+Therefore:
+
+- do not reclassify it as independent;
+- do not satisfy the §4 independent-screenplay gate with it;
+- do not rewrite MU-REALFILM-02 history;
+- do not modify the frozen validation specimen.
+
+But defects reproducibly exposed by it ARE legitimate engineering findings and may be repaired on a separate controlled repair line.
+
+======================================================================
+§001 — START STATE
+======================================================================
+
+Before writing anything, mechanically verify:
+
+- HEAD
+- tree
+- branch
+- worktree/index cleanliness
+- frozen MIND specimen identity
+- existing repair candidate identity
+- MU-REALFILM-02 directive/hash
+- open RF2 findings
+- protected tags/refs
+- current regression count
+
+Reported state to re-verify:
+
+HEAD de3bf6b
+branch mu-realfilm-02
+
+Frozen specimen:
+2c1acbc0fab6ceec4c081864147f6441fd7ae40f
+tag mind-internal-complete-01-candidate
+
+Existing repair candidate:
+47f41a4
+MU-REALFILM-REPAIR-01
+
+Open findings:
+RF2-F1
+RF2-F2
+RF2-F3
+
+Do not trust these values merely because they appear here.
+
+Verify them from the repository.
+
+======================================================================
+§002 — PRESERVE PROGRAMME SEPARATION
+======================================================================
+
+MU-REALFILM-02 remains available for the future genuinely independent screenplay run.
+
+DO NOT mutate that validation specimen merely to continue engineering.
+
+Create or use the correct controlled forward repair line after inspecting repository lineage.
+
+Do not guess the repair base.
+
+Determine it mechanically from existing programme records and repair lineage.
+
+If the correct repair lineage is ambiguous, STOP and report the exact ambiguity.
+
+Before opening a writer line:
+
+preserve this directive verbatim;
+compute SHA-256;
+bind it to the programme record;
+establish sole-writer ownership.
+
+======================================================================
+§003 — REPRODUCE THE LAST BEACH FINDINGS
+======================================================================
+
+Use the exact unchanged screenplay artefact if it is present.
+
+Do not edit the screenplay to make testing easier.
+
+Reproduce every claimed defect with the actual ingest path.
+
+Current reported observations:
+
+A. PHANTOM DISPLAY/SIGNAGE ENTITIES
+
+Four false character entities were reportedly created:
+
+- THE LAST BEACH
+- THE LAST BEACH FESTIVAL
+- the multi-line handwritten ledger entry
+- CASE 02
+
+Investigate the exact causal mechanism for each.
+
+Reported trigger patterns include:
+
+- "a sign points toward..."
+- "Banners read:"
+- "a final handwritten entry:"
+- "added a new card..."
+
+Do not simply add these four sentences to an exception list.
+
+Derive the underlying screenplay/display-language property.
+
+======================================================================
+§004 — NAME / ALIAS SPLITTING
+======================================================================
+
+Reported new finding:
+
+MARA QUINN
+later dialogue cue:
+MARA
+
+became two separate entities.
+
+ELIAS REED
+later dialogue cue:
+ELIAS
+
+became two separate entities.
+
+No ambiguity was reportedly raised.
+
+Treat this as a genuine identity-resolution defect until reproduced.
+
+Investigate:
+
+- introduction identity creation;
+- dialogue-cue identity resolution;
+- first-name/full-name relationships;
+- ambiguity between multiple characters sharing a first name;
+- surname-only cases;
+- titles/honorifics;
+- aliases;
+- renamed characters;
+- collisions;
+- provenance of merges.
+
+DO NOT implement:
+
+"first name matches ⇒ merge"
+
+as a global rule.
+
+That would create dangerous false merges.
+
+The correct behavior must remain conservative under ambiguity.
+
+A merge should require defensible evidence.
+
+Ambiguous identity should remain explicit rather than silently choosing.
+
+======================================================================
+§005 — INTRODUCTION-FORM MISSES
+======================================================================
+
+Reproduce the reported misses:
+
+MRS. VALE, 60s...
+
+Reported cause:
+period in "MRS." breaks the current name recognition.
+
+...crowd -- MAYOR FINCH, immaculate...
+
+Reported cause:
+the introduction uses dash punctuation before the name rather than the currently recognized form.
+
+Add these to the existing introduction-form catalogue only after reproduction.
+
+Then examine the wider grammar class.
+
+Do not patch only these literal strings.
+
+======================================================================
+§006 — EXISTING RF2 FINDINGS
+======================================================================
+
+Reconcile the new findings with:
+
+RF2-F1 — book-title/display vocabulary
+
+RF2-F2 — multi-line sound effect handling
+
+RF2-F3 — incomplete character-introduction grammar coverage
+
+Determine which Last Beach findings are:
+
+- instances of existing findings;
+- extensions of existing findings;
+- genuinely new root causes.
+
+Do not inflate finding count by giving one root cause five names.
+
+Do not collapse genuinely distinct root causes merely to keep the list small.
+
+======================================================================
+§007 — DISPLAY / SIGNAGE MODEL
+======================================================================
+
+The parser must distinguish screenplay action describing displayed text from character introductions.
+
+Build a principled classification boundary.
+
+Potential display contexts may include, where actual corpus/repository evidence supports them:
+
+sign
+signage
+banner/banners
+card/cards
+letter
+note
+label
+screen
+monitor
+headline
+poster
+placard
+menu
+ledger
+entry
+inscription
+writing
+text
+title
+notice
+map annotation
+document content
+
+But DO NOT blindly install this list.
+
+Inventory the existing vocabulary and parser structure first.
+
+Prefer grammatical/contextual structure over an ever-growing bag of words where practical.
+
+The goal is:
+
+VISIBLE TEXT ≠ CHARACTER
+
+unless independent screenplay structure establishes otherwise.
+
+======================================================================
+§008 — MULTI-LINE DISPLAY TEXT
+======================================================================
+
+Explicitly test displayed text spanning multiple lines.
+
+The parser must not convert subsequent all-caps lines into characters merely because they are uppercase.
+
+At the same time:
+
+real screenplay character cues are commonly uppercase and followed by dialogue, so the repair must preserve genuine dialogue recognition.
+
+The system must use surrounding structure, not capitalization alone, wherever current architecture permits.
+
+======================================================================
+§009 — CHARACTER IDENTITY MODEL
+======================================================================
+
+Strengthen character identity without creating aggressive fuzzy matching.
+
+Test at minimum:
+
+FULL NAME → FIRST NAME
+
+FULL NAME → SURNAME
+
+TITLE + SURNAME
+
+HONORIFIC WITH PERIOD
+
+UNNAMED ROLE
+
+GENERIC ROLE
+
+ALIAS
+
+TWO CHARACTERS WITH SAME FIRST NAME
+
+TWO CHARACTERS WITH SAME SURNAME
+
+SIMILAR NAMES
+
+RENAMED CHARACTER
+
+DIALOGUE CUE BEFORE FORMAL INTRODUCTION
+
+FORMAL INTRODUCTION AFTER DIALOGUE
+
+MULTIPLE POSSIBLE MATCHES
+
+Where evidence is insufficient:
+
+do not silently merge.
+
+Prefer an explicit ambiguity/unresolved relation.
+
+======================================================================
+§010 — TEST THE ACTUAL PROPERTIES
+======================================================================
+
+Add direct property tests.
+
+Examples:
+
+DISPLAYED TEXT DOES NOT CREATE CHARACTER ENTITY.
+
+A CONFIDENT FULL-NAME/FIRST-NAME RELATION DOES NOT SILENTLY CREATE TWO PEOPLE.
+
+AMBIGUOUS SHORT NAME DOES NOT SILENTLY MERGE WITH THE WRONG PERSON.
+
+HONORIFIC PUNCTUATION DOES NOT PREVENT A REAL INTRODUCTION FROM BEING RECOGNIZED.
+
+PUNCTUATION VARIATION AROUND AN INTRODUCTION DOES NOT CHANGE CHARACTER IDENTITY WITHOUT REASON.
+
+MULTI-LINE DISPLAY TEXT REMAINS DISPLAY TEXT.
+
+GENERIC REAL SPEAKER CUES SUCH AS CHILD REMAIN VALID CHARACTERS.
+
+Do not test only THE LAST BEACH literals.
+
+Build synthetic minimal reproductions for each property in addition to the real screenplay regression.
+
+======================================================================
+§011 — MUTATION REQUIREMENT
+======================================================================
+
+Each repaired security/identity/parser property needs meaningful causal mutation coverage.
+
+For every mutant record:
+
+ID
+property attacked
+actual code mutation
+expected killer
+observed killer
+whether the mutation changed reachable behavior
+result
+
+A mutant that changes nothing is NOT a kill.
+
+A mutant killed incidentally is not sufficient evidence of direct property coverage.
+
+======================================================================
+§012 — REGRESSION PROTECTION
+======================================================================
+
+Do not repair phantoms by destroying real character recognition.
+
+Do not repair aliases by merging unrelated characters.
+
+Do not repair introduction grammar by turning arbitrary capitalized action into characters.
+
+Attack both directions:
+
+FALSE POSITIVE
+and
+FALSE NEGATIVE.
+
+Run inherited parser/ingest/real-film tests after every coherent repair.
+
+======================================================================
+§013 — REAL SCREENPLAY RE-RUN
+======================================================================
+
+After the repair is green on direct tests:
+
+run THE LAST BEACH again unchanged.
+
+Compare BEFORE and AFTER.
+
+Expected target is NOT "force exactly ten characters because we know the answer."
+
+Instead derive the expected entities from screenplay structure and verify each one.
+
+Report:
+
+real characters found
+real characters missed
+false entities
+duplicate identities
+ambiguous identities
+unparsed relevant constructs
+new unexpected behavior
+
+If a defect remains, keep it open.
+
+Do not distort parser behavior merely to produce a pretty count.
+
+======================================================================
+§014 — INDEPENDENT VALIDATION FIREWALL
+======================================================================
+
+This repair programme MUST NOT claim that MU-REALFILM-02 independent validation has passed.
+
+The genuine independent screenplay is still outstanding.
+
+Preserve the pre-repair validation candidate so it can still be tested exactly as required by the existing programme.
+
+Do not substitute THE LAST BEACH for that specimen.
+
+======================================================================
+§015 — FOUNTAIN / FORMAT DISCIPLINE
+======================================================================
+
+Do not assume every uppercase line is a character cue.
+
+Do not assume every uppercase line is display text either.
+
+Respect the screenplay element context produced by the actual ingest architecture.
+
+Where Fountain structural behavior is relevant, test using valid Fountain examples rather than malformed examples designed merely to satisfy regexes.
+
+======================================================================
+§016 — NO TEST-TAILORED PARSER
+======================================================================
+
+The repair must generalize.
+
+Forbidden approach:
+
+if text == "THE LAST BEACH": ignore
+
+if phrase == "Banners read": display
+
+if name == "MARA": merge with MARA QUINN
+
+That is not a parser repair.
+
+Build grammatical/contextual behavior that explains why the examples belong to their classes.
+
+======================================================================
+§017 — ADVERSARIAL CASES
+======================================================================
+
+Attack the repaired parser with cases including:
+
+two Johns;
+JOHN SMITH and JOHN JONES;
+DR. VALE;
+MRS. VALE;
+MR. O'NEIL;
+CAPTAIN COMMANDER;
+CAPTAIN as another distinct role;
+a sign containing a human name;
+a banner containing dialogue-like text;
+a card containing all-caps lines;
+a multi-line ledger;
+a title card;
+an all-caps sound effect;
+an unnamed CHILD speaking;
+BACKGROUND CHILD;
+VOICE;
+RADIO VOICE;
+MARA before MARA QUINN;
+MARA QUINN before MARA;
+aliases in parentheses;
+malformed screenplay content.
+
+Use existing conventions where repository architecture already defines them.
+
+======================================================================
+§018 — ROOT-CAUSE REPORT
+======================================================================
+
+For every confirmed finding produce:
+
+FINDING ID
+OBSERVED FAILURE
+MINIMAL REPRODUCTION
+ROOT CAUSE
+AFFECTED PROPERTY
+BLAST RADIUS
+REPAIR
+DIRECT TEST
+NEGATIVE CONTROL
+MUTATION
+REGRESSION RESULT
+LAST BEACH RESULT
+RESIDUAL LIMITATION
+
+Do not describe regex changes as root causes.
+
+Explain the semantic/parser assumption that was wrong.
+
+======================================================================
+§019 — COMMIT DISCIPLINE
+======================================================================
+
+Use coherent commits.
+
+Do not mix unrelated cleanup/refactoring with the repair.
+
+At each checkpoint verify:
+
+HEAD
+tree
+worktree
+index
+protected refs
+frozen candidate
+validation candidate
+test counts
+mutation counts
+open findings
+secrets
+programme boundary
+
+======================================================================
+§020 — STOP CONDITIONS
+======================================================================
+
+Stop only if:
+
+- repair requires changing the frozen candidate;
+- correct repair base cannot be established;
+- existing programme directives conflict materially;
+- a change would alter protected authority/canon outside this parser scope;
+- repository evidence contradicts the assumed architecture;
+- another writer appears;
+- external screenplay material would need to be invented;
+- final freeze authorization is required.
+
+Routine implementation choices are yours.
+
+======================================================================
+§021 — AUTONOMOUS EXECUTION
+======================================================================
+
+Once provenance and sole-writer ownership are established:
+
+DO NOT stop after reconnaissance.
+
+Reproduce.
+
+Root-cause.
+
+Repair.
+
+Test.
+
+Attack.
+
+Mutate.
+
+Regress.
+
+Re-run THE LAST BEACH.
+
+Reconcile RF2-F1/F2/F3 and the new alias finding.
+
+Continue autonomously through the authorized repair scope.
+
+======================================================================
+§022 — FIRST REPORT
+======================================================================
+
+Your first report should state:
+
+- exact repository state;
+- selected repair lineage and why;
+- directive preservation/hash;
+- sole-writer evidence;
+- reproduced findings;
+- root-cause grouping;
+- planned repair slices.
+
+Then PROCEED.
+
+Do not wait for routine Founder approval after that report unless a §020 stop condition exists.
