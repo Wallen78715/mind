@@ -1,0 +1,110 @@
+{
+ "programme": "MU-REALFILM-01",
+ "status": "STOPPED AT \u00a75 \u2014 SCREENPLAY INPUT REQUIRED",
+ "directive": {
+  "path": "mind_universe/directives/MU-REALFILM-01-DIRECTIVE.txt",
+  "sha256": "4ed7146451a167c6f61f992dcb284b69228b544b84103644a34da27175515b46",
+  "bytes": 10988
+ },
+ "starting_state": {
+  "branch": "mu-realfilm-01",
+  "head": "b70835181282aa7f415b2335aae3f84b1c5292f5",
+  "tree": "7878d9e9228fad9aa1d98384a3eeca06c7fa534c",
+  "worktree_clean_before_directive_write": true,
+  "branched_from": "mind-internal-complete-01-evidence (b708351)",
+  "frozen_candidate": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
+  "frozen_candidate_tag_object": "ee358c81917d3d08bf5b261ef5ba2ff02ccae728",
+  "protected_refs": {
+   "mu-mega-final-01-builder-candidate": "0358d58",
+   "mind-final-closure-candidate": "332f096",
+   "mu-workstation-11-candidate": "21d4ba1"
+  }
+ },
+ "explicit_statements_\u00a74": [
+  "MU-FINAL-01 remains immutable; its tag was not moved and its product tree was not edited.",
+  "MU-REALFILM-01 is a new programme on branch mu-realfilm-01.",
+  "A real screenplay is experiment INPUT, never proof of correctness.",
+  "No product repair is authorized until defect classification."
+ ],
+ "screenplay_search_\u00a75": {
+  "searched": [
+   "/mnt/user-data/uploads",
+   "/mnt/user-data/outputs",
+   "/home/claude/work"
+  ],
+  "formats_sought": [
+   ".fountain",
+   ".fdx",
+   ".celtx",
+   ".pdf"
+  ],
+  "artifacts_found": [
+   {
+    "path": "rehearsal/fixtures/adversary.fountain",
+    "bytes": 718,
+    "class": "SYNTHETIC \u2014 written by the builder for MU-FINAL-01 \u00a7056",
+    "usable_as_real_film": false
+   },
+   {
+    "path": "rehearsal/fixtures/adversary_rev2.fountain",
+    "bytes": 719,
+    "class": "SYNTHETIC \u2014 builder-written revision of the above",
+    "usable_as_real_film": false
+   },
+   {
+    "path": "/mnt/user-data/outputs/harbour.fountain",
+    "bytes": 1020,
+    "class": "SYNTHETIC \u2014 builder-written narrative rehearsal fixture",
+    "usable_as_real_film": false
+   }
+  ],
+  "uploads_present": [
+   "HZ_CINEMATIC_MIND_SUPER_MEGA_FORGE_PROMPT.docx (directive)",
+   "LL-PRODUCTION-WORLD-001_*.docx (directive)",
+   "LL-WORLD-002_*.docx (directive)",
+   "captain-mind-FULL-TRANSFER-3018537_tar__1_.gz (repository archive)"
+  ],
+  "authorized_real_screenplay": null,
+  "conclusion": "No real screenplay artifact exists. Every .fountain present was written by the builder as a synthetic fixture for earlier programmes, so using one would make the experiment a re-test of the builder's own assumptions \u2014 precisely what \u00a75 forbids and precisely the limitation MU-FINAL-01's external frontier already records."
+ },
+ "baseline_census": "mega/realfilm/MU_REALFILM_01_BASELINE_CENSUS.json",
+ "census_summary": {
+  "available_but_unproven_on_real_screenplay": 28,
+  "unknown": 6,
+  "partial": 2,
+  "available_with_caveat": 2,
+  "specified_not_connected": 1,
+  "unavailable": 1,
+  "external": {
+   "model_provider": "NOT_CONFIGURED",
+   "hollywood_zero": "NOT_CONFIGURED",
+   "captain_write": "FORBIDDEN"
+  }
+ },
+ "what_is_needed": {
+  "required": "one screenplay the Founder is authorized to use",
+  "formats_accepted": [
+   ".fountain (preferred)",
+   ".fdx (Final Draft)",
+   ".txt containing Fountain"
+  ],
+  "formats_not_supported": [
+   ".pdf",
+   ".celtx",
+   "scanned images",
+   "Word .docx"
+  ],
+  "delivery": "place the file in /mnt/user-data/uploads",
+  "also_needed": [
+   "confirmation of rights/authorization status",
+   "confirmation of who may see it (it persists in a local project store)",
+   "whether it is complete or partial \u2014 partial scopes every claim"
+  ],
+  "not_acceptable_substitutes": [
+   "a screenplay fetched from the web",
+   "a remembered film",
+   "a builder-written synthetic script",
+   "an outline standing in for a script"
+  ]
+ }
+}

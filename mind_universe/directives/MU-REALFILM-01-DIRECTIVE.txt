@@ -1,0 +1,161 @@
+MIND — MU-REALFILM-01
+REAL SCREENPLAY INGESTION, CINEMATIC INTELLIGENCE & WHOLE-MIND PROVING GROUND
+OPUS / FABEL EXECUTION DIRECTIVE — AUTHORISED
+
+§0 PRIME LAW — THE FROZEN MIND IS THE SPECIMEN. THE REAL FILM IS THE EXPERIMENT.
+MU-FINAL-01 is complete and immutable. Do not rebuild, re-tag, re-run closure without cause, edit the frozen
+candidate, or "improve" MIND merely because a real screenplay exposes weakness.
+Frozen MIND candidate: 2c1acbc0fab6ceec4c081864147f6441fd7ae40f
+Closure facts: battery 1343; mutants 76/76 killed; findings 18; claims 22/22; open findings none;
+protected refs unmoved 0358d58 / 332f096 / 21d4ba1. Machine state wins over the directive.
+
+§1 PURPOSE — Answer: WHAT HAPPENS WHEN THE FROZEN MIND MEETS A REAL SCREENPLAY? Expose MIND to authored
+reality; determine what it understands, merely parses, over-infers, cannot represent, and where it correctly
+says UNKNOWN.
+
+§2 STATUS — MU-FINAL-01 frozen; immutable specimen. Observation first, classification second, repair only
+after classification and explicit authority.
+
+§3 PROGRAMME TYPE — empirical, diagnostic, evidence-generating, screenplay-grounded, whole-mind, adversarial,
+non-deceptive, non-repair-first. Scaffolding must not be presented as product capability.
+
+§4 PROVENANCE BEFORE WORK — preserve directive verbatim; compute SHA-256; bind path+hash into the programme
+register; record exact starting state; state explicitly that MU-FINAL-01 remains immutable, that the real
+screenplay is experiment input (not proof of correctness), and that no product repair is authorized until
+defect classification.
+
+§5 SCREENPLAY INPUT LAW — use only material actually present and permitted. No web fetch, no invented pages,
+no memory-of-films substitute, no silent completion, no fabricated dialogue. Do not replace the real
+screenplay with a synthetic miniature unless no real artifact exists. If none is available, STOP after
+preservation and baseline with SCREENPLAY INPUT REQUIRED and report exactly what is needed. Fingerprint any
+screenplay before use (path, filename, format, size, sha256, line/page count, encoding, parseability, source
+class, rights status, redactions).
+
+§6 ALLOWED CLASSES — Founder-owned/authorized, public domain, licensed test, internal project. Excerpts,
+fragments, outlines and synthetic fallback allowed only with clear labelling. PARTIAL SCREENPLAY != FILM-WIDE
+UNDERSTANDING.
+
+§7 BASELINE CENSUS — inventory real-film machinery and classify each as AVAILABLE / AVAILABLE BUT UNPROVEN ON
+REAL SCREENPLAY / NOT_CONFIGURED / UNAVAILABLE / EXPERIMENTAL / SPECIFIED_NOT_CONNECTED / BLOCKED / UNKNOWN.
+MODULE EXISTS != CAPABILITY PROVEN.
+
+§8 NO SILENT HELPING — preprocessing only if recorded, deterministic, reproducible, classified, non-semantic
+and preserved as an input transform, with raw and normalized hashes and information lost/added.
+
+§9 INGESTION PHASE — run the frozen ingestion path; capture entry point, configuration, environment, command,
+runtime, errors, warnings, parsed/unparsed/dropped spans, evidence ids, provenance links and counts.
+Distinguish PARSED / PARTIALLY_PARSED / UNPARSED / IGNORED / ERROR / UNKNOWN. No swallowed failures.
+
+§10 INGESTION CLAIMS — prove or refute: every parsed claim traces to evidence; unparsed stays visible; unknown
+syntax never becomes fact; names not merged by string similarity; locations, chronology and dialogue ownership
+not invented; action not treated as dialogue; parentheticals scoped; headings not full world truth; partial
+parse never claims full understanding.
+
+§11 WHOLE-MIND ACTIVATION — exercise evidence -> universe -> scenes -> characters -> events -> chronology ->
+knowledge/belief/secrets -> causality -> continuity -> dramatic irony -> setup/payoff -> staging -> camera ->
+editorial -> sound -> constraints -> counterfactuals -> executive briefing. A skipped stage is not a success.
+
+§12 COGNITIVE ATLAS — machine-derived where possible: which systems were exercised, unreachable, evidence-
+backed, unsupported, disagreeing, failing safely, crashing, returning UNKNOWN, relying on unparsed input.
+
+§13 CHARACTER INTELLIGENCE — per character derive appearances, dialogue, actions, objectives, relationships,
+knowledge at scene boundaries, beliefs, false beliefs, secrets, audience differences, turning points,
+decisions, contradictions. Type every item EVIDENCE / FACT / INFERENCE / HYPOTHESIS / UNKNOWN / CONFLICT.
+
+§14 NO TELEPATHY LAW — characters may know only what the screenplay supports. Attack off-screen knowledge,
+unrevealed secrets, audience-only information, uncaused forgetting, belief silently equalling truth, and false
+belief overwritten by later audience knowledge. If the screenplay has no asymmetric knowledge, say so.
+
+§15 AUDIENCE KNOWLEDGE — distinguish audience/character/system-from-full-script; no backward projection.
+
+§16 CAUSALITY — classify EXPLICIT_CAUSE / IMPLIED_CAUSE / TEMPORAL_SEQUENCE_ONLY / POSSIBLE_CAUSE /
+CONFLICTING_CAUSE / UNKNOWN. Attack post-hoc reasoning, genre expectation, motive invented from outcome,
+missing bridges hidden by fluent prose, backward-projected explanation.
+
+§17 CONTINUITY — test time, location, objects, presence, state, knowledge, promises, threats, props,
+relationships, order, cause/effect, world rules. Separate real contradictions from parser false positives.
+Artistic ambiguity is not a continuity error.
+
+§18 SETUP/PAYOFF — record setup and payoff evidence, distance, type, participants, confidence, ambiguity and
+alternative readings. Attack motif-as-setup, repeated-word-as-payoff, payoff without setup, retrofitted payoff.
+
+§19 DRAMATIC IRONY — only where knowledge asymmetry is supported. Attack system omniscience mistaken for
+audience knowledge and backward-projected reveals.
+
+§20 SCENE FUNCTION — classify with evidence or label inference/hypothesis; scenes may have several functions.
+
+§21 STRUCTURE/RHYTHM — only within supported capability; a three-act label is interpretation, not fact.
+
+§22 STAGING/GEOGRAPHY — who is where, entries/exits, visibility, movement, impossibilities. Do not invent
+blocking. UNKNOWN BLOCKING is better than fictional certainty.
+
+§23 CAMERA/COVERAGE — interpretation or proposal unless the screenplay specifies shots. Camera reasoning must
+not rewrite screenplay fact.
+
+§24 EDITORIAL/SOUND/MUSIC — separate explicit cues from inference and suggestion; do not turn tonal
+interpretation into source fact.
+
+§25 CONSTRAINTS AND FRICTION — evidence-linked and classified; distinguish screenplay / parser /
+representation / reasoning / taste.
+
+§26 EXECUTIVE BRIEFING — separate evidence, inference, uncertainty, unparsed, structurally important, possible
+problems, human judgment required, capabilities not exercised, failures, and what must not be claimed.
+
+§27 WHY MIND THINKS THIS — claim, type, evidence refs, supporting scenes, contradicting evidence, assumptions,
+confidence, unknowns, alternatives, systems involved. No raw private model chain-of-thought.
+
+§28 ADVERSARIAL SCREENPLAY MUTATIONS — cinematic input perturbations with ID, change, property attacked,
+expected consequence, component expected to notice, observed result, classification. Decorative mutations do
+not count.
+
+§29 MUTATION RESULT CLASSES — DETECTED_CORRECTLY / DETECTED_WRONGLY / MISSED / IRRELEVANT /
+UNSUPPORTED_BY_CAPABILITY / HARNESS_DEFECT / AMBIGUOUS / UNKNOWN. Changed prose is not detection.
+
+§30 DEFECT CLASSIFICATION — SOURCE_AMBIGUITY, INGESTION_FAILURE, PARSER_LIMITATION, REPRESENTATION_GAP,
+PROVENANCE_DEFECT, REASONING_DEFECT, KNOWLEDGE_BOUNDARY_DEFECT, CAUSALITY_DEFECT, CONTINUITY_DEFECT,
+STRUCTURE_ANALYSIS_DEFECT, OVERCLAIM_DEFECT, UNSUPPORTED_CAPABILITY, UI_OR_BRIEFING_TRUTH_DEFECT,
+TEST_OR_HARNESS_DEFECT, CONFIGURATION_DEFECT, DOCUMENTATION_DEFECT, FOUNDER_TASTE_QUESTION,
+SCREENPLAY_CRAFT_QUESTION, UNKNOWN. Do not collapse into "bug".
+
+§31 NO REPAIR-FIRST — no product-core repair during the first diagnostic pass. Harness repairs only if they do
+not alter product semantics, are classified, committed separately, carry before/after evidence, and do not
+modify frozen MU-FINAL-01.
+
+§32 REAL-FILM CLAIM MATRIX — claim id, text, evidence, producing system, type, support level, contradictions,
+uncertainty, verified-by-test, mutation-attacked, status.
+
+§33 REPRODUCIBILITY — commit, tree, branch, directive hash, screenplay hash(es), commands, environment,
+configuration, seeds, artifacts, reports, tests, mutations, outputs, checksums.
+
+§34 EVIDENCE PACKAGE — directive copy and hash, baseline census, screenplay manifest, ingestion report, parse
+coverage, unparsed spans, censuses, cognitive atlas, knowledge/causality/continuity/setup-payoff/irony/
+structure/staging/camera/editorial/sound reports, executive briefing, claim matrix, mutation report, finding
+register, limitations register, reproducibility manifest, final status. Prefer references over quoting.
+
+§35 SECURITY / RIGHTS / PRIVACY — treat the screenplay as protected creative material; no external provider
+without explicit authorization; no leakage into logs beyond the evidence package; record provider state.
+
+§36 WHOLE-MIND FAILURE IS A RESULT — a truthfully captured failure is not programme failure.
+
+§37 STOP CONDITIONS — stop and request one precise decision if: no authorized screenplay; frozen identity
+unverifiable; experiment would require modifying the frozen candidate; rights unclear; unauthorized provider
+required; ingestion would require inventing schema; repository contradicts frozen identity; repair would
+require changing core MIND; or the programme reaches final diagnostic report.
+
+§38 FINAL REPORT FORMAT — status, start identity, frozen identity, new commits, screenplay identity,
+full/partial, ingestion success level, parse coverage, capabilities exercised and not, findings by class,
+mutations and results, claim matrix summary, open defects, taste questions, repair recommendation, whether a
+second run is recommended, and the exact scope under which real-screenplay ingestion may be claimed.
+
+§39 SUCCESS CRITERIA — immutable baseline protected, real input fingerprinted, honest ingestion, unparsed
+visible, claims evidence-linked, systems exercised where possible, uncertainty preserved, failures classified,
+meaningful mutations, evidence packaged, no fake integration, no silent repair, no overclaim.
+A truthful failure is success. A beautiful overclaim is failure.
+
+§40 AFTER THIS PROGRAMME — no automatic repair. Possible successors: MU-REALFILM-REPAIR-01, MU-REALFILM-02,
+MU-SCREENPLAY-INGESTION-02, MU-CINEMATIC-REASONING-02, MU-HZ-BRIDGE-READINESS-01,
+MU-WHITEBOXX-FEDERATION-READINESS-00. None starts automatically.
+
+§41 CLOSING COMMAND — Run MIND against reality. Do not protect MIND from the screenplay. Do not protect the
+screenplay from MIND. Measure. Attack. Classify. Preserve. Report.
+THE FROZEN MIND IS THE SPECIMEN. THE REAL FILM IS THE EXPERIMENT.

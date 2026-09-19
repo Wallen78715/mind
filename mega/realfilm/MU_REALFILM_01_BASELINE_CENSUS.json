@@ -1,0 +1,59 @@
+{
+ "ingestion": {
+  "fountain parser": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "final draft (FDX) parser": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "shotlist CSV": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "plain text parser": "UNAVAILABLE (only .txt treated AS fountain)",
+  "unparsed fallback": "UNKNOWN \u2014 behaviour on unsupported syntax not measured on real material",
+  "page/line provenance": "UNKNOWN \u2014 evidence ids are per-source, per-line mapping not verified",
+  "provenance handling": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "scene extraction": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "character extraction": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "dialogue handling": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "action handling": "UNKNOWN",
+  "parentheticals": "UNKNOWN",
+  "transitions": "UNKNOWN",
+  "locations (heading-derived)": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "time of day (heading-derived)": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "dual dialogue / intercut / montage / CONT'D": "UNKNOWN \u2014 never tested"
+ },
+ "world_state": {
+  "universe store": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "canon stores": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "entity extraction": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "scene chronology (anchored)": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "events": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY"
+ },
+ "cinematic_reasoning": {
+  "character knowledge": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "audience knowledge": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "secrets": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "beliefs": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "false beliefs": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "causality": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "continuity": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "setup/payoff": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "dramatic irony": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "dialogue claim integrity": "AVAILABLE \u2014 requires human claim tagging; not derivable from ingestion",
+  "character arc": "PARTIAL \u2014 1 of 7 dimensions derivable; 6 need recorded observations",
+  "staging/geography": "SPECIFIED_NOT_CONNECTED \u2014 engine rich, no product input path",
+  "camera/coverage": "PARTIAL \u2014 coverage needs an imported shot list naming subjects",
+  "editorial/rhythm": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "sound/music + clearance": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "constraints/friction": "AVAILABLE \u2014 operator-entered only, not screenplay-derived",
+  "counterfactuals": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "executive briefing": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY",
+  "self-knowledge (meta)": "AVAILABLE_BUT_UNPROVEN_ON_REAL_SCREENPLAY"
+ },
+ "surfaces": {
+  "web routes": 42,
+  "natural-language intents": 14,
+  "CLI": "mu + mind_language.cli",
+  "live-server proof": "34/34 on synthetic fixtures"
+ },
+ "external": {
+  "model_provider": "NOT_CONFIGURED",
+  "hollywood_zero": "NOT_CONFIGURED",
+  "captain_write": "FORBIDDEN"
+ }
+}
