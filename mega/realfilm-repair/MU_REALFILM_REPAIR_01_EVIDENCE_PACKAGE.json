@@ -1,0 +1,117 @@
+{
+ "programme": "MU-REALFILM-REPAIR-01",
+ "status": "COMPLETE \u2014 \u00a720 stop condition reached",
+ "branch": "mu-realfilm-repair-01",
+ "head": "7af5e32785efbe1ba5ad661875cf0b5b8f9ab320",
+ "tree": "6d1543d304a0fc0bf18119c5e435f9bdea045975",
+ "clean": true,
+ "frozen_specimen": {
+  "sha": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
+  "modified_by_this_programme": false,
+  "note": "MU-FINAL-01 tag untouched; its product tree was not edited by this programme"
+ },
+ "protected_refs": {
+  "mu-mega-final-01-builder-candidate": "0358d58",
+  "mind-final-closure-candidate": "332f096",
+  "mu-workstation-11-candidate": "21d4ba1"
+ },
+ "product_delta": {
+  "files_changed": 3,
+  "files": [
+   "mind_universe/ingest.py (parser \u2014 the repair itself)",
+   "tests/test_realfilm_character_repair.py (new, 18 tests)",
+   "scripts/mu_mutation.py (6 new mutants)"
+  ],
+  "reasoning_engines_touched": "NONE"
+ },
+ "screenplay": {
+  "sha256": "54e4c071224ffa83a45dea5a29fe3fd1f47974250e585eac8c20cf3fceba986e",
+  "note": "referenced by hash; content stays local/internal per Founder scope"
+ },
+ "verification": {
+  "battery_before": 1343,
+  "battery_after": 1361,
+  "battery_result": "OK",
+  "tests_added": 18,
+  "mutants_added": 6,
+  "mutants_killed": 6,
+  "mutants_survived": 0
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v37-x86_64-with-glibc2.39",
+  "model_provider": "NOT_CONFIGURED",
+  "hollywood_zero": "NOT_CONNECTED",
+  "captain_write": "FORBIDDEN"
+ },
+ "artifacts": {
+  "realfilm/MU_REALFILM_01_BASELINE_CENSUS.json": {
+   "bytes": 3170,
+   "sha256": "1373b1c72bb7714addef23ade33d5e43defe5a5d0b6573ee09b3687dd7b49953"
+  },
+  "realfilm/MU_REALFILM_01_CLAIM_MATRIX.json": {
+   "bytes": 5433,
+   "sha256": "c5c031dc0937ee79cb9e3d3473e9748e99519c35ebf5a9252958ea5e7a323792"
+  },
+  "realfilm/MU_REALFILM_01_COGNITIVE_ATLAS.json": {
+   "bytes": 4453,
+   "sha256": "92a660d02387e8150d6380408231a7f137e9dae040c818bca705549139a0119b"
+  },
+  "realfilm/MU_REALFILM_01_FINAL_REPORT.md": {
+   "bytes": 8464,
+   "sha256": "eba1f5e7cf327b02e1f9765fc5fe8b68685378dd45886f1b2cec62194ec50e64"
+  },
+  "realfilm/MU_REALFILM_01_MUTATION_CAMPAIGN.json": {
+   "bytes": 15352,
+   "sha256": "d18e8ac319bae3acc430ddcb58728a0584c3b9cdf6734dca5edf4201be002336"
+  },
+  "realfilm/MU_REALFILM_01_PROGRAMME_REGISTER.json": {
+   "bytes": 3829,
+   "sha256": "533548a2ea59216210284c89cd15d873bf886a27fa19dd25f9f668390392ac22"
+  },
+  "realfilm/MU_REALFILM_01_REPRODUCIBILITY.json": {
+   "bytes": 3967,
+   "sha256": "ce8f2dcff6c342e7aaf43f73a7b60da7df09981c520200a84365d1c3dc29061f"
+  },
+  "realfilm/MU_REALFILM_01_SCREENPLAY_MANIFEST.json": {
+   "bytes": 3614,
+   "sha256": "b360eceaba763499b48b2b676a1dbda978483c0346e4d5249a3e6f8f846f374a"
+  },
+  "realfilm/firstpass/MU_REALFILM_01_FIRST_PASS_FINDINGS.json": {
+   "bytes": 7721,
+   "sha256": "02c5ec12f8901fca96527d00b18e9618cb4b58df935ceac4ab50cd0bd74fdaa1"
+  },
+  "realfilm/firstpass/MU_REALFILM_01_FIRST_PASS_RAW.txt": {
+   "bytes": 3624,
+   "sha256": "c6862b1d0a0fa2843c42fb62f9c0b7cc8490a6462d4f58ed2416ffe1ee4c2571"
+  },
+  "realfilm/firstpass/stageA.txt": {
+   "bytes": 880,
+   "sha256": "4244fcb37a78cca796e74944d191519bd264fdb64d2dd77498652963ebeb2072"
+  },
+  "realfilm/firstpass/stageB.txt": {
+   "bytes": 2709,
+   "sha256": "f370aa75f0481c0769b9f0a776a7a5ec598559fa5ce75095ac22c347ed85297b"
+  },
+  "realfilm/input/missing_roar_RAW.fountain": {
+   "bytes": 12557,
+   "sha256": "54e4c071224ffa83a45dea5a29fe3fd1f47974250e585eac8c20cf3fceba986e"
+  },
+  "realfilm-repair/MU_REALFILM_REPAIR_01_REPORT.json": {
+   "bytes": 4971,
+   "sha256": "c5d675c44e53ab177254e611cc45a26b88ea84aadb58a4fc9cc81508125dff5e"
+  },
+  "realfilm-repair/regression.txt": {
+   "bytes": 1067,
+   "sha256": "29fbfc95fb2304b16fda8bea4160c0b89255f8fbf591c877e376d397ceb2e929"
+  },
+  "MU-REALFILM-01-DIRECTIVE.txt": {
+   "bytes": 10988,
+   "sha256": "4ed7146451a167c6f61f992dcb284b69228b544b84103644a34da27175515b46"
+  },
+  "MU-REALFILM-REPAIR-01-DIRECTIVE.txt": {
+   "bytes": 8689,
+   "sha256": "eff826caf45d93ccbe742943034b50102466384f6b24fddd741c75157b39e8cc"
+  }
+ }
+}
