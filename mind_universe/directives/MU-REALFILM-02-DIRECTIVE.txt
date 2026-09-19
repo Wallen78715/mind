@@ -1,0 +1,149 @@
+MIND — MU-REALFILM-02
+INDEPENDENT SCREENPLAY GENERALISATION & REPRESENTATION STRESS TEST
+
+§0 PRIME PURPOSE — MU-REALFILM-01 found a real representational defect; MU-REALFILM-REPAIR-01 repaired it
+narrowly. The repair is proven only against ONE screenplay authored inside the same conversational environment
+that designed the test. THAT IS NOT GENERALISATION EVIDENCE. MU-REALFILM-02 answers: DOES THE REPAIRED
+REPRESENTATION SURVIVE CONTACT WITH AN INDEPENDENTLY AUTHORED SCREENPLAY? Primarily a GENERALISATION TEST. Not
+a repair programme. Not permission to expand the parser until the new screenplay passes. Not permission to
+weaken tests. Not permission to rewrite the screenplay.
+
+§1 CORE LAW — THE NEW SCREENPLAY MUST TEST MIND. MIND MUST NOT SHAPE THE NEW SCREENPLAY. It must not have been
+written for MU-REALFILM-02, to satisfy the repaired introduction grammar, with knowledge of the repair tests,
+by the builder as a synthetic fixture, or by adapting Captain Commander merely to look different. Preferred:
+independently authored Founder-owned; written before MU-REALFILM-01; authorized collaborator; public domain;
+licensed for local/internal analysis. The provenance of authorship matters.
+
+§2 START STATE — record HEAD, tree, branch, worktree, repair candidate, MU-FINAL-01 frozen identity, protected
+refs, MU-REALFILM-01 and REPAIR-01 evidence identity, test count, mutation count, changed product files, open
+findings, known limitations. Repository evidence wins. Do not modify frozen MU-FINAL-01 or rewrite history.
+
+§3 DIRECTIVE PROVENANCE — preserve verbatim, hash, bind to the register, classify as INDEPENDENT
+GENERALISATION TEST / NOT REPAIR-FIRST. Record: success does not prove universal screenplay support; failure
+does not automatically invalidate the prior repair; all failures require classification before product change.
+
+§4 INPUT GATE — determine FIRST whether a genuinely independent authorized screenplay exists. If none, STOP
+and return "MU-REALFILM-02 — INDEPENDENT SCREENPLAY INPUT REQUIRED". Do not substitute synthetic fixtures, the
+Captain Commander screenplay, a rewritten version of it, a screenplay authored by the builder after seeing the
+repair, or material generated to satisfy the tests. DO NOT MANUFACTURE INDEPENDENCE.
+
+§5 INPUT PROVENANCE — record filename, format, size, sha256, author/source class, approximate creation date,
+whether it predates MU-REALFILM-01, rights, visibility, completeness, whether written with knowledge of MIND,
+and any transform. Truthful classes: PREEXISTING_INDEPENDENT, INDEPENDENT_COLLABORATOR, PUBLIC_DOMAIN,
+LICENSED_EXTERNAL, FOUNDER_AUTHORED_PREEXISTING, INDEPENDENCE_UNCERTAIN.
+
+§6 RAW-FIRST LAW — run the original permitted form first. Do not clean introductions, capitalization,
+headings, cues, parentheticals, CONT'D, dual dialogue, montage, intercut, signage, title cards, action
+formatting, spacing, aliases, renames or typos — those ARE the test. If normalization is unavoidable, preserve
+raw and normalized hashes, the transform, and information lost/added.
+
+§7 GENERALISATION QUESTIONS — beyond "did it parse": did MIND identify the actual cast; did silent characters
+survive; were phantoms avoided from signage/title cards/sound effects/banners/labels/all-caps/objects/
+locations; did both repaired introduction patterns survive; does the screenplay use patterns never
+anticipated; does the repair overfit Captain Commander; does display-context suppression hide legitimate
+characters; does characterhood survive aliases and renaming; are speaking devices distinguishable from
+persons; does unsupported material remain visible.
+
+§8 REPRESENTATION CENSUS — classify each extracted entity (PERSON, CREATURE, DEVICE, SYSTEM_VOICE, OBJECT,
+LOCATION, DISPLAY_TEXT, SIGNAGE, TITLE_CARD, SOUND_EFFECT, ORGANISATION, UNKNOWN, AMBIGUOUS_ENTITY). Do not
+invent ontology the architecture cannot support; report the limitation instead.
+
+§9 CHARACTER EVIDENCE — record the evidence establishing each character candidate. Do not promote weak
+evidence silently. UNKNOWN CHARACTER STATUS is acceptable; PHANTOM CERTAINTY is not.
+
+§10 DISCOVER NEW INTRODUCTION FORMS — do not assume the two repaired forms are complete grammar. Catalogue
+what actually occurs (name alone in action, age before/after name, parenthetical alias, quoted nickname,
+NAME (30s), NAME — description, NAME - description, THE WOMAN later identified as..., YOUNG/OLDER NAME,
+aliases, non-human naming, group identities, voice-only, off-screen). DO NOT IMPLEMENT SUPPORT YET.
+
+§11 PERSON VS SPEAKING DEVICE — investigate whether the ontology needs a broader distinction between CHARACTER
+and STORY ENTITY CAPABLE OF SPEECH. Gather evidence; do not automatically repair; the property hypothesis
+(CAN_SPEAK / CAN_ACT / CAN_KNOW / CAN_POSSESS / CAN_DECIDE / CAN_BE_AFFECTED) is a hypothesis only.
+
+§12 BASELINE BEFORE DOWNSTREAM REASONING — build an evidence-backed expected cast from the actual screenplay
+(never from memory of a known film); compare with MIND's cast; record false negatives, false positives,
+ambiguous cases, aliases, non-person speakers and silent characters. Diagnostic evidence, not product state.
+
+§13 WHOLE-MIND RUN — exercise existing surfaces unchanged; record CORRECT_INPUT / POLLUTED_INPUT /
+EMPTY_INPUT / UNAVAILABLE / UNKNOWN / FUNCTIONAL / FAILED. The key experiment is whether representation errors
+propagate.
+
+§14 NO REASONING REPAIR — a reasoning defect with correct input is a NEW_FINDING; with wrong input it is
+propagation. A correct UNKNOWN is not a failure.
+
+§15 GENERALISATION MUTATION CAMPAIGN — derive mutations from the INDEPENDENT screenplay, not only the Captain
+Commander set. Each must attack a property genuinely observed in it.
+
+§16 OVERFIT TEST — explicitly search the repaired logic for assumptions specific to CAPTAIN COMMANDER, LION,
+MILO, LILA, PIP, NOVA, PROFESSOR HOO, MYSTERY AGENCY, "A SIGN READS", or the first screenplay's exact
+punctuation. No hardcoded semantic dependence is acceptable. Also test structural overfit: comma placement,
+description style, word count, capitalization, whitespace, scene position.
+
+§17 FALSE POSITIVE CAMPAIGN — attack character inflation via signs, posters, screens, headlines, book titles,
+texts, displays, sound effects, captions, chapter headings, superimposed text, vehicle/building/organisation
+names. The aim is that ambiguity REMAINS ambiguity rather than silently becoming cast truth.
+
+§18 FALSE NEGATIVE CAMPAIGN — attack character loss: silent characters, brief appearances, non-humans,
+unnamed-but-described people, aliases, characters introduced without dialogue, late speakers, voice-over,
+off-screen voice, groups, referenced-only characters, characters acting before first dialogue.
+
+§19 UNPARSED VISIBILITY — anything not confidently classified must remain visible; record scene, span, reason,
+candidate interpretation, downstream effect. Do not force classification to reduce the unparsed count.
+
+§20 FORMAT STRESS — catalogue without repairing: slugline conventions, scene numbering, nested action, dual
+dialogue, continued dialogue, V.O., O.S., montage, series of shots, intercut, flashback, dream, super/title
+text, lyrics, foreign language, phone/screen text, nonstandard capitalization, em-dash, ellipses, unicode,
+multiple spaces, tabs, page-break artifacts. Separate VALID_UNSUPPORTED_FORMAT from MALFORMED_INPUT.
+
+§21 CLAIM MATRIX — evaluate generalisation, silent characters, dialogue-independent introductions, signage
+exclusion, phantom rate, alias distinguishability, unparsed visibility, reasoning honesty, and ontology
+sufficiency. Status: PROVEN_FOR_THIS_ARTIFACT / REFUTED / PARTIAL / NOT_REACHED / AMBIGUOUS.
+
+§22 FINDING CLASSIFICATION — GENERALISATION_FAILURE, OVERFIT, CHARACTER_FALSE_NEGATIVE,
+CHARACTER_FALSE_POSITIVE, INTRODUCTION_PATTERN_GAP, DISPLAY_CONTEXT_FAILURE, ALIAS_RESOLUTION_GAP,
+ENTITY_ONTOLOGY_GAP, UNPARSED_VISIBILITY_DEFECT, FORMAT_SUPPORT_GAP, PROVENANCE_DEFECT, REASONING_DEFECT,
+TEST_HARNESS_DEFECT, SOURCE_AMBIGUITY, UNKNOWN. Do not call every difference a bug.
+
+§23 REPAIR PROHIBITION — core product repair is NOT authorized. Harness-only repairs may occur if required to
+observe the specimen: classify, record, separate commit, prove no product semantics change. A real product
+defect must be reproduced, classified and captured — not repaired. MU-REALFILM-REPAIR-02 may be authorized
+after adjudication.
+
+§24 REPRODUCIBILITY — record commit, tree, branch, directive hash, screenplay hash, provenance, commands,
+configuration, runtime, normalization, tests, mutations, outputs, findings, claim matrix, artifact hashes. Do
+not promise stable opaque entity IDs. Reproducibility means materially equivalent semantic results.
+
+§25 EVIDENCE PACKAGE — directive and hash, start-state census, input provenance, screenplay hash, format
+census, character reference census, representation census, false-positive and false-negative reports, new
+introduction-pattern catalogue, whole-MIND atlas, mutation report, claim matrix, finding register,
+limitations, reproducibility manifest, final report. Respect screenplay permissions; bind by hash if it cannot
+be redistributed.
+
+§26 SUCCESS CRITERIA — success is a truthful answer about generalisation. Outcome A: the repair generalises.
+B: it partially generalises and exposes new gaps. C: it overfits badly and must be redesigned. All three are
+valuable. A programme is not successful because every test is green; it is successful because reality has been
+measured honestly.
+
+§27 REQUIRED FINAL QUESTIONS — was the screenplay genuinely independent; did ingestion succeed; did the
+repaired definition generalise; were silent characters represented; were phantoms introduced; were signs/title
+cards/sound effects misclassified; which new introduction formats appeared; did the parser overfit punctuation
+or formatting; did unparsed visibility remain honest; did downstream reasoning remain correct when
+representation was correct; did new reasoning defects appear; is the story-entity ontology sufficient; is
+MU-REALFILM-REPAIR-02 required; can MIND make a broader real-screenplay claim.
+
+§28 CLAIM CEILINGS — one independent screenplay does NOT prove all formats, industry compatibility, all
+Fountain variants, all Final Draft structures, all styles, languages, genres, production readiness or
+independent assurance. Strongest likely claim: the repaired character-representation model generalised across
+the original Captain Commander artifact and ONE independently authored screenplay under the tested formats and
+conditions.
+
+§29 STOP CONDITIONS — stop if no genuinely independent authorized screenplay exists; rights prohibit the
+experiment; the repaired candidate cannot be identified; the frozen specimen would need modification; running
+requires inventing infrastructure; a product repair becomes necessary; evidence contradicts provenance; or the
+diagnostic completes. At a stop gate, ask for ONE precise Founder decision.
+
+§30 FINAL PROGRAMME LAW — DO NOT TEACH THE SCREENPLAY TO FIT MIND. DO NOT TEACH MIND TO FIT THE SCREENPLAY
+DURING THE TEST. LET THE INDEPENDENT AUTHOR'S FORMATTING ATTACK THE REPAIR. LOOK FOR OVERFIT. LOOK FOR
+PHANTOMS. LOOK FOR MISSING CHARACTERS. LOOK FOR NEW GRAMMAR. PRESERVE UNKNOWN. PRESERVE THE SOURCE. PRESERVE
+THE FROZEN HISTORY. MEASURE FIRST. REPAIR LATER.
+THE FIRST FILM FOUND THE BUG. THE SECOND FILM TESTS WHETHER WE ACTUALLY FIXED THE IDEA.

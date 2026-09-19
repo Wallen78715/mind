@@ -1,0 +1,114 @@
+{
+ "programme": "MU-REALFILM-02",
+ "classification": "INDEPENDENT GENERALISATION TEST \u2014 NOT REPAIR-FIRST",
+ "status": "STOPPED AT \u00a74 INPUT GATE \u2014 INDEPENDENT SCREENPLAY INPUT REQUIRED",
+ "directive": {
+  "path": "mind_universe/directives/MU-REALFILM-02-DIRECTIVE.txt",
+  "sha256": "f4be87f2cec840dcfe7023404a61578c5033c0352fce8485f41e2a789d1d7347"
+ },
+ "\u00a73_recorded": [
+  "success does not prove universal screenplay support",
+  "failure does not automatically invalidate the prior repair",
+  "all failures require classification before product changes"
+ ],
+ "start_state": {
+  "branch": "mu-realfilm-02",
+  "head": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
+  "repair_candidate": "47f41a4",
+  "frozen_MU_FINAL_01": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
+  "protected_refs": {
+   "mu-mega-final-01-builder-candidate": "0358d58",
+   "mind-final-closure-candidate": "332f096",
+   "mu-workstation-11-candidate": "21d4ba1"
+  },
+  "tests": 1361,
+  "mutants": 441,
+  "product_files_changed_by_repair": 3
+ },
+ "\u00a74_input_gate": {
+  "result": "NO GENUINELY INDEPENDENT AUTHORIZED SCREENPLAY EXISTS",
+  "candidates_found_and_why_each_is_disqualified": [
+   {
+    "file": "mega/realfilm/input/missing_roar_RAW.fountain",
+    "why": "the Captain Commander screenplay \u2014 explicitly disallowed by \u00a74 as the artifact the repair was built against"
+   },
+   {
+    "file": "rehearsal/fixtures/adversary.fountain",
+    "why": "synthetic fixture written by the builder"
+   },
+   {
+    "file": "rehearsal/fixtures/adversary_rev2.fountain",
+    "why": "synthetic fixture written by the builder"
+   },
+   {
+    "file": "/mnt/user-data/outputs/harbour.fountain",
+    "why": "synthetic fixture written by the builder"
+   }
+  ],
+  "uploads_present": "three .docx directives and one repository archive \u2014 no screenplay",
+  "independence_not_manufactured": true
+ },
+ "\u00a716_overfit_inspection": {
+  "note": "CODE INSPECTION, explicitly NOT generalisation evidence; synthetic probes used only to test whether the repair hardcodes anything",
+  "semantic_hardcoding": "NONE \u2014 the only occurrences of CAPTAIN/COMMANDER/NOVA/HOO in ingest.py are in two explanatory comments (lines 52, 266); zero occurrences of LION, MILO, LILA, PIP, MYSTERY AGENCY, MOONBERRY, ROAR",
+  "display_rule_is_general": "a vocabulary of 15 display nouns x 10 verbs, not the literal string 'A sign reads'",
+  "structural_probes": "12/12 detected across varied styles: no age, single-word description, extra whitespace, hyphenated and apostrophe names, four-word names, long descriptions, description ending in a period, lowercase continuation, and two appositive shapes",
+  "verdict": "NO SEMANTIC OVERFIT AND NO STRUCTURAL OVERFIT DETECTED on these probes"
+ },
+ "findings_found_before_the_screenplay_arrived": [
+  {
+   "id": "RF2-F1",
+   "title": "Display vocabulary is incomplete: 'a book titled:' is not recognised",
+   "class": "DISPLAY_CONTEXT_FAILURE",
+   "evidence": "'She lifts a book titled:' followed by 'THE LONG WINTER / BY A. HALE.' produced a character named THE LONG WINTER",
+   "cause": "neither the noun 'book' nor the verb 'titled' is in DISPLAY_INTRO_RE",
+   "severity": "MEDIUM \u2014 the display rule is general in shape but its vocabulary is drawn from one screenplay",
+   "repaired": false,
+   "note": "\u00a723 prohibits repair; recorded for MU-REALFILM-REPAIR-02"
+  },
+  {
+   "id": "RF2-F2",
+   "title": "A multi-line sound effect with no display context becomes a character",
+   "class": "CHARACTER_FALSE_POSITIVE",
+   "evidence": "'THUD THUD / THUD.' after 'He knocks.' produced a character named THUD THUD",
+   "cause": "the first screenplay's sound effects (SQUEAK. ROAR. ACHOO.) were all SINGLE lines followed by a blank, so they never reached the cue branch. A MULTI-LINE all-caps block with no display introduction is structurally identical to cue + dialogue, and the repair never faced one.",
+   "severity": "MEDIUM-HIGH \u2014 this is the closest thing to overfit found: not overfit to names or punctuation, but to the SHAPE of the first film's sound effects",
+   "repaired": false,
+   "note": "\u00a723 prohibits repair; recorded for MU-REALFILM-REPAIR-02"
+  }
+ ],
+ "what_is_needed_to_proceed": {
+  "required": "ONE screenplay not authored for this test and not written by the builder",
+  "acceptable_classes": [
+   "PREEXISTING_INDEPENDENT (written before MU-REALFILM-01)",
+   "INDEPENDENT_COLLABORATOR (someone who has not seen the repair or its tests)",
+   "PUBLIC_DOMAIN",
+   "LICENSED_EXTERNAL",
+   "FOUNDER_AUTHORED_PREEXISTING"
+  ],
+  "formats": [
+   ".fountain (preferred)",
+   ".fdx",
+   ".txt containing Fountain"
+  ],
+  "not_supported": [
+   ".pdf",
+   ".docx",
+   ".celtx",
+   "scanned images"
+  ],
+  "delivery": "place the file in /mnt/user-data/uploads \u2014 a FILE this time, so its hash can be verified against an original",
+  "must_state": [
+   "who wrote it and roughly when",
+   "whether it predates MU-REALFILM-01",
+   "whether the author had any knowledge of MIND or these tests",
+   "rights and who may see it",
+   "complete or partial"
+  ],
+  "explicitly_unacceptable": [
+   "a rewritten Captain Commander",
+   "anything I write",
+   "anything written to pass these tests"
+  ]
+ }
+}
