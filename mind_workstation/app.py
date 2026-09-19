@@ -237,6 +237,7 @@ def create_app(workstation_home=None):
         timeline = q.knowledge_timeline(P, character_id)
         from mind_universe import character_mind as _cm
         return render_template("character_detail.html", project=rec, profile=profile, timeline=timeline,
+                               why=q.why_character(P, character_id),
                                arc=q.character_arc_view(P, character_id),
                                enterable_dimensions=[d for d in _cm.ARC_DIMENSIONS if d != "KNOWLEDGE"])
 

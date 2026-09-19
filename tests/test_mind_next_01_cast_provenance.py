@@ -110,3 +110,109 @@ class LastBeachCastProvenanceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------------------------------------------
+# Slice 2 — the evidence reaches the operator: workstation character page and CLI (§019)
+# ---------------------------------------------------------------------------------------------------
+import io
+import json
+import re
+import shutil
+import subprocess
+import sys
+
+from mind_workstation.app import create_app
+from mind_workstation import queries as q
+
+SCRIPT = (b"INT. CLUBHOUSE - DAY\n\nCAPTAIN COMMANDER, the lion, watches the door.\n\n"
+          b"MARA QUINN, 40s, aka \"THE QUEEN\", waits.\n\nTHE QUEEN\nQuiet.\n\nCHILD\nCaptain!\n")
+
+
+class WhyCharacterSurfaceTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="mu-next01-ws-")
+        self.app = create_app(workstation_home=self.tmp)
+        self.c = self.app.test_client()
+        r = self.c.post("/projects/new", data={"name": "p", "screenplay": (io.BytesIO(SCRIPT), "p.fountain")},
+                        content_type="multipart/form-data")
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+        page = self.c.get("/projects/%s/characters" % self.pid).data.decode()
+        self.ids = {name: cid for cid, name in re.findall(r'/characters/(ent_[a-f0-9]+)">([^<]+)<', page)}
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _platform(self):
+        # the repository's own idiom (tests/test_mu_workstation_app.py): registry record -> MindPlatform
+        from mind_universe.platform import MindPlatform
+        from mind_workstation.projects import ProjectRegistry
+        rec = ProjectRegistry().get(self.pid)
+        return MindPlatform(rec["runtime_root"], rec["project_id"])
+
+    def _card(self, name):
+        d = self.c.get("/projects/%s/characters/%s" % (self.pid, self.ids[name])).data.decode()
+        m = re.search(r'id="why-character">(.*?)</div>', d, re.S)
+        self.assertIsNotNone(m, "the page has no why-character card")
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1))).replace("&#39;", "'").replace("&#34;", '"')
+
+    def test_a_silent_character_page_says_introduced_and_never_cue(self):
+        card = self._card("CAPTAIN COMMANDER")
+        self.assertIn("introduced in S1 at line 3 (INTRO_LINE_INITIAL", card)
+        self.assertNotIn("cue", card)
+        self.assertIn("nothing inferred on this page", card)
+
+    def test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence(self):
+        card = self._card("MARA QUINN")
+        self.assertIn("Also answers to:", card)
+        self.assertIn("THE QUEEN NICKNAME", card)
+        self.assertIn("'THE QUEEN' resolved to 'MARA QUINN' as NICKNAME of the introduction in S1 at line 5", card)
+
+    def test_a_cue_only_character_page_has_no_alias_section_and_no_invented_introduction(self):
+        card = self._card("CHILD")
+        self.assertIn("character cue in S1 at line 10", card)
+        self.assertNotIn("introduced", card)
+        self.assertNotIn("Also answers to", card)
+
+    def test_the_card_reads_the_persisted_entity_not_the_ingest_report(self):
+        # the query is a pure read of the Universe; the transient report is long gone by page time
+        P = self._platform()
+        why = q.why_character(P, self.ids["MARA QUINN"])
+        self.assertEqual(why["truth"], "OBSERVATION")
+        self.assertEqual(why["derivation"], P.universe.entity(self.ids["MARA QUINN"])["provenance"]["derivation"])
+        self.assertEqual(why["aliases"][0]["kind"], "NICKNAME")
+        self.assertEqual(why["source"]["source_type"], "SCREENPLAY")
+
+    def test_an_entity_without_recorded_evidence_says_unrecorded_rather_than_inventing(self):
+        P = self._platform()
+        ents = P.universe._load("entities")
+        cid = self.ids["CHILD"]
+        ents[cid]["provenance"].pop("derivation", None)           # simulate an entity persisted before this programme
+        ents[cid]["aliases"] = ["KID"]                              # an alias with no kind and no evidence recorded
+        P.universe._save("entities", ents)
+        why = q.why_character(P, cid)
+        self.assertEqual(why["derivation"], "UNRECORDED")
+        self.assertEqual(why["aliases"], [{"alias": "KID", "kind": "UNRECORDED", "evidence": None}])
+        card = self._card("CHILD")
+        self.assertIn("UNRECORDED", card)
+        self.assertIn("no evidence recorded for this alias", card)
+
+
+class WhyCharacterCLITests(unittest.TestCase):
+    def test_characters_report_carries_derivation_and_alias_evidence(self):
+        root = tempfile.mkdtemp(prefix="mu-next01-cli-")
+        cli = lambda *a: subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "..", "scripts", "mu_cli.py"), *a],
+                                        capture_output=True, text=True, check=True).stdout
+        cli("init", "--root", root, "--universe", "u")
+        path = os.path.join(root, "s.fountain")
+        with open(path, "w") as f:
+            f.write("INT. ROOM - DAY\n\nCAPTAIN COMMANDER, the lion, watches.\n\nQUINN\nQuiet.\n\nMARA QUINN, 40s, waits.\n")
+        cli("ingest", "--root", root, "--universe", "u", "--file", path)
+        out = json.loads(cli("report", "--root", root, "--universe", "u", "--kind", "characters"))
+        by = {c["display_name"]: c for c in out["characters"]}
+        self.assertEqual(out["truth"], "OBSERVATION")
+        self.assertIn("introduced in S1 at line 3", by["CAPTAIN COMMANDER"]["derivation"])
+        self.assertNotIn("cue", by["CAPTAIN COMMANDER"]["derivation"])
+        self.assertEqual(by["MARA QUINN"]["alias_kinds"], {"QUINN": "NAME_VARIANT"})
+        self.assertIn("as NAME_VARIANT of the introduction in S1 at line 8", by["MARA QUINN"]["alias_evidence"]["QUINN"])
+        shutil.rmtree(root, ignore_errors=True)

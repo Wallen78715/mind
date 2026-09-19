@@ -5,6 +5,20 @@
 <p class="muted"><a href="{{ url_for('characters', project_id=project.project_id) }}">&larr; Characters</a></p>
 <h1>{{ profile.name }}</h1>
 
+<h2>Why is {{ profile.name }} a character?</h2>
+<div class="card" id="why-character">
+  <p>{{ why.derivation }}</p>
+  {% if why.aliases %}
+  <p class="muted" style="margin-top:8px">Also answers to:</p>
+  <ul style="margin:4px 0 0 18px">
+    {% for al in why.aliases %}
+    <li><strong>{{ al.alias }}</strong> <span class="pill">{{ al.kind }}</span>{% if al.evidence %} &mdash; {{ al.evidence }}{% else %} <span class="muted">(no evidence recorded for this alias)</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <p class="muted" style="margin-top:8px">Read from the persisted entity ({{ why.source.source_type }} {{ why.source.source_id }} @ {{ why.source.source_version }}); nothing inferred on this page.</p>
+</div>
+
 <h2>Appears in</h2>
 <div class="card">
   {% if profile.appears_in %}

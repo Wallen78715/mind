@@ -1145,6 +1145,19 @@ MIND_NEXT_01_MUTATIONS = [
      "        if evidence:   # MIND-NEXT-01: why this alias resolves here, in the caller's words; additive, no authority\n            e.setdefault(\"alias_evidence\", {})[alias] = evidence",
      "        if False:\n            e.setdefault(\"alias_evidence\", {})[alias] = evidence",
      "ALIAS_EVIDENCE_LOST[test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction]"),
+    # slice 2 — the evidence reaches the operator
+    ("mn1_why_query_invents_a_derivation", "mind_workstation/queries.py",
+     "            \"derivation\": prov.get(\"derivation\") or \"UNRECORDED\",",
+     "            \"derivation\": \"character cue in S1\",",
+     "WHY_PAGE_INVENTS_EVIDENCE[test_a_silent_character_page_says_introduced_and_never_cue]"),
+    ("mn1_why_query_drops_alias_evidence", "mind_workstation/queries.py",
+     "                \"evidence\": (ent.get(\"alias_evidence\") or {}).get(a)} for a in ent.get(\"aliases\", [])]",
+     "                \"evidence\": None} for a in ent.get(\"aliases\", [])]",
+     "WHY_PAGE_HIDES_ALIAS_EVIDENCE[test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence]"),
+    ("mn1_cli_report_drops_derivation", "scripts/mu_cli.py",
+     "                                \"derivation\": (e.get(\"provenance\") or {}).get(\"derivation\"),          # MIND-NEXT-01 slice 2",
+     "                                \"derivation\": None,",
+     "CLI_HIDES_DERIVATION[test_characters_report_carries_derivation_and_alias_evidence]"),
 ]
 
 EVR_MUTATIONS = [

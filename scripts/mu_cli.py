@@ -100,7 +100,10 @@ def cmd_report(a):
                             "truth": s["truth"], "ownership": s["ownership"]} for s in scenes], "truth": "DERIVED_VIEW"}
     if kind == "characters":
         ents = [e for e in S["u"]._load("entities").values() if e["kind"] == "CHARACTER"]
-        return {"characters": [{"entity_id": e["entity_id"], "display_name": e["display_name"], "aliases": e["aliases"]} for e in ents],
+        return {"characters": [{"entity_id": e["entity_id"], "display_name": e["display_name"], "aliases": e["aliases"],
+                                "derivation": (e.get("provenance") or {}).get("derivation"),          # MIND-NEXT-01 slice 2
+                                "alias_kinds": e.get("alias_kinds") or {}, "alias_evidence": e.get("alias_evidence") or {}}
+                               for e in ents],
                 "truth": "OBSERVATION"}
     if kind == "lines":
         lines = sorted(S["c"]._load("dialogue").values(), key=lambda l: (l["screen_order"], l["recorded_at"]))

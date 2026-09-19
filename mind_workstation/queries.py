@@ -86,6 +86,22 @@ def character_profile(P, character_id):
             "stale_count": sum(1 for k in knowledge if k["stale"])}
 
 
+def why_character(P, character_id):
+    """MIND-NEXT-01 slice 2 (§019 WHY MIND THINKS THIS, for the cast itself): the persisted evidence that made this
+    entity a character — read from the Universe, never from a transient ingest report, never inferred here.
+    Returns OBSERVATION: the derivation exactly as persisted at creation, each alias with its kind and the evidence
+    it resolved through, and the source the evidence came from."""
+    ent = P.universe.entity(character_id)
+    prov = ent.get("provenance") or {}
+    aliases = [{"alias": a, "kind": (ent.get("alias_kinds") or {}).get(a, "UNRECORDED"),
+                "evidence": (ent.get("alias_evidence") or {}).get(a)} for a in ent.get("aliases", [])]
+    return {"id": character_id, "name": ent["display_name"],
+            "derivation": prov.get("derivation") or "UNRECORDED",
+            "source": {"source_id": prov.get("source_id"), "source_type": prov.get("source_type"),
+                       "source_version": (prov.get("source_version") or "")[:12] or None},
+            "aliases": aliases, "truth": "OBSERVATION"}
+
+
 def knowledge_timeline(P, character_id):
     """§018: for each anchored scene in STORY order, this character's state on each proposition they ever have a
     stance on, listing only the moments where that state CHANGES (a real transition), so the timeline reads as
