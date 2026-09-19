@@ -1,0 +1,94 @@
+{
+ "programme": "MU-REALFILM-01",
+ "specimen_under_test": {
+  "candidate_sha": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
+  "candidate_tag": "mind-internal-complete-01-candidate",
+  "tag_target_verified": true,
+  "product_files_modified_by_this_programme": 0,
+  "statement": "the specimen was READ, never written. MU-FINAL-01 remains immutable."
+ },
+ "programme_line": {
+  "branch": "mu-realfilm-01",
+  "head": "c9f1e9aee0040d83699e9406233ae824d81989d8",
+  "tree": "af425597d0bc9407328516f7378e15314056b23f",
+  "commits": 4,
+  "worktree_clean": true
+ },
+ "directive": {
+  "path": "mind_universe/directives/MU-REALFILM-01-DIRECTIVE.txt",
+  "sha256": "4ed7146451a167c6f61f992dcb284b69228b544b84103644a34da27175515b46"
+ },
+ "screenplay": {
+  "path": "mega/realfilm/input/missing_roar_RAW.fountain",
+  "sha256": "54e4c071224ffa83a45dea5a29fe3fd1f47974250e585eac8c20cf3fceba986e",
+  "bytes": 12557,
+  "normalized_hash": "NONE \u2014 no normalization was applied; the raw input was used throughout",
+  "input_transform": "TRANSCRIPTION from conversation text to file. Declared under \u00a78. Not byte-verifiable against an original because no file was uploaded; typographic apostrophes may differ."
+ },
+ "procedure": [
+  "1. POST /projects/new with the raw .fountain via the product path a filmmaker uses",
+  "2. Stage A: read every surface with NOTHING entered (measures honest emptiness)",
+  "3. Stage B: anchor scenes (CONTINUOUS scenes share a story time), record the knowledge/secret/marks the    screenplay states, then read every surface again",
+  "4. \u00a728: apply 10 cinematic mutations to the screenplay text; rebuild and compare against the baseline",
+  "5. RFM-03 re-run as a DRAFT IMPORT into the existing project to exercise carry-forward"
+ ],
+ "determinism_note": "entity ids are NOT stable across ingests (a known MU-FINAL-01 limitation), so a re-run reproduces the same COUNTS, verdicts and classifications but not the same ids.",
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v37-x86_64-with-glibc2.39",
+  "model_provider": "NOT_CONFIGURED",
+  "hollywood_zero": "NOT_CONNECTED",
+  "captain_write": "FORBIDDEN",
+  "network_calls": "none"
+ },
+ "artifacts": {
+  "MU_REALFILM_01_BASELINE_CENSUS.json": {
+   "bytes": 3170,
+   "sha256": "1373b1c72bb7714addef23ade33d5e43defe5a5d0b6573ee09b3687dd7b49953"
+  },
+  "MU_REALFILM_01_CLAIM_MATRIX.json": {
+   "bytes": 5433,
+   "sha256": "c5c031dc0937ee79cb9e3d3473e9748e99519c35ebf5a9252958ea5e7a323792"
+  },
+  "MU_REALFILM_01_COGNITIVE_ATLAS.json": {
+   "bytes": 4453,
+   "sha256": "92a660d02387e8150d6380408231a7f137e9dae040c818bca705549139a0119b"
+  },
+  "MU_REALFILM_01_MUTATION_CAMPAIGN.json": {
+   "bytes": 15352,
+   "sha256": "d18e8ac319bae3acc430ddcb58728a0584c3b9cdf6734dca5edf4201be002336"
+  },
+  "MU_REALFILM_01_PROGRAMME_REGISTER.json": {
+   "bytes": 3829,
+   "sha256": "533548a2ea59216210284c89cd15d873bf886a27fa19dd25f9f668390392ac22"
+  },
+  "MU_REALFILM_01_SCREENPLAY_MANIFEST.json": {
+   "bytes": 3614,
+   "sha256": "b360eceaba763499b48b2b676a1dbda978483c0346e4d5249a3e6f8f846f374a"
+  },
+  "firstpass/MU_REALFILM_01_FIRST_PASS_FINDINGS.json": {
+   "bytes": 7721,
+   "sha256": "02c5ec12f8901fca96527d00b18e9618cb4b58df935ceac4ab50cd0bd74fdaa1"
+  },
+  "firstpass/MU_REALFILM_01_FIRST_PASS_RAW.txt": {
+   "bytes": 3624,
+   "sha256": "c6862b1d0a0fa2843c42fb62f9c0b7cc8490a6462d4f58ed2416ffe1ee4c2571"
+  },
+  "firstpass/stageA.txt": {
+   "bytes": 880,
+   "sha256": "4244fcb37a78cca796e74944d191519bd264fdb64d2dd77498652963ebeb2072"
+  },
+  "firstpass/stageB.txt": {
+   "bytes": 2709,
+   "sha256": "f370aa75f0481c0769b9f0a776a7a5ec598559fa5ce75095ac22c347ed85297b"
+  },
+  "input/missing_roar_RAW.fountain": {
+   "bytes": 12557,
+   "sha256": "54e4c071224ffa83a45dea5a29fe3fd1f47974250e585eac8c20cf3fceba986e"
+  },
+  "mind_universe/directives/MU-REALFILM-01-DIRECTIVE.txt": {
+   "bytes": 10988,
+   "sha256": "4ed7146451a167c6f61f992dcb284b69228b544b84103644a34da27175515b46"
+  }
+ }
+}
