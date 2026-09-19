@@ -82,6 +82,19 @@ class ProjectRegistry:
         self._save(data)
         return dict(rec)
 
+    def record_ingest_observations(self, project_id, entry):
+        """MIND-NEXT-01 slice 3: keep what the screenplay ingest observed but did NOT turn into canon — the
+        all-caps blocks it declined to treat as speakers (with the parser's own reason) and the text it
+        classified as signage — so the operator can see them after the transient report is gone. Workstation
+        bookkeeping, OBSERVATION, never canon; replaced whole on every import so it always describes the
+        current source version."""
+        data = self._load()
+        if project_id not in data:
+            raise ProjectError("no such project: %r" % project_id)
+        data[project_id]["ingest_observations"] = entry
+        self._save(data)
+        return dict(entry)
+
     def record_shotlist(self, project_id, entry):
         """Record a shot-list import against the project (workstation bookkeeping, never canon). The shots
         themselves live in the camera engine; this keeps what was imported, what was refused and which

@@ -610,7 +610,9 @@ class FountainIngestor:
                   "transitions": len(parsed["transitions"]), "title_page": parsed["title_page"],
                   "story_time": "UNKNOWN for every scene (a script gives screen order, not story time)",
                   "supersession": supersession, "truth": "OBSERVATION", "promoted": [],
-                  "name_aliases_applied": []}
+                  "name_aliases_applied": [],
+                  # MIND-NEXT-01 slice 3: signage classified at parse time is an observation too; report it
+                  "display_text": [{"line": d["line"], "text": d["text"]} for d in parsed.get("display_text", [])]}
         # MU-REALFILM-REPAIR-02 §004: computed once, over every scene's introductions, BEFORE any
         # entity is created -- so it applies identically whether the short cue or the full
         # introduction happens to appear first in screen order (both reduce to the same canonical

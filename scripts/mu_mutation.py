@@ -1158,6 +1158,19 @@ MIND_NEXT_01_MUTATIONS = [
      "                                \"derivation\": (e.get(\"provenance\") or {}).get(\"derivation\"),          # MIND-NEXT-01 slice 2",
      "                                \"derivation\": None,",
      "CLI_HIDES_DERIVATION[test_characters_report_carries_derivation_and_alias_evidence]"),
+    # slice 3 — what ingest saw but did not make canon reaches the operator
+    ("mn1_report_drops_display_text", "mind_universe/ingest.py",
+     "                  \"display_text\": [{\"line\": d[\"line\"], \"text\": d[\"text\"]} for d in parsed.get(\"display_text\", [])]}",
+     "                  \"display_text\": []}",
+     "SIGNAGE_INVISIBLE_IN_REPORT[test_the_report_now_carries_display_text]"),
+    ("mn1_observations_not_recorded", "mind_workstation/app.py",
+     "        registry.record_ingest_observations(rec[\"project_id\"], _ingest_observations(report))\n        return redirect(url_for(\"project_home\", project_id=rec[\"project_id\"]))",
+     "        return redirect(url_for(\"project_home\", project_id=rec[\"project_id\"]))",
+     "OBSERVATIONS_DISCARDED_AT_IMPORT[test_demoted_blocks_are_shown_with_the_parsers_own_reason]"),
+    ("mn1_observations_lose_the_reason", "mind_workstation/app.py",
+     "            \"unparsed\": sorted(({\"line\": u.get(\"line\"), \"text\": u.get(\"text\"), \"reason\": u.get(\"reason\")} for u in report.get(\"unparsed\", [])),",
+     "            \"unparsed\": sorted(({\"line\": u.get(\"line\"), \"text\": u.get(\"text\"), \"reason\": \"\"} for u in report.get(\"unparsed\", [])),",
+     "PARSER_REASON_DROPPED[test_demoted_blocks_are_shown_with_the_parsers_own_reason]"),
 ]
 
 EVR_MUTATIONS = [
@@ -1348,8 +1361,8 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
      "        except Exception as e:   # the canonical ingestor's own refusal, shown truthfully — never \"something went wrong\"\n            return render_template(\"error.html\", title=\"Import refused\", detail=\"%s: %s\" % (type(e).__name__, e)), 422",
      "        except Exception as e:\n            return render_template(\"error.html\", title=\"Import refused\", detail=\"something went wrong\"), 422", "TRUTHFUL_ERROR_SUPPRESSED"),
     ("ws_non_utf8_silently_replaced", "mind_workstation/app.py",
-     "                P.ingest(raw.decode(\"utf-8\", errors=\"strict\"), name=f.filename)",
-     "                P.ingest(raw.decode(\"utf-8\", errors=\"replace\"), name=f.filename)", "SILENT_CORRUPTION_ACCEPTED"),
+     "                report = P.ingest(raw.decode(\"utf-8\", errors=\"strict\"), name=f.filename)",
+     "                report = P.ingest(raw.decode(\"utf-8\", errors=\"replace\"), name=f.filename)", "SILENT_CORRUPTION_ACCEPTED"),
     ("ws_scene_desk_shows_every_scenes_dialogue", "mind_workstation/app.py",
      "        lines = sorted((l for l in P.character._load(\"dialogue\").values() if l[\"scene_ref\"] == scene_ref),",
      "        lines = sorted((l for l in P.character._load(\"dialogue\").values() if True),", "WRONG_SCENE_SCOPE"),

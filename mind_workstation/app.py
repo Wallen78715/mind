@@ -57,6 +57,17 @@ def _scene_count_guard(raw_bytes, is_fdx):
     return None
 
 
+def _ingest_observations(report):
+    """What ingest saw and deliberately did not make canon (MIND-NEXT-01 slice 3). Copied verbatim from the
+    ingestor's own report — reasons are the parser's words, not the workstation's."""
+    return {"source_version": (report.get("source") or {}).get("source_version"),
+            "unparsed": sorted(({"line": u.get("line"), "text": u.get("text"), "reason": u.get("reason")} for u in report.get("unparsed", [])),
+                               key=lambda x: (x["line"] is None, x["line"] or 0)),
+            "display_text": sorted(({"line": d.get("line"), "text": d.get("text")} for d in report.get("display_text", [])),
+                                   key=lambda x: (x["line"] is None, x["line"] or 0)),
+            "truth": "OBSERVATION"}
+
+
 def _operator_evidence(P, reason):
     """Evidence + provenance for something the OPERATOR records through the workstation.
 
@@ -120,14 +131,15 @@ def create_app(workstation_home=None):
             return render_template("error.html", title=guard[0], detail=guard[1]), 413
         try:
             if fmt == "finaldraft":
-                P.ingest(raw, fmt="finaldraft", name=f.filename)
+                report = P.ingest(raw, fmt="finaldraft", name=f.filename)
             else:
-                P.ingest(raw.decode("utf-8", errors="strict"), name=f.filename)
+                report = P.ingest(raw.decode("utf-8", errors="strict"), name=f.filename)
         except UnicodeDecodeError as e:
             return render_template("error.html", title="Could not read this file as text",
                                    detail="%s: %s" % (type(e).__name__, e)), 400
         except Exception as e:   # the canonical ingestor's own refusal, shown truthfully — never "something went wrong"
             return render_template("error.html", title="Import refused", detail="%s: %s" % (type(e).__name__, e)), 422
+        registry.record_ingest_observations(rec["project_id"], _ingest_observations(report))
         return redirect(url_for("project_home", project_id=rec["project_id"]))
 
     @app.get("/projects/<project_id>")
@@ -142,6 +154,7 @@ def create_app(workstation_home=None):
         screenplay_sources = [s for s in P.evidence.sources()["sources"] if s["kind"] == "SCREENPLAY"]
         fingerprint = screenplay_sources[0]["sha256"] if screenplay_sources else None
         return render_template("project_home.html", project=rec, doctor=d, scene_count=len(scenes),
+                               observations=rec.get("ingest_observations"),
                                fingerprint=fingerprint, platform_version=PLATFORM_API_VERSION)
 
     @app.get("/projects/<project_id>/screenplay")
@@ -291,6 +304,7 @@ def create_app(workstation_home=None):
             return render_template("error.html", title="That is the same draft",
                                    detail="This file is byte-identical to the draft already loaded, so there is "
                                           "nothing to supersede and no analysis to carry forward."), 409
+        registry.record_ingest_observations(project_id, _ingest_observations(report))
         plan = draft_carry.plan_carry_forward(P, before)
         evidence_id = _draft_evidence(P)
         result = draft_carry.apply_carry_forward(P, plan, evidence_id) if evidence_id else {

@@ -21,6 +21,30 @@
   {% endif %}
 </div>
 
+<h2>What ingest saw but did not make canon</h2>
+<div class="card" id="ingest-observations">
+  {% if observations is none %}
+  <p class="muted">No ingest observations on record for this project (imported before they were kept).</p>
+  {% else %}
+  <p><span class="pill">{{ observations.unparsed|length }} not treated as speakers</span>
+     <span class="pill">{{ observations.display_text|length }} display text</span>
+     <span class="muted">for source version <code>{{ (observations.source_version or '')[:12] }}</code></span></p>
+  {% if observations.unparsed %}
+  <p class="muted" style="margin-top:8px">All-caps material the parser declined to treat as a speaker, with its own reason:</p>
+  <ul style="margin:4px 0 0 18px">
+    {% for u in observations.unparsed %}<li>line {{ u.line }}: <code>{{ u.text|replace('\n', ' / ') }}</code> &mdash; {{ u.reason }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if observations.display_text %}
+  <p class="muted" style="margin-top:8px">Text classified as signage / displayed, never a speaker:</p>
+  <ul style="margin:4px 0 0 18px">
+    {% for d in observations.display_text %}<li>line {{ d.line }}: <code>{{ d.text|replace('\n', ' / ') }}</code></li>{% endfor %}
+  </ul>
+  {% endif %}
+  <p class="muted" style="margin-top:8px">Recorded from the ingestor's own report at import; nothing here is canon and nothing was inferred.</p>
+  {% endif %}
+</div>
+
 <h2>What's connected</h2>
 <div class="card">
   <table>

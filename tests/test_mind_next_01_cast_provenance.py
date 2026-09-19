@@ -216,3 +216,87 @@ class WhyCharacterCLITests(unittest.TestCase):
         self.assertEqual(by["MARA QUINN"]["alias_kinds"], {"QUINN": "NAME_VARIANT"})
         self.assertIn("as NAME_VARIANT of the introduction in S1 at line 8", by["MARA QUINN"]["alias_evidence"]["QUINN"])
         shutil.rmtree(root, ignore_errors=True)
+
+
+# ---------------------------------------------------------------------------------------------------
+# Slice 3 — what ingest saw but did not make canon reaches the operator (demoted blocks, display text)
+# ---------------------------------------------------------------------------------------------------
+OBS_SCRIPT = (b"INT. ROOM - DAY\n\nA painted sign points toward the door:\n\nWELCOME HOME\nEVERYONE IS LATE\n\n"
+              b"Silence.\n\nTHUD THUD\nTHUD.\n\nGUARD\nHALT.\n\nWHUMMMP.\n\nNIA\nWe should go.\n")
+
+
+class IngestObservationsSurfaceTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="mu-next01-obs-")
+        self.app = create_app(workstation_home=self.tmp)
+        self.c = self.app.test_client()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _import(self, content, name="p"):
+        r = self.c.post("/projects/new", data={"name": name, "screenplay": (io.BytesIO(content), "p.fountain")},
+                        content_type="multipart/form-data")
+        return r.headers["Location"].rsplit("/", 1)[-1]
+
+    def _card(self, pid):
+        d = self.c.get("/projects/%s" % pid).data.decode()
+        m = re.search(r'id="ingest-observations">(.*?)</div>', d, re.S)
+        self.assertIsNotNone(m)
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1))).replace("&mdash;", "-")
+
+    def test_the_report_now_carries_display_text(self):
+        _, rep, _ = cast(OBS_SCRIPT.decode())
+        self.assertEqual([d["text"] for d in rep["display_text"]], ["WELCOME HOME\nEVERYONE IS LATE"])
+        self.assertEqual(rep["display_text"][0]["line"], 5)
+
+    def test_demoted_blocks_are_shown_with_the_parsers_own_reason(self):
+        card = self._card(self._import(OBS_SCRIPT))
+        self.assertIn("3 not treated as speakers", card)
+        self.assertIn("line 10: THUD THUD / THUD. - all-caps block with only all-caps lines after it", card)
+        self.assertIn("line 13: GUARD / HALT.", card)                      # REPAIR-03's accepted limitation, now visible
+        self.assertIn("line 16: WHUMMMP. - all-caps line with no dialogue after it", card)
+        self.assertIn("nothing here is canon and nothing was inferred", card)
+
+    def test_display_text_is_shown_as_signage_never_a_speaker(self):
+        card = self._card(self._import(OBS_SCRIPT))
+        self.assertIn("1 display text", card)
+        self.assertIn("line 5: WELCOME HOME / EVERYONE IS LATE", card)
+
+    def test_observations_are_in_line_order(self):
+        card = self._card(self._import(OBS_SCRIPT))
+        self.assertLess(card.index("line 10:"), card.index("line 13:"))
+        self.assertLess(card.index("line 13:"), card.index("line 16:"))
+
+    def test_observations_persist_in_the_registry_not_the_report(self):
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._import(OBS_SCRIPT)
+        rec = ProjectRegistry().get(pid)
+        obs = rec["ingest_observations"]
+        self.assertEqual(obs["truth"], "OBSERVATION")
+        self.assertEqual(len(obs["unparsed"]), 3)
+        self.assertEqual(len(obs["display_text"]), 1)
+        self.assertEqual(len(obs["source_version"]), 64)
+
+    def test_a_clean_screenplay_records_zero_observations_not_nothing(self):
+        card = self._card(self._import(b"INT. ROOM - DAY\n\nNIA\nWe should go.\n"))
+        self.assertIn("0 not treated as speakers", card)
+        self.assertIn("0 display text", card)
+
+    def test_a_project_imported_before_this_programme_says_so(self):
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._import(OBS_SCRIPT)
+        reg = ProjectRegistry(); data = reg._load(); data[pid].pop("ingest_observations"); reg._save(data)
+        card = self._card(pid)
+        self.assertIn("No ingest observations on record", card)
+
+    def test_a_new_draft_replaces_the_observations_for_the_new_source_version(self):
+        from mind_workstation.projects import ProjectRegistry
+        pid = self._import(OBS_SCRIPT)
+        v1 = ProjectRegistry().get(pid)["ingest_observations"]["source_version"]
+        r = self.c.post("/projects/%s/draft" % pid, data={"screenplay": (io.BytesIO(b"INT. ROOM - DAY\n\nNIA\nWe should go.\n"), "p2.fountain")},
+                        content_type="multipart/form-data", headers={"Host": "127.0.0.1", "Origin": "http://127.0.0.1"})
+        self.assertIn(r.status_code, (200, 302), r.data[:200])
+        obs = ProjectRegistry().get(pid)["ingest_observations"]
+        self.assertNotEqual(obs["source_version"], v1)
+        self.assertEqual(obs["unparsed"], [])
