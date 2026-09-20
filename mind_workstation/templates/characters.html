@@ -6,7 +6,7 @@
 {% if characters %}
 <div class="grid">
   {% for c in characters %}
-  <div class="stat"><a href="{{ url_for('character_detail', project_id=project.project_id, character_id=c.id) }}">{{ c.name }}</a></div>
+  <div class="stat"><a href="{{ url_for('character_detail', project_id=project.project_id, character_id=c.id) }}">{{ c.name }}</a> <span class="pill" title="the kind of evidence that made this entity a character, read from its persisted provenance">{{ c.evidence_kind }}</span>{% if c.aliases %} <span class="muted">also {{ c.aliases|join(', ') }}</span>{% endif %}</div>
   {% endfor %}
 </div>
 {% else %}

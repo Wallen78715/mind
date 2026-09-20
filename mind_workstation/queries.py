@@ -1,3 +1,4 @@
+import re
 from mind_universe.universe import UnknownEntity
 """MU-WORKSTATION-01 query layer.
 
@@ -10,11 +11,28 @@ Read-only: nothing in this module writes to any store.
 """
 
 
+def evidence_kind(entity):
+    """MIND-NEXT-02 census item 3 (§006): the kind of evidence that made this entity a character, read from the
+    persisted derivation MIND-NEXT-01 wrote — never inferred here. One of:
+      INTRODUCED         introduced in action text, never speaks (the silent-protagonist case)
+      CUE                speaks, never introduced in action text (bit parts; also ambiguity-orphan bare cues)
+      INTRODUCED+CUE     both
+      +ALIAS             appended when the entity also answers to a recorded alias
+      UNRECORDED         persisted before derivations were truthful; nothing is guessed for it"""
+    d = (entity.get("provenance") or {}).get("derivation") or ""
+    if not d or re.match(r"^character cue in S\d+$", d):
+        return "UNRECORDED"     # absent, or the pre-MIND-NEXT-01 constant that was written for every entity: nothing is guessed
+    has_cue, has_intro = "character cue" in d, "introduced in" in d
+    kind = "INTRODUCED+CUE" if has_cue and has_intro else "INTRODUCED" if has_intro else "CUE" if has_cue else "UNRECORDED"
+    return kind + ("+ALIAS" if entity.get("aliases") else "")
+
+
 def character_catalogue(P):
-    """Every CHARACTER entity, by display name."""
+    """Every CHARACTER entity, by display name, with the kind of evidence that made it one (§006: the list must not
+    collapse a silent introduced character, a cue-only speaker and an alias-resolved identity into identical rows)."""
     ents = P.universe._load("entities")
-    chars = [{"id": eid, "name": e["display_name"]} for eid, e in ents.items()
-             if e["kind"] == "CHARACTER" and not e["retired"]]
+    chars = [{"id": eid, "name": e["display_name"], "evidence_kind": evidence_kind(e), "aliases": list(e.get("aliases", []))}
+             for eid, e in ents.items() if e["kind"] == "CHARACTER" and not e["retired"]]
     return sorted(chars, key=lambda c: c["name"])
 
 

@@ -132,3 +132,46 @@ class OperatorRefusalTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------------------------------------------
+# census item 3 (§006): the characters LIST must not collapse evidence kinds into identical rows
+# ---------------------------------------------------------------------------------------------------
+class CharacterListEvidenceKindTests(unittest.TestCase):
+    SCRIPT = ("INT. ROOM - DAY\n\nCAPTAIN COMMANDER, the lion, watches.\n\nNIA, 11, sharp-eyed, follows.\n\nNIA\nHe's here.\n\n"
+              "QUINN\nQuiet.\n\nMARA QUINN, 40s, waits.\n\nCHILD\nCaptain!\n\nMARY CHEN, 30s, waves.\n\nMARY OSEI, 40s, waves.\n\nMARY\nHi.\n")
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="mu-n02-list-")
+        self.P = MindPlatform(os.path.join(self.tmp, "rt"), "f")
+        self.P.ingest(self.SCRIPT, fmt="fountain", name="t.fountain")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_kinds_are_read_from_persisted_derivations_not_inferred(self):
+        kinds = {c["name"]: c["evidence_kind"] for c in q.character_catalogue(self.P)}
+        self.assertEqual(kinds["CAPTAIN COMMANDER"], "INTRODUCED")          # silent introduced character
+        self.assertEqual(kinds["CHILD"], "CUE")                             # bit part, never introduced
+        self.assertEqual(kinds["NIA"], "INTRODUCED+CUE")
+        self.assertEqual(kinds["MARA QUINN"], "INTRODUCED+CUE+ALIAS")       # resolved through QUINN
+        self.assertEqual(kinds["MARY"], "CUE")                              # ambiguity orphan: its own visible entity, no alias
+        self.assertEqual(kinds["MARY CHEN"], "INTRODUCED")
+
+    def test_a_pre_programme_entity_is_unrecorded_not_guessed(self):
+        mk = lambda d, a=(): {"provenance": {"derivation": d}, "aliases": list(a)}
+        self.assertEqual(q.evidence_kind(mk("character cue in S1")), "UNRECORDED")      # the old constant written for everyone
+        self.assertEqual(q.evidence_kind(mk("")), "UNRECORDED")
+        self.assertEqual(q.evidence_kind({"provenance": {}}), "UNRECORDED")
+        self.assertEqual(q.evidence_kind(mk("character cue in S1 at line 5")), "CUE")   # a truthful cue-only derivation
+
+    def test_the_list_page_shows_the_kind_per_row(self):
+        app = create_app(workstation_home=self.tmp + "-ws"); app.logger.disabled = True; c = app.test_client()
+        r = c.post("/projects/new", data={"name": "p", "screenplay": (io.BytesIO(self.SCRIPT.encode()), "p.fountain")}, content_type="multipart/form-data")
+        pid = r.headers["Location"].rsplit("/", 1)[-1]
+        body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c.get("/projects/%s/characters" % pid).data.decode()))
+        self.assertIn("CAPTAIN COMMANDER INTRODUCED", body)
+        self.assertIn("CHILD CUE", body)
+        self.assertIn("MARA QUINN INTRODUCED+CUE+ALIAS also QUINN", body)
+        self.assertNotIn("CAPTAIN COMMANDER CUE", body)
+        shutil.rmtree(self.tmp + "-ws", ignore_errors=True)

@@ -1212,6 +1212,15 @@ MIND_NEXT_02_MUTATIONS = [
      "                except FilmMindError:   # MIND-NEXT-02: a missing/retired scene reads as unknown time; a corrupt store propagates",
      "                except Exception:   # MIND-NEXT-02: a missing/retired scene reads as unknown time; a corrupt store propagates",
      "CORRUPTION_READ_AS_UNKNOWN_TIME[test_production_story_time_does_not_read_corruption_as_unknown_time]"),
+    # item 3 — the characters list must not collapse or invent evidence kinds
+    ("n02_list_guesses_a_kind_for_legacy_entities", "mind_workstation/queries.py",
+     "    if not d or re.match(r\"^character cue in S\\d+$\", d):\n        return \"UNRECORDED\"",
+     "    if not d:\n        return \"UNRECORDED\"",
+     "LEGACY_ENTITY_GIVEN_A_KIND[test_a_pre_programme_entity_is_unrecorded_not_guessed]"),
+    ("n02_list_collapses_introduced_into_cue", "mind_workstation/queries.py",
+     "    kind = \"INTRODUCED+CUE\" if has_cue and has_intro else \"INTRODUCED\" if has_intro else \"CUE\" if has_cue else \"UNRECORDED\"",
+     "    kind = \"CUE\"",
+     "LIST_COLLAPSES_EVIDENCE_KINDS[test_kinds_are_read_from_persisted_derivations_not_inferred]"),
 ]
 
 EVR_MUTATIONS = [
