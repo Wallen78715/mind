@@ -209,3 +209,43 @@ class SingleLineDisplayTextTests(unittest.TestCase):
             self.H + "TITLE CARD:\n\nTHREE YEARS LATER\n\nMara enters.\n")
         self.assertEqual([d["text"] for d in rep["display_text"]], ["THREE YEARS LATER"])
         self.assertEqual(rep["unparsed"], [])
+
+
+# ---------------------------------------------------------------------------------------------------
+# census item 6 (§015): a shot list the CSV reader cannot parse is refused with that reason
+# ---------------------------------------------------------------------------------------------------
+class ShotlistMalformedCsvTests(unittest.TestCase):
+    LOCAL = {"Host": "127.0.0.1", "Origin": "http://127.0.0.1"}
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="mu-n02-csv-")
+        self.app = create_app(workstation_home=self.tmp); self.app.logger.disabled = True
+        self.c = self.app.test_client()
+        r = self.c.post("/projects/new", data={"name": "p", "screenplay": (io.BytesIO(b"INT. ROOM - DAY\n\nNIA\nGo.\n"), "p.fountain")}, content_type="multipart/form-data")
+        self.pid = r.headers["Location"].rsplit("/", 1)[-1]
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _upload(self, payload):
+        resp = self.c.post("/projects/%s/shotlist" % self.pid, data={"shotlist": (io.BytesIO(payload), "sl.csv"), "col_scene": "scene", "col_label": "label"},
+                           content_type="multipart/form-data", headers=self.LOCAL)
+        return resp.status_code, re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", resp.data.decode()))
+
+    def test_a_file_the_csv_reader_cannot_parse_is_refused_with_that_reason(self):
+        # NOT REPRODUCED with a NUL byte on this Python (3.12 reads it as a character and the 'Declared column not
+        # found' page then truthfully lists the odd column). The reachable csv.Error is an oversized field.
+        status, body = self._upload(b"scene," + b"x" * 200000 + b"\nS1,wide\n")
+        self.assertEqual(status, 400)
+        self.assertIn("Shot list could not be read as CSV", body)
+        self.assertIn("Nothing was imported", body)
+        self.assertNotIn("Declared column not found", body)              # the old, wrong reason
+
+    def test_a_missing_declared_column_still_gets_its_own_reason(self):
+        status, body = self._upload(b"scene,size\nS1,wide\n")
+        self.assertEqual(status, 400)
+        self.assertIn("Declared column not found", body)
+
+    def test_a_healthy_shot_list_imports(self):
+        status, body = self._upload(b"scene,label\nS1,wide\n")
+        self.assertIn(status, (200, 302), body[:200])

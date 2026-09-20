@@ -735,8 +735,9 @@ def create_app(workstation_home=None):
         import csv as _csv
         try:
             headers = next(_csv.reader(io.StringIO(raw)), [])
-        except Exception:
-            headers = []
+        except _csv.Error as e:   # MIND-NEXT-02 census item 6: a file the CSV reader cannot parse is refused with THAT reason,
+            return render_template("error.html", title="Shot list could not be read as CSV",   # not shown as 'columns: (none)'
+                                   detail="%s. Nothing was imported." % e), 400
         row_count = max(0, raw.count("\n") - 1)
         if row_count > MAX_SHOTLIST_ROWS:
             return render_template("error.html", title="Shot list too large",

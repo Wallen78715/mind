@@ -1230,6 +1230,11 @@ MIND_NEXT_02_MUTATIONS = [
      "        if CUE_RE.match(cue) and len(cue) <= 40 and any(ch.isalpha() for ch in cue) and not nxt:\n            if _display_context(lines, i):",
      "        if CUE_RE.match(cue) and len(cue) <= 40 and any(ch.isalpha() for ch in cue) and not nxt:\n            if True:",
      "EVERY_LONE_ALLCAPS_LINE_CALLED_SIGNAGE[test_controls_no_lead_in_and_after_a_transition_still_fall_to_unparsed]"),
+    # item 6 — a malformed CSV is refused with its own reason
+    ("n02_malformed_csv_shown_as_no_columns", "mind_workstation/app.py",
+     "        except _csv.Error as e:   # MIND-NEXT-02 census item 6: a file the CSV reader cannot parse is refused with THAT reason,\n            return render_template(\"error.html\", title=\"Shot list could not be read as CSV\",   # not shown as 'columns: (none)'\n                                   detail=\"%s. Nothing was imported.\" % e), 400",
+     "        except _csv.Error as e:\n            headers = []",
+     "MALFORMED_CSV_CALLED_NO_COLUMNS[test_a_file_the_csv_reader_cannot_parse_is_refused_with_that_reason]"),
 ]
 
 EVR_MUTATIONS = [
