@@ -6,6 +6,7 @@ evidence id  shotlist:<doc>@<hash12>#R<n>  and the versioned document is
 registered in the evidence registry. Unknown sizes/movements become UNKNOWN;
 unmapped columns and unparseable rows are reported, never dropped silently.
 """
+from mind_universe.film_mind import FilmMindError
 import csv
 import hashlib
 import io
@@ -57,7 +58,7 @@ class ShotlistIngestor:
             ref = scene if scene.startswith(scene_prefix) else scene_prefix + scene
             try:
                 self.film.scene(ref)
-            except Exception:
+            except FilmMindError:   # MIND-NEXT-02: only a missing/retired scene gets this reason; a corrupt store propagates
                 report["unparsed"].append({"row": n, "reason": "scene %s is not registered; not created from a shot list" % ref}); continue
             size = (row.get(mapping.get("size", ""), "") or "").strip().upper() or "UNKNOWN"
             mov = (row.get(mapping.get("movement", ""), "") or "").strip().upper() or "UNKNOWN"

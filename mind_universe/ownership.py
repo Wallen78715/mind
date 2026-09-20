@@ -32,6 +32,16 @@ _UID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 _NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
 
+class CorruptStore(Exception):
+    """MIND-NEXT-02 census item 1: a governed store file exists but cannot be read as JSON. Raised instead of the
+    bare JSONDecodeError so that every layer above can refuse with the intended reason ('this store is unreadable')
+    rather than a generic server error — and so that 'resolve, else fall back' helpers cannot mistake corruption for
+    a merely unknown entity."""
+    def __init__(self, name, path, error):
+        super().__init__("store %r is unreadable (%s): %s: %s" % (name, path, type(error).__name__, error))
+        self.name, self.path, self.error = name, path, error
+
+
 class OwnershipViolation(Exception):
     pass
 
@@ -93,8 +103,11 @@ class GovernedStore:
         p = self._target(name)
         if not os.path.exists(p):
             return default
-        with open(p, "r", encoding="utf-8") as f:
-            return json.load(f)
+        try:
+            with open(p, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
+            raise CorruptStore(name, p, e) from e
 
     def write_json(self, name, data):
         """Durable atomic write: temp file, fsync(file), rename, fsync(directory).

@@ -25,6 +25,7 @@ are explained with evidence and never repaired.
   Decision Intelligence  decisions with dependencies, deadline, reversibility,
                          option value, regret exposure, consequences, blocked-by
 """
+from mind_universe.film_mind import FilmMindError
 import itertools
 import time
 import uuid
@@ -128,7 +129,7 @@ class ProductionMind:
                 # Executive Briefing and the production desk after any draft import.
                 try:
                     live_time[ref] = self.film.scene(ref)["story_time"]
-                except Exception:
+                except FilmMindError:   # MIND-NEXT-02: a missing/retired scene reads as unknown time; a corrupt store propagates
                     live_time[ref] = None
             t = live_time[ref]
             if t is not None:

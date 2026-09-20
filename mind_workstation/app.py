@@ -14,6 +14,9 @@ from flask import Flask, abort, redirect, render_template, request, url_for
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from mind_universe import ingest_shotlist
 from mind_universe.platform import MindPlatform, PLATFORM_API_VERSION
+from mind_universe.ownership import CorruptStore
+from mind_universe.film_mind import FilmMindError
+from mind_universe.universe import UnknownEntity
 from mind_universe import draft_carry, draft_delta
 from mind_language import explain, nl
 from mind_language.provider import NullProvider
@@ -86,6 +89,12 @@ def _operator_evidence(P, reason):
 
 def create_app(workstation_home=None):
     app = Flask(__name__)
+
+    @app.errorhandler(CorruptStore)
+    def _corrupt_store(e):   # MIND-NEXT-02: the intended refusal, not a generic server error and not a quietly incomplete page
+        return render_template("error.html", title="This project's store is unreadable",
+                               detail="%s\nNothing on this page can be trusted until the store is restored from a known-good copy; "
+                                      "MIND will not guess around it." % e), 500
     app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
     if workstation_home is not None:
         os.environ["MIND_WORKSTATION_HOME"] = workstation_home
@@ -181,7 +190,7 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         try:
             scene = P.film.scene(scene_ref)
-        except Exception:
+        except (FilmMindError, UnknownEntity):   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason
             abort(404)
         chars = [{"id": c, "name": P.universe.entity(c)["display_name"]} for c in scene["characters"]]
         lines = sorted((l for l in P.character._load("dialogue").values() if l["scene_ref"] == scene_ref),
@@ -244,7 +253,7 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         try:
             P.universe.entity(character_id)
-        except Exception:
+        except (FilmMindError, UnknownEntity):   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason
             abort(404)
         profile = q.character_profile(P, character_id)
         timeline = q.knowledge_timeline(P, character_id)
@@ -347,7 +356,7 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         try:
             P.film.scene(scene_ref)
-        except Exception:
+        except (FilmMindError, UnknownEntity):   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason
             abort(404)
         return render_template("dialogue.html", project=rec, scene_ref=scene_ref,
                                view=q.dialogue_integrity_view(P, scene_ref),
@@ -394,7 +403,7 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         try:
             P.film.scene(scene_ref)
-        except Exception:
+        except (FilmMindError, UnknownEntity):   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason
             abort(404)
         return render_template("who_knows.html", project=rec, scene_ref=scene_ref, result=q.who_knows_what(P, scene_ref))
 
@@ -492,7 +501,7 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         try:
             P.universe.entity(character_id)
-        except Exception:
+        except (FilmMindError, UnknownEntity):   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason
             abort(404)
         scene_ref = (request.form.get("scene_ref") or "").strip()
         dimension = (request.form.get("dimension") or "").strip().upper()
@@ -542,7 +551,7 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         try:
             P.universe.entity(entity_id)
-        except Exception:
+        except (FilmMindError, UnknownEntity):   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason
             abort(404)
         return render_template("object_trace.html", project=rec, trace=q.object_appearances(P, entity_id))
 
@@ -678,7 +687,7 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         try:
             P.film.scene(scene_ref)
-        except Exception:
+        except (FilmMindError, UnknownEntity):   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason
             abort(404)
         return render_template("director.html", project=rec, scene_ref=scene_ref, director=q.director_view(P, scene_ref))
 
@@ -873,7 +882,7 @@ def create_app(workstation_home=None):
         P = _platform(rec)
         try:
             P.universe.entity(subject)
-        except Exception:
+        except (FilmMindError, UnknownEntity):   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason
             abort(404)
         return render_template("story_thread.html", project=rec, thread=q.story_thread_view(P, subject, predicate, value))
 

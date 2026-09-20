@@ -1,3 +1,4 @@
+from mind_universe.universe import UnknownEntity
 """MU-WORKSTATION-01 query layer.
 
 Composes existing MindPlatform engine calls into the filmmaker-facing questions the directive lists (§038:
@@ -22,7 +23,7 @@ def _resolve_prop(P, prop):
     out = dict(prop)
     try:
         out["subject_name"] = P.universe.entity(prop["subject"])["display_name"]
-    except Exception:
+    except UnknownEntity:   # MIND-NEXT-02
         out["subject_name"] = prop["subject"]
     return out
 
@@ -174,7 +175,7 @@ def object_catalogue(P):
 def _entity_name(P, eid):
     try:
         return P.universe.entity(eid)["display_name"]
-    except Exception:
+    except UnknownEntity:   # MIND-NEXT-02: only an unknown id falls back; a corrupt store must propagate
         return eid
 
 
@@ -589,7 +590,7 @@ def production_view(P):
     def _name(eid):
         try:
             return P.universe.entity(eid)["display_name"]
-        except Exception:
+        except UnknownEntity:   # MIND-NEXT-02: only an unknown id falls back; a corrupt store must propagate
             return eid
 
     sets = []
@@ -674,7 +675,7 @@ def coverage_view(P):
     def _name(eid):
         try:
             return P.universe.entity(eid)["display_name"]
-        except Exception:
+        except UnknownEntity:   # MIND-NEXT-02: only an unknown id falls back; a corrupt store must propagate
             return eid
 
     rows, observed, unknown = [], 0, 0
@@ -779,7 +780,7 @@ def dialogue_integrity_view(P, scene_ref):
                        key=lambda l: l["recorded_at"]):
         try:
             speaker = P.universe.entity(line["character"])["display_name"]
-        except Exception:
+        except UnknownEntity:   # MIND-NEXT-02
             speaker = line["character"]
         checks = by_line.get(line["line_id"], [])
         rows.append({"line_id": line["line_id"], "speaker": speaker, "text": line["text"],
@@ -818,7 +819,7 @@ def character_arc_view(P, character_id):
     def _name(eid):
         try:
             return P.universe.entity(eid)["display_name"]
-        except Exception:
+        except UnknownEntity:   # MIND-NEXT-02: only an unknown id falls back; a corrupt store must propagate
             return eid
 
     headings = {s["scene_ref"]: s["heading"] for s in P.report("scenes")["scenes"]}
@@ -855,7 +856,7 @@ def secrets_view(P):
     def _name(eid):
         try:
             return P.universe.entity(eid)["display_name"]
-        except Exception:
+        except UnknownEntity:   # MIND-NEXT-02: only an unknown id falls back; a corrupt store must propagate
             return eid
 
     out = []

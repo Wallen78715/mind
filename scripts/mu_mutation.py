@@ -506,7 +506,7 @@ M2_STALENESS_MUTATIONS = [   # MU-REHEARSAL-02 finding: story_time must be resol
      "                    live_time[ref] = self.film.scene(ref)[\"story_time\"]",
      "                    live_time[ref] = a[\"story_time\"]", "STALE_DERIVED_STATE"),
     ("pm_continuity_crashes_on_removed_scene", "mind_universe/production_mind.py",
-     "                try:\n                    live_time[ref] = self.film.scene(ref)[\"story_time\"]\n                except Exception:\n                    live_time[ref] = None",
+     "                try:\n                    live_time[ref] = self.film.scene(ref)[\"story_time\"]\n                except FilmMindError:   # MIND-NEXT-02: a missing/retired scene reads as unknown time; a corrupt store propagates\n                    live_time[ref] = None",
      "                live_time[ref] = self.film.scene(ref)[\"story_time\"]", "BRIEFING_DIES_AFTER_DRAFT_IMPORT"),
 ]
 
@@ -1186,6 +1186,34 @@ MIND_NEXT_01_MUTATIONS = [
      "DECIDED_SHOWN_AS_OPEN[test_a_decided_decision_is_not_open_and_its_unknown_becomes_immaterial]"),
 ]
 
+# MIND-NEXT-02 census items 1/2/10 — a corrupt store must produce the intended refusal, never a benign state.
+MIND_NEXT_02_MUTATIONS = [
+    ("n02_corrupt_store_is_a_bare_json_error", "mind_universe/ownership.py",
+     "        except (json.JSONDecodeError, UnicodeDecodeError) as e:\n            raise CorruptStore(name, p, e) from e",
+     "        except (json.JSONDecodeError, UnicodeDecodeError) as e:\n            raise",
+     "CORRUPT_STORE_UNNAMED[test_a_corrupt_store_raises_CorruptStore_naming_the_store_and_the_cause]"),
+    ("n02_entity_name_fallback_widened", "mind_workstation/queries.py",
+     "        return P.universe.entity(eid)[\"display_name\"]\n    except UnknownEntity:   # MIND-NEXT-02: only an unknown id falls back; a corrupt store must propagate\n        return eid",
+     "        return P.universe.entity(eid)[\"display_name\"]\n    except Exception:\n        return eid",
+     "CORRUPTION_MASKED_AS_UNKNOWN_ENTITY[test_entity_name_helper_falls_back_only_for_an_unknown_id]"),
+    ("n02_corrupt_store_refusal_page_removed", "mind_workstation/app.py",
+     "        return render_template(\"error.html\", title=\"This project's store is unreadable\",",
+     "        return render_template(\"error.html\", title=\"Something went wrong\",",
+     "REFUSAL_REASON_HIDDEN[test_the_refusal_says_what_not_to_trust]"),
+    ("n02_scene_404_swallows_corruption", "mind_workstation/app.py",
+     "        try:\n            scene = P.film.scene(scene_ref)\n        except (FilmMindError, UnknownEntity):   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason\n            abort(404)",
+     "        try:\n            scene = P.film.scene(scene_ref)\n        except Exception:\n            abort(404)",
+     "CORRUPTION_REPORTED_AS_NOT_FOUND[test_a_corrupt_scene_store_is_not_reported_as_not_found]"),
+    ("n02_shotlist_reason_widened", "mind_universe/ingest_shotlist.py",
+     "            except FilmMindError:   # MIND-NEXT-02: only a missing/retired scene gets this reason; a corrupt store propagates",
+     "            except Exception:   # MIND-NEXT-02: only a missing/retired scene gets this reason; a corrupt store propagates",
+     "CORRUPTION_CALLED_UNREGISTERED[test_shotlist_scene_check_does_not_call_corruption_unregistered]"),
+    ("n02_continuity_time_widened", "mind_universe/production_mind.py",
+     "                except FilmMindError:   # MIND-NEXT-02: a missing/retired scene reads as unknown time; a corrupt store propagates",
+     "                except Exception:   # MIND-NEXT-02: a missing/retired scene reads as unknown time; a corrupt store propagates",
+     "CORRUPTION_READ_AS_UNKNOWN_TIME[test_production_story_time_does_not_read_corruption_as_unknown_time]"),
+]
+
 EVR_MUTATIONS = [
     ("evr_internal_ids_swept_as_citations", "mind_universe/evidence.py",
      "            ids = [e for e in ids if \":\" in e]",
@@ -1302,7 +1330,7 @@ SHOTLIST_MUTATIONS = [
      "            if size not in SHOT_SIZES:\n                size, report[\"unknown_enums\"] = \"UNKNOWN\", report[\"unknown_enums\"] + 1",
      "            if False:\n                size, report[\"unknown_enums\"] = \"UNKNOWN\", report[\"unknown_enums\"] + 1", "UNKNOWN_TO_KNOWN"),
     ("shl_unregistered_scene_created", "mind_universe/ingest_shotlist.py",
-     "            except Exception:\n                report[\"unparsed\"].append({\"row\": n, \"reason\": \"scene %s is not registered; not created from a shot list\" % ref}); continue",
+     "            except FilmMindError:   # MIND-NEXT-02: only a missing/retired scene gets this reason; a corrupt store propagates\n                report[\"unparsed\"].append({\"row\": n, \"reason\": \"scene %s is not registered; not created from a shot list\" % ref}); continue",
      "            except Exception:\n                self.film.register_scene(ref, 900 + n, None, make_provenance(src[\"source_id\"], \"SHOTLIST\", self.universe.universe_id, h, \"row\"))", "SILENT_CREATION"),
     ("shl_unknown_subject_picked", "mind_universe/ingest_shotlist.py",
      "                    if r[\"resolution\"] == \"UNIQUE\":\n                        subjects.append(r[\"candidates\"][0])",
@@ -1561,7 +1589,7 @@ WORKSTATION_MUTATIONS = [   # MU-WORKSTATION-01: the new import route's security
      "        \"nothing_recorded\": not (cont[\"findings\"] or frictions or sets or decisions.get(\"decisions\")),",
      "        \"nothing_recorded\": False,", "EMPTY_PRESENTED_AS_NO_PROBLEM"),
     ("ws_production_leaks_raw_entity_id", "mind_workstation/queries.py",
-     "        try:\n            return P.universe.entity(eid)[\"display_name\"]\n        except Exception:\n            return eid\n\n    sets = []",
+     "        try:\n            return P.universe.entity(eid)[\"display_name\"]\n        except UnknownEntity:   # MIND-NEXT-02: only an unknown id falls back; a corrupt store must propagate\n            return eid\n\n    sets = []",
      "        return eid\n\n    sets = []", "PRODUCTION_RAW_ID_LEAKED"),
     ("ws_production_hides_contradictions", "mind_workstation/queries.py",
      "        \"contradiction_sets\": sets, \"impossible\": bool(sets), \"impossible_truth\": imp.get(\"truth\"),",
@@ -1639,7 +1667,7 @@ DRAFT_MUTATIONS = [   # MU-DRAFT-01: carry-forward must never carry across a cha
      "        if d[\"status\"] == DC.MIS_ATTACHED:\n            return MIS_ATTACHED, d[\"heading\"]",
      "        if False:\n            return MIS_ATTACHED, d[\"heading\"]", "DELTA_HIDES_MIS_ATTACHMENT"),
     ("delta_leaks_raw_entity_id", "mind_universe/draft_delta.py",
-     "        try:\n            return P.universe.entity(eid)[\"display_name\"]\n        except Exception:\n            return eid",
+     "        try:\n            return P.universe.entity(eid)[\"display_name\"]\n        except UnknownEntity:   # MIND-NEXT-02: only an unknown id falls back; a corrupt store must propagate\n            return eid",
      "        return eid", "RAW_ID_LEAKED_TO_FILMMAKER"),
     ("draft_signature_ignores_dialogue", "mind_universe/draft_carry.py",
      "    return (scene_dict[\"heading\"], tuple(dialogue_lines))",

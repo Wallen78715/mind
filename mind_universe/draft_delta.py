@@ -19,6 +19,7 @@ Built additively on `draft_carry`'s plan: every finding is anchored to a CARRIED
 MIS_ATTACHED / ORPHANED decision that has already been justified, so nothing here re-derives scene matching.
 """
 from mind_universe import draft_carry as DC
+from mind_universe.universe import UnknownEntity
 
 UNAFFECTED = "UNAFFECTED"          # its scene was carried unchanged
 RESTS_ON_CHANGED = "RESTS_ON_CHANGED_SCENE"    # the scene it was drawn from was rewritten
@@ -69,7 +70,7 @@ def delta_report(P, plan):
         """Never leak a raw internal id to a filmmaker (§45); fall back to the id only if unresolvable."""
         try:
             return P.universe.entity(eid)["display_name"]
-        except Exception:
+        except UnknownEntity:   # MIND-NEXT-02: only an unknown id falls back; a corrupt store must propagate
             return eid
 
     for m in P.film._load("marks").values():
