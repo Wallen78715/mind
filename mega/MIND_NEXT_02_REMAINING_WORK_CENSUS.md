@@ -1,0 +1,22 @@
+# MIND-NEXT-02 — MACHINE-DERIVED REMAINING-WORK CENSUS (§004)
+
+Base `afeed0c`; scanned at the opening of `mind-next-02`. Every item below was found by a mechanical scan (named), not
+invented from the directive. Classification vocabulary is the directive's. Priority numbers are §005's.
+
+| # | Found by | Item | Classification | §005 | Action |
+|---|---|---|---|---|---|
+| 1 | grep `except Exception` (36 sites) | Six "resolve display name, else return the raw id" catch-alls (`queries.py` ×5, `draft_delta.py:72`), plus `queries.py:25` (subject name → raw subject) and `queries.py:782` (speaker → raw cue): any failure of the entities store — not only an unknown id — renders raw ids as if the entity were merely unresolvable. The happy path is guarded (`ws_production_leaks_raw_entity_id`); the failure path is not. | DEFENCE IN DEPTH → becomes a proven guard with a positive-failure test | 1 | Narrow to `UnknownEntity`; positive-failure test: corrupt store → refusal, not raw ids |
+| 2 | same scan | `ingest_shotlist.py:60`: any exception while checking a scene is recorded as "scene … is not registered" — a specific, wrong reason for non-missing failures. `production_mind.py:131`: any exception reading a scene's story time → `None` (reads as UNKNOWN time). | TRUTH / REASON DEFECT (minor, unobserved) | 1 / 7 | Narrow to the missing-scene exception; positive-failure tests |
+| 3 | template scan (`characters.html`: 0 mentions of evidence kind) | The characters LIST page shows names only; a silent introduced character, a cue-based speaker, an alias-resolved identity and an ambiguity-orphan bare cue are identical rows. The distinction exists on the entity (NEXT-01) and on the detail page only. | USABILITY / TRUTH-SURFACE GAP (§006) | 5 | Evidence-kind badge per row from the persisted derivation; read-only |
+| 4 | pinned test `test_single_line_display_text_falls_to_unparsed_RESIDUAL` (REPAIR-02) | A one-line display block with a colon lead-in (`TITLE CARD:` / `THREE YEARS LATER`) lands in `unparsed` as "cue or shouted action? not guessed" although the parser held the display evidence; the display-context check only runs on the cue branch. | REAL PRODUCT GAP, residual under contract (§010) | 6 | Reproduce (pin), narrow repair in the no-dialogue fallback, battery, mutant, update the pin with evidence |
+| 5 | `mind_language/provider.py` (a 9-module package not counted in the NEXT-01 census — recorded now) | No state literals in the provider contract itself; `NOT_CONFIGURED`/`UNAVAILABLE`/`CONFIGURED` appear elsewhere (10 references). Whether "provider absent" can present as empty success is untested from this scan. | UNCLASSIFIED until inspected (§014) | 7 | Inspect `NullProvider`, `connections.status()`; add positive tests for absent-provider truth if missing |
+| 6 | `app.py:729` (`headers = []` on any CSV sniff failure) | A corrupt shot-list upload may read as "no columns" rather than a refusal. | UNCLASSIFIED until reproduced | 6 | Reproduce with a corrupt file |
+| 7 | evidence scan (4 non-KILLED verdicts across 274 files) | `4b_adversarial_injection_cleaned` MALFORMED (twice, historical): a compilable duplicate `mu_inh_…_fixed` was added by MU-D16 and the original left for lineage. Two `NOT_APPLIED` in a file marked SUPERSEDED. | STALE / ALREADY FIXED | — | None |
+| 8 | grep TODO/FIXME/XXX/HACK in product code | 0 | NO ACTION JUSTIFIED | — | None |
+| 9 | pin scan (11 pins) | `…ACCEPTED_LIMITATION`, `…RESIDUAL` ×4, `…CHARACTERISED` ×2, and 4 non-residual names matched by the pattern | ACCEPTED LIMITATION (contracts, §010) | — | Keep pinned unless independently repaired; #4 is the one attempted |
+| 10 | 27 truthful refusal sites (`cli_entry`, `draft_carry`, `connections` ×5, `app.py` error pages and 404s) | Failures are reported with their type and message, or as a 404 for a missing entity. | NO ACTION JUSTIFIED (already truthful); the 404 sites are DEFENCE IN DEPTH at most | — | None |
+| 11 | ownership artefact | MU-REALFILM-02 §4; persistence trade-off; CB semantics; WHITEBOXX; HZ; model provider | HUMAN DECISION REQUIRED / EXTERNAL DEPENDENCY (§002) | — | Not closable here; listed at handoff |
+
+Order of work: 1 → 2 → 3 → 4 → 5 → 6, then §020: stop building, gate, recover, hand off, freeze.
+Deliberately not in the backlog: anything the census did not find; anything under §002; the 12 deferred-by-architecture
+cells already answered in `MIND_NEXT_01_SECTION_007_ANSWERS.md`.
