@@ -1,0 +1,113 @@
+{
+ "programme": "MIND-NEXT-01",
+ "section": "\u00a7016 FEATURE-FILM SCALE",
+ "truth": "OBSERVATION",
+ "synthetic": true,
+ "independence": "NONE",
+ "generalisation_evidence": "NONE",
+ "head": "952d95461a2afd07afac9d865709dab5f3e6cfd3",
+ "environment": {
+  "cpus": 1,
+  "python": "3.12.3",
+  "note": "sandbox; absolute times are not portable, exponents are"
+ },
+ "fixture": "tests/test_mind_next_01_scale_characterisation.py::synthetic_feature(scenes, cast=40, seed=7)",
+ "measurements": [
+  {
+   "scenes": 30,
+   "lines": 120,
+   "chars_in_text": 5718,
+   "seconds": 2.124,
+   "peak_mb": 0.6,
+   "characters": 43,
+   "aliases_applied": 11,
+   "unparsed": 2,
+   "display_text": 3,
+   "deterministic": true
+  },
+  {
+   "scenes": 60,
+   "lines": 240,
+   "chars_in_text": 10688,
+   "seconds": 5.204,
+   "peak_mb": 1.0,
+   "characters": 73,
+   "aliases_applied": 0,
+   "unparsed": 5,
+   "display_text": 6,
+   "deterministic": true
+  },
+  {
+   "scenes": 120,
+   "lines": 480,
+   "chars_in_text": 20037,
+   "seconds": 19.027,
+   "peak_mb": 2.0,
+   "characters": 73,
+   "aliases_applied": 0,
+   "unparsed": 10,
+   "display_text": 13,
+   "deterministic": true
+  },
+  {
+   "scenes": 240,
+   "lines": 960,
+   "chars_in_text": 38961,
+   "seconds": 68.073,
+   "peak_mb": 3.9,
+   "characters": 73,
+   "aliases_applied": 0,
+   "unparsed": 21,
+   "display_text": 26,
+   "deterministic": true
+  }
+ ],
+ "scaling": [
+  {
+   "from": 30,
+   "to": 60,
+   "time_ratio": 2.45,
+   "text_ratio": 1.87,
+   "exponent": 1.43
+  },
+  {
+   "from": 60,
+   "to": 120,
+   "time_ratio": 3.66,
+   "text_ratio": 1.87,
+   "exponent": 2.06
+  },
+  {
+   "from": 120,
+   "to": 240,
+   "time_ratio": 3.58,
+   "text_ratio": 1.94,
+   "exponent": 1.92
+  }
+ ],
+ "profile_120_scenes": {
+  "total_s": 17.9,
+  "character_mind.record_line_cumulative_s": 15.7,
+  "json.dump_cumulative_s": 15.8,
+  "GovernedStore.write_json_calls": 813,
+  "record_line_calls": 480,
+  "parser_passes_cumulative_s": {
+   "parse_fountain": 0.024,
+   "_demote_evidenceless_allcaps_blocks": 0.007,
+   "_short_name_aliases": 0.004,
+   "_cast_evidence": 0.001,
+   "_introductions": 0.0
+  }
+ },
+ "attribution": "ingestion time is ~quadratic in dialogue lines because character_mind.record_line durably rewrites its whole JSON store once per line; the document-wide parser passes added by REPAIR-02/03 and MIND-NEXT-01 are linear and negligible (~0.1% of total)",
+ "cast_under_collision": {
+  "introduced": 40,
+  "entities": 73,
+  "false_merges": 0,
+  "aliases_applied": 0,
+  "ambiguous_names": 0,
+  "note": "the fixture makes every first name and surname shared by two people; the conservative rule created a distinct entity per unresolvable bare cue and merged nothing wrongly"
+ },
+ "determinism": true,
+ "decision_required": "\u00a7029.3 \u2014 changing the per-line durable write granularity of character_mind is a persistence/durability architecture decision the Founder previously chose to keep (MU-FINAL handoff: 'the ingest-persistence decision'); not changed here; pinned by test as a RESIDUAL"
+}

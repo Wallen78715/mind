@@ -95,9 +95,28 @@ the test asserted the clause anywhere in the card; the mutation removes it only 
 (assert on the list segment; assert the query's alias evidence directly); proven in a scratch copy and in the
 SHA-bound supplementary run. The other 122 verdicts are unaffected — adding an assertion can only add failures.
 
+## 5b. §016 Feature-film scale — measured, attributed, pinned; one decision for the Founder
+
+Synthetic, deterministic, labelled fixture (`synthetic_feature`, 40-person cast, every name shared by two people).
+Ingested at 30/60/120/240 scenes: 4.2s / 5.6s / 18.0s / 66.2s; time-vs-text exponent **~1.9-2.1** — quadratic.
+Profiling at 120 scenes attributes 15.7s of 17.9s to `character_mind.record_line` rewriting its whole JSON store,
+durably, once per dialogue line (813 whole-store writes for 480 lines). The document-wide parser passes added by
+REPAIR-02/03 and this programme total **0.024s** — the assumption this section set out to attack (§024) survived.
+Determinism: identical cast and aliases across independent ingests at every size. Cast safety under total name
+collision: 40 full-name entities, zero false merges, zero silent picks; unresolvable bare cues became their own visible
+entities. Evidence: `evidence/MIND-NEXT-01-SCALE-MEASUREMENT-<sha>.json`; tests pin the parser passes' linearity and,
+as a RESIDUAL, the write-per-line property.
+
+**Not changed, by §029.3.** Making ingestion linear means batching `character_mind`'s durable writes (per scene or per
+ingest). Ingestion is deterministic from the source, so a crash mid-ingest loses nothing that a re-ingest would not
+recreate — which is the argument for batching — but the per-record durability guarantee was measured by a prior
+programme and kept by the Founder ("the ingest-persistence decision"). That is a persistence-architecture decision,
+quantified here and left where it belongs. A real feature (~5,000 lines) extrapolates to ~30 minutes on this sandbox.
+
 ## 6. Residuals and out of scope (§023/§029)
 
 - MU-REALFILM-02 §4 — OPEN, BLOCKED_EXTERNAL. Not closed, not closable here.
+- BL (1-CPU scale measurement): now measured (§5b); the finding is a Founder persistence decision, not a build.
 - Of the 12 deferred-by-architecture cells: CA built (above); CB — §029.3 stop, needs a Founder decision on what
   counts as a decision; CD — weak §007 answers, not built; AA/AC/AH lenses — same class as CD; BP/BQ — contracts for
   absent systems (§021); BD/BE — open meta-audit classes; BL — 1-CPU scale measurement. The §007 sheet is
