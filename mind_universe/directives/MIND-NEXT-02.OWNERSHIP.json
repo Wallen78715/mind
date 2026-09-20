@@ -1,0 +1,74 @@
+{
+  "programme": "MIND-NEXT-02",
+  "ownership": "SOLE_WRITER",
+  "writer": {
+    "model": "Claude Sonnet (Anthropic) \u2014 the actual model",
+    "session": "Founder's builder chat session, 2026-09-20",
+    "git_identity": "claude-forge-mu <forge@local>"
+  },
+  "opened_at": "2026-09-20T08:05:19Z",
+  "base": {
+    "commit": "afeed0c34ba03eaaaa52ea67de27a3a0a4d48215",
+    "tree": "58318b356dfd338acfb1252aab80cd2659f6e9b2",
+    "accepted_as": "MIND-NEXT-01 checkpoint afeed0c (handoff bundle sha256 879cafc4\u2026)"
+  },
+  "branch": "mind-next-02",
+  "worktree": "/home/claude/mind-next-02",
+  "entry_census": {
+    "index_clean": true,
+    "worktree_clean": true,
+    "untracked_unexplained": 0,
+    "other_writer_processes": 0,
+    "tests": 1484,
+    "mutants_registered": 473,
+    "protected": {
+      "frozen_specimen": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
+      "repair01": "47f41a4",
+      "repair02": "80094c2",
+      "repair03": "9a2768a",
+      "next01": "afeed0c",
+      "refs": [
+        "0358d5896db382a5b7cd56266de3591f33f79549",
+        "332f0962bc76d10d326d64d00d3e3a53e4cd62fd",
+        "21d4ba1e138d0476e8a876ce6844cb4c3c857258"
+      ],
+      "mu_realfilm_02": "de3bf6b"
+    },
+    "external_truth": {
+      "hollywood_zero": "NOT_CONNECTED (absent)",
+      "model_provider": "NOT_CONFIGURED",
+      "whiteboxx": "NOT_AVAILABLE / NOT_CONNECTED (no package on disk)"
+    }
+  },
+  "baseline_manifest": {
+    "blobs": 133,
+    "sha256_of_manifest": "2b940ff3a368c1661052442a4d2125fa6882e804666b14ac5a4a9be4542dc872",
+    "path": "mind_universe/directives/MIND-NEXT-02.BASELINE-MANIFEST.txt"
+  },
+  "directive": {
+    "path": "mind_universe/directives/MIND-NEXT-02-DIRECTIVE.txt",
+    "sha256": "5810dfddb46cb8316568a685bae2b70f34af91263b4428d883ec8f88f351b8d4"
+  },
+  "governance_ruling": {
+    "path": "mind_universe/directives/GOVERNANCE-WRITER-OWNERSHIP-RULING-2026-09-19.txt"
+  },
+  "human_gated_not_closable_here": {
+    "MU-REALFILM-02 \u00a74": "OPEN / BLOCKED_EXTERNAL",
+    "persistence trade-off": "BLOCKED_HUMAN",
+    "CB decision semantics": "BLOCKED_HUMAN",
+    "WHITEBOXX": "NOT_AVAILABLE",
+    "external systems": "NOT_CONNECTED / NOT_CONFIGURED"
+  },
+  "controls": [
+    "directive preserved+hashed before writer line",
+    "SOLE_WRITER before any product edit",
+    "base commit/tree/branch/worktree recorded",
+    "baseline manifest of every source blob recorded",
+    "explicit-path staging only",
+    "full staged diff inspected",
+    "every staged hunk attributed",
+    "unexplained later write = incident: stop, preserve, classify",
+    "verified foreign work is adopted, never authored"
+  ],
+  "incident_status": "NONE"
+}

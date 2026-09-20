@@ -1,0 +1,1060 @@
+🟢 MIND — AUTONOMOUS CONTINUATION & INTERNAL COMPLETION DIRECTIVE
+MIND-NEXT-02
+FOUNDER AUTHORIZATION
+
+STATUS:
+AUTHORIZED FOR CONTINUOUS AUTONOMOUS EXECUTION.
+
+STARTING REFERENCE:
+mind-next-01 @ afeed0c
+
+PURPOSE:
+Continue MIND from the current handed-off repository state and drive every
+legitimately internal, non-human-gated, non-external workstream as far as
+the evidence allows.
+
+DO NOT STOP AFTER EACH SMALL SLICE.
+
+DO NOT RETURN TO THE FOUNDER FOR ROUTINE ENGINEERING DECISIONS.
+
+BUILD → TEST → ATTACK → MUTATE → REPAIR → RE-TEST → RECOVER → HAND OFF
+continuously until the authorized internal programme is genuinely closed,
+or a TRUE STOP CONDITION in this directive is reached.
+
+======================================================================
+§000 — MACHINE STATE BEFORE CHAT
+======================================================================
+
+This directive does not override repository truth.
+
+Before writing any product byte:
+
+1. restore / enter the actual repository;
+2. verify exact current refs;
+3. verify exact current HEAD;
+4. verify exact tree;
+5. verify the frozen specimen;
+6. verify protected refs;
+7. verify current test count;
+8. verify registered-mutant count;
+9. verify working tree/index status;
+10. verify preserved directives and hashes;
+11. verify ownership state;
+12. verify external connection truth.
+
+Expected handoff reference only:
+
+mind-next-01:
+afeed0c
+
+frozen MU-FINAL-01 specimen:
+2c1acbc0fab6ceec4c081864147f6441fd7ae40f
+tag:
+mind-internal-complete-01-candidate
+
+repair-03:
+9a2768a
+CLOSED / HELD
+
+repair-02:
+80094c2
+COMPLETE / HANDED OFF
+
+diagnostic mu-realfilm-02:
+de3bf6b
+OPEN at §4 / BLOCKED_EXTERNAL
+
+Expected inherited battery:
+1484 passing tests.
+
+Expected registered mutants:
+473.
+
+VERIFY ALL OF THIS FROM THE MACHINE.
+
+If machine state differs:
+record the discrepancy mechanically before continuing.
+
+REPOSITORY > HANDOFF > CHAT.
+
+======================================================================
+§001 — NEW PROGRAMME, NEW CONTROLLED LINE
+======================================================================
+
+Do not write to:
+
+mu-realfilm-02
+mu-realfilm-repair-02
+mu-realfilm-repair-03
+the frozen MU-FINAL-01 specimen.
+
+Create a NEW clean worktree and NEW branch from exactly afeed0c.
+
+Programme identity:
+
+MIND-NEXT-02
+
+Before the first product modification:
+
+- preserve this directive in the repository;
+- hash it;
+- create the writer-ownership artefact;
+- run and preserve an entry census;
+- establish explicit-path staging discipline;
+- establish an exact baseline manifest;
+- record source hashes.
+
+No ambient bulk staging.
+
+No unexplained hunk may enter a candidate.
+
+If foreign verified work appears:
+it may become ADOPTED WORK after provenance classification.
+
+It never becomes retrospectively AUTHORED WORK.
+
+======================================================================
+§002 — THE BUILDER MAY NOT CLOSE HUMAN-GATED ITEMS
+======================================================================
+
+The following remain outside autonomous builder authority.
+
+--------------------------------------------------
+A. MU-REALFILM-02 §4
+--------------------------------------------------
+
+OPEN / BLOCKED_EXTERNAL.
+
+Only a genuinely independently authored screenplay can close it.
+
+NOT sufficient:
+
+synthetic fixture;
+AI-authored screenplay;
+builder-authored screenplay;
+second persona;
+second worktree;
+self-audit;
+renamed local material;
+SALVAGE.fountain;
+last_beach_RAW.fountain.
+
+Do not manufacture independence.
+
+If no eligible screenplay exists:
+leave §4 open.
+
+--------------------------------------------------
+B. PERSISTENCE TRADE-OFF
+--------------------------------------------------
+
+Do not silently change character_mind durability semantics.
+
+The repository has measured the scale problem.
+
+Measurement may continue.
+
+Alternative designs may be prototyped in isolated non-canonical form.
+
+But a durability-policy trade-off requiring Founder choice stays pending
+unless an already-authorized repository decision resolves it.
+
+--------------------------------------------------
+C. CB — WHAT COUNTS AS A DECISION
+--------------------------------------------------
+
+Do not redefine Founder decision semantics.
+
+The not-a-decision filter is authority architecture.
+
+You may:
+
+measure;
+test;
+surface ambiguity;
+prepare options;
+identify consequences.
+
+You may not silently choose the Founder policy.
+
+--------------------------------------------------
+D. WHITEBOXX
+--------------------------------------------------
+
+Do not invent WHITEBOXX repository state.
+
+If no verified package is present:
+WHITEBOXX = NOT_AVAILABLE / NOT_CONNECTED.
+
+--------------------------------------------------
+E. REAL EXTERNAL SYSTEMS
+--------------------------------------------------
+
+Do not invent:
+
+model provider availability;
+Hollywood Zero connectivity;
+external credentials;
+external schemas;
+external endpoints;
+external success.
+
+ADAPTER EXISTS ≠ SYSTEM CONNECTED.
+
+Contract exists ≠ provider configured.
+
+======================================================================
+§003 — AUTHORITY LAW
+======================================================================
+
+MIND MAY REASON.
+
+MIND MAY PROPOSE.
+
+MIND MAY EXPLAIN.
+
+MIND MAY IDENTIFY UNCERTAINTY.
+
+MIND MAY SURFACE A FOUNDER DECISION.
+
+MIND MAY NOT DECIDE FOR THE FOUNDER.
+
+MIND MAY NOT TURN A PROPOSAL INTO AUTHORITY.
+
+MIND MAY NOT TURN AN INFERENCE INTO CANON.
+
+MIND MAY NOT HIDE UNCERTAINTY TO MAKE A BRIEF LOOK cleaner.
+
+HUMAN DECIDES.
+
+======================================================================
+§004 — DISCOVER THE REAL REMAINING INTERNAL WORK
+======================================================================
+
+Do not invent a backlog from this prompt.
+
+Mechanically inspect:
+
+tests;
+residual tests;
+evidence artefacts;
+decision registers;
+production registers;
+TODO/FIXME markers;
+known limitation files;
+mutation survivors / historical mutation reports;
+operator-facing surfaces;
+CLI;
+project page;
+character page;
+ingest;
+entity creation;
+alias handling;
+canon/non-canon boundaries;
+provenance;
+decision briefing;
+provider abstraction;
+recovery;
+scale measurements;
+error paths;
+NOT_CONFIGURED paths;
+input validation;
+serialization;
+state integrity.
+
+Produce a MACHINE-DERIVED remaining-work census.
+
+Classify every candidate item:
+
+REAL PRODUCT GAP
+
+TEST GAP
+
+USABILITY / TRUTH-SURFACE GAP
+
+PERFORMANCE GAP
+
+DEFENCE IN DEPTH
+
+ACCEPTED LIMITATION
+
+HUMAN DECISION REQUIRED
+
+EXTERNAL DEPENDENCY
+
+NOT REPRODUCED
+
+STALE / ALREADY FIXED
+
+NO ACTION JUSTIFIED.
+
+Do not change product behavior merely because a test or comment exists.
+
+======================================================================
+§005 — PRIORITY ORDER
+======================================================================
+
+Work in this order unless repository evidence gives a stronger reason:
+
+1. TRUTH / PROVENANCE DEFECTS
+
+2. AUTHORITY / DECISION-SEPARATION DEFECTS
+
+3. CANON / NON-CANON LEAKS
+
+4. IDENTITY / CHARACTER / SPEAKER MISCLASSIFICATION
+
+5. OPERATOR MISLEADING PRESENTATION
+
+6. INPUT / PARSER CORRECTNESS
+
+7. FAILURE / NOT_CONFIGURED / UNKNOWN SEMANTICS
+
+8. RECOVERY / REPRODUCIBILITY
+
+9. PERFORMANCE WORK THAT DOES NOT CHANGE APPROVED DURABILITY POLICY
+
+10. LOW-RISK USABILITY / OBSERVABILITY IMPROVEMENTS
+
+Cosmetic work must never outrank truth defects.
+
+======================================================================
+§006 — PROVENANCE MUST SURVIVE TO THE OPERATOR
+======================================================================
+
+MIND-NEXT-01 improved visible provenance.
+
+Now attack it.
+
+For every consequential entity or output, test whether the operator can
+distinguish, where applicable:
+
+introduced character
+
+dialogue cue
+
+alias-derived identity
+
+display/signage text
+
+unparsed material
+
+inference
+
+canon
+
+non-canon observation
+
+decision-register item
+
+production-register item
+
+Founder decision needed.
+
+Do not allow truthful repository distinctions to collapse into a generic
+UI label.
+
+A correct database with a misleading operator surface is not complete.
+
+======================================================================
+§007 — "WHY IS THIS HERE?" MUST BE ANSWERABLE
+======================================================================
+
+For important entities and Founder-facing outputs, MIND should be able to
+answer structurally:
+
+WHY DOES THIS ENTITY EXIST?
+
+WHAT SOURCE CREATED IT?
+
+WHAT EVIDENCE SUPPORTS IT?
+
+WHAT DID INGEST SEE BUT REFUSE TO MAKE CANON?
+
+WHAT IS UNKNOWN?
+
+WHAT NEEDS A HUMAN DECISION?
+
+Do not create narrative explanations unsupported by provenance.
+
+======================================================================
+§008 — INGEST / CHARACTER IDENTITY
+======================================================================
+
+Continue adversarial testing of screenplay ingestion.
+
+Attack realistic constructs including, where supported by scope:
+
+- scene headings;
+- signage;
+- colon-terminated display text;
+- honorific introductions;
+- appositive introductions;
+- aliases;
+- surname references;
+- first-name cues;
+- role words;
+- silent introduced characters;
+- ambiguous first names;
+- ALL-CAPS prose;
+- multi-line ALL-CAPS;
+- never-introduced speakers;
+- parentheticals;
+- transitions;
+- title cards;
+- embedded display text;
+- malformed Fountain;
+- contradictory introductions.
+
+Do not force unsupported forms into canon.
+
+UNKNOWN / UNPARSED is valid.
+
+A parser that refuses ambiguous material is preferable to one that
+confidently invents a person.
+
+======================================================================
+§009 — NO LLM-AS-PARSER
+======================================================================
+
+The existing hard law stands.
+
+Do not replace deterministic screenplay parsing with an LLM.
+
+A model may assist elsewhere under governed contracts.
+
+It may not become the canonical parser merely because deterministic
+parsing has edge cases.
+
+======================================================================
+§010 — RESIDUALS ARE CONTRACTS
+======================================================================
+
+Existing accepted limitations must stay pinned unless independently
+repaired and proven.
+
+Do not make a residual test disappear merely because the implementation
+was changed.
+
+If attempting a residual repair:
+
+1. reproduce the limitation;
+2. build a narrow repair;
+3. prove no collateral regression;
+4. mutate it;
+5. update the residual classification with evidence.
+
+If not genuinely repaired:
+leave it pinned.
+
+======================================================================
+§011 — PERFORMANCE WITHOUT POLICY THEFT
+======================================================================
+
+The existing scale measurement identified approximately quadratic
+behaviour in dialogue ingestion, with durable per-line character_mind
+writes as the observed cause.
+
+Continue performance investigation where useful.
+
+Allowed autonomously:
+
+- benchmark;
+- profile;
+- identify unnecessary work;
+- improve purely computational hot paths;
+- cache immutable/read-only computation where semantics do not change;
+- reduce repeated parsing;
+- improve test performance;
+- design alternatives;
+- prototype alternatives off the canonical path;
+- quantify trade-offs.
+
+Not autonomously allowed:
+
+changing durability guarantees that were intentionally retained by the
+Founder.
+
+If a major optimization requires changing durability semantics:
+
+prepare a quantified Founder decision packet and continue with other work.
+
+DO NOT STOP THE WHOLE PROGRAMME.
+
+======================================================================
+§012 — FOUNDER DECISION BRIEF
+======================================================================
+
+The existing "What needs your decision" surface remains read-only and
+authority NONE.
+
+Attack it for:
+
+false positives;
+false negatives;
+duplicates;
+stale items;
+production tasks mislabeled as Founder decisions;
+ordinary builder tasks mislabeled as Founder decisions;
+resolved items still presented as open;
+non-decisions elevated because they sound important.
+
+Do not silently redefine what counts as a decision.
+
+Where the policy itself is ambiguous:
+surface the ambiguity as a Founder decision.
+
+======================================================================
+§013 — NO DECISION BY PRESENTATION
+======================================================================
+
+Presentation order must not silently become recommendation authority.
+
+Avoid:
+
+"best"
+"winner"
+"recommended decision"
+
+unless the underlying governed source actually authorizes that type.
+
+MIND may expose:
+
+options;
+trade-offs;
+risks;
+missing information;
+consequences;
+dependencies;
+unknowns.
+
+Founder decides.
+
+======================================================================
+§014 — MODEL PROVIDER BOUNDARY
+======================================================================
+
+The contract may be built while no real provider is configured.
+
+Prove all states truthfully:
+
+NOT_CONFIGURED
+
+CONFIGURED
+
+UNAVAILABLE
+
+ERROR
+
+DEGRADED
+
+SUCCESS
+
+as the actual architecture supports.
+
+Never convert:
+
+provider absent
+
+into:
+
+empty success.
+
+Never claim real model execution without real configured execution
+evidence.
+
+Do not block internal completion merely because the provider is absent.
+
+======================================================================
+§015 — ERROR PATHS MUST BE FIRST-CLASS
+======================================================================
+
+Exercise positive failures.
+
+A failure detector that only observes healthy input is unproven.
+
+For every consequential guard include bad cases where practical:
+
+bad screenplay
+
+unsupported file type
+
+malformed Fountain
+
+broken alias relationship
+
+conflicting identity evidence
+
+missing source
+
+missing provider
+
+bad state
+
+corrupt artefact
+
+stale reference
+
+unknown entity
+
+ambiguous speaker
+
+unauthorized operation.
+
+Require the intended refusal, not merely any exception.
+
+"Killed for the wrong reason" does not count.
+
+======================================================================
+§016 — MUTATION DISCIPLINE
+======================================================================
+
+Every meaningful new rule should have a causal mutation strategy where
+practical.
+
+A mutant counts only if:
+
+1. reachable bytes changed;
+
+2. target behavior was actually exercised;
+
+3. the intended property became wrong;
+
+4. its named killer observed the violation.
+
+Do not infer a kill from the first failing test alone.
+
+Track the full relevant failure set.
+
+Use null mutants / no-op controls where appropriate.
+
+Classify survivors honestly:
+
+PRODUCT GAP
+
+TEST GAP
+
+VACUOUS MUTANT
+
+INVALID MUTATION
+
+DEFENCE IN DEPTH
+
+ENVIRONMENT FAILURE.
+
+Do not optimize mutation numbers.
+
+Optimize assurance.
+
+======================================================================
+§017 — HISTORICAL FOREIGN-WRITE RULE
+======================================================================
+
+The existing governance ruling remains active:
+
+new programme
+=
+new clean worktree
++
+new branch
++
+ownership before first product byte.
+
+After ownership:
+
+an unexplained write is an incident.
+
+Do not simply "verify and continue."
+
+Preserve it.
+
+Classify it.
+
+Determine whether it entered the candidate.
+
+Workspace contamination and candidate contamination are different.
+
+Do not attribute an actor without evidence.
+
+======================================================================
+§018 — CANDIDATE CONSTRUCTION
+======================================================================
+
+Use explicit-path staging.
+
+Before every candidate commit:
+
+- inspect full diff;
+- account for every file;
+- account for every hunk;
+- prove parent;
+- prove resulting tree;
+- preserve source hashes where appropriate.
+
+Avoid ambient:
+
+git add .
+
+or equivalent broad staging for freeze-quality commits.
+
+The exact tree is the candidate.
+
+======================================================================
+§019 — AUTONOMOUS WORK LOOP
+======================================================================
+
+For each reproducible internally actionable gap:
+
+REPRODUCE
+
+CLASSIFY
+
+DESIGN MINIMAL REPAIR
+
+TEST PROPERTY
+
+RUN RELEVANT REGRESSION
+
+RUN MUTATIONS / NEGATIVE CASES
+
+INSPECT DIFF
+
+COMMIT CONTENT-ADDRESSED / EXPLICITLY
+
+CONTINUE.
+
+Do not stop to tell the Founder:
+
+"I fixed one more issue."
+
+Do not request approval for ordinary repairs within this directive.
+
+Continue to the next evidence-backed item.
+
+======================================================================
+§020 — DO NOT BUILD FOR ACTIVITY
+======================================================================
+
+Do not invent features to keep the programme alive.
+
+When the internal machine-derived backlog contains no justified change:
+
+STOP BUILDING FEATURES.
+
+Then move to:
+
+full gate;
+recovery;
+handoff;
+freeze candidate.
+
+"No further justified internal change" is a valid engineering result.
+
+======================================================================
+§021 — FULL PROGRAMME GATE
+======================================================================
+
+When all autonomously actionable MIND-NEXT-02 work is complete:
+
+construct an exact candidate.
+
+Run from a clean exact materialization.
+
+The final gate should include, as applicable:
+
+- complete inherited test battery;
+- all MIND-NEXT-02 tests;
+- all relevant mutation campaigns;
+- null controls;
+- residual limitations;
+- parser tests;
+- provenance tests;
+- canon/non-canon tests;
+- authority tests;
+- Founder-decision-brief tests;
+- operator-surface tests;
+- provider NOT_CONFIGURED tests;
+- malformed-input tests;
+- recovery tests;
+- source stability;
+- protected refs;
+- frozen specimen untouched;
+- secrets check;
+- external connection truth;
+- known limitations.
+
+Do not hard-code inherited counts.
+
+Derive totals from machine state.
+
+======================================================================
+§022 — CLEAN-ROOM RECOVERY
+======================================================================
+
+Produce a repository bundle or equivalent canonical handoff artefact from
+the exact final candidate.
+
+Recover into a fresh location.
+
+Verify:
+
+exact refs;
+
+exact candidate;
+
+exact frozen specimen;
+
+protected refs;
+
+full tests;
+
+new programme tests;
+
+operator surfaces;
+
+Founder decision brief;
+
+provider truth;
+
+known limitations;
+
+source immutability.
+
+If practical, perform a second fresh-hop recovery.
+
+The recovered machine must tell the same truth as the source machine.
+
+======================================================================
+§023 — HANDOFF
+======================================================================
+
+Generate a new complete MIND handoff document in the same spirit as the
+existing one.
+
+It must include:
+
+- exact final programme commit;
+- exact tree;
+- tag if frozen;
+- frozen MU-FINAL-01 identity;
+- protected refs;
+- programme lineage;
+- directive hashes;
+- ownership artefact;
+- complete test totals;
+- mutation totals;
+- residuals;
+- accepted limitations;
+- all findings repaired;
+- findings deliberately not repaired;
+- human decisions still required;
+- external items still absent;
+- recovery instructions;
+- bundle digest;
+- first message for next chat;
+- claim ceiling.
+
+Do not omit awkward history.
+
+======================================================================
+§024 — FINAL FREEZE
+======================================================================
+
+Founder authorization is granted to freeze MIND-NEXT-02 autonomously IF
+AND ONLY IF:
+
+the exact candidate is fully gated;
+
+recovery is green;
+
+the handoff package is verified;
+
+no known blocker exists inside the authorized internal scope.
+
+Do NOT modify or replace the existing frozen MU-FINAL-01 specimen.
+
+The new freeze is a new specimen / programme result.
+
+Do not stop merely to ask:
+
+"May I freeze?"
+
+This directive already grants that authority when the gate conditions are
+met.
+
+======================================================================
+§025 — WHAT FINAL FREEZE DOES NOT MEAN
+======================================================================
+
+Even if MIND-NEXT-02 freezes green, do NOT claim without new evidence:
+
+EXTERNALLY VALIDATED
+
+INDEPENDENTLY AUDITED
+
+INDEPENDENTLY ASSURED
+
+SECURITY CERTIFIED
+
+FILMMAKER VALIDATED
+
+PRODUCTION READY
+
+GENERALISES TO ALL SCREENPLAYS
+
+MU-REALFILM-02 §4 PASSED
+
+MODEL PROVIDER CONNECTED
+
+HOLLYWOOD ZERO CONNECTED
+
+WHITEBOXX CONNECTED.
+
+The repository already has explicit claim ceilings.
+
+Respect them.
+
+======================================================================
+§026 — TRUE STOP CONDITIONS ONLY
+======================================================================
+
+STOP and return to the Founder only if one of these is genuinely reached:
+
+1. modifying the frozen specimen is required;
+
+2. a protected ref would need to move;
+
+3. closing MU-REALFILM-02 §4 requires independent human-authored material;
+
+4. changing durability policy requires the Founder decision;
+
+5. redefining what counts as a Founder decision is required;
+
+6. an external model/provider/system must be invented rather than
+   inspected;
+
+7. a new privacy/authority rule outside the existing architecture is
+   required;
+
+8. candidate contamination cannot be isolated;
+
+9. machine state contradicts the handoff in a way that cannot be
+   reconciled mechanically;
+
+10. an actual Founder creative/canon choice is required.
+
+Ordinary red tests are NOT stop conditions.
+
+Mutation survivors are NOT stop conditions.
+
+Parser defects are NOT stop conditions.
+
+Performance defects are NOT stop conditions.
+
+Refactors are NOT stop conditions.
+
+Operator-surface defects are NOT stop conditions.
+
+Repair them and continue.
+
+======================================================================
+§027 — WHEN A HUMAN ITEM IS ENCOUNTERED
+======================================================================
+
+Do not let a human-blocked item halt unrelated internal work.
+
+Record:
+
+BLOCKED_HUMAN
+or
+BLOCKED_EXTERNAL
+
+with exact reason and evidence.
+
+Continue with every independent internally actionable item.
+
+At final handoff, list the remaining human/external items clearly.
+
+======================================================================
+§028 — PROGRAMME COMPLETION CONDITION
+======================================================================
+
+MIND-NEXT-02 is complete when:
+
+A. every reproducible internally actionable item discovered by the
+machine census has been:
+
+repaired,
+or
+classified and deliberately retained;
+
+B. all new behavior is causally tested;
+
+C. critical guards have positive failure cases;
+
+D. relevant mutations are killed or honestly classified;
+
+E. inherited behavior remains green;
+
+F. frozen/protected history remains intact;
+
+G. source/candidate identity is exact;
+
+H. recovery succeeds;
+
+I. handoff is complete;
+
+J. all remaining blockers are genuinely human or external.
+
+======================================================================
+§029 — FINAL BUILDER COMMAND
+======================================================================
+
+DO NOT KEEP STOPPING AFTER EACH SECTION.
+
+DO NOT TURN EACH GREEN BATTERY INTO A FOUNDER CHECKPOINT.
+
+DO NOT ASK FOR APPROVAL FOR ROUTINE ENGINEERING.
+
+DO NOT MANUFACTURE WORK.
+
+DO NOT MANUFACTURE INDEPENDENCE.
+
+DO NOT MANUFACTURE EXTERNAL CONNECTIONS.
+
+DO NOT CLOSE HUMAN-GATED ITEMS.
+
+DO:
+
+VERIFY
+→
+DISCOVER
+→
+REPRODUCE
+→
+REPAIR
+→
+ATTACK
+→
+MUTATE
+→
+REGRESS
+→
+CLASSIFY
+→
+CONTINUE
+→
+GATE
+→
+RECOVER
+→
+HAND OFF
+→
+FREEZE.
+
+Finish everything inside the authorized internal MIND scope that can
+legitimately be finished.
+
+Then stop only because the programme is actually done.
+
+🔴 END MIND-NEXT-02 AUTONOMOUS CONTINUATION DIRECTIVE
