@@ -165,8 +165,13 @@ class WhyCharacterSurfaceTests(unittest.TestCase):
     def test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence(self):
         card = self._card("MARA QUINN")
         self.assertIn("Also answers to:", card)
-        self.assertIn("THE QUEEN NICKNAME", card)
-        self.assertIn("'THE QUEEN' resolved to 'MARA QUINN' as NICKNAME of the introduction in S1 at line 5", card)
+        # TEST DEFECT found by the SHA-bound campaign (§016/§025): the evidence clause also appears in the derivation
+        # paragraph above the list, so asserting it anywhere in the card did not observe the alias LIST's evidence
+        # and mn1_why_query_drops_alias_evidence survived everything but the anchor test. Assert on the list segment.
+        alias_list = card.split("Also answers to:", 1)[1]
+        self.assertIn("THE QUEEN NICKNAME", alias_list)
+        self.assertIn("'THE QUEEN' resolved to 'MARA QUINN' as NICKNAME of the introduction in S1 at line 5", alias_list)
+        self.assertNotIn("no evidence recorded for this alias", alias_list)
 
     def test_a_cue_only_character_page_has_no_alias_section_and_no_invented_introduction(self):
         card = self._card("CHILD")
@@ -181,6 +186,7 @@ class WhyCharacterSurfaceTests(unittest.TestCase):
         self.assertEqual(why["truth"], "OBSERVATION")
         self.assertEqual(why["derivation"], P.universe.entity(self.ids["MARA QUINN"])["provenance"]["derivation"])
         self.assertEqual(why["aliases"][0]["kind"], "NICKNAME")
+        self.assertEqual(why["aliases"][0]["evidence"], P.universe.entity(self.ids["MARA QUINN"])["alias_evidence"]["THE QUEEN"])
         self.assertEqual(why["source"]["source_type"], "SCREENPLAY")
 
     def test_an_entity_without_recorded_evidence_says_unrecorded_rather_than_inventing(self):
