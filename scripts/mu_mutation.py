@@ -1171,6 +1171,19 @@ MIND_NEXT_01_MUTATIONS = [
      "            \"unparsed\": sorted(({\"line\": u.get(\"line\"), \"text\": u.get(\"text\"), \"reason\": u.get(\"reason\")} for u in report.get(\"unparsed\", [])),",
      "            \"unparsed\": sorted(({\"line\": u.get(\"line\"), \"text\": u.get(\"text\"), \"reason\": \"\"} for u in report.get(\"unparsed\", [])),",
      "PARSER_REASON_DROPPED[test_demoted_blocks_are_shown_with_the_parsers_own_reason]"),
+    # CA — Founder decision brief: composition must not relabel, hide, or invent
+    ("mn1_brief_unknown_relabelled_material", "mind_workstation/queries.py",
+     "                for u in voi[\"unknowns\"] if u[\"class\"] == \"MATERIAL\"]",
+     "                for u in voi[\"unknowns\"] if u[\"class\"] != \"IMMATERIAL\"]",
+     "UNLINKED_UNKNOWN_SHOWN_AS_MATERIAL[test_an_unlinked_unknown_is_never_shown_as_material]"),
+    ("mn1_brief_overdue_hidden", "mind_workstation/queries.py",
+     "              \"overdue\": bool(d.get(\"overdue\")), \"depends_on\": list(d.get(\"depends_on\", []))}",
+     "              \"overdue\": False, \"depends_on\": list(d.get(\"depends_on\", []))}",
+     "OVERDUE_DECISION_HIDDEN[test_overdue_is_marked_from_the_engine_not_guessed]"),
+    ("mn1_brief_shows_decided_as_open", "mind_workstation/queries.py",
+     "             for d in rep[\"decisions\"] if d[\"state\"] in (\"OPEN\", \"BLOCKED\")]",
+     "             for d in rep[\"decisions\"]]",
+     "DECIDED_SHOWN_AS_OPEN[test_a_decided_decision_is_not_open_and_its_unknown_becomes_immaterial]"),
 ]
 
 EVR_MUTATIONS = [

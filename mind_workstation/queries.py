@@ -352,6 +352,31 @@ def executive_briefing(P):
     }
 
 
+def founder_decision_brief(P, now=None):
+    """MIND-NEXT-01 (CA, per the §007 answer sheet): what is waiting on the person who has to decide. A read-only
+    DERIVED_VIEW composition of what M6/M7 already compute — nothing asserted here, nothing persisted, no ordering
+    beyond the engines' own. Empty registers are stated, never filled in."""
+    rep = P.production.decisions_report(now=now)
+    open_ = [{"decision_id": d["decision_id"], "title": d["title"], "state": d["state"], "deadline": d.get("deadline"),
+              "overdue": bool(d.get("overdue")), "depends_on": list(d.get("depends_on", []))}
+             for d in rep["decisions"] if d["state"] in ("OPEN", "BLOCKED")]
+    voi = P.decision.value_of_information()
+    material = [{"unknown_id": u["unknown_id"], "question": u["question"], "area": u["area"],
+                 "open_decisions": list(u["open_decisions"]), "earliest_deadline": u.get("earliest_deadline"),
+                 "acquisition": u.get("acquisition"), "truth": u["truth"]}
+                for u in voi["unknowns"] if u["class"] == "MATERIAL"]
+    unclassified = [u["question"] for u in voi["unknowns"] if u["class"] == "UNKNOWN"]
+    assumptions = [{"assumption_id": a.get("assumption_id"), "statement": a["statement"], "area": a["area"],
+                    "invalidation_triggers": list(a.get("invalidation_triggers", [])), "invalidated": bool(a.get("invalidated"))}
+                   for a in P.decision._load("assumptions").values() if not a.get("invalidated")]
+    return {"open_decisions": open_, "overdue": [d for d in open_ if d["overdue"]],
+            "material_unknowns": material, "unknowns_not_linked_to_any_decision": unclassified,
+            "load_bearing_assumptions": assumptions, "heatmap": P.decision.uncertainty_heatmap()["areas"],
+            "empty": {"decisions": not open_, "material_unknowns": not material, "assumptions": not assumptions},
+            "truth": "DERIVED_VIEW", "authority": "NONE",
+            "note": "lists what the engines already hold; decides nothing, prioritises nothing beyond their own order"}
+
+
 def search(P, term):
     """§37: find a character, scene, location, object, or event by name/heading/description — no internal IDs
     required. Case-insensitive substring match over the human-readable fields. Returns typed, linkable hits.

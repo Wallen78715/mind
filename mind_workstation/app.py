@@ -644,7 +644,8 @@ def create_app(workstation_home=None):
         except ProjectError:
             abort(404)
         P = _platform(rec)
-        return render_template("briefing.html", project=rec, brief=q.executive_briefing(P))
+        return render_template("briefing.html", project=rec, brief=q.executive_briefing(P),
+                               founder=q.founder_decision_brief(P))
 
     # ---- Search (§37) ----
     @app.get("/projects/<project_id>/search")

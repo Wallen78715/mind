@@ -14,6 +14,31 @@ detail — MIND never asks you to read the whole database.</p>
     <div class="value">{% if brief.story.contradictions %}<span class="pill warn">{{ brief.story.contradictions }}</span>{% else %}<span class="pill ok">0</span>{% endif %}</div></div>
 </div>
 
+<h2>What needs your decision</h2>
+<div class="card" id="founder-brief">
+  {% if founder.empty.decisions %}<p class="muted">No open or blocked decisions recorded.</p>{% else %}
+  <ul style="margin:4px 0 0 18px">
+  {% for d in founder.open_decisions %}
+    <li><strong>{{ d.title }}</strong> <span class="pill">{{ d.state }}</span>{% if d.overdue %} <span class="pill" style="background:#7a1f1f;color:#fff">OVERDUE</span>{% endif %}{% if d.deadline is not none %} <span class="muted">deadline {{ d.deadline }}</span>{% endif %}{% if d.depends_on %} <span class="muted">depends on {{ d.depends_on|join(', ') }}</span>{% endif %}</li>
+  {% endfor %}
+  </ul>{% endif %}
+  <p class="muted" style="margin-top:8px">Unknowns that would change an open decision (MATERIAL):</p>
+  {% if founder.empty.material_unknowns %}<p class="muted">None recorded.{% if founder.unknowns_not_linked_to_any_decision %} {{ founder.unknowns_not_linked_to_any_decision|length }} unknown(s) are not linked to any decision, so their materiality is UNKNOWN.{% endif %}</p>{% else %}
+  <ul style="margin:4px 0 0 18px">
+  {% for u in founder.material_unknowns %}
+    <li>{{ u.question }} <span class="pill">{{ u.area }}</span> &mdash; would change {{ u.open_decisions|length }} open decision(s){% if u.earliest_deadline is not none %}, earliest deadline {{ u.earliest_deadline }}{% endif %}{% if u.acquisition %}; to resolve: {{ u.acquisition }}{% endif %}</li>
+  {% endfor %}
+  </ul>{% endif %}
+  <p class="muted" style="margin-top:8px">Assumptions currently load-bearing, and what would invalidate them:</p>
+  {% if founder.empty.assumptions %}<p class="muted">No assumptions recorded.</p>{% else %}
+  <ul style="margin:4px 0 0 18px">
+  {% for a in founder.load_bearing_assumptions %}
+    <li>{{ a.statement }} <span class="pill">{{ a.area }}</span>{% if a.invalidation_triggers %} &mdash; invalidated by: {{ a.invalidation_triggers|join('; ') }}{% endif %}</li>
+  {% endfor %}
+  </ul>{% endif %}
+  <p class="muted" style="margin-top:8px">Composed from the decision and production registers as they stand ({{ founder.truth }}, authority {{ founder.authority }}); {{ founder.note }}.</p>
+</div>
+
 <h2>What needs a human eye</h2>
 <div class="card">
   {% if brief.story.contradictions %}
