@@ -1,0 +1,61 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1471
+ },
+ "generated_at": 1789875179.0442626,
+ "head": "256a4ae982f06fd197a90e347a9940f4677b798d",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "e387ecc8c7a6d59d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence.test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_the_card_reads_the_persisted_entity_not_the_ingest_report.test_the_card_reads_the_persisted_entity_not_the_ingest_report",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1471
+   },
+   "battery_executed": true,
+   "bytes_changed": 42061,
+   "duration_s": 53.51,
+   "family": "WHY_PAGE_HIDES_ALIAS_EVIDENCE[test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence]",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "c4a504a0138ade7c",
+   "name": "mn1_why_query_drops_alias_evidence",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/home/claude/mind-next-01",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": false,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 1,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 1
+}
