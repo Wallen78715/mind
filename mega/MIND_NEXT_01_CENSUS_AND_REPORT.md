@@ -54,9 +54,11 @@ invented; **proof** — tests, named-killer mutants, the Last Beach cast's ten r
 | 2 Why is this a character | `0bd7559` | `queries.why_character` (pure read of the persisted entity, OBSERVATION, UNRECORDED fallback); a card on the character page; `derivation`/`alias_kinds`/`alias_evidence` in the CLI characters report | 6 | 3 |
 | 3 What ingest saw but did not make canon | `3a52823` | `display_text` in the ingest report; `ProjectRegistry.record_ingest_observations` (unparsed with the parser's reason, display text, per source version, replaced on every import); both import paths; a project-home card | 8 | 3 |
 | Test defect fix | `256a4ae` | one named killer strengthened (see §5) | — | — |
+| §007 answer sheet | `93ee71a` | CB not built (§029.3 stop: what counts as a decision is authority architecture); CD not built (weak answers); CA scoped as read-only composition | — | — |
+| CA Founder decision brief | `9978c49` | `queries.founder_decision_brief`: open/blocked/overdue decisions, MATERIAL unknowns with the decisions they would change, unlinked unknowns as UNKNOWN, load-bearing assumptions with invalidation triggers; DERIVED_VIEW, authority NONE, nothing persisted, empty registers stated; a 'What needs your decision' section on the briefing page | 8 | 3 |
 
 Product delta for the programme: `ingest.py`, `universe.py` (+3), `queries.py`, `app.py`, `projects.py`, `mu_cli.py`,
-two templates — 8 files, +135/−11. Battery 1471/1471.
+three templates — 9 files, +187/−12. Battery 1479/1479.
 
 On the reproduction fixture the change reads: `CAPTAIN COMMANDER → introduced in S1 at line 3 (INTRO_LINE_INITIAL,
 description: 'the lion, watches the door.')` — no "cue"; `MARA QUINN → character cue 'QUINN' in S1 at line 10;
@@ -74,6 +76,12 @@ Last Beach artefact all ten cast members carry distinct, specific derivations; R
   directly where capped: 9 of 10 verified; the tenth is §5.
 - `evidence/MIND-NEXT-01-SUPPLEMENTARY-mn1_why_query_drops_alias_evidence-256a4ae.json` — the corrected killer,
   SHA-bound: KILLED, named killer recorded.
+- `evidence/MIND-NEXT-01-MN1-CAMPAIGN-9978c49.json` — all 13 `mn1_` mutants bound to the final commit (the 10 from
+  slices 1–3 and the 3 CA mutants): baseline GREEN 1479/1479, **13/13 KILLED**, none no-op. 12 named killers in the
+  recorded lists; `mn1_observations_not_recorded` falls off the 5-entry cap and was verified directly at `9978c49`
+  (named killer fires). The inherited delta campaign (123/123 at `3a52823`) is not re-run: CA changed only
+  `queries.py`/`app.py`/a template, and every inherited mutant targeting those files was killed at `3a52823` by
+  tests CA did not touch — stated as a bounded claim, not a substitute for the campaign at the next product change.
 - No incident this programme: every batch observed, SIGKILL-guarded; the resume file held exactly the observed count
   at the start of every session.
 
@@ -90,8 +98,10 @@ SHA-bound supplementary run. The other 122 verdicts are unaffected — adding an
 ## 6. Residuals and out of scope (§023/§029)
 
 - MU-REALFILM-02 §4 — OPEN, BLOCKED_EXTERNAL. Not closed, not closable here.
-- The 12 deferred-by-architecture cells — enumerated above, not built; several (CA, CB, CD) are candidate frontiers
-  for a later programme and would need their own §007 answers.
+- Of the 12 deferred-by-architecture cells: CA built (above); CB — §029.3 stop, needs a Founder decision on what
+  counts as a decision; CD — weak §007 answers, not built; AA/AC/AH lenses — same class as CD; BP/BQ — contracts for
+  absent systems (§021); BD/BE — open meta-audit classes; BL — 1-CPU scale measurement. The §007 sheet is
+  `mega/MIND_NEXT_01_SECTION_007_ANSWERS.md`.
 - Harness evidence format caps `battery.failing` at five entries (`scripts/mu_mutation.py:1723`) — stated limitation;
   out of scope, worked around by direct verification.
 - Regenerating the capability registry at the new head is a deliberate act for a later checkpoint, not done here.
@@ -99,7 +109,7 @@ SHA-bound supplementary run. The other 122 verdicts are unaffected — adding an
 
 ## 7. What this programme claims, and does not
 
-Claims: cast provenance is truthful and persisted; the evidence reaches the operator on the character page, the
+Claims: cast provenance is truthful and persisted; the Founder decision brief composes M6/M7 without authority or invention; the evidence reaches the operator on the character page, the
 project page and the CLI as OBSERVATION with UNRECORDED fallbacks; inherited mutation strength preserved by
 measurement (123/123); writer provenance clean; protected lineage unchanged.
 Does not claim: MU-REALFILM-02 §4; real-world generalisation; independent assurance; anything about the 12 deferred
