@@ -160,17 +160,13 @@ class DisplayTextVisibilityTests(unittest.TestCase):
         kinds = [e["kind"] for e in p["scenes"][0]["elements"]]
         self.assertIn("DISPLAY_TEXT", kinds, "the sign vanished from the scene entirely")
 
-    def test_single_line_display_text_is_visible_in_the_unparsed_register(self):
-        """§11, and a finding about the SPECIMEN rather than the repair: a one-line all-caps sign never
-        reaches the cue branch (no dialogue follows it), and MU-FINAL-01 already routed such lines to the
-        unparsed register with an explicit reason rather than guessing them into action. Unparsed
-        visibility was therefore ALREADY partly built — this test pins it so the repair cannot erode it."""
+    def test_single_line_display_text_is_visible_as_display_text(self):
+        """§11 — the property this test protects is VISIBILITY: a one-line all-caps sign must never vanish with no
+        record. Originally it was recorded in the unparsed register with an explicit reason (MU-FINAL-01 behaviour,
+        pinned here so the repair could not erode it). MIND-NEXT-02 census item 4 made the record more precise: with
+        a display lead-in ('A sign reads:') the line is now display_text, not 'cue or shouted action? not guessed'.
+        The visibility property is unchanged and still asserted; only the register it lands in is more truthful."""
         p = ingest.parse_fountain("INT. A - DAY\n\nA sign reads:\n\nMOON TALENT SHOW.\n\nMILO\nHi.\n")
-        texts = " ".join(u["text"] for u in p["unparsed"])
-        self.assertIn("MOON TALENT SHOW", texts, "a one-line sign vanished with no record at all")
-        reason = [u["reason"] for u in p["unparsed"] if "MOON TALENT SHOW" in u["text"]][0]
-        self.assertIn("not guessed", reason, "material was dropped without saying why")
-
-
-if __name__ == "__main__":
-    unittest.main()
+        self.assertIn("MOON TALENT SHOW", " ".join(d["text"] for d in p["display_text"]), "a one-line sign vanished with no record at all")
+        self.assertNotIn("MOON TALENT SHOW", " ".join(u["text"] for u in p["unparsed"]))
+        self.assertNotIn("MOON TALENT SHOW", p["characters"])

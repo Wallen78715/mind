@@ -388,6 +388,15 @@ def parse_fountain(text):
             i += 1
             continue
         if CUE_RE.match(cue) and len(cue) <= 40 and any(ch.isalpha() for ch in cue) and not nxt:
+            if _display_context(lines, i):
+                # MIND-NEXT-02 census item 4 (REPAIR-02's single-line RESIDUAL, repaired under §010): a one-line ALL-CAPS
+                # block whose preceding line introduces display text is display text, not "not guessed" — the parser
+                # already held the evidence; only the multi-line shape had been checking it. Same record shape as the
+                # multi-line case; nothing else about this branch changes.
+                out["display_text"].append({"line": i + 1, "text": raw})
+                scene["elements"].append({"kind": "DISPLAY_TEXT", "text": raw, "line": i + 1})
+                i += 1
+                continue
             out["unparsed"].append({"line": i + 1, "text": raw, "reason": "all-caps line with no dialogue after it: cue or shouted action? not guessed"})
             i += 1
             continue

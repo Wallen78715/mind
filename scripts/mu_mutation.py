@@ -1221,6 +1221,15 @@ MIND_NEXT_02_MUTATIONS = [
      "    kind = \"INTRODUCED+CUE\" if has_cue and has_intro else \"INTRODUCED\" if has_intro else \"CUE\" if has_cue else \"UNRECORDED\"",
      "    kind = \"CUE\"",
      "LIST_COLLAPSES_EVIDENCE_KINDS[test_kinds_are_read_from_persisted_derivations_not_inferred]"),
+    # item 4 — one-line display text with a lead-in is display text, and the controls stay unparsed
+    ("n02_single_line_display_not_checked", "mind_universe/ingest.py",
+     "        if CUE_RE.match(cue) and len(cue) <= 40 and any(ch.isalpha() for ch in cue) and not nxt:\n            if _display_context(lines, i):",
+     "        if CUE_RE.match(cue) and len(cue) <= 40 and any(ch.isalpha() for ch in cue) and not nxt:\n            if False:",
+     "ONE_LINE_SIGN_NOT_GUESSED[test_one_line_block_after_a_display_lead_in_is_display_text]"),
+    ("n02_single_line_display_unconditional", "mind_universe/ingest.py",
+     "        if CUE_RE.match(cue) and len(cue) <= 40 and any(ch.isalpha() for ch in cue) and not nxt:\n            if _display_context(lines, i):",
+     "        if CUE_RE.match(cue) and len(cue) <= 40 and any(ch.isalpha() for ch in cue) and not nxt:\n            if True:",
+     "EVERY_LONE_ALLCAPS_LINE_CALLED_SIGNAGE[test_controls_no_lead_in_and_after_a_transition_still_fall_to_unparsed]"),
 ]
 
 EVR_MUTATIONS = [

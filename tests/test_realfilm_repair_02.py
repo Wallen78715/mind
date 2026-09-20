@@ -118,14 +118,16 @@ class DisplayTextTests(unittest.TestCase):
         self.assertEqual(p["characters"], {})
         self.assertEqual(p["display_text"][0]["text"], "THREE YEARS LATER\nSAME BEACH")
 
-    def test_single_line_display_text_falls_to_unparsed_RESIDUAL(self):
-        """Characterisation of pre-existing behaviour, kept unchanged on purpose (§019: no unrelated
-        scope): a ONE-line display block, blank line after it, never reaches the cue branch where
-        display context is checked, so it lands in `unparsed` rather than `display_text`. Safe (visible,
-        never a character), but imprecise. RESIDUAL — not claimed as repaired."""
+    def test_single_line_display_text_was_a_pinned_residual_and_is_now_display_text(self):
+        """Was `…falls_to_unparsed_RESIDUAL`: a ONE-line display block, blank line after it, never reached the cue
+        branch where display context is checked, so it landed in `unparsed` — safe, visible, imprecise. Pinned by
+        REPAIR-02 so that closing it would be a deliberate act. MIND-NEXT-02 (census item 4) closed it under §010:
+        reproduced, narrow repair in the no-dialogue fallback, controls kept (no lead-in -> still unparsed; after a
+        transition -> still unparsed), mutated. This pin is retired by that programme and now asserts the closure."""
         p = parsed("INT. ROOM - DAY\n\nTITLE CARD:\n\nTHREE YEARS LATER\n\nMara enters.\n")
         self.assertEqual(p["characters"], {})
-        self.assertEqual([u["text"] for u in p["unparsed"]], ["THREE YEARS LATER"])
+        self.assertEqual([d["text"] for d in p["display_text"]], ["THREE YEARS LATER"])
+        self.assertEqual([u["text"] for u in p["unparsed"]], [])
 
     def test_generic_speaker_cue_child_remains_a_character(self):
         """§010/§017: CHILD, VOICE, RADIO VOICE, BACKGROUND CHILD are real (unnamed) speakers."""

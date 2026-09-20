@@ -175,3 +175,37 @@ class CharacterListEvidenceKindTests(unittest.TestCase):
         self.assertIn("MARA QUINN INTRODUCED+CUE+ALIAS also QUINN", body)
         self.assertNotIn("CAPTAIN COMMANDER CUE", body)
         shutil.rmtree(self.tmp + "-ws", ignore_errors=True)
+
+
+# ---------------------------------------------------------------------------------------------------
+# census item 4 (§010 residual repair): a one-line display block with a lead-in is display text
+# ---------------------------------------------------------------------------------------------------
+from mind_universe import ingest as ig
+
+
+class SingleLineDisplayTextTests(unittest.TestCase):
+    H = "INT. ROOM - DAY\n\n"
+
+    def test_one_line_block_after_a_display_lead_in_is_display_text(self):
+        for lead in ("TITLE CARD:", "A painted sign points toward the door:", "Banners read:", "A sign reads:", "SUPER:"):
+            p = ig.parse_fountain(self.H + lead + "\n\nTHREE YEARS LATER\n\nMara enters.\n")
+            self.assertEqual([d["text"] for d in p["display_text"]], ["THREE YEARS LATER"], lead)
+            self.assertEqual(p["unparsed"], [], lead)
+            self.assertEqual(p["characters"], {}, lead)
+
+    def test_the_element_is_recorded_in_the_scene_like_the_multi_line_case(self):
+        p = ig.parse_fountain(self.H + "A sign reads:\n\nWELCOME HOME\n\nMara enters.\n")
+        kinds = [(e["kind"], e["text"]) for e in p["scenes"][0]["elements"] if e["kind"] == "DISPLAY_TEXT"]
+        self.assertEqual(kinds, [("DISPLAY_TEXT", "WELCOME HOME")])
+
+    def test_controls_no_lead_in_and_after_a_transition_still_fall_to_unparsed(self):
+        p = ig.parse_fountain(self.H + "Silence.\n\nWHUMMMP.\n\nThe crowd screams.\n")
+        self.assertEqual([u["text"] for u in p["unparsed"]], ["WHUMMMP."]); self.assertEqual(p["display_text"], [])
+        p = ig.parse_fountain(self.H + "Rain.\n\nCUT TO:\n\nSILENCE.\n\nShe waits.\n")
+        self.assertEqual([u["text"] for u in p["unparsed"]], ["SILENCE."]); self.assertEqual(p["display_text"], [])
+
+    def test_it_reaches_the_operator_as_display_text_not_as_not_guessed(self):
+        _, rep, _ = (lambda text: (None, MindPlatform(os.path.join(tempfile.mkdtemp(prefix="mu-n02-d-"), "rt"), "f").ingest(text, fmt="fountain", name="t.fountain"), None))(
+            self.H + "TITLE CARD:\n\nTHREE YEARS LATER\n\nMara enters.\n")
+        self.assertEqual([d["text"] for d in rep["display_text"]], ["THREE YEARS LATER"])
+        self.assertEqual(rep["unparsed"], [])
