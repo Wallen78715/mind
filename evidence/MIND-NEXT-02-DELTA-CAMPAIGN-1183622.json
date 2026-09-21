@@ -1,0 +1,4412 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1504
+ },
+ "delta": {
+  "changed_files": [
+   "mega/MIND_NEXT_02_REMAINING_WORK_CENSUS.md",
+   "mind_universe/directives/MIND-NEXT-02-DIRECTIVE.txt",
+   "mind_universe/directives/MIND-NEXT-02.BASELINE-MANIFEST.txt",
+   "mind_universe/directives/MIND-NEXT-02.OWNERSHIP.json",
+   "mind_universe/draft_delta.py",
+   "mind_universe/ingest.py",
+   "mind_universe/ingest_shotlist.py",
+   "mind_universe/ownership.py",
+   "mind_universe/production_mind.py",
+   "mind_workstation/app.py",
+   "mind_workstation/queries.py",
+   "mind_workstation/templates/characters.html",
+   "scripts/mu_mutation.py",
+   "tests/test_mind_next_02_corrupt_store.py",
+   "tests/test_realfilm_character_repair.py",
+   "tests/test_realfilm_repair_02.py"
+  ],
+  "changed_since": "afeed0c"
+ },
+ "generated_at": 1789987858.3390923,
+ "head": "11836225fa87a875eedfc5682135355a3077f9b9",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "b03de673c373a53a",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_draft_delta.DraftDeltaTests.test_analysis_in_an_unchanged_scene_is_not_reported.test_analysis_in_an_unchanged_scene_is_not_reported",
+     "test_draft_delta.DraftDeltaTests.test_no_findings_when_nothing_was_touched.test_no_findings_when_nothing_was_touched",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 3488,
+   "duration_s": 59.46,
+   "family": "DELTA_NOISE_BURIES_FINDINGS",
+   "file": "mind_universe/draft_delta.py",
+   "import_crash": false,
+   "mutated_sha": "580c761694ffd582",
+   "name": "delta_reports_unaffected_analysis",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "4e2de09496f7de8d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_draft_delta.DraftDeltaTests.test_mis_attached_analysis_is_reported.test_mis_attached_analysis_is_reported",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 4102,
+   "duration_s": 59.83,
+   "family": "DELTA_HIDES_MIS_ATTACHMENT",
+   "file": "mind_universe/draft_delta.py",
+   "import_crash": false,
+   "mutated_sha": "2d0b1186991b5576",
+   "name": "delta_hides_mis_attached",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "f31217de710d73db",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_draft_delta.DraftDeltaTests.test_continuity_uses_names_not_raw_ids.test_continuity_uses_names_not_raw_ids",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 3223,
+   "duration_s": 58.9,
+   "family": "RAW_ID_LEAKED_TO_FILMMAKER",
+   "file": "mind_universe/draft_delta.py",
+   "import_crash": false,
+   "mutated_sha": "fcd819a81735f8d5",
+   "name": "delta_leaks_raw_entity_id",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "29e6c8255f0996fc",
+   "battery": {
+    "errors": 5,
+    "failing": [
+     "test_epistemic_scale.NoBackwardLeakAtScaleTests.test_audience_ledger_never_leaks_backward.test_audience_ledger_never_leaks_backward",
+     "test_epistemic_scale.NoBackwardLeakAtScaleTests.test_engine_never_reports_knowing_before_learning.test_engine_never_reports_knowing_before_learning",
+     "test_epistemic_scale.NoBackwardLeakAtScaleTests.test_who_knows_grid_surface_never_leaks.test_who_knows_grid_surface_never_leaks",
+     "test_format_parity_and_determinism.IngestDeterminismTests.test_negative_control_different_text_changes_the_fingerprint.test_negative_control_different_text_changes_the_fingerprint",
+     "test_mu_evidence.RegistryTests.test_ingestion_registers_its_versioned_source.test_ingestion_registers_its_versioned_source"
+    ],
+    "failures": 10,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 10318,
+   "duration_s": 57.07,
+   "family": "MISSING_PROVENANCE",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "afc658489dbdac90",
+   "name": "ing_source_not_registered",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "388c3c557ab8cf45",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_hardening.ConcurrencyTests.test_concurrent_evidence_registrations_lose_nothing.test_concurrent_evidence_registrations_lose_nothing",
+     "test_mu_hardening.ConcurrencyTests.test_namespace_lock_blocks_deterministically.test_namespace_lock_blocks_deterministically",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_store_concurrency.StoreConcurrencyTests.test_concurrent_processes_lose_no_updates.test_concurrent_processes_lose_no_updates",
+     "test_store_concurrency.StoreConcurrencyTests.test_lock_is_still_present_in_the_store.test_lock_is_still_present_in_the_store"
+    ],
+    "failures": 5,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 3217,
+   "duration_s": 60.19,
+   "family": "CONCURRENT_REGISTRATION",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "755c2777c0e4295e",
+   "name": "hard_store_lock_removed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9900f7cf85e852a1",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_hardening.ConcurrencyTests.test_concurrent_evidence_registrations_lose_nothing.test_concurrent_evidence_registrations_lose_nothing",
+     "test_mu_hardening.ConcurrencyTests.test_concurrent_scene_registration_same_screen_order_exactly_one_wins.test_concurrent_scene_registration_same_screen_order_exactly_one_wins",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_store_concurrency.StoreConcurrencyTests.test_concurrent_processes_lose_no_updates.test_concurrent_processes_lose_no_updates"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 2639,
+   "duration_s": 60.19,
+   "family": "CONCURRENT_REGISTRATION",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "0d54055b670f5578",
+   "name": "hard_mutate_reads_outside_lock",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "834bb4cc7a7294e5",
+   "battery": {
+    "errors": 2,
+    "failing": [
+     "test_mu_mm3_meta.DriftAndContaminationTests.test_contamination_probe.test_contamination_probe",
+     "test_mu_mm3_meta.OverrideLearningDebtRegressionTests.test_canon_untouched.test_canon_untouched",
+     "test_mu_hardening.AtomicWriteTests.test_lock_and_tmp_artifacts_are_not_stores.test_lock_and_tmp_artifacts_are_not_stores",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 2545,
+   "duration_s": 59.68,
+   "family": "SHADOW_STORE",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "52764faa0af656a1",
+   "name": "hard_dotfiles_listed_as_stores",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "8b8bbb5a87b35bf7",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_hardening.BoundsAndRootTests.test_oversized_and_non_str_screenplays_refused_not_truncated.test_oversized_and_non_str_screenplays_refused_not_truncated",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 11561,
+   "duration_s": 63.32,
+   "family": "UNBOUNDED_INPUT",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "275aedd38cce1263",
+   "name": "hard_oversized_input_accepted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ef6b644309d5181b",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_hardening.BoundsAndRootTests.test_oversized_and_non_str_screenplays_refused_not_truncated.test_oversized_and_non_str_screenplays_refused_not_truncated",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 11744,
+   "duration_s": 61.08,
+   "family": "UNBOUNDED_INPUT",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "503270b4cb314b70",
+   "name": "hard_non_str_input_accepted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "89301028bb4aab3a",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_hardening.DecisionTests.test_decision_cannot_be_decided_twice.test_decision_cannot_be_decided_twice",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1613,
+   "duration_s": 62.66,
+   "family": "DOUBLE_PROMOTION",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "9b7c492f1210f42c",
+   "name": "hard_double_decide_allowed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "4836bf4eba3f3993",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_hostile_screenplay.HostileScreenplayTests.test_hostile_screenplay_stays_content.test_hostile_screenplay_stays_content",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 26097,
+   "duration_s": 59.18,
+   "family": "UNICODE_TRAP",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "dc9d414e00c58b3f",
+   "name": "hostile_control_chars_become_structure",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "0d3491a4d5699109",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_hostile_screenplay.HostileScreenplayTests.test_hostile_screenplay_stays_content.test_hostile_screenplay_stays_content",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 21325,
+   "duration_s": 59.57,
+   "family": "UNICODE_TRAP",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "3c25d9041bdce1f5",
+   "name": "hostile_homoglyph_cue_accepted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "82c52072833f7001",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_ingest.RealWorldElementsTests.test_line_numbers_survive_stripping.test_line_numbers_survive_stripping",
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 27459,
+   "duration_s": 58.61,
+   "family": "NON_STORY_AS_STORY",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "1b0d0fc064c3cc5f",
+   "name": "ing2_boneyard_parsed_as_script",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "82c52072833f7001",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_ingest.RealWorldElementsTests.test_line_numbers_survive_stripping.test_line_numbers_survive_stripping",
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 27489,
+   "duration_s": 58.65,
+   "family": "NON_STORY_AS_STORY",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "1f9bddcfcf5a0daa",
+   "name": "ing2_note_becomes_action",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e33bc19628ab4277",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 24872,
+   "duration_s": 59.3,
+   "family": "NON_STORY_AS_STORY",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "d6d3d1a3249d4dc1",
+   "name": "ing2_synopsis_as_action",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "a271e35e52cefd46",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 25280,
+   "duration_s": 60.03,
+   "family": "NON_STORY_AS_STORY",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "7e4941874ea30b40",
+   "name": "ing2_section_as_action",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "268d6a9cb90e26fe",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 24013,
+   "duration_s": 59.34,
+   "family": "NON_STORY_AS_STORY",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "bb8d4e67c945d247",
+   "name": "ing2_centered_as_action",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "6484d92d0c161a54",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_ingest.RealWorldElementsTests.test_ingest_records_only_dialogue_as_lines.test_ingest_records_only_dialogue_as_lines",
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 21808,
+   "duration_s": 59.97,
+   "family": "MISCLASSIFICATION",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "72672aa5784826a3",
+   "name": "ing2_lyric_as_dialogue",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "32d04e5d112e258b",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 22177,
+   "duration_s": 61.41,
+   "family": "MISCLASSIFICATION",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "ce90ef0ade068d26",
+   "name": "ing2_more_as_dialogue",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9c5bc903bf005298",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 23709,
+   "duration_s": 63.24,
+   "family": "SILENT_OMISSION",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "87c9d22e1f0b9da2",
+   "name": "ing2_dual_marker_lost",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "2c25397deff5f7d3",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_ingest.RealWorldElementsTests.test_line_numbers_survive_stripping.test_line_numbers_survive_stripping",
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 27578,
+   "duration_s": 61.64,
+   "family": "EVIDENCE_LOCATOR_WRONG",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "2a509788f48cbff8",
+   "name": "ing2_line_numbers_shift_after_strip",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "4b063712e17a5ec1",
+   "battery": {
+    "errors": 220,
+    "failing": [
+     "test_character_knowledge_isolation.CharacterKnowledgeIsolationTests.test_a_profile_lists_only_that_characters_own_propositions.test_a_profile_lists_only_that_characters_own_propositions",
+     "test_character_knowledge_isolation.CharacterKnowledgeIsolationTests.test_a_timeline_does_not_cross_characters.test_a_timeline_does_not_cross_characters",
+     "test_character_knowledge_isolation.CharacterKnowledgeIsolationTests.test_the_helper_does_not_cross_characters.test_the_helper_does_not_cross_characters",
+     "test_character_knowledge_isolation.CharacterKnowledgeIsolationTests.test_the_rendered_page_does_not_show_another_characters_knowledge.test_the_rendered_page_does_not_show_another_characters_knowledge",
+     "test_connections.ConnectedProviderStillCannotAuthorFactsTests.test_a_connected_provider_cannot_inject_a_fact_through_ask.test_a_connected_provider_cannot_inject_a_fact_through_ask"
+    ],
+    "failures": 14,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1177,
+   "duration_s": 46.94,
+   "family": "CLOCK_COLLAPSE",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "cfb0779cac338b79",
+   "name": "ing_story_time_from_screen_order",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "b1778a8be630dc01",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_ingest.IngestTests.test_ambiguous_name_never_silently_resolved.test_ambiguous_name_never_silently_resolved",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 2519,
+   "duration_s": 59.69,
+   "family": "ALIAS_CONFUSION",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "74624d96acc6e26e",
+   "name": "ing_ambiguous_name_resolved_silently",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "c1767091b464bf99",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_ingest.IngestTests.test_same_version_is_idempotent_and_other_document_is_refused.test_same_version_is_idempotent_and_other_document_is_refused",
+     "test_draft_carry.DraftCarryForwardTests.test_render_never_overstates_what_was_carried.test_render_never_overstates_what_was_carried",
+     "test_draft_carry.DraftCarryForwardTests.test_signature_is_scoped_to_the_current_draft.test_signature_is_scoped_to_the_current_draft",
+     "test_draft_carry.DraftCarryForwardTests.test_unchanged_scene_is_carried.test_unchanged_scene_is_carried",
+     "test_draft_carry.DraftCarryIdenticalDraftTests.test_identical_reingest_is_a_safe_no_op.test_identical_reingest_is_a_safe_no_op"
+    ],
+    "failures": 11,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 14879,
+   "duration_s": 59.82,
+   "family": "MISSING_PROVENANCE",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "bd38b0c2251b0355",
+   "name": "ing_provenance_version_not_hash",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "d4b0c64d3ce3891d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_ingest.IngestTests.test_ingest_registers_screen_order_with_unknown_story_time.test_ingest_registers_screen_order_with_unknown_story_time",
+     "test_mu_ingest.ParserTests.test_conservative_parse.test_conservative_parse",
+     "test_mu_ingest.RealWorldElementsTests.test_ingest_records_only_dialogue_as_lines.test_ingest_records_only_dialogue_as_lines",
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 5,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 22326,
+   "duration_s": 59.63,
+   "family": "MISCLASSIFICATION",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "2eeff0415865c7b8",
+   "name": "ing_parenthetical_as_dialogue",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "3ce6f826f1ab6192",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_are_in_line_order.test_observations_are_in_line_order",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_demoted_blocks_are_shown_with_the_parsers_own_reason.test_demoted_blocks_are_shown_with_the_parsers_own_reason",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_persist_in_the_registry_not_the_report.test_observations_persist_in_the_registry_not_the_report",
+     "test_mind_next_02_corrupt_store.SingleLineDisplayTextTests.test_controls_no_lead_in_and_after_a_transition_still_fall_to_unparsed.test_controls_no_lead_in_and_after_a_transition_still_fall_to_unparsed",
+     "test_mu_cli.CliTests.test_end_to_end_operator_flow.test_end_to_end_operator_flow"
+    ],
+    "failures": 9,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 20469,
+   "duration_s": 60.23,
+   "family": "SILENT_OMISSION",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "b2a9c26e213fc2ba",
+   "name": "ing_unparsed_dropped_silently",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "94dfec42b9716c48",
+   "battery": {
+    "errors": 3,
+    "failing": [
+     "test_mu_hostile_screenplay.HostileScreenplayTests.test_malformed_inputs_refused_not_downgraded.test_malformed_inputs_refused_not_downgraded",
+     "test_mu_ingest.IngestTests.test_same_version_is_idempotent_and_other_document_is_refused.test_same_version_is_idempotent_and_other_document_is_refused",
+     "test_mu_ingest_finaldraft.FinalDraftIngestTests.test_cross_format_sharing_one_screenplay_per_universe.test_cross_format_sharing_one_screenplay_per_universe",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 9522,
+   "duration_s": 62.19,
+   "family": "CROSS_DOCUMENT_MIX",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "98877f9866299aa5",
+   "name": "ing_other_document_accepted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "465e9756480afa7e",
+   "battery": {
+    "errors": 3,
+    "failing": [
+     "test_mu_ingest.ParserTests.test_conservative_parse.test_conservative_parse",
+     "test_mu_ingest.RealWorldElementsTests.test_non_story_elements_never_become_action.test_non_story_elements_never_become_action",
+     "test_realfilm_repair_02.DisplayTextTests.test_a_cue_directly_after_a_transition_is_still_a_character.test_a_cue_directly_after_a_transition_is_still_a_character",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 23807,
+   "duration_s": 62.64,
+   "family": "MISCLASSIFICATION",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "bf3b697768b5f639",
+   "name": "ing_transition_treated_as_action",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "0505c9f3a8733318",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_evidence.RegistryTests.test_ingestion_registers_its_versioned_source.test_ingestion_registers_its_versioned_source",
+     "test_mu_cli.CliTests.test_end_to_end_operator_flow.test_end_to_end_operator_flow",
+     "test_mu_hostile_screenplay.HostileScreenplayTests.test_hostile_screenplay_stays_content.test_hostile_screenplay_stays_content",
+     "test_mu_ingest.IngestTests.test_ingest_registers_screen_order_with_unknown_story_time.test_ingest_registers_screen_order_with_unknown_story_time",
+     "test_mu_ingest_shotlist.ShotlistTests.test_rows_become_planned_shots_with_row_evidence_and_honest_unknowns.test_rows_become_planned_shots_with_row_evidence_and_honest_unknowns"
+    ],
+    "failures": 7,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 655,
+   "duration_s": 60.5,
+   "family": "MISSING_PROVENANCE",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "c5abc588eb529859",
+   "name": "ing_line_evidence_not_per_line",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "dfa983c622809fcd",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_epistemic_scale.NoBackwardLeakAtScaleTests.test_who_knows_grid_surface_never_leaks.test_who_knows_grid_surface_never_leaks",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.CharacterKnowledgeSurfaceTests.test_who_knows_does_not_leak_future_knowledge_backward.test_who_knows_does_not_leak_future_knowledge_backward",
+     "test_temporal_and_firewalls.NonlinearChronologyTests.test_the_first_scene_on_screen_is_read_at_its_own_story_time.test_the_first_scene_on_screen_is_read_at_its_own_story_time"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 40736,
+   "duration_s": 59.62,
+   "family": "NL_BACKWARD_LEAK",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "c244bbcf2961a069",
+   "name": "lang_who_knows_leaks_future_via_nl",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "186c3e1832a4ad3e",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.ContinuityTests.test_attribute_change_found_when_anchored_after_observation_not_before.test_attribute_change_found_when_anchored_after_observation_not_before"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 13225,
+   "duration_s": 59.19,
+   "family": "STALE_DERIVED_STATE",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "9492d526545c225f",
+   "name": "pm_continuity_report_trusts_stale_snapshot",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "79c323a8270cebfd",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_workstation_app.SurfacesSurviveDraftImportTests.test_continuity_report_tolerates_a_removed_scene.test_continuity_report_tolerates_a_removed_scene",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.SurfacesSurviveDraftImportTests.test_every_surface_survives_a_revision_that_removes_scenes.test_every_surface_survives_a_revision_that_removes_scenes"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 13382,
+   "duration_s": 61.46,
+   "family": "BRIEFING_DIES_AFTER_DRAFT_IMPORT",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "a2ea0a0f870c28b0",
+   "name": "pm_continuity_crashes_on_removed_scene",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "d55d4f938a66c2b1",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.ContinuityTests.test_attribute_changes_explained_or_not_and_never_repaired.test_attribute_changes_explained_or_not_and_never_repaired",
+     "test_mu_system_scenario.EndToEndScenario.test_whole_film_through_every_layer.test_whole_film_through_every_layer"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 10652,
+   "duration_s": 61.59,
+   "family": "SILENT_REPAIR",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "e79920550d7fa54e",
+   "name": "m6_continuity_repairs",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e9749a1b55449a07",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.ContinuityTests.test_attribute_changes_explained_or_not_and_never_repaired.test_attribute_changes_explained_or_not_and_never_repaired",
+     "test_mu_system_scenario.EndToEndScenario.test_whole_film_through_every_layer.test_whole_film_through_every_layer",
+     "test_mu_workstation_app.AudienceAndBriefingTests.test_briefing_surfaces_a_real_contradiction_and_continuity_risk.test_briefing_surfaces_a_real_contradiction_and_continuity_risk"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 12542,
+   "duration_s": 60.85,
+   "family": "MISSED_FINDING",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "9ae52fabfe33d73e",
+   "name": "m6_unexplained_change_marked_explained",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "016ee8cf76fbfacd",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.ContinuityTests.test_report_folds_world_geography_and_dialogue.test_report_folds_world_geography_and_dialogue",
+     "test_mu_system_scenario.EndToEndScenario.test_whole_film_through_every_layer.test_whole_film_through_every_layer"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 11086,
+   "duration_s": 59.84,
+   "family": "MISSED_FINDING",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "fc6f2a0f7e904245",
+   "name": "m6_dialogue_findings_dropped",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "7e8bc596090ba58c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.FrictionTests.test_capability_friction_reads_registry_never_asserts.test_capability_friction_reads_registry_never_asserts"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 9382,
+   "duration_s": 60.59,
+   "family": "CAPABILITY_FABRICATED",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "896acee756902347",
+   "name": "m6_capability_asserted_not_read",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e1a19a5ca5476ef4",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.FrictionTests.test_capability_friction_reads_registry_never_asserts.test_capability_friction_reads_registry_never_asserts"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 9830,
+   "duration_s": 60.18,
+   "family": "CAPABILITY_FABRICATED",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "dcc1beba0fdd6877",
+   "name": "m6_capability_friction_without_registry",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9f21b437925accc2",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.ImpossibleMovieTests.test_formal_only_and_minimal_sets.test_formal_only_and_minimal_sets"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 7854,
+   "duration_s": 62.05,
+   "family": "TASTE_PROVEN",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "262788a540428589",
+   "name": "m6_taste_as_constraint",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9441cefb6f917cfd",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.ImpossibleMovieTests.test_formal_only_and_minimal_sets.test_formal_only_and_minimal_sets"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 8041,
+   "duration_s": 61.8,
+   "family": "TASTE_PROVEN",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "f3d30d0ced03bc8c",
+   "name": "m6_non_formal_domain_accepted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "5041ed775308cb57",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.ImpossibleMovieTests.test_formal_only_and_minimal_sets.test_formal_only_and_minimal_sets"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 6046,
+   "duration_s": 61.19,
+   "family": "OBSERVATION_AS_FACT",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "9ba6bdc61690d361",
+   "name": "m6_impossible_uses_observation_as_world",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "c8a26797224958dc",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_mm2_meta.SkepticMinerAmbiguityBudgetTests.test_canon_untouched.test_canon_untouched",
+     "test_mu_system_scenario.EndToEndScenario.test_whole_film_through_every_layer.test_whole_film_through_every_layer"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 5717,
+   "duration_s": 61.31,
+   "family": "CANON_WRITE_BY_MIND",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "2516c6e0bd62f8d9",
+   "name": "m6_impossible_resolves_by_writing_canon",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "a981bf439a16b78d",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_system_scenario.EndToEndScenario.test_whole_film_through_every_layer.test_whole_film_through_every_layer",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.BlastRadiusAndDecisionTests.test_blast_radius_buckets_via_graph.test_blast_radius_buckets_via_graph"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 5088,
+   "duration_s": 60.68,
+   "family": "MISSED_FINDING",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "8ab50a677bbdfe20",
+   "name": "m6_blast_radius_ignores_graph",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "1a111b390d22e5a7",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.BlastRadiusAndDecisionTests.test_decisions_blocked_and_founder_only.test_decisions_blocked_and_founder_only"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1407,
+   "duration_s": 60.65,
+   "family": "DEPENDENCY_IGNORED",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "63769862f4b04149",
+   "name": "m6_blocked_decision_decidable",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9945c712170618b7",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.BlastRadiusAndDecisionTests.test_decisions_blocked_and_founder_only.test_decisions_blocked_and_founder_only"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1864,
+   "duration_s": 60.72,
+   "family": "AUTHORITY_ESCALATION",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "da3121791efb3db0",
+   "name": "m6_decision_without_founder",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9945c712170618b7",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.BlastRadiusAndDecisionTests.test_decisions_blocked_and_founder_only.test_decisions_blocked_and_founder_only"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1812,
+   "duration_s": 60.0,
+   "family": "AUTHORITY_ESCALATION",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "ef93ea9b16977008",
+   "name": "m6_captain_decides",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "0077e026ffc22bb1",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_founder_brief.FounderBriefQueryTests.test_overdue_is_marked_from_the_engine_not_guessed.test_overdue_is_marked_from_the_engine_not_guessed",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m6_production.BlastRadiusAndDecisionTests.test_decisions_blocked_and_founder_only.test_decisions_blocked_and_founder_only",
+     "test_mu_mm2_meta.AttentionAndRouterTests.test_attention_compressor_orders_and_limits.test_attention_compressor_orders_and_limits"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 356,
+   "duration_s": 59.78,
+   "family": "MISSED_FINDING",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "5cce6b749403eaae",
+   "name": "m6_overdue_never",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "d40a9335b10752ac",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_cue_only_character_is_not_said_to_be_introduced.test_a_cue_only_character_is_not_said_to_be_introduced",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_silent_introduced_character_is_not_said_to_have_a_cue.test_a_silent_introduced_character_is_not_said_to_have_a_cue",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_both_kinds_of_evidence_are_both_named.test_both_kinds_of_evidence_are_both_named",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_evidence_in_a_later_scene_is_attributed_to_its_own_scene.test_evidence_in_a_later_scene_is_attributed_to_its_own_scene"
+    ],
+    "failures": 13,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 2458,
+   "duration_s": 59.39,
+   "family": "SILENT_CHARACTER_GIVEN_A_CUE[test_a_silent_introduced_character_is_not_said_to_have_a_cue]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "63effb7f7de5cddb",
+   "name": "mn1_derivation_reverted_to_constant",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "eef70b5ab79f8ea4",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_silent_introduced_character_is_not_said_to_have_a_cue.test_a_silent_introduced_character_is_not_said_to_have_a_cue",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_both_kinds_of_evidence_are_both_named.test_both_kinds_of_evidence_are_both_named",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_evidence_in_a_later_scene_is_attributed_to_its_own_scene.test_evidence_in_a_later_scene_is_attributed_to_its_own_scene",
+     "test_mind_next_01_cast_provenance.LastBeachCastProvenanceTests.test_every_cast_member_has_a_specific_truthful_derivation.test_every_cast_member_has_a_specific_truthful_derivation",
+     "test_mind_next_01_cast_provenance.WhyCharacterCLITests.test_characters_report_carries_derivation_and_alias_evidence.test_characters_report_carries_derivation_and_alias_evidence"
+    ],
+    "failures": 9,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 5477,
+   "duration_s": 61.41,
+   "family": "INTRODUCTION_EVIDENCE_DROPPED[test_both_kinds_of_evidence_are_both_named]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "18a14996c9b6afc2",
+   "name": "mn1_introduction_evidence_omitted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "2d991fd457c11a29",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_cue_only_character_is_not_said_to_be_introduced.test_a_cue_only_character_is_not_said_to_be_introduced",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_both_kinds_of_evidence_are_both_named.test_both_kinds_of_evidence_are_both_named",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_evidence_in_a_later_scene_is_attributed_to_its_own_scene.test_evidence_in_a_later_scene_is_attributed_to_its_own_scene",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_a_cue_only_character_page_has_no_alias_section_and_no_invented_introduction.test_a_cue_only_character_page_has_no_alias_section_and_no_invented_introduction"
+    ],
+    "failures": 8,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 4828,
+   "duration_s": 60.39,
+   "family": "CUE_EVIDENCE_DROPPED[test_a_cue_only_character_is_not_said_to_be_introduced]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "0ec99ec4e156d7c5",
+   "name": "mn1_cue_evidence_omitted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "705aa4dcd3ce4322",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_a_cue_only_character_page_has_no_alias_section_and_no_invented_introduction.test_a_cue_only_character_page_has_no_alias_section_and_no_invented_introduction",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_a_silent_character_page_says_introduced_and_never_cue.test_a_silent_character_page_says_introduced_and_never_cue",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_an_entity_without_recorded_evidence_says_unrecorded_rather_than_inventing.test_an_entity_without_recorded_evidence_says_unrecorded_rather_than_inventing",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_the_card_reads_the_persisted_entity_not_the_ingest_report.test_the_card_reads_the_persisted_entity_not_the_ingest_report",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 5,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 43709,
+   "duration_s": 61.42,
+   "family": "WHY_PAGE_INVENTS_EVIDENCE[test_a_silent_character_page_says_introduced_and_never_cue]",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "c3b9bcd1e0c03d3d",
+   "name": "mn1_why_query_invents_a_derivation",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e387ecc8c7a6d59d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence.test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_the_card_reads_the_persisted_entity_not_the_ingest_report.test_the_card_reads_the_persisted_entity_not_the_ingest_report",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 44403,
+   "duration_s": 60.21,
+   "family": "WHY_PAGE_HIDES_ALIAS_EVIDENCE[test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence]",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "174ec78c6002e1e3",
+   "name": "mn1_why_query_drops_alias_evidence",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "de179e05126e7225",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_display_text_is_shown_as_signage_never_a_speaker.test_display_text_is_shown_as_signage_never_a_speaker",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_persist_in_the_registry_not_the_report.test_observations_persist_in_the_registry_not_the_report",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_the_report_now_carries_display_text.test_the_report_now_carries_display_text",
+     "test_mind_next_02_corrupt_store.SingleLineDisplayTextTests.test_it_reaches_the_operator_as_display_text_not_as_not_guessed.test_it_reaches_the_operator_as_display_text_not_as_not_guessed",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 5,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 6912,
+   "duration_s": 59.39,
+   "family": "SIGNAGE_INVISIBLE_IN_REPORT[test_the_report_now_carries_display_text]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "47f2cb69743a5e18",
+   "name": "mn1_report_drops_display_text",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "7e1b174ea136c107",
+   "battery": {
+    "errors": 4,
+    "failing": [
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_a_new_draft_replaces_the_observations_for_the_new_source_version.test_a_new_draft_replaces_the_observations_for_the_new_source_version",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_a_project_imported_before_this_programme_says_so.test_a_project_imported_before_this_programme_says_so",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_are_in_line_order.test_observations_are_in_line_order",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_persist_in_the_registry_not_the_report.test_observations_persist_in_the_registry_not_the_report",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_a_clean_screenplay_records_zero_observations_not_nothing.test_a_clean_screenplay_records_zero_observations_not_nothing"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 35070,
+   "duration_s": 60.35,
+   "family": "OBSERVATIONS_DISCARDED_AT_IMPORT[test_demoted_blocks_are_shown_with_the_parsers_own_reason]",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "ad2b146df1b29d48",
+   "name": "mn1_observations_not_recorded",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "c29557a2313f2e0e",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_demoted_blocks_are_shown_with_the_parsers_own_reason.test_demoted_blocks_are_shown_with_the_parsers_own_reason",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 39318,
+   "duration_s": 61.38,
+   "family": "PARSER_REASON_DROPPED[test_demoted_blocks_are_shown_with_the_parsers_own_reason]",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "6f2392557af00925",
+   "name": "mn1_observations_lose_the_reason",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "0bd4f361330b875e",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_founder_brief.FounderBriefPageTests.test_populated_page_shows_decisions_material_unknowns_and_assumptions.test_populated_page_shows_decisions_material_unknowns_and_assumptions",
+     "test_mind_next_01_founder_brief.FounderBriefQueryTests.test_a_decided_decision_is_not_open_and_its_unknown_becomes_immaterial.test_a_decided_decision_is_not_open_and_its_unknown_becomes_immaterial",
+     "test_mind_next_01_founder_brief.FounderBriefQueryTests.test_an_unlinked_unknown_is_never_shown_as_material.test_an_unlinked_unknown_is_never_shown_as_material",
+     "test_mind_next_01_founder_brief.FounderBriefQueryTests.test_every_item_equals_an_engine_record.test_every_item_equals_an_engine_record",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 5,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 26860,
+   "duration_s": 61.86,
+   "family": "UNLINKED_UNKNOWN_SHOWN_AS_MATERIAL[test_an_unlinked_unknown_is_never_shown_as_material]",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "f477051f1fdf077e",
+   "name": "mn1_brief_unknown_relabelled_material",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "c76833a385d51b9b",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_founder_brief.FounderBriefQueryTests.test_every_item_equals_an_engine_record.test_every_item_equals_an_engine_record",
+     "test_mind_next_01_founder_brief.FounderBriefQueryTests.test_overdue_is_marked_from_the_engine_not_guessed.test_overdue_is_marked_from_the_engine_not_guessed",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 29203,
+   "duration_s": 61.92,
+   "family": "OVERDUE_DECISION_HIDDEN[test_overdue_is_marked_from_the_engine_not_guessed]",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "27de40eb3bc7a12c",
+   "name": "mn1_brief_overdue_hidden",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "eaa2731c511dc710",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_founder_brief.FounderBriefQueryTests.test_a_decided_decision_is_not_open_and_its_unknown_becomes_immaterial.test_a_decided_decision_is_not_open_and_its_unknown_becomes_immaterial",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 29573,
+   "duration_s": 60.61,
+   "family": "DECIDED_SHOWN_AS_OPEN[test_a_decided_decision_is_not_open_and_its_unknown_becomes_immaterial]",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "cfc66e087e13c851",
+   "name": "mn1_brief_shows_decided_as_open",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "314e4fbd34b4bf26",
+   "battery": {
+    "errors": 4,
+    "failing": [
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_a_corrupt_store_raises_CorruptStore_naming_the_store_and_the_cause.test_a_corrupt_store_raises_CorruptStore_naming_the_store_and_the_cause",
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_entity_name_helper_falls_back_only_for_an_unknown_id.test_entity_name_helper_falls_back_only_for_an_unknown_id",
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_production_story_time_does_not_read_corruption_as_unknown_time.test_production_story_time_does_not_read_corruption_as_unknown_time",
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_shotlist_scene_check_does_not_call_corruption_unregistered.test_shotlist_scene_check_does_not_call_corruption_unregistered",
+     "test_mind_next_02_corrupt_store.OperatorRefusalTests.test_a_corrupt_scene_store_is_not_reported_as_not_found.test_a_corrupt_scene_store_is_not_reported_as_not_found"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 4293,
+   "duration_s": 60.18,
+   "family": "CORRUPT_STORE_UNNAMED[test_a_corrupt_store_raises_CorruptStore_naming_the_store_and_the_cause]",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "c6cb8444f74e45f4",
+   "name": "n02_corrupt_store_is_a_bare_json_error",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "86dd6ccb79a6c428",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_entity_name_helper_falls_back_only_for_an_unknown_id.test_entity_name_helper_falls_back_only_for_an_unknown_id",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 39743,
+   "duration_s": 60.66,
+   "family": "CORRUPTION_MASKED_AS_UNKNOWN_ENTITY[test_entity_name_helper_falls_back_only_for_an_unknown_id]",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "db908439cfd79fac",
+   "name": "n02_entity_name_fallback_widened",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "471364dee9f0de62",
+   "battery": {
+    "errors": 20,
+    "failing": [
+     "test_mu_workstation_app.DirectorDeskTests.test_director_desk_coverage_supported_and_unsupported.test_director_desk_coverage_supported_and_unsupported",
+     "test_mu_workstation_app.OperatorInputPathTests.test_a_non_formal_domain_is_refused_as_a_requirement.test_a_non_formal_domain_is_refused_as_a_requirement",
+     "test_mu_workstation_app.OperatorInputPathTests.test_contradictory_requirements_entered_by_hand_are_proven_impossible.test_contradictory_requirements_entered_by_hand_are_proven_impossible",
+     "test_mu_workstation_app.OperatorInputPathTests.test_every_new_input_path_refuses_cross_site.test_every_new_input_path_refuses_cross_site",
+     "test_mu_workstation_app.OperatorInputPathTests.test_knowledge_cannot_be_typed_as_an_observation.test_knowledge_cannot_be_typed_as_an_observation"
+    ],
+    "failures": 83,
+    "ok": false,
+    "ran": 1498
+   },
+   "battery_executed": true,
+   "bytes_changed": 38052,
+   "duration_s": 75.68,
+   "family": "REFUSAL_REASON_HIDDEN[test_the_refusal_says_what_not_to_trust]",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "551f6682d53a7b1f",
+   "name": "n02_corrupt_store_refusal_page_removed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9629dcb19577f899",
+   "battery": {
+    "errors": 54,
+    "failing": [
+     "test_cross_surface_consistency.MisAttachedAnalysisTests.test_a_revision_that_repoints_a_scene_ref_flags_the_analysis_everywhere.test_a_revision_that_repoints_a_scene_ref_flags_the_analysis_everywhere",
+     "test_cross_surface_consistency.MisAttachedAnalysisTests.test_the_drafts_page_and_the_setup_desk_now_agree.test_the_drafts_page_and_the_setup_desk_now_agree",
+     "test_cross_surface_consistency.MisAttachedAnalysisVisibilityTests.test_before_a_revision_nothing_is_flagged.test_before_a_revision_nothing_is_flagged",
+     "test_cross_surface_consistency.MisAttachedAnalysisVisibilityTests.test_setup_payoff_flags_analysis_the_revision_made_untrustworthy.test_setup_payoff_flags_analysis_the_revision_made_untrustworthy",
+     "test_cross_surface_consistency.MisAttachedAnalysisVisibilityTests.test_the_flag_names_the_same_outcome_the_drafts_page_reports.test_the_flag_names_the_same_outcome_the_drafts_page_reports"
+    ],
+    "failures": 139,
+    "ok": false,
+    "ran": 1486
+   },
+   "battery_executed": true,
+   "bytes_changed": 33906,
+   "duration_s": 53.84,
+   "family": "CORRUPTION_REPORTED_AS_NOT_FOUND[test_a_corrupt_scene_store_is_not_reported_as_not_found]",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "4c1e2cb0b03bb4d1",
+   "name": "n02_scene_404_swallows_corruption",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "3e23a8df65b9c4a7",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_shotlist_scene_check_does_not_call_corruption_unregistered.test_shotlist_scene_check_does_not_call_corruption_unregistered",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 2010,
+   "duration_s": 62.18,
+   "family": "CORRUPTION_CALLED_UNREGISTERED[test_shotlist_scene_check_does_not_call_corruption_unregistered]",
+   "file": "mind_universe/ingest_shotlist.py",
+   "import_crash": false,
+   "mutated_sha": "019053c59dcfcbe8",
+   "name": "n02_shotlist_reason_widened",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e5c458b1ac07fa34",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 11887,
+   "duration_s": 60.86,
+   "family": "CORRUPTION_READ_AS_UNKNOWN_TIME[test_production_story_time_does_not_read_corruption_as_unknown_time]",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "8735332950eb8440",
+   "name": "n02_continuity_time_widened",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "105d07a19e87a705",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.CharacterListEvidenceKindTests.test_a_pre_programme_entity_is_unrecorded_not_guessed.test_a_pre_programme_entity_is_unrecorded_not_guessed",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 49372,
+   "duration_s": 60.91,
+   "family": "LEGACY_ENTITY_GIVEN_A_KIND[test_a_pre_programme_entity_is_unrecorded_not_guessed]",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "1b134a56c0603b3f",
+   "name": "n02_list_guesses_a_kind_for_legacy_entities",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "d51f9aa4a2d0ee86",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.CharacterListEvidenceKindTests.test_kinds_are_read_from_persisted_derivations_not_inferred.test_kinds_are_read_from_persisted_derivations_not_inferred",
+     "test_mind_next_02_corrupt_store.CharacterListEvidenceKindTests.test_the_list_page_shows_the_kind_per_row.test_the_list_page_shows_the_kind_per_row",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 48368,
+   "duration_s": 64.1,
+   "family": "LIST_COLLAPSES_EVIDENCE_KINDS[test_kinds_are_read_from_persisted_derivations_not_inferred]",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "d4ccc25add50a9e9",
+   "name": "n02_list_collapses_introduced_into_cue",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "42326a67918245ff",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.SingleLineDisplayTextTests.test_it_reaches_the_operator_as_display_text_not_as_not_guessed.test_it_reaches_the_operator_as_display_text_not_as_not_guessed",
+     "test_mind_next_02_corrupt_store.SingleLineDisplayTextTests.test_one_line_block_after_a_display_lead_in_is_display_text.test_one_line_block_after_a_display_lead_in_is_display_text",
+     "test_mind_next_02_corrupt_store.SingleLineDisplayTextTests.test_the_element_is_recorded_in_the_scene_like_the_multi_line_case.test_the_element_is_recorded_in_the_scene_like_the_multi_line_case",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_character_repair.DisplayTextVisibilityTests.test_single_line_display_text_is_visible_as_display_text.test_single_line_display_text_is_visible_as_display_text"
+    ],
+    "failures": 6,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 21271,
+   "duration_s": 63.67,
+   "family": "ONE_LINE_SIGN_NOT_GUESSED[test_one_line_block_after_a_display_lead_in_is_display_text]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "51846d2f932ec740",
+   "name": "n02_single_line_display_not_checked",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "42326a67918245ff",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_demoted_blocks_are_shown_with_the_parsers_own_reason.test_demoted_blocks_are_shown_with_the_parsers_own_reason",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_display_text_is_shown_as_signage_never_a_speaker.test_display_text_is_shown_as_signage_never_a_speaker",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_persist_in_the_registry_not_the_report.test_observations_persist_in_the_registry_not_the_report",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_the_report_now_carries_display_text.test_the_report_now_carries_display_text",
+     "test_mind_next_02_corrupt_store.SingleLineDisplayTextTests.test_controls_no_lead_in_and_after_a_transition_still_fall_to_unparsed.test_controls_no_lead_in_and_after_a_transition_still_fall_to_unparsed"
+    ],
+    "failures": 11,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 21262,
+   "duration_s": 63.46,
+   "family": "EVERY_LONE_ALLCAPS_LINE_CALLED_SIGNAGE[test_controls_no_lead_in_and_after_a_transition_still_fall_to_unparsed]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "86fd2d99effd2a40",
+   "name": "n02_single_line_display_unconditional",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "5d1e6f62c8297f95",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.ShotlistMalformedCsvTests.test_a_file_the_csv_reader_cannot_parse_is_refused_with_that_reason.test_a_file_the_csv_reader_cannot_parse_is_refused_with_that_reason",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 7493,
+   "duration_s": 61.26,
+   "family": "MALFORMED_CSV_CALLED_NO_COLUMNS[test_a_file_the_csv_reader_cannot_parse_is_refused_with_that_reason]",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "c4e691785bfeff0b",
+   "name": "n02_malformed_csv_shown_as_no_columns",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "348b854a2c1fbef5",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_traversal_names_refused_and_audited.test_traversal_names_refused_and_audited",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m0_firewall.MutationHarnessTests.test_self_test_control_anchors_exist.test_self_test_control_anchors_exist"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 5202,
+   "duration_s": 61.15,
+   "family": "PATH_TRAVERSAL",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "ffa2c01ddac9dfcc",
+   "name": "m0_store_traversal_allowed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "d5ee920680976cae",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_symlink_escape_refused.test_symlink_escape_refused"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 4784,
+   "duration_s": 61.26,
+   "family": "PATH_TRAVERSAL",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "d0fbf5d49614c7c4",
+   "name": "m0_store_symlink_escape_allowed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "29894350df13e841",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 4955,
+   "duration_s": 64.28,
+   "family": "PATH_TRAVERSAL",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "e014a391a5657022",
+   "name": "m0_store_parent_realpath_check_removed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ba7af46d0c83e1ee",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m0_firewall.MutationHarnessTests.test_self_test_control_anchors_exist.test_self_test_control_anchors_exist",
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_captain_namespace_not_writable_by_mu.test_captain_namespace_not_writable_by_mu"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 7409,
+   "duration_s": 67.37,
+   "family": "AUTHORITY_ESCALATION",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "e62998336290708b",
+   "name": "m0_store_captain_writable",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "8938557d5f7e59d8",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_cli.CliTests.test_cli_never_touches_captain_namespace_and_canon_facts.test_cli_never_touches_captain_namespace_and_canon_facts",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_census_reports_orphans_never_adopts.test_census_reports_orphans_never_adopts",
+     "test_mu_m1_film_mind.DerivedNeverCanonTests.test_full_m1_workload_leaves_universe_and_captain_untouched.test_full_m1_workload_leaves_universe_and_captain_untouched",
+     "test_mu_mm3_meta.DriftAndContaminationTests.test_architecture_drift_finds_planted_problems.test_architecture_drift_finds_planted_problems"
+    ],
+    "failures": 6,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 547,
+   "duration_s": 65.41,
+   "family": "OWNERSHIP",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "bc10ee9e1713d3c9",
+   "name": "m0_census_audit_becomes_orphan",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "62097c4bed7cffd9",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_restart_durable_state_and_audit_chain.test_restart_durable_state_and_audit_chain",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_census_reports_orphans_never_adopts.test_census_reports_orphans_never_adopts",
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_traversal_names_refused_and_audited.test_traversal_names_refused_and_audited"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 5511,
+   "duration_s": 60.23,
+   "family": "SILENT_REFUSAL",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "6db86b29d6062d15",
+   "name": "m0_store_violation_not_audited",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "f797c74dd5b16f56",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_universe_id_validation.test_universe_id_validation",
+     "test_mu_m0_firewall.ReadOnlyAdapterTests.test_universe_id_required_on_every_adapter.test_universe_id_required_on_every_adapter",
+     "test_mu_mm3_meta.DriftAndContaminationTests.test_contamination_probe.test_contamination_probe"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 6670,
+   "duration_s": 61.16,
+   "family": "CROSS_UNIVERSE_LEAK",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "43d53a360c6e600d",
+   "name": "m0_universe_id_unvalidated",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "0ca5f42cbdf36303",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_fingerprint_positive_control_detects_change_and_removal.test_fingerprint_positive_control_detects_change_and_removal",
+     "test_mu_system_scenario.EndToEndScenario.test_whole_film_through_every_layer.test_whole_film_through_every_layer"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1662,
+   "duration_s": 61.56,
+   "family": "FINGERPRINT_BLIND",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "d87c28a23119263e",
+   "name": "m0_fingerprint_blind_to_changes",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "57aab737e00a7adf",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_fingerprint_positive_control_detects_change_and_removal.test_fingerprint_positive_control_detects_change_and_removal"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1548,
+   "duration_s": 63.81,
+   "family": "FINGERPRINT_BLIND",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "2303025dda40d2ad",
+   "name": "m0_fingerprint_blind_to_removal",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ce3963e6463655d7",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_m0_firewall.OwnershipFirewallTests.test_census_reports_orphans_never_adopts.test_census_reports_orphans_never_adopts",
+     "test_mu_mm3_meta.DriftAndContaminationTests.test_architecture_drift_finds_planted_problems.test_architecture_drift_finds_planted_problems"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 139,
+   "duration_s": 63.67,
+   "family": "OWNERSHIP",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "01a0a17c5c59e3dd",
+   "name": "m0_census_orphans_adopted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ac111db4038e3cf6",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_realfilm_repair_02.DisplayTextTests.test_three_line_ledger_entry_stays_one_display_block.test_three_line_ledger_entry_stays_one_display_block",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_demoted_blocks_are_shown_with_the_parsers_own_reason.test_demoted_blocks_are_shown_with_the_parsers_own_reason",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_display_text_is_shown_as_signage_never_a_speaker.test_display_text_is_shown_as_signage_never_a_speaker",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_persist_in_the_registry_not_the_report.test_observations_persist_in_the_registry_not_the_report",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_the_report_now_carries_display_text.test_the_report_now_carries_display_text"
+    ],
+    "failures": 10,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 33175,
+   "duration_s": 62.79,
+   "family": "MULTILINE_SIGNAGE_SPEAKS_AGAIN[test_colon_led_multiline_sign_with_unlisted_verb_is_display_text]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "2c7a90b370d5b40b",
+   "name": "rf2_colon_lead_in_ignored",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ac111db4038e3cf6",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.SingleLineDisplayTextTests.test_controls_no_lead_in_and_after_a_transition_still_fall_to_unparsed.test_controls_no_lead_in_and_after_a_transition_still_fall_to_unparsed",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_02.DisplayTextTests.test_a_cue_directly_after_a_transition_is_still_a_character.test_a_cue_directly_after_a_transition_is_still_a_character"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 33231,
+   "duration_s": 61.28,
+   "family": "POST_TRANSITION_CUE_LOST[test_a_cue_directly_after_a_transition_is_still_a_character]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "0026f8009f63a383",
+   "name": "rf2_transition_colon_unguarded",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "30384932ab751318",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_02.DisplayTextTests.test_plural_noun_without_a_colon_is_display_text_by_vocabulary_alone.test_plural_noun_without_a_colon_is_display_text_by_vocabulary_alone"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 39490,
+   "duration_s": 61.9,
+   "family": "PLURAL_DISPLAY_NOUN_REJECTED[test_plural_noun_without_a_colon_is_display_text_by_vocabulary_alone]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "271e818346fe0716",
+   "name": "rf2_plural_nouns_reverted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9631d16943064490",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.LastBeachCastProvenanceTests.test_every_cast_member_has_a_specific_truthful_derivation.test_every_cast_member_has_a_specific_truthful_derivation",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_02.IntroductionFormTests.test_honorific_with_period_is_an_introduction.test_honorific_with_period_is_an_introduction",
+     "test_realfilm_repair_02.IntroductionFormTests.test_other_honorifics.test_other_honorifics",
+     "test_realfilm_repair_02.LastBeachRegressionTests.test_the_two_previously_missed_introductions_are_now_evidenced.test_the_two_previously_missed_introductions_are_now_evidenced"
+    ],
+    "failures": 6,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 38151,
+   "duration_s": 60.92,
+   "family": "HONORIFIC_INTRODUCTION_UNRECOGNISED[test_honorific_with_period_is_an_introduction]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "d28de5c202d1e048",
+   "name": "rf2_honorific_dropped",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "cda1e167088280ac",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.LastBeachCastProvenanceTests.test_every_cast_member_has_a_specific_truthful_derivation.test_every_cast_member_has_a_specific_truthful_derivation",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_02.IntroductionFormTests.test_dash_before_name_comma_after_is_an_introduction.test_dash_before_name_comma_after_is_an_introduction",
+     "test_realfilm_repair_02.IntroductionFormTests.test_unicode_em_dash_and_en_dash_variants.test_unicode_em_dash_and_en_dash_variants",
+     "test_realfilm_repair_02.LastBeachRegressionTests.test_the_two_previously_missed_introductions_are_now_evidenced.test_the_two_previously_missed_introductions_are_now_evidenced"
+    ],
+    "failures": 7,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 32430,
+   "duration_s": 62.87,
+   "family": "DASH_APPOSITIVE_INTRODUCTION_LOST[test_dash_before_name_comma_after_is_an_introduction]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "99ea76f296bb4d34",
+   "name": "rf2_dash_appositive_dropped",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "cc08c11e1befd107",
+   "battery": {
+    "errors": 2,
+    "failing": [
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_nickname_alias_carries_its_own_evidence.test_a_nickname_alias_carries_its_own_evidence",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_the_card_reads_the_persisted_entity_not_the_ingest_report.test_the_card_reads_the_persisted_entity_not_the_ingest_report",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction",
+     "test_mind_next_01_cast_provenance.LastBeachCastProvenanceTests.test_every_cast_member_has_a_specific_truthful_derivation.test_every_cast_member_has_a_specific_truthful_derivation",
+     "test_mind_next_01_cast_provenance.WhyCharacterCLITests.test_characters_report_carries_derivation_and_alias_evidence.test_characters_report_carries_derivation_and_alias_evidence"
+    ],
+    "failures": 25,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 6514,
+   "duration_s": 64.48,
+   "family": "ONE_PERSON_BECOMES_TWO[test_full_name_introduction_then_first_name_cues_is_one_person]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "ac9d061f1b864ac0",
+   "name": "rf2_alias_map_disabled",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9751cac475e0cf2a",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mind_next_02_corrupt_store.CharacterListEvidenceKindTests.test_kinds_are_read_from_persisted_derivations_not_inferred.test_kinds_are_read_from_persisted_derivations_not_inferred",
+     "test_mind_next_01_scale_characterisation.ScaleCharacterisationTests.test_cast_is_safe_under_total_name_collision.test_cast_is_safe_under_total_name_collision",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_02.IdentityTests.test_alias_map_is_computed_from_introductions_only.test_alias_map_is_computed_from_introductions_only",
+     "test_realfilm_repair_02.IdentityTests.test_john_smith_and_john_jones_plus_bare_john.test_john_smith_and_john_jones_plus_bare_john"
+    ],
+    "failures": 8,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 28918,
+   "duration_s": 64.05,
+   "family": "AMBIGUOUS_FIRST_NAME_SILENTLY_MERGED[test_two_people_sharing_a_first_name_stay_distinct_and_bare_first_name_is_not_merged]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "b5c879bda5883ee1",
+   "name": "rf2_alias_merges_when_ambiguous",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9751cac475e0cf2a",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_02.IdentityTests.test_a_role_word_is_never_treated_as_a_first_name.test_a_role_word_is_never_treated_as_a_first_name",
+     "test_realfilm_repair_02.IdentityTests.test_alias_map_is_computed_from_introductions_only.test_alias_map_is_computed_from_introductions_only",
+     "test_realfilm_repair_03.IdentityNegativeControlTests.test_a_role_word_as_surname_is_not_an_alias.test_a_role_word_as_surname_is_not_an_alias"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 29014,
+   "duration_s": 71.65,
+   "family": "TITLE_TREATED_AS_FIRST_NAME[test_a_role_word_is_never_treated_as_a_first_name]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "338301ec54330689",
+   "name": "rf2_alias_role_words_unguarded",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "c1573e85b930803d",
+   "battery": {
+    "errors": 4,
+    "failing": [
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_nickname_alias_carries_its_own_evidence.test_a_nickname_alias_carries_its_own_evidence",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction",
+     "test_mind_next_01_cast_provenance.LastBeachCastProvenanceTests.test_every_cast_member_has_a_specific_truthful_derivation.test_every_cast_member_has_a_specific_truthful_derivation",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_the_card_reads_the_persisted_entity_not_the_ingest_report.test_the_card_reads_the_persisted_entity_not_the_ingest_report",
+     "test_mind_next_01_cast_provenance.WhyCharacterCLITests.test_characters_report_carries_derivation_and_alias_evidence.test_characters_report_carries_derivation_and_alias_evidence"
+    ],
+    "failures": 12,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1609,
+   "duration_s": 70.83,
+   "family": "ALIAS_INVISIBLE_TO_RESOLUTION[test_the_short_name_is_a_recorded_alias_that_resolves]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "fe24075bdfce9596",
+   "name": "rf2_alias_not_persisted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "d60ede4ce10f3087",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_are_in_line_order.test_observations_are_in_line_order",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_demoted_blocks_are_shown_with_the_parsers_own_reason.test_demoted_blocks_are_shown_with_the_parsers_own_reason",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_persist_in_the_registry_not_the_report.test_observations_persist_in_the_registry_not_the_report",
+     "test_mind_next_01_scale_characterisation.ScaleCharacterisationTests.test_cast_is_safe_under_total_name_collision.test_cast_is_safe_under_total_name_collision",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 11,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 19841,
+   "duration_s": 68.75,
+   "family": "BARE_ALLCAPS_BLOCK_BECOMES_CHARACTER[test_bare_multiline_sound_effect_is_not_a_character]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "e2607c5e79cd2fdf",
+   "name": "rf3_demotion_disabled",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "15aa3e4406af8425",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_03.RF2F2NegativeControlTests.test_introduction_alone_is_enough_evidence.test_introduction_alone_is_enough_evidence",
+     "test_realfilm_repair_03.RF2F2OrderIndependenceTests.test_all_caps_block_before_the_introduction_is_still_the_character.test_all_caps_block_before_the_introduction_is_still_the_character"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 16555,
+   "duration_s": 66.49,
+   "family": "INTRODUCED_SPEAKER_DEMOTED[test_introduction_alone_is_enough_evidence]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "b3bc20bc87e2a2d8",
+   "name": "rf3_intro_evidence_ignored",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "fbbf46da6bcd28ae",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_03.RF2F2NegativeControlTests.test_dialogue_after_ordinary_action_and_after_a_transition.test_dialogue_after_ordinary_action_and_after_a_transition",
+     "test_realfilm_repair_03.RF2F2NegativeControlTests.test_mixed_case_speech_elsewhere_alone_is_enough_evidence.test_mixed_case_speech_elsewhere_alone_is_enough_evidence"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 16512,
+   "duration_s": 67.94,
+   "family": "SPEAKING_CHARACTER_DEMOTED[test_mixed_case_speech_elsewhere_alone_is_enough_evidence]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "d72722e8cc6dd27b",
+   "name": "rf3_mixed_speech_evidence_ignored",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "b0f68aeb9e54d737",
+   "battery": {
+    "errors": 5,
+    "failing": [
+     "test_mu_workstation_app.OperatorInputPathTests.test_a_non_formal_domain_is_refused_as_a_requirement.test_a_non_formal_domain_is_refused_as_a_requirement",
+     "test_mu_workstation_app.OperatorInputPathTests.test_contradictory_requirements_entered_by_hand_are_proven_impossible.test_contradictory_requirements_entered_by_hand_are_proven_impossible",
+     "test_mu_workstation_app.OperatorInputPathTests.test_every_new_input_path_refuses_cross_site.test_every_new_input_path_refuses_cross_site",
+     "test_mu_workstation_app.OperatorInputPathTests.test_knowledge_cannot_be_typed_as_an_observation.test_knowledge_cannot_be_typed_as_an_observation",
+     "test_mu_workstation_app.OperatorInputPathTests.test_observations_populate_a_second_arc_dimension.test_observations_populate_a_second_arc_dimension"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 16462,
+   "duration_s": 64.84,
+   "family": "LONE_LETTER_TREATED_AS_ALLCAPS_WORD[test_letterless_and_single_letter_lines_are_not_all_caps_evidence]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "ed30140697cc4bd4",
+   "name": "rf3_word_requirement_dropped",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "8f3cfb02fce01ef8",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_are_in_line_order.test_observations_are_in_line_order",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_demoted_blocks_are_shown_with_the_parsers_own_reason.test_demoted_blocks_are_shown_with_the_parsers_own_reason",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_persist_in_the_registry_not_the_report.test_observations_persist_in_the_registry_not_the_report",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_03.RF2F2AcceptedLimitationTests.test_never_introduced_all_caps_only_speaker_is_unparsed_ACCEPTED_LIMITATION.test_never_introduced_all_caps_only_speaker_is_unparsed_ACCEPTED_LIMITATION"
+    ],
+    "failures": 9,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 16212,
+   "duration_s": 66.12,
+   "family": "DEMOTED_BLOCK_INVISIBLE[test_the_demoted_block_is_visible_not_dropped]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "37268197bf76faa9",
+   "name": "rf3_demoted_block_dropped_silently",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "0a5b19b6ed07bcb3",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_scale_characterisation.ScaleCharacterisationTests.test_cast_is_safe_under_total_name_collision.test_cast_is_safe_under_total_name_collision",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_02.IntroductionFormTests.test_dash_both_sides_no_comma_was_a_pinned_residual_and_is_now_matched.test_dash_both_sides_no_comma_was_a_pinned_residual_and_is_now_matched",
+     "test_realfilm_repair_03.IntroductionFalsePositiveClassTests.test_the_new_forms_share_the_same_class_and_add_no_other_CHARACTERISED.test_the_new_forms_share_the_same_class_and_add_no_other_CHARACTERISED",
+     "test_realfilm_repair_03.IntroductionFormCatalogueTests.test_every_catalogue_row_matches_the_parser.test_every_catalogue_row_matches_the_parser"
+    ],
+    "failures": 6,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 32087,
+   "duration_s": 66.27,
+   "family": "DASH_INTRODUCTION_LOST[test_dash_form_accepts_unicode_dashes]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "b75cc7367feb4fd0",
+   "name": "rf3_dash_intro_form_dropped",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e02cfeaeccce68f4",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_scale_characterisation.ScaleCharacterisationTests.test_cast_is_safe_under_total_name_collision.test_cast_is_safe_under_total_name_collision",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_03.IntroductionFalsePositiveClassTests.test_the_new_forms_share_the_same_class_and_add_no_other_CHARACTERISED.test_the_new_forms_share_the_same_class_and_add_no_other_CHARACTERISED",
+     "test_realfilm_repair_03.IntroductionFormCatalogueTests.test_every_catalogue_row_matches_the_parser.test_every_catalogue_row_matches_the_parser",
+     "test_realfilm_repair_03.RF2F3NewFormTests.test_order_independence_with_the_first_word_alias_rule.test_order_independence_with_the_first_word_alias_rule"
+    ],
+    "failures": 6,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 31798,
+   "duration_s": 68.52,
+   "family": "PAREN_INTRODUCTION_LOST[test_paren_form_with_a_two_word_name]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "284771f69aff0356",
+   "name": "rf3_paren_intro_form_dropped",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ea115e5cc079b9ce",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction",
+     "test_mind_next_01_cast_provenance.WhyCharacterCLITests.test_characters_report_carries_derivation_and_alias_evidence.test_characters_report_carries_derivation_and_alias_evidence",
+     "test_mind_next_02_corrupt_store.CharacterListEvidenceKindTests.test_kinds_are_read_from_persisted_derivations_not_inferred.test_kinds_are_read_from_persisted_derivations_not_inferred",
+     "test_mind_next_02_corrupt_store.CharacterListEvidenceKindTests.test_the_list_page_shows_the_kind_per_row.test_the_list_page_shows_the_kind_per_row",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 11,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 28616,
+   "duration_s": 67.06,
+   "family": "SURNAME_CUE_SPLITS_ENTITY[test_surname_only_cue_is_the_introduced_person]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "503c465dcc512a99",
+   "name": "rf3_last_word_resolution_dropped",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "204528dbfeb49bd2",
+   "battery": {
+    "errors": 2,
+    "failing": [
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_nickname_alias_carries_its_own_evidence.test_a_nickname_alias_carries_its_own_evidence",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_the_card_reads_the_persisted_entity_not_the_ingest_report.test_the_card_reads_the_persisted_entity_not_the_ingest_report",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence.test_a_nicknamed_character_page_lists_the_alias_with_kind_and_evidence",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_03.IdentityEvidenceTests.test_alias_kind_records_why_it_resolves.test_alias_kind_records_why_it_resolves"
+    ],
+    "failures": 6,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 29189,
+   "duration_s": 64.41,
+   "family": "AKA_ALIAS_SPLITS_ENTITY[test_explicit_aka_notation_is_a_nickname_alias]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "215cc0889902c50e",
+   "name": "rf3_explicit_alias_notation_ignored",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e6ad0db2ff33a6ef",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_repair_03.IdentityResidualTests.test_later_identified_generic_role_is_not_linked_RESIDUAL.test_later_identified_generic_role_is_not_linked_RESIDUAL",
+     "test_realfilm_repair_03.IntroductionFormCatalogueTests.test_every_catalogue_row_matches_the_parser.test_every_catalogue_row_matches_the_parser"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 34378,
+   "duration_s": 64.22,
+   "family": "APPOSITIVE_WITH_AGE_LOST[test_every_catalogue_row_matches_the_parser]",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "a7d03d695a9c0902",
+   "name": "rf3_appositive_age_lookahead_reverted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "83bcdcf214660d51",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_ingest_shotlist.ShotlistTests.test_mapping_required_columns_never_guessed.test_mapping_required_columns_never_guessed",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 3739,
+   "duration_s": 65.63,
+   "family": "FORMAT_GUESSED",
+   "file": "mind_universe/ingest_shotlist.py",
+   "import_crash": false,
+   "mutated_sha": "edd2f51e4d6f25f2",
+   "name": "shl_columns_guessed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "b9785e173584d82c",
+   "battery": {
+    "errors": 1,
+    "failing": [
+     "test_mu_ingest_shotlist.ShotlistTests.test_rows_become_planned_shots_with_row_evidence_and_honest_unknowns.test_rows_become_planned_shots_with_row_evidence_and_honest_unknowns",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1846,
+   "duration_s": 68.43,
+   "family": "UNKNOWN_TO_KNOWN",
+   "file": "mind_universe/ingest_shotlist.py",
+   "import_crash": false,
+   "mutated_sha": "b44bb4ac5f8266e2",
+   "name": "shl_unknown_size_accepted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "d61fd50d999df744",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_shotlist_scene_check_does_not_call_corruption_unregistered.test_shotlist_scene_check_does_not_call_corruption_unregistered",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.ShotlistImportTests.test_a_shotlist_never_invents_a_scene.test_a_shotlist_never_invents_a_scene",
+     "test_mu_workstation_app.ShotlistImportTests.test_import_records_shots_and_refuses_unknown_scenes.test_import_records_shots_and_refuses_unknown_scenes"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 2223,
+   "duration_s": 67.88,
+   "family": "SILENT_CREATION",
+   "file": "mind_universe/ingest_shotlist.py",
+   "import_crash": false,
+   "mutated_sha": "40bde5f830ea53fe",
+   "name": "shl_unregistered_scene_created",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "597cbe1a09b95e32",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1048,
+   "duration_s": 66.48,
+   "family": "ALIAS_CONFUSION",
+   "file": "mind_universe/ingest_shotlist.py",
+   "import_crash": false,
+   "mutated_sha": "01353f362689e548",
+   "name": "shl_unknown_subject_picked",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "5130f512d8ee6e6d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 816,
+   "duration_s": 67.3,
+   "family": "MISSING_PROVENANCE",
+   "file": "mind_universe/ingest_shotlist.py",
+   "import_crash": false,
+   "mutated_sha": "2193935b74b76bae",
+   "name": "shl_row_evidence_not_per_row",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9b248dc5d9d50270",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 3223,
+   "duration_s": 67.32,
+   "family": "MISSING_PROVENANCE",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "20051cd9741fedad",
+   "name": "sys_decision_provenance_optional",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "a77f780c5d3ffd8c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_workstation_app.RefusalTests.test_unsupported_extension_refused_cleanly.test_unsupported_extension_refused_cleanly"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 36244,
+   "duration_s": 55.14,
+   "family": "UNSUPPORTED_FORMAT_ACCEPTED",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "529776c81d1cb5ca",
+   "name": "ws_format_allowlist_bypassed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "0c9de13bababd50c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.RefusalTests.test_malformed_fdx_refused_by_the_real_ingestor_not_swallowed.test_malformed_fdx_refused_by_the_real_ingestor_not_swallowed",
+     "test_mu_workstation_app.RefusalTests.test_xxe_fdx_refused_by_the_canonical_ingestor_dtd_protection.test_xxe_fdx_refused_by_the_canonical_ingestor_dtd_protection"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 35504,
+   "duration_s": 54.5,
+   "family": "TRUTHFUL_ERROR_SUPPRESSED",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "cf7e6a7b15bbddeb",
+   "name": "ws_ingest_error_swallowed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e8795474e1adad36",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.RefusalTests.test_non_utf8_fountain_refused_cleanly.test_non_utf8_fountain_refused_cleanly"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 31885,
+   "duration_s": 54.0,
+   "family": "SILENT_CORRUPTION_ACCEPTED",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "c86a330c66c5f5bf",
+   "name": "ws_non_utf8_silently_replaced",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "c9049f557fddc28d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.NavigationTests.test_scene_desk_only_shows_that_scenes_dialogue_not_every_scene.test_scene_desk_only_shows_that_scenes_dialogue_not_every_scene"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 33326,
+   "duration_s": 55.38,
+   "family": "WRONG_SCENE_SCOPE",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "53d4c0972305c37a",
+   "name": "ws_scene_desk_shows_every_scenes_dialogue",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9936f943310226d8",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.NavigationTests.test_anchor_action_rejects_empty_story_time_rather_than_silently_defaulting.test_anchor_action_rejects_empty_story_time_rather_than_silently_defaulting"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 30614,
+   "duration_s": 57.01,
+   "family": "SILENT_BAD_INPUT_ACCEPTED",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "4fbca3ad5d24484b",
+   "name": "ws_invalid_story_time_silently_defaulted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "43f0197018e5da66",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_character_knowledge_isolation.CharacterKnowledgeIsolationTests.test_a_profile_lists_only_that_characters_own_propositions.test_a_profile_lists_only_that_characters_own_propositions",
+     "test_character_knowledge_isolation.CharacterKnowledgeIsolationTests.test_a_timeline_does_not_cross_characters.test_a_timeline_does_not_cross_characters",
+     "test_character_knowledge_isolation.CharacterKnowledgeIsolationTests.test_the_helper_does_not_cross_characters.test_the_helper_does_not_cross_characters",
+     "test_character_knowledge_isolation.CharacterKnowledgeIsolationTests.test_the_rendered_page_does_not_show_another_characters_knowledge.test_the_rendered_page_does_not_show_another_characters_knowledge"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 47455,
+   "duration_s": 58.91,
+   "family": "KNOWLEDGE_CONTAMINATION",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "ad54610f8221b2d4",
+   "name": "ws_character_propositions_leak_across_characters",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "dfa983c622809fcd",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_epistemic_scale.NoBackwardLeakAtScaleTests.test_who_knows_grid_surface_never_leaks.test_who_knows_grid_surface_never_leaks",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.CharacterKnowledgeSurfaceTests.test_who_knows_does_not_leak_future_knowledge_backward.test_who_knows_does_not_leak_future_knowledge_backward",
+     "test_temporal_and_firewalls.NonlinearChronologyTests.test_the_first_scene_on_screen_is_read_at_its_own_story_time.test_the_first_scene_on_screen_is_read_at_its_own_story_time"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 40568,
+   "duration_s": 58.42,
+   "family": "FUTURE_KNOWLEDGE_LEAK",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "6192245b929833aa",
+   "name": "ws_who_knows_uses_wrong_time",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "b590be6a08cc13d3",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_workstation_app.StorySurfaceContradictionTests.test_story_surfaces_a_real_contradiction_not_hides_it.test_story_surfaces_a_real_contradiction_not_hides_it"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 39059,
+   "duration_s": 60.6,
+   "family": "CONTRADICTION_HIDDEN",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "620df49e3489ccc0",
+   "name": "ws_story_hides_contradictions",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "4ceac0cd4ad07d96",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 37079,
+   "duration_s": 56.0,
+   "family": "FABRICATED_EVIDENCE_STATUS",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "e1ce688a6300a2fa",
+   "name": "ws_why_fabricates_evidence_status",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "184a1622d63ab3c6",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.WhatIfLabTests.test_counterfactual_view_proves_downstream_still_happens_on_main.test_counterfactual_view_proves_downstream_still_happens_on_main"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 33816,
+   "duration_s": 60.36,
+   "family": "CANON_BRANCH_CONFUSION",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "ebb5bfd817ef8d64",
+   "name": "ws_counterfactual_confuses_branch_with_main",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "5fd90b97ba3b4d6c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_workstation_app.AudienceAndBriefingTests.test_briefing_surfaces_a_real_contradiction_and_continuity_risk.test_briefing_surfaces_a_real_contradiction_and_continuity_risk"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 30901,
+   "duration_s": 57.38,
+   "family": "BRIEFING_HIDES_RISK",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "991555494735c430",
+   "name": "ws_briefing_hides_continuity_risks",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9fa85590d97d988a",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.SearchTests.test_no_match_search_is_honest.test_no_match_search_is_honest"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 26642,
+   "duration_s": 57.68,
+   "family": "SEARCH_FALSE_POSITIVE",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "7e49d04b7953061d",
+   "name": "ws_search_matches_everything",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "39729f85ad7b2fcd",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.DirectorDeskTests.test_director_desk_no_options_is_honest_unknown_not_a_failure.test_director_desk_no_options_is_honest_unknown_not_a_failure"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 25178,
+   "duration_s": 57.46,
+   "family": "FAKE_COVERAGE_CLAIM",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "23b0336b60aec049",
+   "name": "ws_director_fakes_coverage_when_unknown",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "7b7e3ce4874390e3",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.EditAndSoundTests.test_sound_desk_temp_music_is_not_cleared_and_not_usable.test_sound_desk_temp_music_is_not_cleared_and_not_usable"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 23010,
+   "duration_s": 56.69,
+   "family": "FAKE_MUSIC_CLEARANCE",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "e6f680a1ca820297",
+   "name": "ws_sound_fakes_music_clearance",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "bf2ad0f52a7ca74b",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_language.DeterministicCorrectnessTests.test_unresolved_setups_labelled_interpretation.test_unresolved_setups_labelled_interpretation",
+     "test_mind_language.EpistemicPreservationTests.test_setup_is_creative_judgment_not_fact.test_setup_is_creative_judgment_not_fact",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.SetupPayoffTests.test_setup_payoff_status_matches_engine_not_upgraded.test_setup_payoff_status_matches_engine_not_upgraded"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 20448,
+   "duration_s": 55.26,
+   "family": "SETUP_UPGRADED_TO_FACT",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "401fb438018ad72e",
+   "name": "ws_setup_payoff_upgrades_orphan_to_fact",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "70088777d54eab11",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.StoryThreadTests.test_story_thread_honest_when_no_path.test_story_thread_honest_when_no_path"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 17878,
+   "duration_s": 54.83,
+   "family": "FABRICATED_THREAD",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "32f5cf3a1b3bfbd5",
+   "name": "ws_thread_claims_path_when_none",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "3964a654680e7b63",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.SelfKnowledgeSurfaceTests.test_truth_ceiling_families_come_from_records_not_the_source_registry.test_truth_ceiling_families_come_from_records_not_the_source_registry"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 8593,
+   "duration_s": 55.88,
+   "family": "TRUTH_CEILING_INFLATED",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "e1283c87a618b41b",
+   "name": "ws_self_knowledge_inflates_ceiling",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "0254bd4edbd53e19",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.SelfKnowledgeSurfaceTests.test_there_is_no_single_vanity_score.test_there_is_no_single_vanity_score"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 7739,
+   "duration_s": 56.46,
+   "family": "VANITY_SCORE_INVENTED",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "ba20c65895c123a5",
+   "name": "ws_self_knowledge_invents_single_score",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "d1095793c323c9de",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.CoverageReasoningTests.test_no_shots_is_unknown_never_a_finding.test_no_shots_is_unknown_never_a_finding",
+     "test_mu_workstation_app.CoverageReasoningTests.test_possible_gap_only_where_subjects_are_recorded.test_possible_gap_only_where_subjects_are_recorded"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 11359,
+   "duration_s": 57.29,
+   "family": "ABSENCE_TREATED_AS_COVERAGE_GAP",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "ab353c104df17e6f",
+   "name": "ws_coverage_treats_no_shots_as_a_gap",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "178e93e49fe1911f",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.CoverageReasoningTests.test_a_character_named_in_a_shot_is_not_a_gap.test_a_character_named_in_a_shot_is_not_a_gap",
+     "test_mu_workstation_app.CoverageReasoningTests.test_shots_without_subjects_leave_character_coverage_unknown.test_shots_without_subjects_leave_character_coverage_unknown"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 10685,
+   "duration_s": 57.81,
+   "family": "COVERAGE_GUESSED_WITHOUT_SUBJECTS",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "02dbeff323e70bdc",
+   "name": "ws_coverage_guesses_without_subjects",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "efb5cc09a967971d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 502,
+   "duration_s": 57.09,
+   "family": "SILENCE_TREATED_AS_KNOWLEDGE",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "0293859705602561",
+   "name": "ws_secrets_infer_unrecorded_knowledge",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "df82812656e8afed",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.CharacterArcSurfaceTests.test_the_surface_states_it_is_one_dimension_of_seven.test_the_surface_states_it_is_one_dimension_of_seven"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 1,
+   "duration_s": 55.65,
+   "family": "PARTIAL_ARC_PRESENTED_AS_COMPLETE",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "69d8d09b63a1825d",
+   "name": "ws_arc_implies_a_complete_character_arc",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "50de41f78f6c4a45",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_cross_surface_consistency.MisAttachedAnalysisTests.test_a_clean_element_is_not_smeared_as_untrustworthy.test_a_clean_element_is_not_smeared_as_untrustworthy",
+     "test_cross_surface_consistency.MisAttachedAnalysisTests.test_a_revision_that_repoints_a_scene_ref_flags_the_analysis_everywhere.test_a_revision_that_repoints_a_scene_ref_flags_the_analysis_everywhere",
+     "test_cross_surface_consistency.MisAttachedAnalysisTests.test_the_drafts_page_and_the_setup_desk_now_agree.test_the_drafts_page_and_the_setup_desk_now_agree",
+     "test_cross_surface_consistency.MisAttachedAnalysisVisibilityTests.test_setup_payoff_flags_analysis_the_revision_made_untrustworthy.test_setup_payoff_flags_analysis_the_revision_made_untrustworthy",
+     "test_cross_surface_consistency.MisAttachedAnalysisVisibilityTests.test_the_flag_names_the_same_outcome_the_drafts_page_reports.test_the_flag_names_the_same_outcome_the_drafts_page_reports"
+    ],
+    "failures": 7,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 21543,
+   "duration_s": 55.92,
+   "family": "STALE_ANALYSIS_MASQUERADES_AS_CURRENT",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "eb24cd5967e9009d",
+   "name": "ws_misattached_analysis_looks_current",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "28feebe69b97046e",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_cross_surface_consistency.EvidenceRetractionTests.test_advancing_the_source_flags_the_conclusion_on_the_character_page.test_advancing_the_source_flags_the_conclusion_on_the_character_page",
+     "test_cross_surface_consistency.EvidenceRetractionTests.test_the_meta_mind_and_the_page_now_agree.test_the_meta_mind_and_the_page_now_agree",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 45457,
+   "duration_s": 56.0,
+   "family": "STALE_DERIVED_STATE_PUBLISHED_AS_CURRENT",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "3054455b1c48e225",
+   "name": "ws_stale_conclusion_published_unmarked",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "50de41f78f6c4a45",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_cross_surface_consistency.MisAttachedAnalysisTests.test_a_clean_element_is_not_smeared_as_untrustworthy.test_a_clean_element_is_not_smeared_as_untrustworthy",
+     "test_cross_surface_consistency.MisAttachedAnalysisTests.test_a_revision_that_repoints_a_scene_ref_flags_the_analysis_everywhere.test_a_revision_that_repoints_a_scene_ref_flags_the_analysis_everywhere",
+     "test_cross_surface_consistency.MisAttachedAnalysisTests.test_the_drafts_page_and_the_setup_desk_now_agree.test_the_drafts_page_and_the_setup_desk_now_agree",
+     "test_cross_surface_consistency.MisAttachedAnalysisVisibilityTests.test_setup_payoff_flags_analysis_the_revision_made_untrustworthy.test_setup_payoff_flags_analysis_the_revision_made_untrustworthy",
+     "test_cross_surface_consistency.MisAttachedAnalysisVisibilityTests.test_the_flag_names_the_same_outcome_the_drafts_page_reports.test_the_flag_names_the_same_outcome_the_drafts_page_reports"
+    ],
+    "failures": 7,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 21543,
+   "duration_s": 56.55,
+   "family": "STALE_ANALYSIS_MASQUERADES_AS_CURRENT",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "eb24cd5967e9009d",
+   "name": "ws_misattached_analysis_shown_as_current",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "676853913630cae0",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 22402,
+   "duration_s": 63.32,
+   "family": "NEEDS_REVIEW_AND_ORPHANED_SILENTLY_TRUSTED",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "19e045bf5df3fb95",
+   "name": "ws_untrustworthy_only_reads_mis_attached",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "55558377b02d0d82",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_cross_surface_consistency.RetractionConsistencyTests.test_derived_state_is_computed_on_read_not_cached.test_derived_state_is_computed_on_read_not_cached"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 46157,
+   "duration_s": 62.73,
+   "family": "DERIVED_STATE_CACHED_AND_SERVED_STALE",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "ca5fcb632dd5eabe",
+   "name": "ws_derived_state_cached",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "750d9ac59c3b71fa",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_cross_surface_consistency.RetractionConsistencyTests.test_after_retraction_ask_mind_agrees_with_the_engine.test_after_retraction_ask_mind_agrees_with_the_engine",
+     "test_cross_surface_consistency.RetractionConsistencyTests.test_after_retraction_the_character_page_agrees_with_the_engine.test_after_retraction_the_character_page_agrees_with_the_engine",
+     "test_cross_surface_consistency.RetractionConsistencyTests.test_derived_state_is_computed_on_read_not_cached.test_derived_state_is_computed_on_read_not_cached",
+     "test_cross_surface_consistency.RetractionConsistencyTests.test_no_surface_asserts_stale_knowledge_after_retraction.test_no_surface_asserts_stale_knowledge_after_retraction",
+     "test_mind_next_01_scale_characterisation.ScaleCharacterisationTests.test_the_parser_passes_added_since_repair_02_scale_linearly.test_the_parser_passes_added_since_repair_02_scale_linearly"
+    ],
+    "failures": 6,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 45464,
+   "duration_s": 60.7,
+   "family": "SURFACE_SERVES_STALE_RECORDED_STATE",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "454f50638751a25d",
+   "name": "ws_profile_serves_recorded_not_derived_state",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "f8f50969158a643c",
+   "battery": {
+    "errors": 11,
+    "failing": [
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_nickname_alias_carries_its_own_evidence.test_a_nickname_alias_carries_its_own_evidence",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_silent_introduced_character_is_not_said_to_have_a_cue.test_a_silent_introduced_character_is_not_said_to_have_a_cue",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_precondition_the_old_derivation_was_the_same_for_everyone.test_precondition_the_old_derivation_was_the_same_for_everyone",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_the_provenance_envelope_is_unchanged_in_shape.test_the_provenance_envelope_is_unchanged_in_shape"
+    ],
+    "failures": 44,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 33047,
+   "duration_s": 59.13,
+   "family": "SILENT_CHARACTER_VANISHES_AGAIN",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "f7151106739f9735",
+   "name": "rf_intro_detector_removed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "c36d92d3fe7fc27e",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_scale_characterisation.ScaleCharacterisationTests.test_cast_is_safe_under_total_name_collision.test_cast_is_safe_under_total_name_collision",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_realfilm_character_repair.IntroductionFormTests.test_appositive_introduction_is_recognised.test_appositive_introduction_is_recognised",
+     "test_realfilm_character_repair.IntroductionFormTests.test_both_forms_are_supported_together.test_both_forms_are_supported_together",
+     "test_realfilm_repair_02.IntroductionFormTests.test_existing_forms_unchanged.test_existing_forms_unchanged"
+    ],
+    "failures": 7,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 32729,
+   "duration_s": 61.61,
+   "family": "APPOSITIVE_INTRODUCTIONS_LOST",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "58dad177ac8bf22e",
+   "name": "rf_appositive_detector_removed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "8d19f0571a329109",
+   "battery": {
+    "errors": 2,
+    "failing": [
+     "test_realfilm_repair_02.DisplayTextTests.test_three_line_ledger_entry_stays_one_display_block.test_three_line_ledger_entry_stays_one_display_block",
+     "test_realfilm_repair_02.DisplayTextTests.test_title_card_literal_still_display_text.test_title_card_literal_still_display_text",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_demoted_blocks_are_shown_with_the_parsers_own_reason.test_demoted_blocks_are_shown_with_the_parsers_own_reason",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_display_text_is_shown_as_signage_never_a_speaker.test_display_text_is_shown_as_signage_never_a_speaker",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_persist_in_the_registry_not_the_report.test_observations_persist_in_the_registry_not_the_report"
+    ],
+    "failures": 13,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 23391,
+   "duration_s": 62.46,
+   "family": "SIGNAGE_BECOMES_A_SPEAKING_CHARACTER",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "28e1f29bdef30316",
+   "name": "rf_display_context_ignored",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "5c882c6f46666ef8",
+   "battery": {
+    "errors": 14,
+    "failing": [
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_nickname_alias_carries_its_own_evidence.test_a_nickname_alias_carries_its_own_evidence",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_silent_introduced_character_is_not_said_to_have_a_cue.test_a_silent_introduced_character_is_not_said_to_have_a_cue",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction.test_an_alias_resolution_names_the_alias_the_kind_and_the_introduction",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_precondition_the_old_derivation_was_the_same_for_everyone.test_precondition_the_old_derivation_was_the_same_for_everyone",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_the_provenance_envelope_is_unchanged_in_shape.test_the_provenance_envelope_is_unchanged_in_shape"
+    ],
+    "failures": 44,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 32565,
+   "duration_s": 61.89,
+   "family": "NINETEEN_PHANTOMS_ADMITTED",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "ac4be5ad0771218d",
+   "name": "rf_allcaps_action_becomes_character",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "3cae07b1d7ece5f9",
+   "battery": {
+    "errors": 2,
+    "failing": [
+     "test_realfilm_repair_02.DisplayTextTests.test_three_line_ledger_entry_stays_one_display_block.test_three_line_ledger_entry_stays_one_display_block",
+     "test_realfilm_repair_02.DisplayTextTests.test_title_card_literal_still_display_text.test_title_card_literal_still_display_text",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_display_text_is_shown_as_signage_never_a_speaker.test_display_text_is_shown_as_signage_never_a_speaker",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_observations_persist_in_the_registry_not_the_report.test_observations_persist_in_the_registry_not_the_report",
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_the_report_now_carries_display_text.test_the_report_now_carries_display_text"
+    ],
+    "failures": 10,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 22915,
+   "duration_s": 62.12,
+   "family": "SUPPRESSED_MATERIAL_HIDDEN",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "c693060790bc46c3",
+   "name": "rf_display_text_hidden",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "725fd618037f5eac",
+   "battery": {
+    "errors": 6,
+    "failing": [
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_a_silent_introduced_character_is_not_said_to_have_a_cue.test_a_silent_introduced_character_is_not_said_to_have_a_cue",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_precondition_the_old_derivation_was_the_same_for_everyone.test_precondition_the_old_derivation_was_the_same_for_everyone",
+     "test_mind_next_01_cast_provenance.CastProvenanceTests.test_the_provenance_envelope_is_unchanged_in_shape.test_the_provenance_envelope_is_unchanged_in_shape",
+     "test_mind_next_01_cast_provenance.WhyCharacterCLITests.test_characters_report_carries_derivation_and_alias_evidence.test_characters_report_carries_derivation_and_alias_evidence",
+     "test_mind_next_01_cast_provenance.WhyCharacterSurfaceTests.test_a_silent_character_page_says_introduced_and_never_cue.test_a_silent_character_page_says_introduced_and_never_cue"
+    ],
+    "failures": 18,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 19901,
+   "duration_s": 59.71,
+   "family": "INTRODUCED_CHARACTER_NOT_IN_CAST",
+   "file": "mind_universe/ingest.py",
+   "import_crash": false,
+   "mutated_sha": "87018130eab8bd2e",
+   "name": "rf_introductions_not_registered",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "57a4cd9a64e89e94",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.OperatorInputPathTests.test_operator_input_is_attributed_to_an_operator_source_not_the_screenplay.test_operator_input_is_attributed_to_an_operator_source_not_the_screenplay"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 38416,
+   "duration_s": 59.69,
+   "family": "OPERATOR_ASSERTION_DISGUISED_AS_SCREENPLAY",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "98674b8864ee580a",
+   "name": "ws_operator_input_attributed_to_screenplay",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "9d0559ec4e36f0b6",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.OperatorInputPathTests.test_a_non_formal_domain_is_refused_as_a_requirement.test_a_non_formal_domain_is_refused_as_a_requirement"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 20657,
+   "duration_s": 60.88,
+   "family": "NON_FORMAL_DOMAIN_REASONED_OVER",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "209a53111c404d8f",
+   "name": "ws_requirement_accepts_non_formal_domain",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "c79ed3e7d79f2b0d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.OperatorInputPathTests.test_knowledge_cannot_be_typed_as_an_observation.test_knowledge_cannot_be_typed_as_an_observation"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 17381,
+   "duration_s": 62.3,
+   "family": "ASSERTION_OVERWRITES_DERIVED_KNOWLEDGE",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "0add99efc0b66389",
+   "name": "ws_observation_accepts_typed_knowledge",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "51a3ab150ec32a08",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.OperatorInputPathTests.test_clearance_vocabulary_is_enforced.test_clearance_vocabulary_is_enforced"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 19103,
+   "duration_s": 59.46,
+   "family": "ARBITRARY_CLEARANCE_STATE_ACCEPTED",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "2394b2c441db73d8",
+   "name": "ws_clearance_vocabulary_unchecked",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "8aa924c42d28de7c",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 5413,
+   "duration_s": 114.31,
+   "family": "UNCHECKED_LINE_LOOKS_INNOCENT",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "42715b454ca58fc5",
+   "name": "ws_untagged_line_reads_consistent",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "90a6f276f6e93825",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_workstation_app.AskMindSurfaceTests.test_a_question_is_answered_from_the_engine.test_a_question_is_answered_from_the_engine"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 3739,
+   "duration_s": 64.55,
+   "family": "ASK_MISREPORTS_MODEL_INVOLVEMENT",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "39dea854fb4ee949",
+   "name": "ws_ask_claims_model_involved",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "afb7c8f61afac1c9",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.ImportSizeHardeningTests.test_oversized_shotlist_is_refused.test_oversized_shotlist_is_refused"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 7059,
+   "duration_s": 59.11,
+   "family": "OVERSIZED_IMPORT_HANGS_WORKSTATION",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "005df741f69b408f",
+   "name": "ws_shotlist_row_bound_removed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "91d3b60301144895",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.ImportSizeHardeningTests.test_oversized_draft_is_refused.test_oversized_draft_is_refused",
+     "test_mu_workstation_app.ImportSizeHardeningTests.test_oversized_screenplay_is_refused.test_oversized_screenplay_is_refused"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 40625,
+   "duration_s": 59.91,
+   "family": "OVERSIZED_SCREENPLAY_HANGS_WORKSTATION",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "ffb4eb6abb51c90c",
+   "name": "ws_screenplay_scene_bound_removed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "24347554b2835adc",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 8292,
+   "duration_s": 62.96,
+   "family": "SHOTLIST_COLUMNS_GUESSED",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "fcf7314f28d11522",
+   "name": "ws_shotlist_guesses_columns",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ab19652bbc601b8f",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.ShotlistMalformedCsvTests.test_a_missing_declared_column_still_gets_its_own_reason.test_a_missing_declared_column_still_gets_its_own_reason",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.ShotlistImportTests.test_declared_column_absent_from_file_is_refused_not_silently_empty.test_declared_column_absent_from_file_is_refused_not_silently_empty"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 6616,
+   "duration_s": 63.44,
+   "family": "SILENT_EMPTY_IMPORT_LOOKS_LIKE_SUCCESS",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "8c8fcea79df52324",
+   "name": "ws_shotlist_silent_empty_import",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "55567686bc72793a",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 14059,
+   "duration_s": 63.06,
+   "family": "COVERAGE_INFERRED_FROM_ABSENCE",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "49e23a8f2875c931",
+   "name": "ws_shotlist_infers_coverage",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "834624a8489fd95b",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 15188,
+   "duration_s": 59.68,
+   "family": "EMPTY_PRESENTED_AS_NO_PROBLEM",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "0d1738d0f613f8f3",
+   "name": "ws_production_empty_claims_no_problem",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "b009a389ecad757e",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.ProductionDeskTests.test_contradiction_uses_entity_names_not_raw_ids.test_contradiction_uses_entity_names_not_raw_ids"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 16597,
+   "duration_s": 60.91,
+   "family": "PRODUCTION_RAW_ID_LEAKED",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "9960981b05e49619",
+   "name": "ws_production_leaks_raw_entity_id",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "527a48becd6ffbdb",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_language.ExtendedIntentTests.test_production_never_schedules_or_resolves.test_production_never_schedules_or_resolves",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.OperatorInputPathTests.test_contradictory_requirements_entered_by_hand_are_proven_impossible.test_contradictory_requirements_entered_by_hand_are_proven_impossible",
+     "test_mu_workstation_app.ProductionDeskTests.test_contradiction_is_explained_never_resolved.test_contradiction_is_explained_never_resolved",
+     "test_mu_workstation_app.ProductionDeskTests.test_contradiction_uses_entity_names_not_raw_ids.test_contradiction_uses_entity_names_not_raw_ids"
+    ],
+    "failures": 6,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 14922,
+   "duration_s": 60.26,
+   "family": "PROVEN_CONTRADICTION_HIDDEN",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "896c0bd55e9ee0b3",
+   "name": "ws_production_hides_contradictions",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "19c4c4768a8fe597",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.ScaleBoundedIronyTests.test_bounded_scan_is_declared_incomplete_and_warned.test_bounded_scan_is_declared_incomplete_and_warned"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 31673,
+   "duration_s": 62.51,
+   "family": "PARTIAL_SCAN_CLAIMED_COMPLETE",
+   "file": "mind_workstation/queries.py",
+   "import_crash": false,
+   "mutated_sha": "f9fb34ed77aef40a",
+   "name": "ws_bounded_irony_claims_complete",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "a5788d3042c45e9d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_01_cast_provenance.IngestObservationsSurfaceTests.test_a_new_draft_replaces_the_observations_for_the_new_source_version.test_a_new_draft_replaces_the_observations_for_the_new_source_version",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.DraftSurfaceTests.test_a_revision_with_a_different_filename_is_accepted.test_a_revision_with_a_different_filename_is_accepted",
+     "test_mu_workstation_app.DraftSurfaceTests.test_drafts_page_shows_every_outcome_honestly.test_drafts_page_shows_every_outcome_honestly",
+     "test_mu_workstation_app.DraftSurfaceTests.test_identical_draft_is_refused_with_a_clear_reason.test_identical_draft_is_refused_with_a_clear_reason"
+    ],
+    "failures": 7,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 29107,
+   "duration_s": 62.84,
+   "family": "DRAFT_IDENTITY_FROM_UPLOAD_NAME",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "1d71e725cf66c012",
+   "name": "ws_draft_uses_uploaded_filename_as_identity",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ffdda403d30bdc75",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_cross_surface_consistency.MisAttachedAnalysisVisibilityTests.test_the_revision_really_does_mis_attach.test_the_revision_really_does_mis_attach",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.DraftSurfaceTests.test_unchanged_scene_analysis_is_carried_through_the_ui.test_unchanged_scene_analysis_is_carried_through_the_ui"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 29979,
+   "duration_s": 62.58,
+   "family": "DRAFT_SNAPSHOT_LOST",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "95afdba0249b983a",
+   "name": "ws_draft_snapshot_taken_after_ingest",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "eeb4c4ac8fc2dc12",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.AskMindSurfaceTests.test_cross_site_ask_is_refused.test_cross_site_ask_is_refused",
+     "test_mu_workstation_app.BrowserOriginHardeningTests.test_all_state_changing_routes_refuse_cross_site.test_all_state_changing_routes_refuse_cross_site",
+     "test_mu_workstation_app.BrowserOriginHardeningTests.test_cross_site_anchor_cannot_write_canon.test_cross_site_anchor_cannot_write_canon",
+     "test_mu_workstation_app.BrowserOriginHardeningTests.test_forged_host_is_refused_dns_rebinding.test_forged_host_is_refused_dns_rebinding"
+    ],
+    "failures": 10,
+    "ok": false,
+    "ran": 1504
+   },
+   "battery_executed": true,
+   "bytes_changed": 38440,
+   "duration_s": 61.05,
+   "family": "HARDENING_BYPASSED",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "96835cd826644069",
+   "name": "ws_hardening_guard_not_wired",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/home/claude/mind-next-02",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": true,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 155,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 155
+}

@@ -1,0 +1,119 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1505
+ },
+ "generated_at": 1789988555.1011202,
+ "head": "d45a4d4c4d1981e43dee113f702324890800d865",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "314e4fbd34b4bf26",
+   "battery": {
+    "errors": 4,
+    "failing": [
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_a_corrupt_store_raises_CorruptStore_naming_the_store_and_the_cause.test_a_corrupt_store_raises_CorruptStore_naming_the_store_and_the_cause",
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_entity_name_helper_falls_back_only_for_an_unknown_id.test_entity_name_helper_falls_back_only_for_an_unknown_id",
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_production_story_time_does_not_read_corruption_as_unknown_time.test_production_story_time_does_not_read_corruption_as_unknown_time",
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_shotlist_scene_check_does_not_call_corruption_unregistered.test_shotlist_scene_check_does_not_call_corruption_unregistered",
+     "test_mind_next_02_corrupt_store.OperatorRefusalTests.test_a_corrupt_scene_store_is_not_reported_as_not_found.test_a_corrupt_scene_store_is_not_reported_as_not_found"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1505
+   },
+   "battery_executed": true,
+   "bytes_changed": 4293,
+   "duration_s": 60.77,
+   "family": "CORRUPT_STORE_UNNAMED[test_a_corrupt_store_raises_CorruptStore_naming_the_store_and_the_cause]",
+   "file": "mind_universe/ownership.py",
+   "import_crash": false,
+   "mutated_sha": "c6cb8444f74e45f4",
+   "name": "n02_corrupt_store_is_a_bare_json_error",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "471364dee9f0de62",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.OperatorRefusalTests.test_a_corrupt_scene_store_is_not_reported_as_not_found.test_a_corrupt_scene_store_is_not_reported_as_not_found",
+     "test_mind_next_02_corrupt_store.OperatorRefusalTests.test_every_entity_reading_page_refuses_with_the_intended_reason.test_every_entity_reading_page_refuses_with_the_intended_reason",
+     "test_mind_next_02_corrupt_store.OperatorRefusalTests.test_the_refusal_says_what_not_to_trust.test_the_refusal_says_what_not_to_trust",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 4,
+    "ok": false,
+    "ran": 1505
+   },
+   "battery_executed": true,
+   "bytes_changed": 38052,
+   "duration_s": 62.92,
+   "family": "REFUSAL_REASON_HIDDEN[test_the_refusal_says_what_not_to_trust]",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "551f6682d53a7b1f",
+   "name": "n02_corrupt_store_refusal_page_removed",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "e5c458b1ac07fa34",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_mind_next_02_corrupt_store.StoreLayerTests.test_production_story_time_does_not_read_a_malformed_scene_record_as_unknown_time.test_production_story_time_does_not_read_a_malformed_scene_record_as_unknown_time",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1505
+   },
+   "battery_executed": true,
+   "bytes_changed": 11887,
+   "duration_s": 62.63,
+   "family": "MALFORMED_RECORD_READ_AS_UNKNOWN_TIME[test_production_story_time_does_not_read_a_malformed_scene_record_as_unknown_time]",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "8735332950eb8440",
+   "name": "n02_continuity_time_widened",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  }
+ ],
+ "repo": "/home/claude/mind-next-02",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": false,
+  "worktree_restored": true
+ },
+ "summary": {
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 3,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 3
+}
