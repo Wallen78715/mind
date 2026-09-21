@@ -1,0 +1,193 @@
+FOUNDER ADJUDICATION — MIND PRE-EXTERNAL ENVIRONMENT INCIDENT
+
+1. DUPLICATE EXECUTION
+
+Classify the event as:
+
+ENVIRONMENT INCIDENT — UNOBSERVED DUPLICATE EXECUTION
+
+It is not a Cinematic Mind product defect.
+
+It is not evidence that the preserved commits were malicious.
+
+It is also not acceptable provenance merely because the content resembles the builder's plan or uses the same Git identity.
+
+The platform may execute another instance sharing:
+
+repository
+
+Git identity
+
+context
+
+working directory
+
+intended next steps.
+
+Therefore a repository lock can DETECT many conflicts but cannot be treated as proof that only one execution exists.
+
+Do not attempt to solve this platform behavior by adding more product machinery.
+
+Permanent governance:
+
+Unexpected ref movement = STOP.
+
+Unexpected tracked product modification = STOP.
+
+Unexpected commit = UNATTRIBUTED / UNOBSERVED until proven otherwise.
+
+Preserve exact objects under incident/quarantine refs.
+
+Never delete them.
+
+Never merge them merely because they look correct.
+
+Return the controlled writer line to the last attributable object through a recorded safe hand-off.
+
+Re-establish machine truth before continuing.
+
+Before every write:
+
+expected branch/ref SHA must match;
+
+controlled tree must match expected source state;
+
+writer lock/nonce must match;
+
+foreign processes must be checked;
+
+unexpected changes trigger STOP.
+
+After every write:
+
+verify exact resulting commit;
+
+verify changed-file census;
+
+verify no unrelated product bytes moved;
+
+verify protected refs/frozen specimens remain untouched.
+
+The inability to physically prevent duplicate platform execution is accepted as an environment limitation.
+
+It does NOT permanently block closure if:
+
+every contamination event is detected and quarantined;
+
+the final candidate lineage contains only attributable/adjudicated work;
+
+full proof is rerun after the last contamination;
+
+final recovery uses exact content-addressed objects rather than the workspace;
+
+the environment limitation is recorded in the closure evidence.
+
+2. PRESERVED UNOBSERVED WORK
+
+Founder decision:
+
+DO NOT ADOPT IT.
+
+Preserve:
+
+incident/pre01-unobserved-execution
+
+and all associated refs, stash/patches and evidence.
+
+Treat them as:
+
+INCIDENT EVIDENCE — NOT CONTROLLED PRODUCT LINE
+
+Do not cherry-pick.
+
+Do not merge.
+
+Do not copy the product patch into the controlled line merely because it appears correct.
+
+The current controlled line remains:
+
+mind-pre-external-01 @ 24c8456
+
+with:
+
+1f20f82 still frozen and untouched.
+
+3. RE-DERIVATION LAW
+
+Re-derive the next work independently from:
+
+frozen repository state,
+
+the master directive,
+
+current tests,
+
+current machine truth.
+
+Do not use the incident patch as implementation authority.
+
+You may inspect it later only for forensic comparison after independent derivation is complete.
+
+If the independently derived solution happens to match the incident patch, record:
+
+INDEPENDENTLY RE-DERIVED — MATCHES QUARANTINED INCIDENT WORK
+
+not:
+
+ADOPTED.
+
+4. DECISION AUTHORITY / §013
+
+Because the quarantined change touched decision authority:
+
+do not silently implement its semantics.
+
+First derive from the existing Mind contract:
+
+what constitutes a decision;
+
+which statement types may be Founder decisions;
+
+what may only be recommendation / reasoning / proposal;
+
+what must never become authority;
+
+what happens to unsupported statement types.
+
+Then prove the intended rule with:
+
+positive cases;
+
+negative cases;
+
+authority-boundary tests;
+
+mutations that widen decision authority;
+
+owning-check attribution.
+
+If the independently derived rule changes intended Founder/product semantics rather than merely enforcing an already-established contract, return the decision brief before implementation.
+
+If it only enforces an already-established contract mechanically, proceed under the master directive.
+
+5. CONTINUATION
+
+Continue from 24c8456.
+
+Re-derive §004 and subsequent work under observed execution.
+
+Do not restart completed baseline proof.
+
+Do not touch 1f20f82.
+
+If another unobserved execution reaches the controlled repository:
+
+quarantine again, restore the controlled line, record the incident, and continue only after machine truth is re-established.
+
+Do not let repeated platform incidents force the programme into permanent paralysis.
+
+The final candidate must prove its lineage, not the impossibility of duplicate platform execution.
+
+Founder decision: DISCARD + RE-DERIVE.
+
+Continue.
