@@ -1,0 +1,2257 @@
+🧠🔵 MIND — PRE-EXTERNAL COMPLETION MASTER DIRECTIVE
+MAXIMUM INTERNAL COMPLETION / SATURATION / FINAL FREEZE
+BEFORE WHITEBOXX + CAPTAIN FEDERATION
+
+FOUNDER AUTHORIZATION
+
+Take MIND as far as it can truthfully, reproducibly, securely and
+operationally go without requiring:
+
+- WHITEBOXX runtime/package
+- Captain Commander runtime/package
+- Hollywood Zero runtime where not already present
+- external model provider credentials
+- independent third-party screenplay
+- independent audit/reviewer
+- filmmaker validation
+- external infrastructure
+- production deployment
+- legal/certification work.
+
+The objective is NOT to make MIND larger.
+
+The objective is to make MIND internally complete.
+
+Build until the only meaningful unfinished work genuinely requires
+something outside the MIND repository/programme.
+
+Then recover it, package it and freeze it.
+
+======================================================================
+§000 — DO NOT INTERRUPT THE CURRENT MIND-NEXT-02 PROGRAMME
+======================================================================
+
+The currently active programme must finish honestly before this umbrella
+programme takes ownership.
+
+Reported current state includes:
+
+MU-FINAL-01 frozen specimen:
+2c1acbc0
+
+mu-realfilm-02:
+de3bf6b
+OPEN at §4
+BLOCKED_EXTERNAL on independent screenplay
+
+mu-realfilm-repair-02:
+80094c2
+
+mu-realfilm-repair-03:
+9a2768a
+
+mind-next-01:
+afeed0c
+checkpointed and handed off
+
+mind-next-02:
+1183622 reported active line before subsequent work
+
+MIND-NEXT-02 reportedly has:
+
+1504/1504 tests at the earlier checkpoint
+
+484 registered mutants
+
+11 new n02 mutants
+
+4 inherited mutants re-anchored
+
+SHA-bound changed-target mutation campaign of 155 mutants
+
+and an active §021 → §024 closure sequence.
+
+DO NOT TRUST THESE VALUES AS MACHINE TRUTH.
+
+Verify them mechanically.
+
+First complete the currently authorized MIND-NEXT-02 sequence:
+
+1. finish the SHA-bound delta mutation campaign
+2. account for every applicable mutant
+3. run secrets/protected-reference/frozen checks
+4. clean-room recover from bundle
+5. run the complete applicable battery in the clean clone
+6. prepare handoff
+7. freeze under §024 ONLY IF its existing directive's conditions hold.
+
+Do not mutate prior frozen specimens.
+
+Do not abandon the active mutation campaign because this directive arrived.
+
+After MIND-NEXT-02 legitimately closes, open the controlled continuation
+required to satisfy this PRE-EXTERNAL directive.
+
+======================================================================
+§001 — MACHINE TRUTH
+======================================================================
+
+Before the continuation begins, derive the complete state from repository
+objects and artifacts.
+
+Verify:
+
+- HEAD
+- tree
+- branch
+- worktree state
+- index state
+- ownership/writer state
+- candidate ancestry
+- tags and tag object types
+- frozen specimen integrity
+- handoff bundle integrity
+- manifest coverage
+- test inventory
+- mutation inventory
+- known incident files
+- external blockers
+- untracked files
+- ignored files that affect execution
+- generated artifacts
+- configuration inputs.
+
+Repository/object evidence outranks:
+
+chat history
+builder memory
+this prompt
+filenames
+branch names
+human recollection.
+
+If any reported value differs, preserve and report the discrepancy.
+
+======================================================================
+§002 — TARGET STATE
+======================================================================
+
+The target is:
+
+MIND-PRE-EXTERNAL-01
+
+or the equivalent canonical repository name.
+
+PRE-EXTERNAL COMPLETE means:
+
+everything internally implementable is implemented;
+
+everything internally testable is tested;
+
+everything internally attackable is attacked;
+
+everything internally recoverable is recovered;
+
+everything internally documentable is documented;
+
+everything internally packageable is packaged;
+
+every claim is evidence-bound;
+
+every remaining dependency is genuinely external.
+
+It DOES NOT mean:
+
+externally validated
+
+independently audited
+
+filmmaker validated
+
+production ready
+
+security certified
+
+provider connected
+
+Hollywood Zero connected
+
+WHITEBOXX connected
+
+Captain connected
+
+MU-REALFILM §4 complete without the independent screenplay.
+
+Keep those ceilings explicit.
+
+======================================================================
+§003 — BUILD ONLY MEASURED GAPS
+======================================================================
+
+Do not create engines, agents or features merely to increase capability
+count.
+
+A new mechanism earns existence only if it closes a measured:
+
+functional gap
+
+truth/provenance gap
+
+continuity gap
+
+authority gap
+
+recovery gap
+
+performance gap
+
+workflow gap
+
+usability gap
+
+security gap
+
+claim gap
+
+or integration-readiness gap.
+
+Prefer reuse over parallel machinery.
+
+If existing MIND machinery already solves the problem correctly, reuse it.
+
+Different input does not automatically mean different capability.
+
+A new engine must not exist merely because a competitor or another
+WHITEBOXX/Captain subsystem has something similar.
+
+======================================================================
+§004 — NEW MACHINE-DERIVED CENSUS
+======================================================================
+
+After the active line freezes, create a new systematic census of MIND.
+
+Do not reuse an old count.
+
+Derive it.
+
+Classify every requirement as:
+
+PROVEN
+
+PARTIAL
+
+DESIGNED_NOT_BUILT
+
+MISSING_INTERNAL
+
+BLOCKED_EXTERNAL
+
+REQUIRES_INDEPENDENT_REVIEW
+
+REQUIRES_HUMAN_DECISION
+
+NOT_NEEDED / REFUSED.
+
+Each PROVEN row must point to machine evidence:
+
+implementation
+
+battery
+
+artifact
+
+candidate
+
+or reproducible runtime result.
+
+Do not accept prose as proof.
+
+The count must always be derived from rows.
+
+Never pin counts in tests or reporting.
+
+======================================================================
+§005 — EPISTEMIC CORE
+======================================================================
+
+Verify MIND maintains explicit distinctions among:
+
+OBSERVED / RECORDED MATERIAL
+
+PERSISTED PROVENANCE
+
+DERIVED INFORMATION
+
+INFERENCE
+
+HYPOTHESIS
+
+COUNTERFACTUAL
+
+RECOMMENDATION
+
+UNKNOWN
+
+CONFLICT
+
+UNRECORDED / ABSENT.
+
+Use repository-native terminology where already established.
+
+Do not invent a new vocabulary merely to match this prompt.
+
+Permanent law:
+
+absence of evidence is not evidence of absence.
+
+missing provider output is not a negative result.
+
+missing screenplay evidence is not screenplay evidence.
+
+failed parsing is not semantic absence.
+
+unreadable store is not "not found."
+
+UNKNOWN must survive to the surface where appropriate.
+
+======================================================================
+§006 — STORE / PROVENANCE INTEGRITY
+======================================================================
+
+Attack governed stores.
+
+Cover:
+
+corruption
+
+partial writes
+
+truncation
+
+malformed records
+
+missing indexes
+
+stale indexes
+
+schema mismatch
+
+duplicate identities
+
+broken references
+
+unexpected encodings
+
+oversized fields
+
+partial imports
+
+interrupted import
+
+reordered data
+
+stale cache
+
+missing provenance.
+
+A corrupt governed store must never silently degrade to:
+
+404
+
+empty result
+
+clean result
+
+not found
+
+no evidence.
+
+If the governed store cannot be trusted, say so.
+
+Preserve the already-earned distinction:
+
+STORE UNREADABLE
+≠
+OBJECT ABSENT.
+
+======================================================================
+§007 — PROVENANCE
+======================================================================
+
+Every meaningful creative claim should remain traceable to its source type
+where MIND has evidence.
+
+Preserve provenance classes already implemented such as:
+
+INTRODUCED
+
+CUE
+
+ALIAS
+
+UNRECORDED
+
+and any canonical MIND equivalents.
+
+Do not infer persisted provenance from display text.
+
+Do not silently upgrade an unrecorded relationship to a recorded fact.
+
+Test:
+
+alias collisions
+
+duplicate names
+
+renames
+
+character identity ambiguity
+
+source deletion
+
+source replacement
+
+re-import
+
+timeline mutations.
+
+======================================================================
+§008 — KNOWLEDGE / BELIEF / IRONY
+======================================================================
+
+Fully exercise the cinematic knowledge model.
+
+Characters must not learn information merely because:
+
+the audience knows it
+
+another character knows it
+
+the writer knows it
+
+the system indexed it
+
+a scene exists elsewhere.
+
+Attack:
+
+knowledge leakage
+
+timeline leakage
+
+cross-character contamination
+
+future-scene contamination
+
+deleted-scene residue
+
+counterfactual-to-canon leakage
+
+audience-knowledge elevation.
+
+If the character cannot know it at that point in canon:
+
+MIND must not report that they know it.
+
+======================================================================
+§009 — CONTINUITY
+======================================================================
+
+Take continuity analysis to its internal limit.
+
+Cover where applicable:
+
+character continuity
+
+location continuity
+
+prop continuity
+
+timeline continuity
+
+costume/state continuity
+
+knowledge continuity
+
+relationship continuity
+
+setup/payoff continuity
+
+scene order
+
+deleted scenes
+
+replaced scenes
+
+alternate branches.
+
+Continuity detection must not convert an uncertainty into a contradiction.
+
+A contradiction requires two incompatible supported propositions.
+
+A missing proposition is not necessarily a contradiction.
+
+======================================================================
+§010 — SETUP / PAYOFF GRAPH
+======================================================================
+
+Verify graph semantics for:
+
+setup
+
+payoff
+
+unresolved setup
+
+false payoff
+
+multiple payoff candidates
+
+deleted payoff
+
+reordered payoff
+
+counterfactual payoff
+
+setup reuse
+
+ambiguous linkage.
+
+Do not claim narrative intent where only structural resemblance exists.
+
+"Likely payoff" must not become "is payoff" without evidence.
+
+======================================================================
+§011 — COUNTERFACTUAL UNIVERSE
+======================================================================
+
+Preserve canon immutability.
+
+Counterfactual branches must:
+
+fork
+
+not mutate canon
+
+carry provenance of their divergence
+
+remain visibly non-canon
+
+not leak branch facts back into mainline truth
+
+not rewrite persisted canonical evidence.
+
+Attack:
+
+branch merge leakage
+
+shared mutable objects
+
+branch deletion
+
+branch nesting
+
+canon updates after fork
+
+counterfactual reasoning quoted as canonical fact.
+
+======================================================================
+§012 — EXECUTIVE / IMPACT BRIEFING
+======================================================================
+
+Verify executive briefing output remains carriage and synthesis rather than
+authority.
+
+A briefing may:
+
+surface evidence
+
+surface conflicts
+
+surface unknowns
+
+summarize implications
+
+surface decision questions.
+
+It must not silently:
+
+invent a decision
+
+resolve a human choice
+
+upgrade recommendation to command
+
+convert a blocker into a decision
+
+turn absence into reassurance.
+
+Universal blockers must be scoped.
+
+A blocker that applies to every project regardless of relevance carries
+little information and should not consume executive attention.
+
+======================================================================
+§013 — WHAT COUNTS AS A DECISION
+======================================================================
+
+Resolve the current CB authority gap conservatively unless existing Founder
+canon already defines it.
+
+DEFAULT FOUNDER LAW:
+
+MODEL OUTPUT IS NOT A DECISION.
+
+Inference is not a decision.
+
+Recommendation is not a decision.
+
+Ranking is not a decision.
+
+Prediction is not a decision.
+
+A decision exists only when it originates from:
+
+A. an explicit authorized human choice;
+
+or
+
+B. a previously authorized deterministic rule whose scope, trigger and
+allowed outcome were approved before execution.
+
+An AI/model may prepare, analyse or recommend.
+
+It may not create decision authority merely by producing an answer.
+
+If existing MIND canon conflicts with this, do not silently overwrite it.
+Surface the exact conflict.
+
+If no conflict exists, adopt this conservative authority model and test it.
+
+======================================================================
+§014 — HUMAN AUTHORITY
+======================================================================
+
+Where MIND surfaces choices:
+
+the human must know:
+
+what is known
+
+what is inferred
+
+what remains unknown
+
+what evidence supports the recommendation
+
+what decision is actually being requested
+
+what choosing it changes
+
+what choosing it does NOT change.
+
+DEFER must remain valid where evidence is insufficient.
+
+No UI should force resolution merely because the product wants a complete
+card.
+
+======================================================================
+§015 — PROVIDER-ABSENT TRUTH
+======================================================================
+
+Current reported external state includes:
+
+MODEL PROVIDER = NOT_CONFIGURED
+
+HOLLYWOOD ZERO = NOT_CONNECTED
+
+WHITEBOXX = NOT_AVAILABLE in the current MIND workspace
+
+Captain = no verified runtime/package in this programme unless machine
+evidence says otherwise.
+
+Preserve those semantics.
+
+Do not fabricate:
+
+CONNECTED
+
+FAILED
+
+UNAVAILABLE
+
+AUTHORIZED
+
+if the dependency was never configured.
+
+NOT_CONFIGURED is its own truth.
+
+======================================================================
+§016 — PERSISTENCE TRADE-OFF
+======================================================================
+
+Resolve as much of the persistence issue as can be derived mechanically.
+
+Reported issue:
+
+per-line durable writes may make ingest approximately quadratic.
+
+Do not simply choose speed over durability or durability over speed.
+
+Measure.
+
+Characterize:
+
+dataset sizes
+
+write amplification
+
+failure window
+
+partial-ingest semantics
+
+transaction boundaries
+
+recovery behavior
+
+memory cost
+
+latency.
+
+Prefer a design that preserves the required durability property while
+avoiding pathological per-line sync behavior, for example a bounded atomic
+batch/transaction/checkpoint model IF the repository architecture supports
+it.
+
+The required property is more important than the current mechanism:
+
+a completed durable unit must survive according to its declared contract;
+
+an incomplete unit must be detectable as incomplete;
+
+partial ingest must never masquerade as complete.
+
+If more than one materially different policy remains after measurement and
+the choice changes product semantics, surface that exact Founder decision.
+
+Do not stop merely because the current implementation is slow if an
+internal mechanism can preserve the property more efficiently.
+
+======================================================================
+§017 — INGEST COMPLETENESS
+======================================================================
+
+Complete internal ingest handling for all supported MIND inputs.
+
+Cover:
+
+screenplay/text ingest
+
+shot list
+
+CSV or tabular inputs
+
+continuity data
+
+metadata
+
+supported archives where applicable.
+
+Attack:
+
+malformed input
+
+oversized input
+
+truncated input
+
+wrong encoding
+
+binary presented as text
+
+text presented as another type
+
+embedded nulls where relevant
+
+empty input
+
+duplicate rows
+
+duplicate identifiers
+
+partial parse
+
+parser exceptions
+
+mixed schema versions.
+
+Reader/parser errors should preserve their real reason.
+
+Do not invent hypotheses for failures that were not reproduced.
+
+======================================================================
+§018 — FILE / CONTENT IDENTITY
+======================================================================
+
+Ensure MIND distinguishes:
+
+filename
+
+path
+
+declared name
+
+content identity
+
+digest/version identity.
+
+A renamed file is not necessarily new content.
+
+Same filename is not necessarily same content.
+
+A changed screenplay version must not inherit claims from the old version
+without explicit version binding.
+
+======================================================================
+§019 — VERSION / CANON MUTATION
+======================================================================
+
+Model changes to source artifacts explicitly.
+
+Cover:
+
+new revision
+
+deleted scene
+
+renumbered scene
+
+character rename
+
+replacement scene
+
+merged scene
+
+split scene
+
+restored scene
+
+alternate draft.
+
+Derived knowledge must not remain current merely because its source once
+existed.
+
+Staleness must be visible.
+
+======================================================================
+§020 — CRASH / CONTINUITY
+======================================================================
+
+Attack:
+
+crash before write
+
+crash mid-write
+
+crash after write before evidence
+
+crash during ingest
+
+crash during graph update
+
+crash during branch creation
+
+process restart
+
+machine restart
+
+duplicate worker
+
+concurrent ingest
+
+retry after ambiguous completion.
+
+Never manufacture certainty on restart.
+
+If MIND cannot establish whether a write/operation completed:
+
+preserve an explicit continuity uncertainty rather than guessing.
+
+Use existing repository vocabulary where available.
+
+======================================================================
+§021 — CONCURRENCY
+======================================================================
+
+Attack:
+
+simultaneous screenplay imports
+
+simultaneous edits
+
+parallel graph builds
+
+duplicate jobs
+
+late results
+
+same project from two sessions
+
+competing revisions
+
+counterfactual branch creation races
+
+duplicate provider callbacks later.
+
+Serialisation alone is not enough if the final model loses knowledge of
+what happened.
+
+Concurrency correctness includes truthful accounting.
+
+======================================================================
+§022 — PRIVACY / DATA LIFECYCLE
+======================================================================
+
+Define and enforce:
+
+what MIND stores
+
+where
+
+why
+
+retention
+
+deletion
+
+export
+
+project deletion
+
+evidence retention
+
+diagnostics
+
+telemetry.
+
+No hidden telemetry unless existing explicit canon says otherwise.
+
+If diagnostics exist:
+
+diagnostics ≠ creative evidence.
+
+Deletion must state its limits.
+
+Do not silently retain screenplay content in logs, crash reports or
+analytics.
+
+======================================================================
+§023 — SECRETS / PROTECTED REFERENCES
+======================================================================
+
+Run explicit checks for:
+
+secrets committed to repository
+
+credentials
+
+tokens
+
+provider keys
+
+private URLs
+
+protected references
+
+hidden test credentials
+
+fixture contamination.
+
+A test secret must not become a production secret.
+
+A protected reference must remain protected.
+
+Never fabricate credentials to make an integration appear connected.
+
+======================================================================
+§024 — UPDATE / MIGRATION / SCHEMA LIFECYCLE
+======================================================================
+
+Take MIND's internal lifecycle as far as possible.
+
+Cover:
+
+schema migrations
+
+store migrations
+
+version upgrades
+
+rollback behavior
+
+migration interruption
+
+old handoff loading
+
+old project loading
+
+new code / old data
+
+old code / new data where relevant.
+
+An interrupted migration must not quietly present as complete.
+
+======================================================================
+§025 — PRODUCT JOURNEYS
+======================================================================
+
+Test coherent user journeys, not only modules.
+
+At minimum:
+
+NEW PROJECT
+
+import screenplay
+
+inspect provenance
+
+inspect characters
+
+inspect knowledge
+
+inspect continuity
+
+inspect setup/payoff
+
+request executive briefing
+
+create counterfactual branch
+
+return to canon
+
+reload project
+
+export/handoff.
+
+Also:
+
+corrupt project
+
+missing source
+
+stale derived result
+
+deleted scene
+
+revised screenplay
+
+failed ingest
+
+provider absent
+
+degraded system
+
+recovered project.
+
+The journey must remain truthful end-to-end.
+
+======================================================================
+§026 — USER EXPERIENCE / SURFACE TRUTH
+======================================================================
+
+MIND surfaces must distinguish:
+
+KNOWN
+
+DERIVED
+
+INFERRED
+
+UNKNOWN
+
+CONFLICT
+
+UNRECORDED
+
+STALE
+
+NOT_CONFIGURED
+
+FAILED
+
+UNREADABLE
+
+where canonical semantics require them.
+
+Do not collapse them into green/red badges.
+
+Do not create overall scores unless the semantics justify aggregation.
+
+A broad true statement must never suppress a more specific
+decision-relevant truth.
+
+Do not use reassuring language where evidence is absent.
+
+======================================================================
+§027 — ACCESSIBILITY / HUMAN FACTORS
+======================================================================
+
+Make internal UI/product surfaces structurally ready for:
+
+keyboard navigation
+
+screen readers
+
+focus order
+
+high contrast
+
+reduced motion
+
+touch targets where relevant
+
+localization
+
+plain language.
+
+Security/epistemic meaning must not depend solely on color.
+
+If a decision surface exists:
+
+DEFER/DENY must be reachable.
+
+Do not manufacture urgency.
+
+======================================================================
+§028 — DEPLOYMENT / CLEAN INSTALL
+======================================================================
+
+MIND must be runnable from its own artifacts.
+
+Prepare and prove where architecture allows:
+
+fresh install
+
+dependency bootstrap
+
+configuration template
+
+local-only mode
+
+provider-not-configured mode
+
+migration command
+
+health/readiness
+
+project import
+
+project export
+
+shutdown
+
+restart
+
+recovery.
+
+No builder workstation magic.
+
+======================================================================
+§029 — OBSERVABILITY
+======================================================================
+
+Provide operational visibility without leaking screenplay/private content.
+
+Expose where useful:
+
+version
+
+schema version
+
+store health
+
+job state
+
+queue state
+
+migration state
+
+provider state
+
+connection state
+
+error counts
+
+resource pressure.
+
+Do not put full screenplay content into diagnostic logs merely for
+convenience.
+
+======================================================================
+§030 — INCIDENT OPERATIONS
+======================================================================
+
+Prepare procedures for:
+
+corrupt store
+
+lost project data
+
+unexpected mutation
+
+bad migration
+
+credential compromise
+
+provider compromise
+
+integrity mismatch
+
+untrusted artifact
+
+failed recovery
+
+security defect.
+
+Incident procedures route into existing mechanisms.
+
+They do not invent special authority.
+
+Unknown incident type must not silently fall through a generic procedure
+that nobody analysed.
+
+======================================================================
+§031 — MODEL PROVIDER ADAPTER BOUNDARY
+======================================================================
+
+Prepare MIND to accept future real model providers without depending on one
+specific vendor.
+
+Define:
+
+adapter interface
+
+capabilities
+
+request schema
+
+response schema
+
+timeouts
+
+cancellation
+
+cost/accounting hook
+
+provider identity
+
+model identity/version
+
+failure semantics
+
+staleness
+
+retry policy
+
+evidence/provenance
+
+data-boundary expectations.
+
+But:
+
+NO REAL PROVIDER = NOT_CONFIGURED.
+
+Do not fabricate provider behavior.
+
+Do not treat model output as ground truth.
+
+======================================================================
+§032 — HOLLYWOOD ZERO BOUNDARY
+======================================================================
+
+Hollywood Zero remains external unless a real package/runtime exists in the
+workspace.
+
+Prepare only the MIND-side adapter seam that can be truthfully specified.
+
+Do not invent:
+
+endpoint
+
+credential
+
+message types
+
+capability promises.
+
+Connection state must remain truthful.
+
+======================================================================
+§033 — WHITEBOXX FEDERATION READINESS
+======================================================================
+
+WHITEBOXX is an external sovereign system.
+
+Do not import or recreate WHITEBOXX's three brains inside MIND.
+
+Do not make MIND depend on WHITEBOXX to remain useful.
+
+Prepare a federation seam capable of later expressing:
+
+MIND identity
+
+request identity
+
+project/workspace identity
+
+scope
+
+provenance
+
+epistemic class
+
+unknown/conflict state
+
+recommendation vs decision status
+
+timestamps/staleness
+
+evidence references
+
+omissions
+
+capability declaration
+
+non-authority declaration.
+
+Do NOT define a fictional WHITEBOXX contract.
+
+When a real WHITEBOXX handoff/package is supplied later:
+
+derive the adapter from the actual artifacts.
+
+Permanent federation law:
+
+MIND INTELLIGENCE DOES NOT CREATE WHITEBOXX AUTHORITY.
+
+======================================================================
+§034 — CAPTAIN COMMANDER FEDERATION READINESS
+======================================================================
+
+Captain is a separate sovereign intelligence/product.
+
+Do not embed Captain-specific assumptions inside MIND's epistemic core.
+
+Prepare a generic seam for future governed exchange of things such as:
+
+story/canon context
+
+character knowledge
+
+approved educational/cinematic material
+
+continuity data
+
+safe content metadata
+
+project identity
+
+provenance.
+
+Actual Captain contracts must come from Captain artifacts.
+
+Do not invent them.
+
+Captain safety/authority policy must not be overwritten by MIND creative
+reasoning.
+
+MIND must never become an ungoverned route around Captain safety controls.
+
+======================================================================
+§035 — THREE-SYSTEM FUTURE ARCHITECTURE
+======================================================================
+
+Future federation target:
+
+MIND
+↔
+WHITEBOXX
+↔
+CAPTAIN
+
+with governed bridges.
+
+NOT:
+
+one merged superbrain.
+
+Each system retains:
+
+identity
+
+scope
+
+authority ceiling
+
+state
+
+audit/evidence
+
+failure semantics
+
+unplug behavior.
+
+Every bridge must be removable.
+
+Loss of one external system should produce a truthful degraded state rather
+than corrupting the others.
+
+======================================================================
+§036 — REALFILM EXTERNAL BLOCKER
+======================================================================
+
+MU-REALFILM-02 §4 reportedly requires an independent screenplay.
+
+That remains genuinely external.
+
+Do not synthesize an "independent" screenplay from the builder.
+
+Do not create a second builder persona and call it independent.
+
+Do not use another local copy of the builder's own material and rename it
+independent.
+
+Package the exact instructions/input requirements so a truly independent
+screenplay can later close §4.
+
+This external blocker does NOT necessarily block MIND core from becoming
+PRE-EXTERNAL COMPLETE if:
+
+the dependency is isolated,
+
+its status is truthful,
+
+no MIND-wide claim depends on it being complete.
+
+======================================================================
+§037 — CLAIM REGISTER
+======================================================================
+
+Create one authoritative MIND claim register.
+
+Every meaningful product claim must be classified:
+
+PROVEN
+
+PROVEN ONLY ON TESTED ARTIFACTS
+
+PROVEN BY RECOVERY
+
+PARTIAL
+
+REQUIRES REAL PROVIDER
+
+REQUIRES HOLLYWOOD ZERO
+
+REQUIRES WHITEBOXX
+
+REQUIRES CAPTAIN
+
+REQUIRES INDEPENDENT SCREENPLAY
+
+REQUIRES INDEPENDENT REVIEW
+
+REQUIRES FILMMAKER VALIDATION
+
+NOT SUPPORTED.
+
+Preserve current ceilings unless new evidence changes them.
+
+Block unsupported claims such as:
+
+production ready
+
+filmmaker validated
+
+universally understands film
+
+generalises to all screenplays
+
+independently audited
+
+security certified
+
+connected to systems that are absent.
+
+======================================================================
+§038 — SATURATION SWEEP
+======================================================================
+
+Before completion, search mechanically for:
+
+TODO
+
+FIXME
+
+placeholder
+
+stub
+
+mock
+
+demo-only
+
+temporary
+
+hard-coded test data
+
+silent fallback
+
+generic catch-all
+
+broad exception masking
+
+unreachable state
+
+dead code
+
+unused security/epistemic states
+
+unbounded retries
+
+missing timeout
+
+missing cancellation
+
+missing cleanup
+
+raw-id fallback
+
+wrong-reason failure
+
+display-only provenance
+
+stale derived data
+
+count-pinned tests
+
+source-layout assertions
+
+tests that inspect wording instead of properties
+
+vacuous assertions
+
+claims without mechanisms.
+
+Every occurrence must be:
+
+closed
+
+justified
+
+refused
+
+or entered into the external/residual register.
+
+Do not delete uncomfortable findings merely to get to zero.
+
+======================================================================
+§039 — BATTERY MANIFEST RECONCILIATION
+======================================================================
+
+Apply the lesson learned in WHITEBOXX.
+
+Inventory every battery/test artifact on disk.
+
+Classify each as:
+
+CURRENTLY_APPLICABLE
+
+HISTORICAL / FROZEN-SPECIMEN-SPECIFIC
+
+INCIDENT_EXCLUDED
+
+SUPERSEDED
+
+INVALID
+
+with explicit reason.
+
+No battery may merely be absent.
+
+A gate may call itself FULL only when:
+
+all applicable batteries are executed
+
+coverage(applicable) = 1.0
+
+unclassified = 0.
+
+Report:
+
+Applicable
+
+Executed
+
+Coverage
+
+Historical/excluded
+
+Unclassified
+
+Checks.
+
+FULL is earned mechanically, never used casually.
+
+======================================================================
+§040 — MUTATION CAMPAIGN
+======================================================================
+
+Complete the active SHA-bound delta campaign first.
+
+Then decide from evidence whether broader mutation coverage is required for
+new/changed critical properties.
+
+For important properties require:
+
+defect mutants
+
+AND
+
+no-op/control mutants.
+
+Defect mutants should die.
+
+Controls should survive.
+
+A mutant killed for an unrelated guard is not credited until the owning
+property fires.
+
+A vacuous mutant is not killed.
+
+A generic crash is not principled refusal.
+
+A campaign killing every edit is suspect until discrimination is proven.
+
+======================================================================
+§041 — ASSURANCE-INSTRUMENT SELF-TEST
+======================================================================
+
+Attack the testing/assurance machinery.
+
+Cover:
+
+zero-test false green
+
+missing test discovery
+
+manifest omission
+
+wrong candidate
+
+wrong tree
+
+source changed during run
+
+test skipped silently
+
+tool output truncation
+
+unobserved mutation verdict
+
+parser crash
+
+malformed audit record
+
+command that prints output on failure
+
+wrong exit-code interpretation
+
+vacuous assertions
+
+wrong guard reached
+
+count-pinned assertion
+
+source-layout assertion
+
+stale expectation
+
+test depending on incidental wording.
+
+A green instrument is not trusted merely because it is green.
+
+======================================================================
+§042 — FAILURE RECORD
+======================================================================
+
+Preserve meaningful builder failures.
+
+Do not sanitize history.
+
+Record at least:
+
+test defects caught before commit
+
+wrong-reason kills
+
+discarded unobserved mutation verdicts
+
+false assumptions
+
+generic catch-all defects
+
+stale counts
+
+layout-dependent tests
+
+manifest/gate-coverage issues
+
+failed hypotheses that were not reproduced.
+
+Evidence of correction is stronger than a history pretending no mistakes
+occurred.
+
+======================================================================
+§043 — FULL GATE
+======================================================================
+
+After internal gaps close:
+
+run the true FULL applicable gate.
+
+Requirements:
+
+100% applicable battery coverage
+
+zero unclassified
+
+all frozen predecessors unchanged
+
+source hash stable before/after
+
+no incident-excluded material adopted
+
+no hidden external connection
+
+no secrets
+
+all required mutation campaigns resolved
+
+all critical instrument self-tests green.
+
+Do not call the result FULL unless the tooling itself permits the word.
+
+======================================================================
+§044 — CLEAN-ROOM RECOVERY
+======================================================================
+
+Recover MIND from its own artifacts, not from the builder workspace.
+
+Require:
+
+bundle/archive
+
+fresh clone/materialization
+
+exact candidate resolution
+
+digest verification
+
+dependency bootstrap
+
+configuration setup
+
+provider-absent mode
+
+full applicable gate
+
+source hash before/after
+
+representative product journey.
+
+Then perform a second hop.
+
+HOP 1 must create the artifacts required for HOP 2.
+
+HOP 2 must recover without relying on the original workspace.
+
+Recovery is part of the product evidence.
+
+======================================================================
+§045 — RECOVERED PRODUCT JOURNEY
+======================================================================
+
+In the recovered environment execute a real end-to-end journey such as:
+
+create/open project
+
+ingest representative screenplay
+
+inspect characters/provenance
+
+inspect knowledge
+
+inspect continuity
+
+inspect setup/payoff
+
+create a counterfactual branch
+
+verify canon unchanged
+
+generate an executive briefing
+
+restart
+
+reload
+
+verify persistence
+
+export/handoff.
+
+Also run at least one degraded/negative journey:
+
+provider absent
+
+corrupt input
+
+or stale derived state.
+
+The recovered system must remain truthful.
+
+======================================================================
+§046 — EXTERNAL DEPENDENCY REGISTER
+======================================================================
+
+At final closure produce one authoritative register of everything that
+cannot be finished internally.
+
+Candidate classes:
+
+INDEPENDENT SCREENPLAY REQUIRED
+
+REAL MODEL PROVIDER REQUIRED
+
+HOLLYWOOD ZERO ARTIFACT REQUIRED
+
+WHITEBOXX PACKAGE REQUIRED
+
+CAPTAIN PACKAGE REQUIRED
+
+INDEPENDENT AUDITOR REQUIRED
+
+FILMMAKER VALIDATION REQUIRED
+
+PRODUCTION INFRASTRUCTURE REQUIRED
+
+FOUNDER DECISION REQUIRED.
+
+For every item state:
+
+why it remains
+
+what is already prepared
+
+what exact artifact/evidence will close it
+
+what MIND does meanwhile
+
+what claim is blocked.
+
+The point is that NOTHING remains vaguely "for later."
+
+======================================================================
+§047 — INDEPENDENT ASSURANCE PACKAGE
+======================================================================
+
+Prepare a package for someone who did not build MIND.
+
+Include:
+
+exact candidate commit/tree/tag
+
+git bundle
+
+source archive
+
+digests
+
+manifest
+
+test inventory
+
+mutation inventory
+
+control mutants
+
+known repaired defects
+
+failure history
+
+incident/exclusion history
+
+claim register
+
+external dependency register
+
+residual risks
+
+reproduction instructions
+
+clean-room instructions
+
+highest-value attack targets.
+
+Explicitly state:
+
+builder self-audit ≠ independent assurance.
+
+Do not ask the builder to certify itself as independent.
+
+======================================================================
+§048 — HANDOFF
+======================================================================
+
+Produce a complete handoff containing:
+
+architecture
+
+module inventory
+
+epistemic model
+
+authority model
+
+data model
+
+store/provenance model
+
+supported workflows
+
+unsupported workflows
+
+deployment instructions
+
+recovery instructions
+
+test instructions
+
+mutation instructions
+
+provider adapter seam
+
+Hollywood Zero seam
+
+WHITEBOXX federation seam
+
+Captain federation seam
+
+claim register
+
+external dependency register
+
+residual risk register
+
+freeze metadata.
+
+The handoff must be useful without this chat.
+
+======================================================================
+§049 — FREEZE STANDARD
+======================================================================
+
+Only freeze when:
+
+machine-derived census has no internally closable gaps
+
+true FULL gate is green
+
+applicable coverage = 100%
+
+mutation campaigns are resolved
+
+control mutants discriminate
+
+assurance tools are self-tested
+
+saturation sweep is adjudicated
+
+secrets/protected-ref checks are green
+
+clean two-hop recovery passes
+
+recovered product journey passes
+
+claim register exists
+
+external dependency register exists
+
+independent-review package exists
+
+handoff exists
+
+source remains stable.
+
+No material INTERNAL defect may remain.
+
+A genuine EXTERNAL blocker may remain if:
+
+it is named
+
+isolated
+
+truthfully represented
+
+all internal preparation is complete.
+
+======================================================================
+§050 — FINAL FREEZE
+======================================================================
+
+When and only when §049 holds:
+
+freeze an immutable specimen.
+
+Suggested semantic identity:
+
+MIND-PRE-EXTERNAL-01
+
+unless repository convention requires a better canonical name.
+
+Record:
+
+commit
+
+tree
+
+annotated immutable reference
+
+package digest
+
+artifact count
+
+applicable battery count
+
+check count
+
+mutation count
+
+control-mutant count
+
+clean-room result
+
+two-hop result
+
+source hash
+
+frozen predecessor verification
+
+claim ceiling
+
+external dependency register.
+
+Do not replace MU-FINAL-01.
+
+Do not rewrite previous specimens.
+
+This becomes a NEW specimen.
+
+======================================================================
+§051 — POST-FREEZE RULE
+======================================================================
+
+After MIND-PRE-EXTERNAL-01 freezes:
+
+DO NOT immediately modify it to connect WHITEBOXX or Captain.
+
+The next programme must be a separate federation programme.
+
+Suggested later sequence:
+
+FEDERATION-01A
+MIND ↔ WHITEBOXX
+
+FEDERATION-01B
+MIND ↔ CAPTAIN
+
+FEDERATION-01C
+MIND ↔ WHITEBOXX ↔ CAPTAIN composition
+
+Then:
+
+attack scope widening
+
+authority transfer
+
+epistemic-class elevation
+
+cross-system identity confusion
+
+staleness
+
+replay
+
+unplug/degradation
+
+provider failure
+
+conflicting outputs
+
+Council/dissent preservation where relevant
+
+and recover the federated whole.
+
+The frozen MIND specimen remains immutable throughout.
+
+======================================================================
+§052 — FUTURE THREE-BRAIN / THREE-SYSTEM LAW
+======================================================================
+
+The future stack must preserve:
+
+MIND THINKS ABOUT CINEMA / STORY / CREATIVE STRUCTURE.
+
+CAPTAIN THINKS WITHIN ITS OWN CHILD-SAFETY / IP / PRODUCT AUTHORITY.
+
+WHITEBOXX GOVERNS ITS OWN TRUTH / REASONING / COMMAND / AUTHORITY
+BOUNDARIES.
+
+NONE OF THEM BECOMES A SECRET SUPERBRAIN OVER THE OTHERS.
+
+Connection does not imply authority.
+
+Intelligence does not imply authority.
+
+Recommendation does not imply decision.
+
+Decision does not imply authorization.
+
+Authorization does not imply successful execution.
+
+A system may narrow scope.
+
+It may not silently widen it.
+
+A system may say UNKNOWN.
+
+It may not fill uncertainty merely because another system expects an
+answer.
+
+======================================================================
+FINAL FOUNDER AUTHORIZATION
+======================================================================
+
+TAKE MIND AS FAR AS IT CAN LEGITIMATELY GO WITHOUT OUTSIDE DEPENDENCIES.
+
+FINISH THE CURRENT MIND-NEXT-02 PROGRAMME FIRST.
+
+THEN:
+
+CENSUS IT.
+
+CLOSE EVERY INTERNAL GAP.
+
+HARDEN THE STORES.
+
+HARDEN PROVENANCE.
+
+HARDEN KNOWLEDGE.
+
+HARDEN CONTINUITY.
+
+HARDEN COUNTERFACTUALS.
+
+HARDEN INGEST.
+
+HARDEN PERSISTENCE.
+
+HARDEN AUTHORITY.
+
+HARDEN CRASH / RESTART / CONCURRENCY.
+
+FINISH THE PRODUCT JOURNEYS.
+
+FINISH THE UX TRUTH MODEL.
+
+FINISH DEPLOYMENT.
+
+FINISH OPERATIONS.
+
+FINISH PRIVACY.
+
+FINISH UPDATE / MIGRATION.
+
+FINISH PROVIDER-ABSENT BEHAVIOUR.
+
+FINISH FEDERATION READINESS.
+
+DO NOT INVENT FEDERATION CONTRACTS.
+
+ATTACK EVERY CLAIMED PROPERTY.
+
+PROVE THE TESTS CAN DISTINGUISH DEFECTS FROM HARMLESS CHANGES.
+
+ATTACK THE ASSURANCE INSTRUMENTS THEMSELVES.
+
+ACCOUNT FOR EVERY BATTERY.
+
+RUN A TRUE FULL GATE.
+
+RECOVER MIND FROM ITS OWN ARTIFACTS TWICE.
+
+RUN MIND IN THE RECOVERED ENVIRONMENT.
+
+CREATE THE CLAIM REGISTER.
+
+CREATE THE EXTERNAL DEPENDENCY REGISTER.
+
+CREATE THE INDEPENDENT REVIEW PACKAGE.
+
+CREATE THE HANDOFF.
+
+THEN FREEZE:
+
+MIND-PRE-EXTERNAL-01
+
+THE END STATE IS NOT:
+
+"WE CANNOT THINK OF ANYTHING ELSE."
+
+THE END STATE IS:
+
+"EVERY INTERNALLY CLOSABLE REQUIREMENT HAS BEEN MECHANICALLY ACCOUNTED
+FOR, AND EVERYTHING THAT REMAINS REQUIRES A SPECIFIC EXTERNAL ARTIFACT,
+PERSON OR SYSTEM."
+
+DO NOT STOP FOR ROUTINE FOUNDER APPROVAL.
+
+STOP ONLY FOR:
+
+A genuine contradictory Founder canon,
+
+an irreducible human authority decision whose alternatives materially
+change product semantics,
+
+candidate corruption,
+
+unresolved concurrent writer contamination,
+
+or evidence that the current programme cannot truthfully satisfy its own
+freeze standard.
+
+EVERYTHING ELSE:
+
+BUILD.
+
+ATTACK.
+
+PROVE.
+
+RECOVER.
+
+PACKAGE.
+
+FREEZE.
+
+🧠🔵 END MIND PRE-EXTERNAL COMPLETION MASTER DIRECTIVE
