@@ -1,0 +1,142 @@
+{
+ "battery": {
+  "all_ok": true,
+  "digests_identical": true,
+  "runs": [
+   {
+    "digest": "18860b2d60cb4460b94de5d5db4185e966ed09bc00c7e9834c1578942f12d87c",
+    "ok": true,
+    "ran": 1361,
+    "result_lines": 1361
+   },
+   {
+    "digest": "18860b2d60cb4460b94de5d5db4185e966ed09bc00c7e9834c1578942f12d87c",
+    "ok": true,
+    "ran": 1361,
+    "result_lines": 1361
+   },
+   {
+    "digest": "18860b2d60cb4460b94de5d5db4185e966ed09bc00c7e9834c1578942f12d87c",
+    "ok": true,
+    "ran": 1361,
+    "result_lines": 1361
+   }
+  ],
+  "tests": 1361
+ },
+ "duration_s": 159.0,
+ "forge": {
+  "head": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
+  "index_clean": true,
+  "worktree_clean": true
+ },
+ "gate": "MU-M0",
+ "identity": {
+  "branch": "HEAD",
+  "candidate_match": "NOT_PROVIDED",
+  "dirty_paths": 0,
+  "expected_head": null,
+  "expected_root": null,
+  "git": "AVAILABLE",
+  "head": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
+  "package_under_root": true,
+  "python": "3.12.3",
+  "root": "/tmp/mu-frozen-repair",
+  "toplevel_matches_root": true,
+  "tree": "3f6158e212a92d7d952a1628354ab629a7da6c9c"
+ },
+ "identity_ok": true,
+ "pass": true,
+ "refs": {
+  "after": "f6f782ec2f87a49b",
+  "before": "f6f782ec2f87a49b",
+  "count": 108,
+  "unchanged": true
+ },
+ "repo": "/tmp/mu-frozen-repair",
+ "source": {
+  "after": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "before": {
+   "head": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": ""
+  },
+  "clean": true,
+  "root": "/home/claude/work/captain-mind",
+  "unchanged": true
+ },
+ "started_at": 1790021156.8527703,
+ "writers": {
+  "excluded": [
+   3459,
+   3461
+  ],
+  "holders": [],
+  "no_other_writer": true,
+  "root": "/tmp/mu-frozen-repair",
+  "same_session": [
+   {
+    "cmd": "/bin/sh -c python3 - <<'EOF'\nimport json\nfrom collections import Counter\nrows = [json.loads(l) for l in open('/tmp/rep-delta.jsonl')]\nd = json.load(open('/tmp/rep-delta.json'))\nprint(\"=== campaign accounting ===\")\nprint(\"  verdicts:\", dict(Counter(r[\"verdict\"] for r in rows)), \"| accounted:\", len(rows), \"/ 28\")\nprint(\"  anchors=%s syntax=%s reachable=%s executed=%s | no-ops=%d timeouts=%d import_crashes=%d\" % (\n  all(r[\"anchor_found\"] for r in rows), all(r[\"syntax_valid\"] for r in rows),\n  all(r[\"target_reachable\"] for r in rows), all(r[\"battery_executed\"] for r in rows),\n  sum(1 for r in rows if r.get(\"bytes_changed\")==0), sum(1 for r in rows if r.get(\"timeout\")),\n  sum(1 for r in rows if r.get(\"import_crash\"))))\nprint(\"  changed_since:\", d[\"delta\"][\"changed_since\"])\nprint(\"  restoration:\", json.dumps(d[\"restoration\"], sort_keys=True))\nprint(\"  the 6 repair mutants:\", sorted(r[\"name\"] for r in rows if r[\"name\"].startswith(\"rf_\")))\nEOF\ncd /tmp/mu-frozen-repair && timeout 285 python3 scripts/mu_gate.py --runs 3 --source-root /home/claude/work/captain-mind --evidence /tmp/rep-gate.json 2>&1 | tail -2",
+    "how": "cwd",
+    "pid": 3457
+   },
+   {
+    "cmd": "tail -2",
+    "how": "cwd",
+    "pid": 3460
+   }
+  ],
+  "session": 0,
+  "unknown": [
+   {
+    "cmd": "/process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-local-connections --listen-vsock-port 2024 --log-vsock-port 5002",
+    "pid": 1
+   }
+  ]
+ },
+ "wrong_tree": {
+  "claim_without_git": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED an expected candidate was supplied but git is unavailable at the root; the claim cannot be proven and is refused (UNKNOWN \u2260 KNOWN)"
+   ]
+  },
+  "correct_candidate": {
+   "rc": 0,
+   "refused": false,
+   "stderr_tail": []
+  },
+  "correct_root_wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=/tmp/mu-wrongtree-0e4hxxyl/copy_with_git, actual head=47f41a40c42bcfad96d158ea300e31cd4d3d77d2 root=/tmp/mu-wrongtree-0e4hxxyl/copy_with_git"
+   ]
+  },
+  "missing_marker": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED package is not under the resolved root; refusing to trust battery results from a stray copy: /tmp/mu-wrongtree-0e4hxxyl/copy_no_marker"
+   ]
+  },
+  "pass": true,
+  "wrong_head": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=0000000000000000000000000000000000000000 root=None, actual head=47f41a40c42bcfad96d158ea300e31cd4d3d77d2 root=/tmp/mu-wrongtree-0e4hxxyl/copy_with_git"
+   ]
+  },
+  "wrong_root": {
+   "rc": 2,
+   "refused": true,
+   "stderr_tail": [
+    "TARGET_IDENTITY_REFUSED expected candidate mismatch: expected head=None root=/tmp/mu-frozen-repair, actual head=47f41a40c42bcfad96d158ea300e31cd4d3d77d2 root=/tmp/mu-wrongtree-0e4hxxyl/copy_with_git"
+   ]
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "id": "MU-F-HARNESS-TEMP-LEAK",
+ "class": "TEST_OR_HARNESS_DEFECT",
+ "status": "OPEN \u2014 recorded, not repaired",
+ "finding": "tests create temporary workspaces with tempfile.mkdtemp() and never remove them",
+ "evidence": "6,362 leaked directories found in /tmp before this freeze; disk at 88-90% used",
+ "consequence": "this \u2014 not a product defect \u2014 is what exhausted the container's disk during MU-FINAL-01 and invalidated nine mutants with 'No space left on device'. Clearing the leak freed 2.4 GB -> 10 GB.",
+ "why_not_repaired": "the fix touches the test suite, not product code, and belongs in its own small programme with its own gate. Repairing it inside a freeze would change the battery being frozen.",
+ "second_harness_observation": "background campaigns survive between tool calls but die when a builder turn ENDS. Four campaign attempts were lost this way across two programmes; the fifth completed because the turn was kept alive and polled. Operational, not a product defect."
+}

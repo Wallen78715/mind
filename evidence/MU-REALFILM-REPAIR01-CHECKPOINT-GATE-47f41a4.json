@@ -1,0 +1,13 @@
+{
+ "candidate": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
+ "evidence": {
+  "base_campaign": "evidence/MU-FINAL01-DELTA-CAMPAIGN-2c1acbc.json",
+  "campaign": "evidence/MU-REALFILM-REPAIR01-DELTA-CAMPAIGN-47f41a4.json",
+  "gate": "evidence/MU-REALFILM-REPAIR01-GATE-47f41a4.json",
+  "self_audit": "evidence/MU-REALFILM-REPAIR01-SELF-AUDIT-47f41a4.json",
+  "self_test": "evidence/MU-REALFILM-REPAIR01-HARNESS-SELF-TEST-47f41a4.json",
+  "tag": "mind-realfilm-repair-01-candidate"
+ },
+ "findings": [],
+ "pass": true
+}
