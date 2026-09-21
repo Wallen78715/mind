@@ -82,6 +82,20 @@ class StoreLayerTests(unittest.TestCase):
         with self.assertRaises(ownership.CorruptStore):
             self.P.production.continuity_report()
 
+    def test_production_story_time_does_not_read_a_malformed_scene_record_as_unknown_time(self):
+        # TEST GAP found by the SHA-bound campaign (§040): a corrupt scenes STORE propagates from a later un-guarded read
+        # as well, so widening this except back to Exception was invisible to the corrupt-store test — vacuous for that
+        # property. The property the narrowed except actually governs is a scene RECORD that exists but is malformed:
+        # under the old catch-all its KeyError read as 'unknown story time'; it must propagate.
+        import json as _json
+        from mind_universe.epistemic import make_provenance
+        prov = make_provenance("script:v1", "SCRIPT", self.P.universe.universe_id, "v1", "read")
+        self.P.production.observe_attribute(self.eid, "S1", "COSTUME", "blue coat", "cont:1", prov)
+        path = [f for f in glob.glob(os.path.join(self.tmp, "**", "scenes.json"), recursive=True)][0]
+        d = _json.load(open(path)); k = next(iter(d)); d[k].pop("story_time"); _json.dump(d, open(path, "w"))
+        with self.assertRaises(KeyError):
+            self.P.production.continuity_report()
+
 
 class OperatorRefusalTests(unittest.TestCase):
     def setUp(self):
@@ -122,6 +136,9 @@ class OperatorRefusalTests(unittest.TestCase):
     def test_the_refusal_says_what_not_to_trust(self):
         corrupt(self.root, "entities.json")
         body = self.c.get("/projects/%s/characters" % self.pid).data.decode()
+        # TEST GAP found by the SHA-bound campaign (§040): the mutant that rewords the refusal's TITLE was killed only
+        # by an unrelated inherited guard, because this test checked the detail text alone. The title IS the refusal.
+        self.assertIn("This project&#39;s store is unreadable", body)
         self.assertIn("Nothing on this page can be trusted until the store is restored", body)
         self.assertIn("entities.json", body)
 
