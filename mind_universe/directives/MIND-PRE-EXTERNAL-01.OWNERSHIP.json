@@ -1,0 +1,89 @@
+{
+  "programme": "MIND-PRE-EXTERNAL-01",
+  "ownership": "SOLE_WRITER \u2014 RE-ESTABLISHED after an unobserved execution (see incident)",
+  "writer": {
+    "model": "Claude Sonnet (Anthropic) \u2014 the actual model",
+    "session": "Founder's builder chat session, 2026-09-21",
+    "git_identity": "claude-forge-mu <forge@local>"
+  },
+  "opened_at": "2026-09-21T17:39:17Z",
+  "source_specimen": {
+    "tag": "mind-next-02-candidate",
+    "commit": "1f20f82d9a10174e9eebf3c3c3038e964f062ce6",
+    "tree": "e8cfaed4e3adfd5f436f6971eac498c645142960",
+    "restored_from": "MIND-HANDOFF-1f20f82.bundle (sha256 a2591e0f\u2026), checksum OK, git fsck clean"
+  },
+  "branch": "mind-pre-external-01",
+  "worktree": "/home/claude/mind-pre-external-01",
+  "entry_census": {
+    "index_clean": true,
+    "worktree_clean": true,
+    "untracked_unexplained": 0,
+    "other_writer_processes": 0,
+    "frozen": {
+      "MU-FINAL-01": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
+      "mind-next-02-candidate": "1f20f82d9a10174e9eebf3c3c3038e964f062ce6"
+    },
+    "protected_refs": [
+      "0358d5896db382a5b7cd56266de3591f33f79549",
+      "332f0962bc76d10d326d64d00d3e3a53e4cd62fd",
+      "21d4ba1e138d0476e8a876ce6844cb4c3c857258"
+    ],
+    "held_lines": {
+      "repair01": "47f41a4",
+      "repair02": "80094c2",
+      "repair03": "9a2768a",
+      "next01": "afeed0c",
+      "mu_realfilm_02": "de3bf6b"
+    },
+    "external_truth": {
+      "hollywood_zero": "ABSENT / NOT_CONNECTED",
+      "model_provider": "NOT_CONFIGURED",
+      "whiteboxx": "NOT_AVAILABLE",
+      "captain_runtime": "no verified package in this workspace"
+    }
+  },
+  "governing_text": {
+    "master_directive": {
+      "path": "mind_universe/directives/MIND-PRE-EXTERNAL-01-DIRECTIVE.txt",
+      "sha256": "08e8164e298e203bf7e8c17452af27c67c5c06030e36cf5c15edd730e6c80576",
+      "status": "byte-verified against the copy preserved 2026-09-20"
+    },
+    "continuation": {
+      "path": "mind_universe/directives/MIND-PRE-EXTERNAL-01-CONTINUATION.txt",
+      "sha256": "5e8449326016a9695c9d1eab72ebde2858320bd99ffb271f1f91bbb173850c7e",
+      "status": "routes execution; the master directive governs"
+    }
+  },
+  "baseline_manifest": {
+    "blobs": 142,
+    "sha256_of_manifest": "3325ce82cac713b96e5a2c47e334cc698c99d86c17362c7915f36f822cdce498",
+    "path": "mind_universe/directives/MIND-PRE-EXTERNAL-01.BASELINE-MANIFEST.txt"
+  },
+  "controls": [
+    "restored from bundle, not workspace",
+    "every identity verified before ownership",
+    "master directive byte-verified and committed first",
+    "SOLE_WRITER before any product edit",
+    "baseline manifest of every source blob",
+    "explicit-path staging only",
+    "full staged diff inspected",
+    "every staged hunk attributed",
+    "unexplained later write = stop, preserve, classify, re-establish ownership",
+    "frozen specimens never written to",
+    "verified foreign work is adopted, never authored"
+  ],
+  "incident_status": "OPEN \u2014 RETURNED TO FOUNDER",
+  "incident": {
+    "what": "Between the builder's observed call that created this branch (13:09:12Z) and the next observed call, three commits (ee9ce1b 17:19:00Z, 30ec555 17:19:00Z, e866b1b 17:22:27Z) and an uncommitted product change (production_mind.py decision-law narrowing, mutants, tests) appeared on the writer line under the builder's own git identity, with commit messages identical to the builder's planned messages and directive files byte-identical to the builder's staging copies.",
+    "classification": "UNOBSERVED EXECUTION of the builder's own turn (duplicate/retried execution by the platform) \u2014 consistent with the three earlier scratch-file incidents whose third occurrence produced process evidence of the sandbox re-running the builder's commands. Content origin: the builder's own plan. Provenance: NOT OBSERVED. Under the governance ruling it can at most become ADOPTED work after verification; it is not AUTHORED work.",
+    "candidate_contamination": "YES, isolated: confined to the branch tip after 1f20f82 and the worktree; frozen specimens, protected refs and held lines untouched.",
+    "preserved": [
+      "branch incident/pre01-unobserved-execution -> e866b1b",
+      "refs/incident/pre01-foreign-e866b1b",
+      "git stash 'incident-pre01' + /home/claude/incident-pre01/ (status, diffs, patches, the untracked test file)"
+    ],
+    "handling": "writer line reset to 1f20f82; opening commits re-made under observation; NO product byte adopted; the unobserved product change touches decision authority (\u00a7009/\u00a7013) and must not enter the candidate without the Founder's ruling on the duplicate-execution problem.",
+    "stop_condition": "master directive FINAL LAW: 'unresolved concurrent writer contamination' \u2014 returned to the Founder."
+  }
+}
