@@ -1,0 +1,62 @@
+{
+  "programme": "MIND-FINAL-CLOSURE-01 (FINAL CLOSURE / BEAUTY / FREEZE-GATE)",
+  "ownership": "SOLE_WRITER \u2014 Founder-designated ('UNIFY HERE \u2014 THIS CHAT WRITES')",
+  "writer": {
+    "model": "Claude Fable 5.1 (Anthropic) \u2014 the actual model of this session; earlier artefacts on this lineage carried an inherited 'Claude Sonnet' attribution, corrected from here on",
+    "git_identity": "claude-forge-mu <forge@local>",
+    "session_lock": "ecb6f7a193c1fd376ed4838013cee622 FOUNDER-DESIGNATED-SOLE-WRITER 2026-09-21 Claude-Fable-5.1 this-chat; previous lock preserved in /home/claude/incident-pre01/"
+  },
+  "opened_at": "2026-09-21T23:27:27Z",
+  "repository": "unified: MIND-MASTER.bundle (125 refs, unchanged) + the 1f20f82 lineage and its ancestors, imported by fetch; proven by clean-room clone (124/124 MASTER refs identical; 47f41a4 \u2192 1361 OK; 1f20f82 \u2192 1505 OK)",
+  "canonical_baseline": {
+    "commit": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
+    "tag": "mind-realfilm-repair-01-candidate",
+    "status": "canonical until the candidate below earns replacement through this programme"
+  },
+  "candidate_under_test": {
+    "commit": "1f20f82d9a10174e9eebf3c3c3038e964f062ce6",
+    "tree": "e8cfaed4e3adfd5f436f6971eac498c645142960",
+    "tag": "mind-next-02-candidate",
+    "status": "verified, unpromoted"
+  },
+  "branch": "mind-final-closure-01",
+  "worktree": "/home/claude/mind-unified",
+  "frozen_never_written": {
+    "MU-FINAL-01": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
+    "repair-01": "47f41a4",
+    "next-02": "1f20f82",
+    "protected_refs": [
+      "0358d5896db382a5b7cd56266de3591f33f79549",
+      "332f0962bc76d10d326d64d00d3e3a53e4cd62fd",
+      "21d4ba1e138d0476e8a876ce6844cb4c3c857258"
+    ]
+  },
+  "external_truth": {
+    "hollywood_zero": "NOT_CONNECTED",
+    "model_provider": "NOT_CONFIGURED",
+    "whiteboxx": "NOT_AVAILABLE",
+    "captain_write": "FORBIDDEN"
+  },
+  "governing_text": {
+    "path": "mind_universe/directives/MIND-FINAL-CLOSURE-01-DIRECTIVE.docx",
+    "sha256": "9c7321abf042884cbdee04b31e357050ca67759823c2364640f2af71d5f98e9b",
+    "extracted": "mind_universe/directives/MIND-FINAL-CLOSURE-01-DIRECTIVE.extracted.md"
+  },
+  "founder_steering_2026_09_21": "preserve 47f41a4 and every MASTER ref; no force/rebase/rewrite/retag; do not declare 1f20f82 canonical merely because newer; census then gates; if any gate fails 47f41a4 remains canonical; new immutable tag only if the whole programme clears, START-HERE/MANIFEST updated with history preserved; no self-freezing (\u00a7000/\u00a7016)",
+  "baseline_manifest": {
+    "blobs": 142,
+    "sha256_of_manifest": "3325ce82cac713b96e5a2c47e334cc698c99d86c17362c7915f36f822cdce498",
+    "path": "mind_universe/directives/MIND-FINAL-CLOSURE-01.BASELINE-MANIFEST.txt"
+  },
+  "controls": [
+    "single writer by Founder designation; the other session's lock preserved",
+    "explicit-path staging",
+    "full staged diff inspected",
+    "every hunk attributed",
+    "unexplained write = stop, preserve, classify",
+    "no product change during reconstruction/census",
+    "no beauty work before semantic fingerprint",
+    "no final tag without Founder authorization"
+  ],
+  "incident_status": "NONE on this line"
+}
