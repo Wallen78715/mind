@@ -1,0 +1,39 @@
+{
+ "record": "PROVENANCE ADOPTION \u2014 option A, authorised by the Founder",
+ "commit_adopted": "98c731c",
+ "decision": "A \u2014 verify and adopt",
+ "decided_by": "Ebrahim (Founder), explicitly: 'Proceed with A'",
+ "provenance_statement": "These five documents were written by an execution the builder did not observe. They appeared on branch mind-master under the builder's commit identity (claude-forge-mu) at 2026-09-21 18:34:34 UTC. The most likely explanation is a prior execution of the same turn whose output was never shown, then re-run \u2014 but that is not proven, and the documents are adopted on VERIFICATION, not on presumed authorship.",
+ "document_digests_at_adoption": {
+  "MIND-EXTERNAL-INTERFACE-CONTRACT.md": "504ef8bd9ce3ddf0021947560cd2926bfa689beed9b481553c96fbdc33e7a6dc",
+  "MIND-REPOSITORY-INDEPENDENCE.md": "fdc595a49f5f0076985d2755f95c4123c6f62fe52bd80d684bb5a6ddf19cfe2e",
+  "MU-REALFILM-02-PAUSED.md": "9e4b64ac668018af12023b8d5e41f43cddf91e0163fb4b6bfec35597c7112d43",
+  "START-HERE.md": "1562e105d4885933f622c7ccfbe8db589616c9015c260bb7f1b9f5dbfd1682ca",
+  "mega/master/INCIDENT-WORKTREE-LOSS-DURING-FREEZE.json": "a81b195acf1d5c82974423939334ebe2c4e5d40a3ecc30cf2bd99f4516d6af69"
+ },
+ "verification": {
+  "identity_and_numeric_claims": "12/12 verified against the machine (three protected refs, frozen specimen, repair candidate, Captain base, branch tips, MU-REALFILM-02 directive hash, 42 routes, three connection states) plus battery 1361",
+  "behavioural_claims_verified_by_execution": {
+   "binds to 127.0.0.1 only": "app.run(host='127.0.0.1'); zero occurrences of 0.0.0.0 in product code",
+   "no outbound calls": "two network-looking imports traced: urllib.parse (URL parsing for Origin validation) and socket.gethostname() (recording the lock holder) \u2014 neither opens a connection",
+   "/ask does not mutate canon": "every store hashed before and after; unchanged",
+   "/what-if does not mutate canon": "writes only counterfactuals.json (new) and branches.json (branch registry); facts, events, relations and entities unchanged",
+   "Final Draft ingests": "a REAL .fdx accepted (302); an earlier 422 came from Fountain text mislabelled .fdx and proved nothing"
+  },
+  "behavioural_claims_covered_by_the_battery": [
+   "2,000-scene and 5,000-row bounds",
+   "declared shot-list columns",
+   "operator: attribution",
+   "captain_write FORBIDDEN",
+   "non-conforming adapters REFUSED",
+   "UNKNOWN on missing evidence",
+   "absence reported as nothing-entered"
+  ],
+  "builder_false_alarms_run_to_ground": [
+   "a canon hash too broad (included the counterfactual record)",
+   "a network import flagged before tracing its use"
+  ]
+ },
+ "precision_note": "the interface contract states /what-if does not mutate canon. That is true; for precision, it does write a counterfactual record and a branch registration, which are not canon.",
+ "incident_carried_forward": "INCIDENT-WORKTREE-LOSS-DURING-FREEZE remains recorded; attribution UNKNOWN; no history lost"
+}
