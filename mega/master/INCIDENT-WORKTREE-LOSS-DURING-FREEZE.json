@@ -1,0 +1,21 @@
+{
+ "incident": "canonical working-tree directory disappeared during the MIND master freeze",
+ "when": "2026-09-21 18:21:33 UTC (mtime of /home/claude/work)",
+ "what_was_lost": "the checked-out working directory /home/claude/work/forge-mind-universe-01",
+ "what_was_NOT_lost": [
+  "all 7 programme branches",
+  "all 108 tags",
+  "all three protected refs",
+  "every commit and object \u2014 forge-mind-universe-01 was a git WORKTREE, so its history lived in the shared object database of captain-mind/.git, which was untouched",
+  "any uncommitted work \u2014 the last recorded state was de3bf6b clean, and the only command run in the directory beforehand was a branch checkout with no edits"
+ ],
+ "verification": [
+  "git fsck --no-dangling exited 0",
+  "restored worktree tree 3f6158e212a92d7d952a1628354ab629a7da6c9c equals the candidate 47f41a4 tree exactly",
+  "the prior backup bundle MIND-HANDOFF-de3bf6b.bundle still verifies"
+ ],
+ "recovery": "git worktree add /home/claude/work/forge-mind-universe-01 mu-realfilm-repair-01, from the intact object database",
+ "attribution": "NOT fully determined, and not claimed. The directory changed at 18:21:33. The builder's cleanup ran at 18:27:31 (mtime of captain-mind/.git/worktrees) and removed only /tmp worktrees; its 'git worktree prune' then cleared the already-orphaned admin entry. Whether the directory's removal was caused by a builder command or by the environment cannot be established from the evidence, and is recorded as UNKNOWN.",
+ "effect_on_the_freeze": "none on the evidence. The delta campaign runs in a separate frozen worktree at the candidate and was unaffected; the candidate's identity is proven by tree hash, not by the working directory.",
+ "lesson": "a git worktree's history is safe in the shared object database, but its checkout is not. The transport bundle is the real protection, which is why the freeze ends in one."
+}
