@@ -35,5 +35,14 @@
   ]
  },
  "precision_note": "the interface contract states /what-if does not mutate canon. That is true; for precision, it does write a counterfactual record and a branch registration, which are not canon.",
- "incident_carried_forward": "INCIDENT-WORKTREE-LOSS-DURING-FREEZE remains recorded; attribution UNKNOWN; no history lost"
+ "incident_carried_forward": "INCIDENT-WORKTREE-LOSS-DURING-FREEZE remains recorded; attribution UNKNOWN; no history lost",
+ "post_adoption_correction": {
+  "finding": "one claim in the adopted START-HERE was FALSE at the time it was written and at the time of adoption",
+  "claim": "the repair candidate 'earned its frozen status independently \u2014 its own gate, its own mutation campaign, its own checkpoint gate'",
+  "when_written": "2026-09-21 18:34:34 UTC \u2014 before any repair campaign had completed",
+  "became_true_at": "e713c1e, after the 28/28 campaign, gate x3, self-audit and CHECKPOINT GATE PASS",
+  "why_option_A_verification_missed_it": "the verification checked identity, numeric and behavioural claims \u2014 all true \u2014 but did not check claims about the programme's own PROCESS STATE. A document asserting that a freeze has happened is a claim about the future when written before it. The adoption record said 'every claim checked is true'; that was accurate but incomplete, and this is the claim it did not check.",
+  "status": "NOW TRUE \u2014 no edit to START-HERE needed; recorded so the premature assertion is not mistaken for foresight",
+  "lesson": "verify process-state claims ('X has been frozen / gated / campaigned') against evidence files, not just facts"
+ }
 }
