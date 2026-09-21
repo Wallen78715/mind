@@ -1,0 +1,1181 @@
+🧠🔒 MIND — PRE-EXTERNAL-01
+FINAL INTERNAL COMPLETION / SATURATION / PRE-FEDERATION MASTER CONTINUATION
+
+PROGRAMME:
+MIND-PRE-EXTERNAL-01
+
+SOURCE SPECIMEN:
+mind-next-02-candidate
+
+EXPECTED FROZEN COMMIT:
+1f20f82
+
+EXPECTED TREE:
+e8cfaed4…
+
+EARLIER FROZEN SPECIMEN:
+MU-FINAL-01
+2c1acbc0fab6ceec4c081864147f6441fd7ae40f
+
+MISSION:
+
+Take the frozen MIND-NEXT-02 specimen and complete every remaining piece
+of work that is legitimately INTERNAL, TESTABLE, ATTACKABLE,
+RECOVERABLE, SPECIFIABLE and PACKAGEABLE before external human evidence,
+real provider integrations, Hollywood Zero federation, WHITEBOXX
+federation, filmmaker validation or independent assurance are required.
+
+THIS IS NOT A REOPENING OF MIND-NEXT-02.
+
+THIS IS A NEW DESCENDANT PROGRAMME.
+
+MIND-NEXT-02 REMAINS FROZEN.
+
+MU-FINAL-01 REMAINS FROZEN.
+
+NO FROZEN SPECIMEN MAY BE PATCHED, RETAGGED OR REWRITTEN.
+
+======================================================================
+§000 — RESTORE / VERIFY BEFORE OWNERSHIP
+======================================================================
+
+Restore from the handed-off bundle.
+
+Verify mechanically:
+
+bundle checksum
+Git object integrity
+HEAD
+branches
+tags
+annotated tag objects
+mind-next-02-candidate
+commit 1f20f82
+tree identity
+MU-FINAL-01 identity
+protected refs
+working-tree cleanliness
+untracked state
+running processes
+writer ownership.
+
+Expect the full clean-room battery to report 1505 passing tests only if
+machine truth still supports that number.
+
+Do not trust this prompt or the handoff document over Git objects.
+
+REPOSITORY STATE IS AUTHORITY.
+
+CHAT MEMORY IS NOT AUTHORITY.
+
+If any expected identity disagrees:
+
+STOP MUTATION.
+
+REPORT THE DISCREPANCY.
+
+Do not "repair" the evidence to match the prompt.
+
+======================================================================
+§001 — OPEN A NEW DESCENDANT ONLY
+======================================================================
+
+If mind-next-02-candidate is present and resolves to the expected frozen
+candidate:
+
+DO NOT WRITE TO mind-next-02.
+
+DO NOT MOVE ITS TAG.
+
+DO NOT TOUCH MU-FINAL-01.
+
+Create a new branch/worktree:
+
+MIND-PRE-EXTERNAL-01
+
+from the frozen NEXT-02 specimen.
+
+Establish sole-writer ownership before any product byte changes.
+
+Use explicit-path staging.
+
+Inspect the complete staged diff before every commit.
+
+Every changed hunk must have an attributable reason.
+
+Any unexplained later write means:
+
+STOP
+PRESERVE
+CLASSIFY
+RE-ESTABLISH OWNERSHIP.
+
+======================================================================
+§002 — PRESERVE THE ORIGINAL PRE-EXTERNAL DIRECTIVE
+======================================================================
+
+The previous handoff records that the Founder had already supplied a
+MIND-PRE-EXTERNAL-01 master directive outside the repository, SHA-256:
+
+08e8164e…
+
+If that exact directive is available:
+
+verify its hash.
+
+Commit that exact directive as the first programme commit.
+
+Do not rewrite it merely because this continuation prompt exists.
+
+This continuation prompt routes execution.
+
+The original directive remains the governing programme text if its exact
+bytes are available and verified.
+
+If the original directive is unavailable:
+
+record that fact explicitly before substituting any reconstructed
+directive.
+
+Never pretend reconstructed text is byte-identical to the original.
+
+======================================================================
+§003 — MACHINE-TRUTH VERIFICATION
+======================================================================
+
+Before any product change, derive current truth from the frozen specimen.
+
+Verify at minimum:
+
+all source files
+all test batteries
+all residual pins
+all protected refs
+all evidence artifacts
+all held lines
+all external-state claims
+all provider states
+all existing decision concepts
+all persistence behavior
+all current product interfaces.
+
+Confirm that NEXT-02's reported closure remains reproducible.
+
+Do not inherit "green" from the previous conversation.
+
+======================================================================
+§004 — COMPLETE REMAINING-WORK CENSUS
+======================================================================
+
+Build a mechanical census of everything potentially remaining.
+
+Classify every row:
+
+PROVEN
+PARTIAL
+INTERNALLY CLOSEABLE
+BLOCKED_EXTERNAL
+SPECIFIED
+DEFERRED
+SUPERSEDED
+NOT DESIGNED
+UNKNOWN.
+
+Do not use completion percentages.
+
+Every internally closeable row must say:
+
+what exists
+what is missing
+why it can be closed internally
+which evidence would prove closure.
+
+Every external row must identify:
+
+which person/system/evidence is missing
+what cannot be simulated
+what exact claim remains blocked.
+
+The census, not intuition, determines the work programme.
+
+======================================================================
+§005 — ZERO FEATURE INVENTION
+======================================================================
+
+MIND is not allowed to grow simply because the builder can imagine
+another intelligence feature.
+
+No new module earns existence unless a measured gap demonstrates that
+current MIND answers a required question materially worse without it.
+
+Do not increase module count as an achievement.
+
+Do not open HZ-X-style experiments here.
+
+Do not add federation adapters merely because other ecosystem systems
+exist.
+
+PRE-EXTERNAL means close the MIND we actually built.
+
+======================================================================
+§006 — EXTERNAL TRUTH MUST REMAIN EXTERNAL
+======================================================================
+
+Current known external states from the handoff include:
+
+WHITEBOXX — NOT AVAILABLE
+
+HOLLYWOOD ZERO — ABSENT / NOT CONNECTED
+
+MODEL PROVIDER — NOT CONFIGURED
+
+Do not improve these labels internally.
+
+ADAPTER EXISTS ≠ CONNECTED.
+
+CONFIGURED ≠ REACHABLE.
+
+REACHABLE ≠ AUTHENTICATED.
+
+AUTHENTICATED ≠ AUTHORIZED.
+
+AUTHORIZED ≠ FUNCTIONAL.
+
+FUNCTIONAL ≠ PROVEN.
+
+Do not create fake connection fixtures and then claim federation.
+
+Real federation comes later from real artifacts.
+
+======================================================================
+§007 — MU-REALFILM-02 REMAINS EXTERNALLY BLOCKED
+======================================================================
+
+MU-REALFILM-02 §4 remains:
+
+OPEN / BLOCKED_EXTERNAL.
+
+It requires an independently authored screenplay.
+
+It may NOT be closed with:
+
+builder-authored material
+AI-authored material
+synthetic screenplay
+second persona
+second local worktree
+renamed self-audit
+SALVAGE.fountain
+last_beach_RAW.fountain
+or any artifact whose independence is absent.
+
+Accepted formats remain whatever the current repository contract proves,
+historically including Fountain/text-as-Fountain and FDX.
+
+Do not turn "verified foreign work" into retroactively "independently
+authored work."
+
+Independence is provenance.
+
+Do not manufacture it.
+
+======================================================================
+§008 — PERSISTENCE TRADE-OFF
+======================================================================
+
+The handoff records a real remaining Founder-level trade-off:
+
+per-line durable writes have measured scaling cost and may become roughly
+quadratic under ingest.
+
+Do NOT silently optimize persistence on the canonical path.
+
+First:
+
+verify the current persistence behavior
+reproduce the existing measurement
+read the residual evidence
+identify exactly which guarantees the current per-line durability
+mechanism provides.
+
+Then create an OFF-CANONICAL prototype, if the governing directive
+permits it, for a bounded-batch persistence design.
+
+Measure:
+
+throughput
+durability boundary
+failure window
+crash behavior
+recovery semantics
+evidence ordering
+lost-work maximum
+partial-batch behavior.
+
+Do not choose the policy merely because one implementation is faster.
+
+Return the trade-off to the Founder with evidence.
+
+The Founder chooses the durability/performance policy if the trade is
+irreducible.
+
+======================================================================
+§009 — WHAT COUNTS AS A DECISION
+======================================================================
+
+The handoff records a second Founder-level item:
+
+CB — WHAT COUNTS AS A DECISION.
+
+Before adopting any new definition:
+
+search existing MIND canon.
+
+Determine whether a decision concept already exists and whether the
+PRE-EXTERNAL proposed law conflicts with it.
+
+If existing canon conflicts:
+
+do not overwrite it.
+
+Return the conflict to the Founder.
+
+If no conflict exists and the governing PRE-EXTERNAL directive provides
+a default law:
+
+adopt it exactly as authorized.
+
+Preserve distinctions among at least, where the current architecture
+uses them:
+
+observation
+fact
+inference
+question
+recommendation
+proposal
+decision
+authorization
+action
+result.
+
+Do not let MIND invent human decisions.
+
+MIND proposes/reasons.
+
+HUMAN DECIDES.
+
+======================================================================
+§010 — EPISTEMIC CEILING
+======================================================================
+
+For every MIND output preserve the actual epistemic class.
+
+Do not silently turn:
+
+inference → fact
+belief → truth
+possibility → probability
+recommendation → decision
+simulation → evidence
+counterfactual → canon.
+
+UNKNOWN remains a valid result.
+
+CONFLICT remains a valid result.
+
+Insufficient evidence must remain insufficient.
+
+A more fluent answer is not a more justified answer.
+
+======================================================================
+§011 — PROVENANCE
+======================================================================
+
+MIND must retain provenance for every material derived answer.
+
+Where the product claims derivation from source material, verify:
+
+source identity
+source span / record relationship where applicable
+derivation type
+invalidation relationship
+current/stale status
+canon relationship.
+
+An answer that cannot explain where its inputs came from must not
+silently receive the same trust treatment as one that can.
+
+======================================================================
+§012 — INVALIDATION
+======================================================================
+
+Reconcile all invalidation mechanisms.
+
+Determine mechanically:
+
+what input change invalidates what derived result
+which caches/derived artifacts are affected
+whether any duplicated invalidation logic can disagree
+whether invalidation is scoped or global
+whether stale state is visible.
+
+Do not build a grand unified invalidation service merely for elegance.
+
+If existing mechanisms answer different scoped questions, label their
+scope.
+
+If two mechanisms claim the same authority and can disagree, that is a
+real gap requiring adjudication.
+
+======================================================================
+§013 — COUNTERFACTUAL / BRANCH INTEGRITY
+======================================================================
+
+Where counterfactual reasoning exists:
+
+prove that it cannot silently mutate canonical production truth.
+
+A branch/fork must remain distinguishable from canon.
+
+Test:
+
+branch creation
+branch modification
+branch deletion
+branch comparison
+branch projection
+canon read after branch activity
+recovery
+concurrency
+cross-project isolation.
+
+Counterfactual reasoning is not a back door to canon mutation.
+
+======================================================================
+§014 — CHARACTER KNOWLEDGE / BELIEF / IRONY
+======================================================================
+
+Re-prove critical epistemic properties directly.
+
+Character knowledge must respect chronology and available evidence.
+
+Belief may differ from truth.
+
+Audience knowledge may differ from character knowledge.
+
+Irony must derive from those distinctions rather than from a generic
+story-state shortcut.
+
+Every important property needs its own owning check.
+
+A property caught only accidentally by another guard is not considered
+directly proven.
+
+======================================================================
+§015 — CONTINUITY / STORY TIME
+======================================================================
+
+Reconcile all story-time and continuity logic.
+
+Test malformed records separately from corrupt stores.
+
+Do not allow broad exception handling to turn malformed data into benign
+UNKNOWN when the correct result is refusal/error.
+
+UNKNOWN must mean lack of knowledge, not parser failure.
+
+Corruption must not masquerade as absence.
+
+======================================================================
+§016 — PERSISTENCE PROTOTYPE BOUNDARY
+======================================================================
+
+If a bounded-batch persistence prototype is built:
+
+keep it off canonical product paths initially.
+
+Label it experimental.
+
+No production claim changes merely because prototype benchmarks look
+better.
+
+Only after:
+
+crash tests
+recovery tests
+durability analysis
+ordering tests
+mutation tests
+Founder policy adjudication
+
+may canonical implementation change.
+
+======================================================================
+§017 — SCALE / SATURATION
+======================================================================
+
+The previous programme recorded a disk-exhaustion incident caused by
+large numbers of disposable temporary test directories.
+
+Perform a controlled saturation assessment.
+
+Do not simply generate unlimited garbage.
+
+Measure:
+
+temporary directory creation
+cleanup behavior
+disk use
+test-run accumulation
+resource release
+long-run test behavior.
+
+Determine whether the problem is:
+
+product
+test harness
+environment
+or expected temporary behavior.
+
+If test infrastructure leaks disposable directories:
+
+repair the test infrastructure if safely internally closeable.
+
+Do not let repeated validation eventually fill the machine.
+
+======================================================================
+§018 — TEST RUN INTEGRITY
+======================================================================
+
+Permanent rule:
+
+EXIT ZERO ≠ COMPLETE RUN.
+
+SILENCE ≠ PASS.
+
+Every critical suite should provide evidence of completion.
+
+Detect:
+
+crash
+timeout
+partial execution
+0/0
+missing test
+malformed result
+runner death
+missing completion marker.
+
+A suite that never reaches its expected completion state is RED or
+INVALID, not green.
+
+======================================================================
+§019 — TEST ESTATE CENSUS
+======================================================================
+
+Enumerate every current test battery.
+
+Classify:
+
+APPLICABLE
+HISTORICAL
+SUPERSEDED
+INCIDENT-EXCLUDED
+HELPER/FIXTURE
+UNKNOWN.
+
+No FULL gate may be called FULL unless every applicable current battery
+is accounted for.
+
+Do not pin arbitrary battery counts as product truth.
+
+The property is complete accounting.
+
+Counts may change legitimately.
+
+======================================================================
+§020 — MUTATION LAW
+======================================================================
+
+A mutation counts only when:
+
+the target bytes actually changed
+the changed path is reachable
+the baseline is green
+the mutant is exercised
+the owning check observes the property failure.
+
+Outcome classes:
+
+KILLED BY OWNING CHECK
+SURVIVED
+INVALID
+WRONG-GUARD.
+
+Crash is INVALID.
+
+Unrelated guard kill is WRONG-GUARD.
+
+Vacuous selection is not a kill.
+
+Where reporting caps hide the named killer, verify directly.
+
+No-op controls must survive.
+
+======================================================================
+§021 — DELTA CAMPAIGN
+======================================================================
+
+After any PRE-EXTERNAL product changes:
+
+run a delta mutation campaign covering every changed product file and
+every materially changed contract.
+
+Bind evidence to an exact SHA.
+
+Do not assume NEXT-02's 155/155 campaign covers new PRE-EXTERNAL changes.
+
+It proves NEXT-02, not its descendants.
+
+======================================================================
+§022 — FULL REGRESSION
+======================================================================
+
+After targeted proof:
+
+run the full current applicable battery.
+
+Source must remain stable throughout.
+
+Record:
+
+candidate SHA
+tree SHA
+source digest
+applicable battery set
+test result
+skips/exclusions
+start/end source identity.
+
+Any source mutation during the gate invalidates the gate.
+
+======================================================================
+§023 — RECOVERY
+======================================================================
+
+PRE-EXTERNAL must be recoverable from its handoff package.
+
+Perform:
+
+candidate
+→ bundle/archive
+→ fresh clone
+→ verify refs
+→ verify frozen ancestors
+→ run complete applicable gate
+→ verify tree unchanged.
+
+Do not rely on builder workspace caches, temp files or conversation state.
+
+======================================================================
+§024 — SECRETS / CREDENTIALS
+======================================================================
+
+Search the programme line and final package for:
+
+API keys
+tokens
+credentials
+private endpoints
+developer secrets
+local machine secrets
+temporary authorization material.
+
+Zero credentials may enter the handoff.
+
+Test fixtures must use clearly fake/non-sensitive values.
+
+======================================================================
+§025 — PROTECTED REFS
+======================================================================
+
+At every closure gate verify:
+
+MU-FINAL-01 unchanged
+mind-next-02-candidate unchanged
+protected historical refs unchanged
+accepted repair checkpoints unchanged where designated held.
+
+PRE-EXTERNAL is a descendant.
+
+It does not absorb previous freezes by rewriting them.
+
+======================================================================
+§026 — EXTERNAL DEPENDENCY REGISTER
+======================================================================
+
+Build/reconcile a complete pre-external register.
+
+At minimum inspect whether these remain external:
+
+independently authored screenplay
+real model provider
+WHITEBOXX
+Hollywood Zero
+Captain Commander if relevant
+independent hostile review
+filmmaker/user validation.
+
+For every external item record:
+
+current state
+what exists internally
+what is missing
+who/what must supply it
+what evidence must return
+what claim it would unlock.
+
+======================================================================
+§027 — FEDERATION READINESS WITHOUT FEDERATION
+======================================================================
+
+Prepare MIND to federate later without inventing external contracts.
+
+Document:
+
+what MIND can export
+what MIND needs as input
+identity requirements
+provenance requirements
+authority ceiling
+unknown/error semantics
+versioning
+evidence expectations.
+
+Do not define WHITEBOXX/Hollywood Zero/Captain behavior on their behalf.
+
+MIND can specify its own side of a future boundary.
+
+The other system must supply its actual side later.
+
+======================================================================
+§028 — SECURITY / AUTHORITY BOUNDARY
+======================================================================
+
+MIND must not become:
+
+security authority
+publishing authority
+rights authority
+legal authority
+Founder authority
+production authority
+
+merely because it can reason about those subjects.
+
+Reasoning ≠ authority.
+
+Recommendation ≠ decision.
+
+Decision ≠ authorization.
+
+Authorization ≠ execution.
+
+Execution ≠ proven result.
+
+======================================================================
+§029 — CLAIM REGISTER
+======================================================================
+
+Build/reconcile a MIND claim register.
+
+For every potential claim:
+
+CLAIM
+MECHANISM
+EVIDENCE
+SCOPE
+LIMITATION
+WHY NOT STRONGER.
+
+Classify:
+
+SAYABLE
+NOT YET SAYABLE
+NEVER SAYABLE UNDER CURRENT EVIDENCE.
+
+Never claim:
+
+independently audited
+independently assured
+security certified
+filmmaker validated
+production ready
+generalises beyond tested artifacts
+provider connected
+Hollywood Zero connected
+WHITEBOXX connected
+Captain connected
+
+without actual new evidence.
+
+======================================================================
+§030 — HUMAN/EXTERNAL REGISTER
+======================================================================
+
+Separate things a builder cannot finish.
+
+Known examples from the handoff:
+
+1. independently authored screenplay
+2. persistence policy choice if prototype evidence leaves a real trade
+3. decision-definition conflict if canon does not settle it
+4. external federation artifacts
+5. independent assurance.
+
+Do not keep coding merely to avoid handing a real decision to a human.
+
+======================================================================
+§031 — ADVERSARIAL COMPOSITION
+======================================================================
+
+After internal gap closure:
+
+attack interactions among otherwise-green modules.
+
+Examples where applicable:
+
+knowledge + continuity
+belief + counterfactual
+counterfactual + canon
+invalidation + stale cache
+persistence + crash
+persistence + concurrency
+project isolation + derivation
+provider absent + UI
+recovery + stale evidence
+malformed source + benign-state fallback.
+
+Invent attacks beyond previous batteries.
+
+Do not repeat only known mutants.
+
+======================================================================
+§032 — BUILDER FAILURE RECORD
+======================================================================
+
+Preserve builder/tooling/test mistakes rather than sanitizing history.
+
+Classify:
+
+PRODUCT DEFECT
+TEST DEFECT
+HARNESS DEFECT
+ENVIRONMENT INCIDENT
+TOOLING ERROR
+UNATTRIBUTED WRITE
+INVALID RUN.
+
+Do not inflate builder mistakes into product defects.
+
+Do not hide them either.
+
+They improve future process.
+
+======================================================================
+§033 — FULL PRE-EXTERNAL CENSUS
+======================================================================
+
+Before closure, mechanically re-run the census.
+
+Target state:
+
+zero INTERNALLY CLOSEABLE rows.
+
+Remaining rows may legitimately be:
+
+BLOCKED_EXTERNAL
+DEFERRED_BY_FOUNDER
+SPECIFIED_FOR_FUTURE
+NOT DESIGNED
+SUPERSEDED.
+
+Do not call external blockers internal incompleteness.
+
+Do not call internal gaps external to avoid fixing them.
+
+======================================================================
+§034 — PRE-EXTERNAL FREEZE CONDITIONS
+======================================================================
+
+Freeze only if:
+
+frozen ancestors verified unchanged
+programme ownership controlled
+internal census has zero closeable gaps
+all applicable current batteries accounted for
+full regression green
+mutation campaign closed
+composition attacks closed
+recovery green
+claim register reconciled
+external register reconciled
+secrets zero
+source stable
+handoff complete.
+
+Do not freeze simply because the programme is tired.
+
+======================================================================
+§035 — NEW SPECIMEN
+======================================================================
+
+If freeze conditions hold:
+
+create a NEW annotated candidate tag.
+
+Do not replace:
+
+mind-next-02-candidate
+mind-internal-complete-01-candidate
+or any earlier specimen.
+
+Suggested conceptual name:
+
+mind-pre-external-01-candidate
+
+but preserve repository naming conventions if they dictate a different
+exact name.
+
+Tag message should bind:
+
+commit
+tree
+source digest
+test census
+mutation evidence
+recovery result
+claim ceiling
+external blockers.
+
+======================================================================
+§036 — HANDOFF PACKAGE
+======================================================================
+
+Produce a complete handoff including:
+
+Git bundle
+checksum
+new-chat continuation document
+candidate identity
+tree identity
+tag object
+full gate evidence
+mutation evidence
+recovery evidence
+remaining external register
+claim register
+Founder decisions still open
+exact restore instructions.
+
+Verify the bundle by clean-room restore.
+
+Do not call a package final until it has reconstructed itself.
+
+======================================================================
+§037 — MASTER BOOK / CLOSURE PAGE
+======================================================================
+
+Create a concise Founder-facing MIND status document.
+
+It must answer:
+
+What is MIND?
+
+What specimen is frozen?
+
+What is proven?
+
+What remains external?
+
+What does MIND explicitly NOT claim?
+
+What human decisions remain?
+
+What systems are NOT connected?
+
+What evidence would reopen engineering?
+
+Do not create a score.
+
+Do not create "AI health" or "all green" reassurance.
+
+======================================================================
+§038 — INDEPENDENT REVIEW BOUNDARY
+======================================================================
+
+Builder self-testing remains builder self-testing.
+
+The same builder/model may:
+
+test
+mutate
+attack
+recover
+package.
+
+It may NOT call itself:
+
+independent auditor
+independent assurance
+independent red team.
+
+Prepare a package for independent review later.
+
+Do not manufacture independence.
+
+======================================================================
+§039 — WHAT PRE-EXTERNAL COMPLETION MEANS
+======================================================================
+
+MIND-PRE-EXTERNAL-01 COMPLETE means:
+
+everything internally closeable is closed;
+
+the product is maximally prepared for external evidence;
+
+the frozen specimen is reproducible;
+
+claims are bounded;
+
+external dependencies are explicit;
+
+future federation can begin from contracts rather than invention.
+
+It DOES NOT mean:
+
+market validated
+filmmaker validated
+independently audited
+security certified
+production ready
+provider connected
+Hollywood Zero connected
+WHITEBOXX connected
+Captain Commander connected.
+
+======================================================================
+§040 — STOP LAW
+======================================================================
+
+When the internally closeable census reaches zero:
+
+STOP.
+
+Do not open another internal polishing programme because the builder can
+imagine one.
+
+The next evidence must come from:
+
+a human
+an independent artifact
+a real provider
+a real connected system
+an external reviewer
+or an explicitly Founder-authorized future experimental programme.
+
+======================================================================
+FIRST EXECUTION ORDER
+======================================================================
+
+1. Restore the supplied bundle.
+
+2. Verify SHA/tag/tree/frozen ancestors.
+
+3. Verify sole-writer ownership.
+
+4. Recover and hash-check the original PRE-EXTERNAL directive
+   `08e8164e…` if available.
+
+5. Commit the verified original directive as the programme's first
+   commit.
+
+6. Run machine-truth verification.
+
+7. Produce the complete remaining-work census.
+
+8. Check existing canon for the DECISION-definition conflict.
+
+9. Reproduce the persistence scaling evidence.
+
+10. Close all mechanically internal gaps.
+
+11. Prototype bounded-batch persistence OFF CANONICAL PATH if authorized
+    and still justified.
+
+12. Return only genuine Founder policy decisions.
+
+13. Reconcile test estate.
+
+14. Run saturation/resource checks.
+
+15. Full regression.
+
+16. Delta mutation campaign.
+
+17. Composition attacks.
+
+18. Clean-room recovery.
+
+19. Claim + external dependency registers.
+
+20. Freeze only if all conditions are earned.
+
+21. Produce bundle + checksum + new-chat handoff.
+
+22. Stop.
+
+======================================================================
+FINAL FOUNDER LAW
+======================================================================
+
+MIND REASONS.
+
+THE HUMAN DECIDES.
+
+DO NOT TURN FLUENCY INTO TRUTH.
+
+DO NOT TURN INFERENCE INTO FACT.
+
+DO NOT TURN COUNTERFACTUAL INTO CANON.
+
+DO NOT TURN AN ADAPTER INTO A CONNECTION.
+
+DO NOT INVENT HOLLYWOOD ZERO.
+
+DO NOT INVENT WHITEBOXX.
+
+DO NOT INVENT CAPTAIN COMMANDER.
+
+DO NOT INVENT AN INDEPENDENT SCREENPLAY.
+
+DO NOT INVENT EXTERNAL ASSURANCE.
+
+KEEP MIND-NEXT-02 FROZEN.
+
+BUILD PRE-EXTERNAL AS A DESCENDANT.
+
+CLOSE EVERY REAL INTERNAL GAP.
+
+ATTACK IT.
+
+RECOVER IT.
+
+FREEZE IT.
+
+PACKAGE IT.
+
+THEN WAIT FOR REALITY.
+
+🧠🔒 MIND-PRE-EXTERNAL-01 — BEGIN.
