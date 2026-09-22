@@ -86,3 +86,24 @@ class BeautyTruthTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DemoObservationsTruthTests(unittest.TestCase):
+    """Found by looking at the beauty render: the demo project was told its ingest observations were missing because it
+    was 'imported before they were kept' — false; the demo path discarded the report. It now records them."""
+
+    def test_the_demo_project_has_its_ingest_observations_and_no_false_reason(self):
+        tmp = tempfile.mkdtemp(prefix="fc1-demo-")
+        try:
+            app = create_app(workstation_home=tmp); app.logger.disabled = True
+            c = app.test_client()
+            pid = c.post("/demo", follow_redirects=False).headers["Location"].rsplit("/", 1)[-1]
+            obs = ProjectRegistry().get(pid).get("ingest_observations")
+            self.assertIsNotNone(obs)
+            self.assertEqual(obs["truth"], "OBSERVATION")
+            self.assertEqual(len(obs["source_version"] or ""), 64)
+            body = text_of(c.get("/projects/%s" % pid).data.decode())
+            self.assertNotIn("imported before they were kept", body)
+            self.assertIn("not treated as speakers", body)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)

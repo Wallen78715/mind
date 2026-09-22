@@ -2332,5 +2332,19 @@ FINAL_CLOSURE_01_INVALIDATION_MUTATIONS = [
 ]
 
 
+
+# FINAL CLOSURE — the demo path records its ingest observations (found by looking at the beauty render).
+FINAL_CLOSURE_01_DEMO_MUTATIONS = [
+    ('fc8_demo_observations_discarded', 'mind_workstation/demo.py',
+     '    registry.record_ingest_observations(rec["project_id"], _ingest_observations(report))',
+     '    pass',
+     'DEMO_TOLD_A_FALSE_REASON[test_the_demo_project_has_its_ingest_observations_and_no_false_reason]'),
+    ('fc8_CONTROL_comment_only', 'mind_workstation/demo.py',
+     '    # reason. Record them exactly as the import routes do, through the same helper (lazy import: app imports this module).',
+     '    # reason. Record them exactly as the import routes do, through the same helper (lazy import: app imports this module). (control)',
+     'CONTROL_MUST_SURVIVE[]'),
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())

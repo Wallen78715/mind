@@ -1,0 +1,86 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1588
+ },
+ "generated_at": 1790073533.9312186,
+ "head": "29f085b1e695cb7e67183d03c2ff4a42235186c8",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "ac75582864fe7a28",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_final_closure_01_beauty_truth.DemoObservationsTruthTests.test_the_demo_project_has_its_ingest_observations_and_no_false_reason.test_the_demo_project_has_its_ingest_observations_and_no_false_reason",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1588
+   },
+   "battery_executed": true,
+   "bytes_changed": 6386,
+   "duration_s": 74.02,
+   "family": "DEMO_TOLD_A_FALSE_REASON[test_the_demo_project_has_its_ingest_observations_and_no_false_reason]",
+   "file": "mind_workstation/demo.py",
+   "import_crash": false,
+   "mutated_sha": "a0af23f747fc3735",
+   "name": "fc8_demo_observations_discarded",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "8e044d362ee37bce",
+   "battery": {
+    "errors": 0,
+    "failing": [],
+    "failures": 0,
+    "ok": true,
+    "ran": 1588
+   },
+   "battery_executed": true,
+   "bytes_changed": 6348,
+   "duration_s": 75.02,
+   "family": "CONTROL_MUST_SURVIVE[]",
+   "file": "mind_workstation/demo.py",
+   "import_crash": false,
+   "mutated_sha": "d378d3657b083f5f",
+   "name": "fc8_CONTROL_comment_only",
+   "reason": "battery stayed green",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "SURVIVED"
+  }
+ ],
+ "repo": "/home/claude/mind-unified",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": false,
+  "worktree_restored": true
+ },
+ "summary": {
+  "CONTROL_KILLED": 0,
+  "CONTROL_SURVIVED": 1,
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 1,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 2
+}

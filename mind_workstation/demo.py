@@ -31,7 +31,12 @@ What is it?
 def build_demo_project(registry):
     rec = registry.create("The Letter (Demo)", "the-letter-demo.fountain", "fountain")
     P = MindPlatform(rec["runtime_root"], rec["project_id"])
-    P.ingest(DEMO_SCRIPT, name="the-letter-demo.fountain")
+    report = P.ingest(DEMO_SCRIPT, name="the-letter-demo.fountain")
+    # FINAL CLOSURE (found by looking at the beauty render): the demo path discarded the ingest report, so the project page
+    # told a demo project its observations were missing because it was 'imported before they were kept' — a false
+    # reason. Record them exactly as the import routes do, through the same helper (lazy import: app imports this module).
+    from mind_workstation.app import _ingest_observations
+    registry.record_ingest_observations(rec["project_id"], _ingest_observations(report))
     scenes = P.report("scenes")["scenes"]
     s1, s2, s3 = [s["scene_ref"] for s in scenes]
     alex = P.universe.resolve_name("ALEX")["candidates"][0]
