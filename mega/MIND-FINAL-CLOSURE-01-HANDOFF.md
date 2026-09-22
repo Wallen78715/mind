@@ -11,7 +11,7 @@ Founder directives. Builder self-testing is not assurance.
 | | |
 |---|---|
 | Branch | `mind-final-closure-01` |
-| Commit | `86e7d8a` (full: run `git rev-parse mind-final-closure-01`) |
+| Commit | resolve it: `git rev-parse mind-final-closure-01` — the exact sha is named in the freeze report. A committed document cannot contain its own commit id; an earlier version of this file quoted its PARENT commit, which was wrong and is corrected here. |
 | Tree | run `git rev-parse mind-final-closure-01^{tree}` |
 | Annotated review tag | **none — not created; §016 forbids it before Founder authorization** |
 | Canonical baseline (unchanged) | `47f41a4` — tag `mind-realfilm-repair-01-candidate` |
@@ -93,7 +93,7 @@ hashes every closure artefact against this commit and tree.
 
 > Resume MIND from the FINAL CLOSURE package. Restore the bundle, verify the checksum, check out
 > `mind-final-closure-01`, and run `sh scripts/battery.sh` (expect 1609 OK) and
-> `python3 scripts/mind_brain_passport.py --check` before anything else. The candidate is `86e7d8a`; **no review tag
+> `python3 scripts/mind_brain_passport.py --check` before anything else. The candidate is whatever `git rev-parse mind-final-closure-01` resolves to, and it must equal the sha named in the freeze report; **no review tag
 > exists and none may be created without explicit Founder authorization of that exact candidate.** Canonical is still
 > `47f41a4`; `1f20f82` and `2c1acbc0` are frozen and must not be touched. Read `mega/MIND_CLOSURE_PAGE.md`, then the
 > claim and dependency registers. Four decisions are open for the Founder: persistence policy, whether a PREFERENCE
