@@ -204,7 +204,11 @@ def story_overview(P):
     ev_rows = [{"event_id": e["event_id"], "description": e["description"], "event_time": e["event_time"],
                 "participants": sorted(_entity_name(P, p) for p in e["participants"])} for e in events]
     links = []
-    for l in P.causality._load("links").values():
+    etime = {e["event_id"]: e["event_time"] for e in events}
+    _t = lambda eid: (etime.get(eid) is None, etime.get(eid) or 0)
+    # FINAL CLOSURE: stores are keyed by random ids, so store order is arbitrary run to run; links are listed in story
+    # chronology (cause, then effect), ties broken by text — deterministic and meaningful.
+    for l in sorted(P.causality._load("links").values(), key=lambda l: (_t(l["cause"]), _t(l["effect"]), l["kind"], l["mechanism"])):
         links.append({"link_id": l["link_id"], "kind": l["kind"],
                       "cause": next((e["description"] for e in events if e["event_id"] == l["cause"]), l["cause"]),
                       "effect": next((e["description"] for e in events if e["event_id"] == l["effect"]), l["effect"]),

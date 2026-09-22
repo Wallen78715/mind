@@ -44,3 +44,18 @@ class DeterministicNameOrderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StoryLinkOrderTests(unittest.TestCase):
+    def test_causal_links_are_listed_in_story_chronology(self):
+        tmp = tempfile.mkdtemp(prefix="fc1-order-")
+        try:
+            P = MindPlatform(os.path.join(tmp, "rt"), "u1")
+            pv = ep.make_provenance("script:v1", "SCRIPT", P.universe.universe_id, "v1", "read")
+            ev = {t: P.universe.record_event("event at %d" % t, t, pv)["event_id"] for t in (3, 1, 2, 4)}
+            for cause, effect in ((3, 4), (1, 2), (2, 3)):          # recorded out of chronological order
+                P.causality.link(ev[cause], ev[effect], "CAUSES", "m%d" % cause, "script:v1#p%d" % cause, pv)
+            rows = q.story_overview(P)["links"]
+            self.assertEqual([r["cause"] for r in rows], ["event at 1", "event at 2", "event at 3"])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
