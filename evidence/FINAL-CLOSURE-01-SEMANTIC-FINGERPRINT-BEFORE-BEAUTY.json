@@ -1,0 +1,123 @@
+{
+ "bound": 27,
+ "route_count": 30,
+ "routes": {
+  "/": {
+   "sha256": "007ccc6708f493fefce76496b3a0d1a91cca65a019489c1e83675845e58b6e06",
+   "status": 200
+  },
+  "/connections": {
+   "sha256": "a50a428bd96078b33f8b11110cbf736db4f2678eaf13af801d4eb51ee753a597",
+   "status": 200
+  },
+  "/projects/<project_id>": {
+   "sha256": "4ed50a503a2268c49b41ebe6b6c67ccdfb58e3a2e6c98b86bdc89a9b172839f7",
+   "status": 200
+  },
+  "/projects/<project_id>/ask": {
+   "sha256": "f22a9f59cbd6e0c38d40b727fedfb60f027fb153eb6f2c76858eaea9c2d13f64",
+   "status": 200
+  },
+  "/projects/<project_id>/audience": {
+   "sha256": "fb8124dade9881eaeeeea8a79b2da3944ccb7f3ae9358fae851a5db703cc000b",
+   "status": 200
+  },
+  "/projects/<project_id>/briefing": {
+   "sha256": "0ad18521f160785cf6cbcdec6a6f215ba17ac1ff45911e0ef0400685075e1415",
+   "status": 200
+  },
+  "/projects/<project_id>/characters": {
+   "sha256": "60596481b6cf2ac0c8f725557d7f0976ddb44a85055911275a25b8ddbe7672a6",
+   "status": 200
+  },
+  "/projects/<project_id>/characters/<character_id>": {
+   "sha256": "6a7a4c6dcfd487e0ea36efbaefbbeee97b33b2638d711f4938caec14bbddfb3c",
+   "status": 200
+  },
+  "/projects/<project_id>/drafts": {
+   "sha256": "f49a161be58b7eddd2acd9016431fdfbded5eafdf6461f3fad0a598bc20b0316",
+   "status": 200
+  },
+  "/projects/<project_id>/edit": {
+   "sha256": "b58bcfe968a3647142a46dfb8ec341b11e00e936dfc3f3d4df38d4643570f3c2",
+   "status": 200
+  },
+  "/projects/<project_id>/objects": {
+   "sha256": "3e2f08f549cec5d0ebd6b25223c8a2eafe502f8d8e9ccd6d2c95e406fcae4d57",
+   "status": 200
+  },
+  "/projects/<project_id>/objects/<entity_id>": {
+   "sha256": "8859186d17c71ada0e4caeae894815751a8ad04118bffe122f6d345eb4782a3f",
+   "status": 200
+  },
+  "/projects/<project_id>/production": {
+   "sha256": "6ea3b4009f07d03adfceab5561e8310d5c743d227422893fee001e2859fe3708",
+   "status": 200
+  },
+  "/projects/<project_id>/scenes/<scene_ref>": {
+   "sha256": "362b91c358e21767474c8a0a3e28774fc3fb1aacead3bd0b7d1c522b904067e8",
+   "status": 200
+  },
+  "/projects/<project_id>/scenes/<scene_ref>/dialogue": {
+   "sha256": "74705b8308dcb02049f387fabba5e2c8c3e3bffb74a544f57db032cc49bd3887",
+   "status": 200
+  },
+  "/projects/<project_id>/scenes/<scene_ref>/director": {
+   "sha256": "08c80e5382edc2b7a1b7e461466d5d44bc80566d8e9baf8aa1a73800c136e9ba",
+   "status": 200
+  },
+  "/projects/<project_id>/scenes/<scene_ref>/who-knows": {
+   "sha256": "e4ef048526dbd61df6ceac80619a7917f2ade63431281ada992f5dc0d508a189",
+   "status": 200
+  },
+  "/projects/<project_id>/screenplay": {
+   "sha256": "3714df9f181f2be2145af106e6b9b034281ade66e95a5040680b9f60d14a2225",
+   "status": 200
+  },
+  "/projects/<project_id>/search": {
+   "sha256": "0291ce9c8442cff03b74eddcad98a1a2fb619592d388dd544974df2f8518859f",
+   "status": 200
+  },
+  "/projects/<project_id>/secrets": {
+   "sha256": "cb83fa687dfdc3c77b0780b8e76098546972897fde8a5e1b005df1643dfc0111",
+   "status": 200
+  },
+  "/projects/<project_id>/self-knowledge": {
+   "sha256": "c585ad9a08ed251d7dae6b9c59d306641641d103591a21e6a60a0c0eef14422f",
+   "status": 200
+  },
+  "/projects/<project_id>/setup-payoff": {
+   "sha256": "0cfbcdcdd9f4afd94ce8bccecb71e7dae62a87e2f8365f4177f13c820e0f5fa8",
+   "status": 200
+  },
+  "/projects/<project_id>/sound": {
+   "sha256": "300db76a0842990485cc379fe705b2b50272383bd3307be08232952b9769d03e",
+   "status": 200
+  },
+  "/projects/<project_id>/story": {
+   "sha256": "598529f7904dca02f57c58f5a35037b6384ccc2ca4986e7b3eab7a2cf34c29a4",
+   "status": 200
+  },
+  "/projects/<project_id>/thread": {
+   "sha256": "32ad0c92041c50a98e1429eddb24f5b0e7debf3294f6cb0c5fdac25ea897c6f7",
+   "status": 404
+  },
+  "/projects/<project_id>/threads": {
+   "sha256": "b01e800610860823741df5c87ff3dbeb3492a98283e389dc4723cbec085df025",
+   "status": 200
+  },
+  "/projects/<project_id>/what-if": {
+   "sha256": "cbe4e2a43e1e303baae4f41eccf5bd97de491aafa9a53ace4291e8a00ce37e3d",
+   "status": 200
+  },
+  "/projects/<project_id>/what-if/<cf_id>": {
+   "skipped": "no deterministic value for ['cf_id'] in the demo project"
+  },
+  "/projects/<project_id>/why/knowledge/<character_id>/<predicate>/<value>": {
+   "skipped": "no deterministic value for ['predicate', 'value'] in the demo project"
+  },
+  "/projects/<project_id>/why/link/<link_id>": {
+   "skipped": "no deterministic value for ['link_id'] in the demo project"
+  }
+ }
+}
