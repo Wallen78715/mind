@@ -1,0 +1,87 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1572
+ },
+ "generated_at": 1790071854.0907996,
+ "head": "a466850477e09ad95f8738b3a4418a26070bca04",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "3a90699ca81ed889",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_final_closure_01_invalidation.CarryForwardCurrencyTests.test_a_draft_that_removes_all_dialogue_is_not_called_unchanged.test_a_draft_that_removes_all_dialogue_is_not_called_unchanged",
+     "test_final_closure_01_invalidation.CarryForwardCurrencyTests.test_carry_forward_currency_agrees_with_the_source_register_and_the_live_scenes.test_carry_forward_currency_agrees_with_the_source_register_and_the_live_scenes",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1572
+   },
+   "battery_executed": true,
+   "bytes_changed": 6816,
+   "duration_s": 89.0,
+   "family": "CHANGED_SCENE_CARRIED_AS_UNCHANGED[test_a_draft_that_removes_all_dialogue_is_not_called_unchanged]",
+   "file": "mind_universe/draft_carry.py",
+   "import_crash": false,
+   "mutated_sha": "daea4d94f002621e",
+   "name": "fc6_currency_inferred_from_dialogue",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "8ad9a4846bb38ca1",
+   "battery": {
+    "errors": 0,
+    "failing": [],
+    "failures": 0,
+    "ok": true,
+    "ran": 1572
+   },
+   "battery_executed": true,
+   "bytes_changed": 6318,
+   "duration_s": 75.42,
+   "family": "CONTROL_MUST_SURVIVE[]",
+   "file": "mind_universe/draft_carry.py",
+   "import_crash": false,
+   "mutated_sha": "2620af4f2392fd3c",
+   "name": "fc6_CONTROL_comment_only",
+   "reason": "battery stayed green",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "SURVIVED"
+  }
+ ],
+ "repo": "/home/claude/mind-unified",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": false,
+  "worktree_restored": true
+ },
+ "summary": {
+  "CONTROL_KILLED": 0,
+  "CONTROL_SURVIVED": 1,
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 1,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 2
+}

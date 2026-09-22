@@ -40,15 +40,24 @@ def current_source_version(P):
 
     Needed because dialogue lines from SUPERSEDED drafts persist in the store alongside the new ones. A scene's
     content signature must be computed from the CURRENT draft only, or an unchanged scene looks changed simply
-    because the old draft's identical line is still on record."""
-    versions = []
-    for line in P.character._load("dialogue").values():
-        pv = line.get("provenance") or {}
-        if pv.get("source_type") == "SCREENPLAY" and pv.get("source_version"):
-            versions.append((line["recorded_at"], pv["source_version"]))
-    if not versions:
-        return None
-    return max(versions)[1]      # the most recently recorded screenplay version
+    because the old draft's identical line is still on record.
+
+    FINAL CLOSURE row 17 (§012 — two mechanisms answered the same question and disagreed): this used to be inferred
+    from the most recently recorded DIALOGUE line. A new draft with no dialogue left that inference on the OLD draft,
+    so every scene's signature was built from the old lines and the carry-forward plan called scenes whose dialogue had
+    been removed 'unchanged' (reproduced). Currency now comes from the ONE authority for it — MetaMind's source
+    register, advanced with evidence on every platform ingest — for the source the live scenes cite."""
+    scenes = P.report("scenes")["scenes"]
+    sources = {(s.get("provenance") or {}).get("source_id") for s in scenes} - {None}
+    if len(sources) != 1:
+        return None            # no live screenplay, or not exactly one: nothing is guessed
+    registered = P.meta1._load("sources").get(sources.pop())
+    if registered is not None:
+        return registered
+    # the register records MOVES (advance_source runs on supersession); before the first move the only version is the
+    # one the live scenes were ingested from
+    live = {(s.get("provenance") or {}).get("source_version") for s in scenes} - {None}
+    return live.pop() if len(live) == 1 else None
 
 
 def _dialogue_by_scene(P, source_version=None):

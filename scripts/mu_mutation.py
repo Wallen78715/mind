@@ -2318,5 +2318,19 @@ FINAL_CLOSURE_01_TEMPLATE_MUTATIONS = [
 ]
 
 
+
+# FINAL CLOSURE row 17 — one authority for source currency (the MetaMind register), used by carry-forward.
+FINAL_CLOSURE_01_INVALIDATION_MUTATIONS = [
+    ('fc6_currency_inferred_from_dialogue', 'mind_universe/draft_carry.py',
+     '    registered = P.meta1._load("sources").get(sources.pop())\n    if registered is not None:\n        return registered',
+     '    registered = None\n    _v = sorted(((l["recorded_at"], (l.get("provenance") or {}).get("source_version")) for l in P.character._load("dialogue").values()\n                 if (l.get("provenance") or {}).get("source_type") == "SCREENPLAY" and (l.get("provenance") or {}).get("source_version")))\n    if _v:\n        return _v[-1][1]',
+     'CHANGED_SCENE_CARRIED_AS_UNCHANGED[test_a_draft_that_removes_all_dialogue_is_not_called_unchanged]'),
+    ('fc6_CONTROL_comment_only', 'mind_universe/draft_carry.py',
+     '    # the register records MOVES (advance_source runs on supersession); before the first move the only version is the',
+     '    # the register records MOVES (advance_source runs on supersession); before the first move the only version is the (control)',
+     'CONTROL_MUST_SURVIVE[]'),
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
