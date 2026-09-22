@@ -1,0 +1,41 @@
+{
+ "programme": "MIND-FINAL-CLOSURE-01",
+ "section": "§023 clean-room recovery (two hops) + §045 recovered product journey",
+ "candidate": {"commit": "43d9f27", "tree": "cf670ea2", "branch": "mind-final-closure-01"},
+ "hop_1": {
+  "from": "MIND-FINAL-CLOSURE-43d9f27.bundle produced by the candidate",
+  "bundle_sha256": "4dc2934c0d27302e727bd240753924c22db938889a3d805f28615587b210024b",
+  "clone": "/home/claude/hop1",
+  "refs": 133, "tags": 111,
+  "identities": {"MU-FINAL-01": "2c1acbc0 MATCH (annotated tag)", "canonical": "47f41a4", "candidate_tag": "1f20f82",
+                 "protected": ["0358d58", "332f096", "21d4ba1"]},
+  "tree_equals_source": true,
+  "git_fsck": "clean",
+  "battery": {"entry": "scripts/battery.sh", "ran": 1603, "result": "OK", "tree_stable_after": true, "tmp_left": 0},
+  "passport_check": "MATCHES a fresh derivation"
+ },
+ "hop_2": {
+  "from": "a bundle produced BY HOP 1 (not by the builder workspace)",
+  "clone": "/home/claude/hop2",
+  "refs": 114,
+  "identities": {"HEAD": "43d9f27", "tree": "cf670ea2", "MU-FINAL-01": "2c1acbc0", "canonical": "47f41a4", "candidate_tag": "1f20f82"},
+  "battery": {"entry": "scripts/battery.sh", "ran": 1603, "result": "OK", "tree_stable_after": true, "tmp_left": 0}
+ },
+ "recovered_product_journey": {
+  "run_in": "hop 2",
+  "steps": [
+   {"step": "new project + screenplay import", "result": "302 to the project, project created"},
+   {"step": "cast with its evidence", "result": "MARA QUINN (INTRODUCED), BEN (CUE) listed with evidence kinds"},
+   {"step": "why is she a character", "result": "the character page states 'introduced in S1 …' and shows the alias QUINN"},
+   {"step": "every core surface", "result": "HTTP 200 on all 18 project pages (scene desk, who-knows, screenplay, story, audience, setup/payoff, threads, briefing, production, what-if, objects, secrets, self-knowledge, drafts, edit, sound, ask, project home)"},
+   {"step": "ingest observations recorded", "result": "truth OBSERVATION; 0 unparsed, 0 display text for this screenplay"},
+   {"step": "restart and reload", "result": "a fresh application object over the same workstation home reads the same project and cast"},
+   {"step": "what-if is unmistakable", "result": "the lab carries 'WHAT-IF WORKSPACE · nothing here is canon'"},
+   {"step": "degraded: no model provider", "result": "the ask page states 'No language model is involved'; an unrecognised question is declined, not guessed; the connections page states 'model provider not configured' and how to connect"},
+   {"step": "degraded: corrupt store", "result": "HTTP 500 with the intended refusal 'This project's store is unreadable' — never 'not found' and never an empty page"}
+  ],
+  "builder_note": "one journey check of mine looked for the literal string NOT_CONFIGURED on the ask page; the page states the truth in words instead ('No language model is involved'). The check was wrong, not the product: corrected to read the connections page and the ask page's own wording."
+ },
+ "what_this_proves": "the candidate reconstructs itself from its own artefacts twice over, with every frozen and protected identity intact, the full battery green in both clones, and a real end-to-end journey — including two degraded cases — behaving truthfully in the second-hop clone.",
+ "what_this_does_not_prove": "nothing about independent assurance, external validation, real providers or connected systems; see the claim ceiling."
+}
