@@ -1,0 +1,141 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1562
+ },
+ "generated_at": 1790070387.931657,
+ "head": "2d53ecd55d9e80c9c0d2cd2fecb1648e42433db1",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "59c1ed1243263142",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_final_closure_01_decision_authority.DecisionAuthorityTests.test_non_founder_statement_types_never_decide_even_filed_by_the_founder.test_non_founder_statement_types_never_decide_even_filed_by_the_founder",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1562
+   },
+   "battery_executed": true,
+   "bytes_changed": 2208,
+   "duration_s": 72.09,
+   "family": "MODEL_OUTPUT_DECIDES[test_non_founder_statement_types_never_decide_even_filed_by_the_founder]",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "410e31f9e9774ad9",
+   "name": "fc4_actor_only_authority",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "8dc14d099d601ada",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_final_closure_01_decision_authority.DecisionAuthorityTests.test_non_founder_statement_types_never_decide_even_filed_by_the_founder.test_non_founder_statement_types_never_decide_even_filed_by_the_founder",
+     "test_final_closure_01_decision_authority.DecisionAuthorityTests.test_the_decision_types_are_canons_founder_types.test_the_decision_types_are_canons_founder_types",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1562
+   },
+   "battery_executed": true,
+   "bytes_changed": 2725,
+   "duration_s": 72.61,
+   "family": "DECISION_TYPES_DRIFT_FROM_CANON[test_the_decision_types_are_canons_founder_types]",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "5c947c88bdaae640",
+   "name": "fc4_capability_result_decides",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "b2aada7cc3639207",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_final_closure_01_decision_authority.DecisionAuthorityTests.test_every_founder_type_decides_as_canon_did_and_the_type_is_recorded.test_every_founder_type_decides_as_canon_did_and_the_type_is_recorded",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1562
+   },
+   "battery_executed": true,
+   "bytes_changed": 1088,
+   "duration_s": 68.97,
+   "family": "DECISION_OUTCOME_TYPE_HIDDEN[test_every_founder_type_decides_as_canon_did_and_the_type_is_recorded]",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "4e90d2cb5dc6e291",
+   "name": "fc4_decided_type_not_recorded",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "41b4bfd56e685479",
+   "battery": {
+    "errors": 0,
+    "failing": [],
+    "failures": 0,
+    "ok": true,
+    "ran": 1562
+   },
+   "battery_executed": true,
+   "bytes_changed": 2977,
+   "duration_s": 71.08,
+   "family": "CONTROL_MUST_SURVIVE[]",
+   "file": "mind_universe/production_mind.py",
+   "import_crash": false,
+   "mutated_sha": "4edb23c5ee427ba1",
+   "name": "fc4_CONTROL_comment_only",
+   "reason": "battery stayed green",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "SURVIVED"
+  }
+ ],
+ "repo": "/home/claude/mind-unified",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": false,
+  "worktree_restored": true
+ },
+ "summary": {
+  "CONTROL_KILLED": 0,
+  "CONTROL_SURVIVED": 1,
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 3,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 4
+}

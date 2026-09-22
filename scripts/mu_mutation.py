@@ -695,11 +695,11 @@ M6_MUTATIONS = [
      "            if d[\"blocked_by\"]:\n                self._refuse(ProductionMindError, \"DECISION_BLOCKED\"",
      "            if False:\n                self._refuse(ProductionMindError, \"DECISION_BLOCKED\"", "DEPENDENCY_IGNORED"),
     ("m6_decision_without_founder", "mind_universe/production_mind.py",
-     "        authorised = any(s.get(\"id\") == founder_statement_id and s.get(\"actor\") == \"EBRAHIM\" for s in sts)",
+     "        authorised = any(s.get(\"type\") in self.FOUNDER_DECISION_STATEMENT_TYPES for s in matched)",
      "        authorised = True", "AUTHORITY_ESCALATION"),
     ("m6_captain_decides", "mind_universe/production_mind.py",
-     "        authorised = any(s.get(\"id\") == founder_statement_id and s.get(\"actor\") == \"EBRAHIM\" for s in sts)",
-     "        authorised = any(s.get(\"id\") == founder_statement_id for s in sts)", "AUTHORITY_ESCALATION"),
+     "        matched = [s for s in sts if s.get(\"id\") == founder_statement_id and s.get(\"actor\") == \"EBRAHIM\"]\n        authorised = any(s.get(\"type\") in self.FOUNDER_DECISION_STATEMENT_TYPES for s in matched)",
+     "        matched = [s for s in sts if s.get(\"id\") == founder_statement_id]\n        authorised = bool(matched)", "AUTHORITY_ESCALATION"),
     ("m6_overdue_never", "mind_universe/production_mind.py",
      "            d[\"overdue\"] = bool(d[\"deadline\"] is not None and now is not None and d[\"state\"] in (\"OPEN\", \"BLOCKED\")\n                                and now > d[\"deadline\"])",
      "            d[\"overdue\"] = False", "MISSED_FINDING"),
@@ -2267,6 +2267,28 @@ FINAL_CLOSURE_01_RUN_INTEGRITY_MUTATIONS = [
     ('fc3_CONTROL_comment_only', 'scripts/battery.sh',
      '# FINAL CLOSURE §017/§018: every run gets its own TMPDIR, reclaimed on exit',
      '# FINAL CLOSURE §017/§018 (control): every run gets its own TMPDIR, reclaimed on exit',
+     'CONTROL_MUST_SURVIVE[]'),
+]
+
+
+
+# FINAL CLOSURE row 22 — decision authority: founder actor AND founder statement type.
+FINAL_CLOSURE_01_DECISION_AUTHORITY_MUTATIONS = [
+    ('fc4_actor_only_authority', 'mind_universe/production_mind.py',
+     '        authorised = any(s.get("type") in self.FOUNDER_DECISION_STATEMENT_TYPES for s in matched)',
+     '        authorised = bool(matched)',
+     'MODEL_OUTPUT_DECIDES[test_non_founder_statement_types_never_decide_even_filed_by_the_founder]'),
+    ('fc4_capability_result_decides', 'mind_universe/production_mind.py',
+     '                                                  "EBRAHIM_REJECTION", "EBRAHIM_REVOCATION"})',
+     '                                                  "EBRAHIM_REJECTION", "EBRAHIM_REVOCATION", "CAPABILITY_RESULT"})',
+     'DECISION_TYPES_DRIFT_FROM_CANON[test_the_decision_types_are_canons_founder_types]'),
+    ('fc4_decided_type_not_recorded', 'mind_universe/production_mind.py',
+     'd["decided_by"] = founder_statement_id; d["decided_by_type"] = decided_type; d["truth"] = "OBSERVATION"',
+     'd["decided_by"] = founder_statement_id; d["truth"] = "OBSERVATION"',
+     'DECISION_OUTCOME_TYPE_HIDDEN[test_every_founder_type_decides_as_canon_did_and_the_type_is_recorded]'),
+    ('fc4_CONTROL_comment_only', 'mind_universe/production_mind.py',
+     '    # should carry decision authority is surfaced as an open Founder question, not decided here.',
+     '    # should carry decision authority is surfaced as an open Founder question, not decided here. (control)',
      'CONTROL_MUST_SURVIVE[]'),
 ]
 

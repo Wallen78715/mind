@@ -298,10 +298,27 @@ class ProductionMind:
         # dependency/blocked state is evaluated and written under the namespace lock (no lost or double decisions)
         return self.store.mutate(self.FILES["decisions"], _create)
 
+    # FINAL CLOSURE row 22 (PRE-EXTERNAL §009/§013 default law; no conflict with canon, a narrowing): a decision originates
+    # only from an explicit founder choice — a statement filed by the founder AND of a founder statement type. The
+    # authority model lets the founder actor file CAPABILITY_RESULT / SYSTEM_POLICY / CAPTAIN_RECOMMENDATION, and decide()
+    # checked the actor alone, so model, system or captain output filed under the founder's name decided (reproduced).
+    # The set is canon's own FOUNDER_ONLY vocabulary, declared here because the M0 firewall keeps mind_universe free of
+    # captain_mind; a test pins the two equal. All five founder types decide, exactly as canon did; whether a PREFERENCE
+    # should carry decision authority is surfaced as an open Founder question, not decided here.
+    # Design ADOPTED from the preserved proposal of the unobserved execution (incident-pre01) after reproduction under
+    # observation; the code is re-written under observation.
+    FOUNDER_DECISION_STATEMENT_TYPES = frozenset({"EBRAHIM_INSTRUCTION", "EBRAHIM_PREFERENCE", "EBRAHIM_APPROVAL",
+                                                  "EBRAHIM_REJECTION", "EBRAHIM_REVOCATION"})
+
     def decide(self, decision_id, founder_statement_id, authority_reader):
-        """Deciding is a founder act: verified through the read-only Authority adapter."""
+        """Deciding is a founder act: verified through the read-only Authority adapter — the statement must be the
+        founder's AND of a founder statement type. Model output, system policy and recommendations never decide."""
         sts = authority_reader.statements()["statements"] if authority_reader is not None else []
-        authorised = any(s.get("id") == founder_statement_id and s.get("actor") == "EBRAHIM" for s in sts)
+        matched = [s for s in sts if s.get("id") == founder_statement_id and s.get("actor") == "EBRAHIM"]
+        authorised = any(s.get("type") in self.FOUNDER_DECISION_STATEMENT_TYPES for s in matched)
+        decided_type = next((s.get("type") for s in matched if s.get("type") in self.FOUNDER_DECISION_STATEMENT_TYPES), None)
+        refusal = ("a %s is not a decision even when filed under the founder; only a founder statement of a founder type "
+                   "decides" % matched[0].get("type")) if matched and not authorised else "only a verified founder statement decides"
 
         def _decide(decisions):
             d = decisions.get(decision_id)
@@ -312,9 +329,8 @@ class ProductionMind:
             if d["blocked_by"]:
                 self._refuse(ProductionMindError, "DECISION_BLOCKED", decision_id=decision_id, blocked_by=d["blocked_by"])
             if not authorised:
-                self._refuse(ProductionMindError, "DECISION_AUTHORITY_REFUSED", decision_id=decision_id,
-                             reason="only a verified founder statement decides")
-            d["state"] = "DECIDED"; d["decided_by"] = founder_statement_id; d["truth"] = "OBSERVATION"
+                self._refuse(ProductionMindError, "DECISION_AUTHORITY_REFUSED", decision_id=decision_id, reason=refusal)
+            d["state"] = "DECIDED"; d["decided_by"] = founder_statement_id; d["decided_by_type"] = decided_type; d["truth"] = "OBSERVATION"
             for other in decisions.values():          # unblock dependents
                 if decision_id in other["blocked_by"]:
                     other["blocked_by"] = [b for b in other["blocked_by"] if b != decision_id]
