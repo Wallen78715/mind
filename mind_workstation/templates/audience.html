@@ -36,8 +36,22 @@ This is screenplay-derived audience information — not a claim about real viewe
   <p class="muted" style="margin-top:8px">Each row is a moment where the audience is ahead of a character
   present in the scene. MIND only reports this where the underlying knowledge states support it.</p>
   {% else %}
+  {% if audience.irony_complete and not audience.irony_withheld %}
   <p class="muted">MIND finds no evidenced dramatic irony in this project — the audience and the characters
   present know the same things at each anchored scene.</p>
+  {% else %}
+  <p class="muted">MIND finds no evidenced dramatic irony in the {{ audience.irony_scenes_scanned }} anchored scene(s) it
+  computed{% if not audience.irony_complete %} (of {{ audience.irony_scenes_total }}; partial scan){% endif %}.</p>
+  {% endif %}
+  {% endif %}
+  {% if audience.irony_withheld %}
+  <div id="irony-withheld">
+  <p class="muted" style="margin-top:8px">Not counted as dramatic irony &mdash; the audience holds these, but the world
+  does not establish them, or contradicts them:</p>
+  <ul style="margin:4px 0 0 18px">
+    {% for w in audience.irony_withheld %}<li>{{ w.heading }}: <strong>{{ prop_text(w.proposition) }}</strong> &mdash; {{ w.character }} {{ state_pill(w.character_state) }} &mdash; {{ w.reason }}</li>{% endfor %}
+  </ul>
+  </div>
   {% endif %}
 </div>
 {% endblock %}

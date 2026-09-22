@@ -40,7 +40,9 @@ class CrossCheckTests(unittest.TestCase):
     def test_audience_lead_two_clocks(self):
         self.f.audience_learns(self.p, "sc2", prov())
         self.f.audience_learns(self.q, "sc1", prov())
-        self.assertEqual(self.x.audience_lead(self.alex, "sc1")["lead"], [{"proposition": self.q, "character_state": "DOES_NOT_KNOW", "world": "KNOWN"}])
+        self.assertEqual(self.x.audience_lead(self.alex, "sc1")["lead"], [{"proposition": self.q, "character_state": "DOES_NOT_KNOW", "world": "KNOWN",
+            # FINAL CLOSURE: lead rows now carry the one irony predicate's verdict (additive); pinned exactly, not loosened
+            "irony_established": True, "irony_reason": None}])
         r = self.x.audience_lead(self.alex, "sc2")
         self.assertEqual(len(r["lead"]), 2); self.assertEqual(r["shared"], [])
         self.k.acquire(self.alex, self.p, "KNOWS", "OBSERVATION", 12, "s", prov())

@@ -41,7 +41,14 @@ class CrossChecks:
             st = self.knowledge.state_of(character_id, p, s["story_time"], s["branch"])["state"]
             world = self.knowledge.world_truth(p, s["story_time"], s["branch"])
             row = {"proposition": p, "character_state": st, "world": world["status"]}
-            (lead if st in ("DOES_NOT_KNOW", "FALSE_BELIEF", "SUSPECTS") else shared).append(row)
+            if st in ("DOES_NOT_KNOW", "FALSE_BELIEF", "SUSPECTS"):
+                # FINAL CLOSURE: an information lead is not automatically dramatic irony. Each lead row carries the verdict
+                # of THE one irony predicate (KnowledgeEngine.irony_basis; the audience holds p by construction) so every
+                # surface that calls a lead "irony" agrees with knowledge_gap and dramatic_irony_at_scene.
+                row["irony_established"], row["irony_reason"] = self.knowledge.irony_basis(world, "KNOWS")
+                lead.append(row)
+            else:
+                shared.append(row)
         return {"scene_ref": scene_ref, "character": character_id, "lead": lead, "shared": shared,
                 "truth": CAPABILITY_TRUTH, "note": "audience by screen order vs character by story time"}
 

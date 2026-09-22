@@ -319,16 +319,17 @@ def audience_view(P, irony_scene_limit=25):
     anchored = sorted((s for s in P.report("scenes")["scenes"] if s["story_time"] is not None),
                       key=lambda s: s["screen_order"])
     scenes = anchored if irony_scene_limit is None else anchored[:irony_scene_limit]
-    irony = []
+    irony, withheld = [], []
     for s in scenes:
         for cid in s["characters"]:
             lead = P.cross.audience_lead(cid, s["scene_ref"])
-            if lead.get("lead"):
-                for row in lead["lead"]:
-                    irony.append({"scene_ref": s["scene_ref"], "heading": s["heading"],
-                                  "character": _entity_name(P, cid),
-                                  "proposition": _resolve_prop(P, row["proposition"]),
-                                  "character_state": row["character_state"]})
+            for row in lead.get("lead", []):
+                entry = {"scene_ref": s["scene_ref"], "heading": s["heading"], "character": _entity_name(P, cid),
+                         "proposition": _resolve_prop(P, row["proposition"]), "character_state": row["character_state"]}
+                if row.get("irony_established"):
+                    irony.append(entry)
+                else:   # FINAL CLOSURE: an information lead the world does not establish is not irony — shown, with why (§006)
+                    withheld.append(dict(entry, reason=row.get("irony_reason") or "no irony verdict recorded; not claimed"))
     all_scenes = P.report("scenes")["scenes"]
     by_ref = {s["scene_ref"]: s for s in all_scenes}
     exposures = []
@@ -337,7 +338,7 @@ def audience_view(P, irony_scene_limit=25):
             sc = by_ref.get(row["scene_ref"])
             exposures.append({"scene_ref": row["scene_ref"], "heading": sc["heading"] if sc else row["scene_ref"],
                               "new": [_resolve_prop(P, p) for p in row["new_propositions"]]})
-    return {"exposures": exposures, "total_revealed": load["total"], "irony": irony,
+    return {"exposures": exposures, "total_revealed": load["total"], "irony": irony, "irony_withheld": withheld,
             "irony_scenes_scanned": len(scenes), "irony_scenes_total": len(anchored),
             "irony_complete": len(scenes) == len(anchored)}
 

@@ -296,14 +296,27 @@ class KnowledgeEngine:
         return out
 
     # -- dramatic irony primitive (audience knows, character does not) -----------
+    @staticmethod
+    def irony_basis(world, audience_state):
+        """THE one definition of when dramatic irony may be claimed (Founder §036), used by every irony mechanism
+        (knowledge_gap, FilmMind.dramatic_irony_at_scene, CrossChecks.audience_lead) so they cannot disagree.
+        Established only when the world HOLDS the proposition (truth KNOWN *and agreeing* — FINAL CLOSURE: an
+        audience holding a proposition the world contradicts is misdirected, not ahead of anyone) and the audience
+        knows it. Returns (established, reason_if_not)."""
+        if world.get("status") == "KNOWN" and not world.get("agrees"):
+            return False, "the world contradicts this proposition: holding it is a false belief (misdirection), not dramatic irony; no irony claimed"
+        if world.get("status") != "KNOWN" or audience_state != "KNOWS":
+            return False, "domains not established; no irony claimed"
+        return True, None
+
     def knowledge_gap(self, proposition, character_id, at, branch="main"):
         """Audience/character separation for one proposition. Only reports irony
-        when all three domains are established (Founder §036)."""
+        when all three domains are established (Founder §036) — see irony_basis."""
         wt = self.world_truth(proposition, at, branch)
         aud = self.audience_knows(proposition, at, branch)["state"]
         ch = self.state_of(character_id, proposition, at, branch)["state"]
-        established = wt["status"] == "KNOWN" and aud == "KNOWS"
+        established, why_not = self.irony_basis(wt, aud)
         irony = established and ch in ("DOES_NOT_KNOW", "FALSE_BELIEF", "SUSPECTS")
         return {"proposition": proposition, "at": at, "world": wt["status"], "audience": aud, "character": ch,
                 "dramatic_irony": irony, "truth": "INFERENCE" if established else "UNKNOWN",
-                "note": None if established else "domains not established; no irony claimed"}
+                "note": why_not}

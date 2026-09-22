@@ -392,12 +392,12 @@ class FilmMind:
         world = self.knowledge.world_truth(proposition, s["story_time"], s["branch"])
         aud = self.audience_knows_at_scene(proposition, scene_ref)["state"]
         ch = self.knowledge.state_of(character_id, proposition, s["story_time"], s["branch"])["state"]
-        established = world["status"] == "KNOWN" and aud == "KNOWS"
+        established, why_not = self.knowledge.irony_basis(world, aud)   # FINAL CLOSURE: one predicate for every irony path
         irony = established and ch in ("DOES_NOT_KNOW", "FALSE_BELIEF", "SUSPECTS")
         return {"scene_ref": scene_ref, "character": character_id, "proposition": proposition,
                 "world": world["status"], "audience": aud, "character_state": ch, "dramatic_irony": irony,
                 "truth": "INFERENCE" if established else "UNKNOWN",
-                "note": None if established else "domains not established; no irony claimed"}
+                "note": why_not}
 
     def reveal_report(self, secret_id, scene_ref):
         """What a reveal in scene_ref changes: who learns, what the audience learns,
