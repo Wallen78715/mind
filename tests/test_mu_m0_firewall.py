@@ -575,7 +575,9 @@ class MutationHarnessTests(unittest.TestCase):
         cls.h = _load_harness()
 
     def test_verdict_taxonomy_exact(self):
-        self.assertEqual(set(self.h.VERDICTS), {"KILLED", "SURVIVED", "MALFORMED_MUTANT",
+        # FINAL CLOSURE added WRONG_GUARD: a battery failure seen ONLY by a guard that cannot distinguish a defect
+        # from any applied mutation (the anchor guard reads the registry itself) is not a kill (§020).
+        self.assertEqual(set(self.h.VERDICTS), {"KILLED", "SURVIVED", "WRONG_GUARD", "MALFORMED_MUTANT",
                                                  "HARNESS_ERROR", "INFRA_ERROR", "TIMEOUT", "NOT_APPLIED"})
 
     def test_classify_each_verdict(self):
@@ -623,6 +625,13 @@ class MutationHarnessTests(unittest.TestCase):
         self.assertFalse(any(k.startswith("MU_EXPECTED_") for k in env))
 
     def test_all_mu_mutant_anchors_exist_in_source(self):
+        # FINAL CLOSURE (assurance-instrument defect, found by the delta campaign): this test reads the mutation
+        # registry and asserts every anchor still exists in source, so ANY applied mutant makes it fail — it would
+        # then "kill" every mutant regardless of whether the property is guarded (10 mutants were killed by this
+        # test alone). The harness sets MU_MUTANT_ACTIVE while a mutant is applied; the anchor property is still
+        # proven by every normal battery run and by the campaign's own baseline.
+        if os.environ.get("MU_MUTANT_ACTIVE"):
+            self.skipTest("a mutant is applied (%s): this test's own anchors are the mutated text" % os.environ["MU_MUTANT_ACTIVE"])
         for name, rel, old, new, fam in [m for a in sorted(dir(self.h)) if a.endswith('_MUTATIONS') and isinstance(getattr(self.h, a), list) for m in getattr(self.h, a)]:
             with open(os.path.join(REPO, rel), encoding="utf-8") as f:
                 self.assertIn(old, f.read(), name)

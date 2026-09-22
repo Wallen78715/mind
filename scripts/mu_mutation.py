@@ -38,7 +38,7 @@ import tempfile
 import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERDICTS = ("KILLED", "SURVIVED", "MALFORMED_MUTANT", "HARNESS_ERROR",
+VERDICTS = ("KILLED", "SURVIVED", "WRONG_GUARD", "MALFORMED_MUTANT", "HARNESS_ERROR",
             "INFRA_ERROR", "TIMEOUT", "NOT_APPLIED")
 STORM_RATIO = 0.9  # errors covering >= 90% of tests with zero failures = crash
 _RAN_RE = re.compile(r"^Ran (\d+) tests?", re.M)
@@ -1885,8 +1885,16 @@ def run_contained(cmd, cwd, timeout, env=None):
     return out
 
 
-def run_battery(path, module, timeout):
-    return run_contained(BATTERY_CMD + [module or "-"], path, timeout)
+# Guards that cannot distinguish a defect from any applied mutation (they read the registry itself). A kill seen only
+# by one of these is WRONG_GUARD, never a kill (§020), and the guard is skipped while a mutant is applied.
+EXCLUDED_GUARDS = ("test_all_mu_mutant_anchors_exist_in_source",)
+
+
+def run_battery(path, module, timeout, mutant=None):
+    env = _scrubbed_env()
+    if mutant:
+        env["MU_MUTANT_ACTIVE"] = mutant
+    return run_contained(BATTERY_CMD + [module or "-"], path, timeout, env=env)
 
 
 def parse_battery(text):
@@ -1934,6 +1942,9 @@ def classify(meta):
     if b.get("ok"):
         return "SURVIVED", "battery stayed green"
     if b.get("failures", 0) > 0 or b.get("errors", 0) > 0:
+        failing = [f for f in (b.get("failing") or [])]
+        if failing and all(any(g in f for g in EXCLUDED_GUARDS) for f in failing):
+            return "WRONG_GUARD", "only an excluded guard failed (%s): unrelated guard kill is not a kill" % ", ".join(EXCLUDED_GUARDS)
         return "KILLED", "battery failed as required"
     return "HARNESS_ERROR", "battery non-green but no failures/errors parsed"
 
@@ -1973,7 +1984,7 @@ def run_mutant(mutant, timeout=300, repo=REPO):
                                 meta["syntax_valid"] = False
                         if meta["syntax_valid"] is not False:
                             mod = _module_name(rel)
-                            res = run_battery(dst, mod, timeout)
+                            res = run_battery(dst, mod, timeout, mutant=name)
                             if res.get("timeout"):
                                 meta["timeout"] = True
                             elif res.get("infra_error"):
@@ -2046,7 +2057,7 @@ def evaluate_campaign(ev):
     """PASS iff every non-control mutant is KILLED, every control SURVIVED, nothing malformed/errored/timed out/
     unapplied, and the tree was restored. Returns (ok, reason)."""
     s = ev["summary"]
-    bad = s["SURVIVED"] + s["HARNESS_ERROR"] + s["INFRA_ERROR"] + s["MALFORMED_MUTANT"] + s["TIMEOUT"] + s["NOT_APPLIED"]
+    bad = s["SURVIVED"] + s["HARNESS_ERROR"] + s["INFRA_ERROR"] + s["MALFORMED_MUTANT"] + s["TIMEOUT"] + s["NOT_APPLIED"] + s.get("WRONG_GUARD", 0)
     restored_ok = all(ev["restoration"][k] for k in ("worktree_restored", "index_restored", "head_unchanged", "tags_unchanged"))
     if bad:
         return False, "%d non-control mutant(s) not KILLED (survived/malformed/error/timeout/not-applied)" % bad
@@ -2090,7 +2101,8 @@ def campaign(mutants, timeout, evidence_path=None, label="MU", resume_path=None,
     # the battery discriminates defects from harmless edits. Controls are counted apart so a surviving control is not a
     # failure and a killed control is.
     summary["CONTROL_SURVIVED"] = sum(1 for r in results if is_control(r) and r["verdict"] == "SURVIVED")
-    summary["CONTROL_KILLED"] = sum(1 for r in results if is_control(r) and r["verdict"] != "SURVIVED")
+    summary["CONTROL_KILLED"] = sum(1 for r in results if is_control(r) and r["verdict"] == "KILLED")
+    summary["CONTROL_NOT_APPLIED"] = sum(1 for r in results if is_control(r) and r["verdict"] not in ("SURVIVED", "KILLED"))
     summary["SURVIVED"] -= summary["CONTROL_SURVIVED"]
     summary["KILLED"] -= sum(1 for r in results if is_control(r) and r["verdict"] == "KILLED")
     restored = {"worktree_restored": before["worktree"] == after["worktree"],

@@ -86,3 +86,43 @@ class BatteryShellCompletionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WrongGuardAccountingTests(unittest.TestCase):
+    """FINAL CLOSURE §020/§041 — assurance-instrument defect found by the delta campaign: the anchor test reads the
+    mutation registry, so ANY applied mutant made it fail and the harness credited a kill no property test had seen
+    (10 mutants were killed by it alone). The guard is now skipped while a mutant is applied, and a kill seen only by
+    an excluded guard is WRONG_GUARD, not a kill."""
+    RESTORED = {"worktree_restored": True, "index_restored": True, "head_unchanged": True, "tags_unchanged": True}
+
+    def _ev(self, **counts):
+        s = {k: 0 for k in mm.VERDICTS}; s.update({"CONTROL_SURVIVED": 0, "CONTROL_KILLED": 0, "CONTROL_NOT_APPLIED": 0}); s.update(counts)
+        return {"summary": s, "restoration": dict(self.RESTORED), "total": sum(counts.values())}
+
+    def test_a_kill_seen_only_by_an_excluded_guard_is_wrong_guard(self):
+        meta = {"anchor_found": True, "bytes_changed": 12, "syntax_valid": True, "target_reachable": True,
+                "battery": {"ran": 1588, "failures": 1, "errors": 0, "ok": False,
+                            "failing": ["tests.test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source"]}}
+        self.assertEqual(mm.classify(meta)[0], "WRONG_GUARD")
+
+    def test_a_kill_a_property_test_saw_is_still_a_kill(self):
+        meta = {"anchor_found": True, "bytes_changed": 12, "syntax_valid": True, "target_reachable": True,
+                "battery": {"ran": 1588, "failures": 2, "errors": 0, "ok": False,
+                            "failing": ["tests.test_x.T.test_the_property", "tests.test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source"]}}
+        self.assertEqual((mm.classify(meta)[0]), "KILLED")
+
+    def test_wrong_guard_fails_the_campaign(self):
+        self.assertFalse(mm.evaluate_campaign(self._ev(KILLED=5, WRONG_GUARD=1))[0])
+
+    def test_a_control_that_could_not_be_applied_is_not_counted_as_killed(self):
+        ok, why = mm.evaluate_campaign(self._ev(KILLED=5, CONTROL_SURVIVED=1, CONTROL_NOT_APPLIED=1, NOT_APPLIED=1))
+        self.assertFalse(ok)                       # still not FULL: something was not applied
+        self.assertNotIn("does not discriminate", why)   # but not because a control was killed
+
+    def test_the_anchor_guard_skips_while_a_mutant_is_applied(self):
+        import subprocess
+        env = dict(os.environ, MU_MUTANT_ACTIVE="probe")
+        r = subprocess.run([sys.executable, "-m", "unittest", "tests.test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source"],
+                           cwd=REPO, capture_output=True, text=True, env=env, timeout=120)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("skipped=1", r.stderr)
