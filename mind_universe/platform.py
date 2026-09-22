@@ -35,7 +35,11 @@ from . import cross_checks as xc, decision_mind as dm, editorial_mind as em, epi
 from . import film_mind as fm, frontier_lab as lab, ingest as ig, ingest_finaldraft as igf, ingest_shotlist as igs, knowledge as kn, meta_mind as mm, meta_mind2 as mm2
 from . import meta_mind3 as mm3, ownership as own, production_mind as pm, runtime_root as rr, staging_mind as sm, universe as uv
 
-PLATFORM_API_VERSION = "1.3.0"   # 1.3.0: additive — reveal_secret(), which keeps BOTH audience ledgers
+PLATFORM_API_VERSION = "1.4.0"   # 1.4.0: FINAL CLOSURE §5.1 — bridge requests must declare platform_api_version and
+                                 #        responses must be stamped with it; missing/mismatch fails closed (policy declared in
+                                 #        contracts.PLATFORM_API_VERSION_POLICY). Not purely additive for a caller that omitted the
+                                 #        field; no such caller exists (NOT_CONNECTED), stated rather than hidden.
+                                 # 1.3.0: additive — reveal_secret(), which keeps BOTH audience ledgers
                                  #        (knowledge/story-time and film/screen-order) consistent for one reveal.
                                  # 1.2.0: additive — Final Draft (FDX) built in as a second screenplay format
 PLATFORM_LAWS = ("CAPTAIN namespace write FORBIDDEN", "HOLLYWOOD ZERO NOT CONNECTED", "Layer III OFF by default; outputs LAB_SIMULATION",

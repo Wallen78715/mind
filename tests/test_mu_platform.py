@@ -49,13 +49,13 @@ class PlatformTests(unittest.TestCase):
         self.assertEqual(set(d["contracts"]["available"]), set(ct.CONTRACTS) | {"bridge_request", "bridge_response", "hz_output"})
 
     def test_bridge_and_hz_validators_are_pure_and_never_connect(self):
-        req = {"request_id": "r1", "domain": "WORLD", "purpose": "p", "minimum_data": [], "epistemic_class_required": "OBSERVATION",
+        req = {"request_id": "r1", "platform_api_version": PLATFORM_API_VERSION, "domain": "WORLD", "purpose": "p", "minimum_data": [], "epistemic_class_required": "OBSERVATION",
                "evidence_ids": [], "provenance": {}, "authority": "NONE", "expiry": 1}
         r = MindPlatform.validate_bridge_request(req)
         self.assertEqual((r["valid"], r["violations"], r["truth"]), (True, [], "OBSERVATION"))
         bad = MindPlatform.validate_bridge_request(dict(req, write=True))
         self.assertFalse(bad["valid"]); self.assertIn("cannot write", bad["violations"][0])
-        resp = {"request_id": "r1", "payload": {}, "epistemic_class": "OBSERVATION", "evidence_ids": [], "provenance": {}, "limitations": [], "authority": "NONE"}
+        resp = {"request_id": "r1", "platform_api_version": PLATFORM_API_VERSION, "payload": {}, "epistemic_class": "OBSERVATION", "evidence_ids": [], "provenance": {}, "limitations": [], "authority": "NONE"}
         self.assertTrue(MindPlatform.validate_bridge_response(resp)["valid"])
         self.assertFalse(MindPlatform.validate_bridge_response(dict(resp, epistemic_class="CANON"))["valid"])
         out = {"kind": "scene_analysis", "what_it_is": "x", "what_it_is_not": "y", "epistemic_class": "INFERENCE", "evidence_ids": [], "limitations": [], "authority": "NONE"}
@@ -142,7 +142,7 @@ class PlatformTests(unittest.TestCase):
         rc, out = run("--root", root, "--universe", "u1", "ingest", "--file", f, "--format", "celtx"); self.assertEqual((rc, out["refused"]), (3, "SourceFormatNotRegistered"))
         good = os.path.join(self.tmp, "req.json"); bad_json = os.path.join(self.tmp, "bad.json")
         with open(good, "w") as fh:
-            json.dump({"request_id": "r1", "domain": "WORLD", "purpose": "p", "minimum_data": [], "epistemic_class_required": "OBSERVATION",
+            json.dump({"request_id": "r1", "platform_api_version": PLATFORM_API_VERSION, "domain": "WORLD", "purpose": "p", "minimum_data": [], "epistemic_class_required": "OBSERVATION",
                       "evidence_ids": [], "provenance": {}, "authority": "NONE", "expiry": 1}, fh)
         with open(bad_json, "w") as fh:
             fh.write("{not json")

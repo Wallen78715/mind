@@ -1,4 +1,5 @@
 """Shot-list ingestion + bridge/HZ contract validators battery."""
+from mind_universe.platform import PLATFORM_API_VERSION
 import os
 import shutil
 import tempfile
@@ -47,12 +48,12 @@ class ShotlistTests(unittest.TestCase):
         self.assertIn("shotlist-csv", self.P.doctor()["ingestors"])
 
     def test_bridge_and_hz_contracts_validate_and_grant_nothing(self):
-        req = {"request_id": "r1", "domain": "CHARACTER", "purpose": "knowledge state", "minimum_data": ["character_id"], "epistemic_class_required": "OBSERVATION",
+        req = {"request_id": "r1", "platform_api_version": PLATFORM_API_VERSION, "domain": "CHARACTER", "purpose": "knowledge state", "minimum_data": ["character_id"], "epistemic_class_required": "OBSERVATION",
                "evidence_ids": [], "provenance": {}, "authority": "NONE", "expiry": 10}
         self.assertEqual(ct.validate_bridge_request(req), [])
         self.assertIn("cannot write", ct.validate_bridge_request(dict(req, write=True))[0])
         self.assertTrue(ct.validate_bridge_request(dict(req, domain="PRODUCTION")))
-        resp = {"request_id": "r1", "payload": {}, "epistemic_class": "OBSERVATION", "evidence_ids": [], "provenance": {}, "limitations": [], "authority": "NONE"}
+        resp = {"request_id": "r1", "platform_api_version": PLATFORM_API_VERSION, "payload": {}, "epistemic_class": "OBSERVATION", "evidence_ids": [], "provenance": {}, "limitations": [], "authority": "NONE"}
         self.assertEqual(ct.validate_bridge_response(resp), [])
         self.assertTrue(ct.validate_bridge_response(dict(resp, epistemic_class="CANON")))
         self.assertTrue(ct.validate_bridge_response(dict(resp, authority="FOUNDER")))
