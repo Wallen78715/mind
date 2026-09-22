@@ -12,24 +12,30 @@
   "evidence/FINAL-CLOSURE-01-FC6-CAMPAIGN-worktree.json": "1e3b185128c1c828327696fe3031ed99b58614ea0639613dea6f6764e988091e",
   "evidence/FINAL-CLOSURE-01-FC7T-BEAUTY-TRUTH-DIRECT.json": "8f29962136d45cee968dac8ce6f43e65ec381387091ebccf72a6ce5cc2a37baf",
   "evidence/FINAL-CLOSURE-01-FC8-CAMPAIGN-worktree.json": "6f02ad08275592d8a25cead32a5d38b26c49d32f4a887a8e718429dd818362ad",
+  "evidence/FINAL-CLOSURE-01-FC9-ABSENCE-CAMPAIGN.json": "9f72f5c66749564c604ff36a7b95dc27161b83b07e64660d14b4ce0a3db87c43",
+  "evidence/FINAL-CLOSURE-01-PACKAGE-MANIFEST.json": "abfae00f5a7f28858480054cb836aefe57f8dfff7d9976eff3217fe53b62d4f4",
   "evidence/FINAL-CLOSURE-01-RECOVERY-TWO-HOP.json": "6e628230988ee6fdc4d10a0f44aa0659c6f356b1e67d069602fe35d53fb89dde",
   "evidence/FINAL-CLOSURE-01-SEMANTIC-FINGERPRINT-AFTER-BEAUTY.json": "1ae931dc9b9d831d8d1e4f40b569129bbd5c7b678a52c347e7c964dc763aaaae",
   "evidence/FINAL-CLOSURE-01-SEMANTIC-FINGERPRINT-BEFORE-BEAUTY-v2.json": "1ae931dc9b9d831d8d1e4f40b569129bbd5c7b678a52c347e7c964dc763aaaae",
   "evidence/FINAL-CLOSURE-01-SEMANTIC-FINGERPRINT-BEFORE-BEAUTY.json": "c7ac61a55eb3580193ac0898ac4f82a6c9ce8be4cadd195e725588fd3cf0f3aa",
   "evidence/FINAL-CLOSURE-01-SEMANTIC-FINGERPRINT-GATE.json": "21b3f0bef63eaf50c22c2d105f92bd83f807de21c87a05d42d05cc702a5a9628",
+  "evidence/FINAL-CLOSURE-01-SEMANTIC-FINGERPRINT-SUCCESSOR.json": "21b3f0bef63eaf50c22c2d105f92bd83f807de21c87a05d42d05cc702a5a9628",
   "evidence/FINAL-CLOSURE-01-TEST-ESTATE-CENSUS.json": "8511503b46df396f76959c708a2c06d3241884e69bab812d9d2e0861621b7973",
+  "mega/MIND-FINAL-CLOSURE-01-HANDOFF.md": "7aa4017a059eabc1885ce26161df86f5d37e876b78396a95bbe1b0996f88ed75",
   "mega/MIND_BRAIN_PASSPORT.json": "3cc4fa28d7d322345d545497e13136481a2ded2ae857de505c898020671c7ebd",
   "mega/MIND_CLOSURE_PAGE.md": "3011380f113a634de7839760ae2fac2672b62b3f21f5ab18cb7b4c91fecae8e0",
   "mega/MIND_DOMAIN_NEUTRAL_CORE_MAP.md": "44424a6d8f877de9a4378a7adad78e8a8899d6d33302098c0007cec50cbd9e30",
   "mega/MIND_FINAL_CLOSURE_01_CAPABILITY_CENSUS.md": "08b272d69ff710bff8d9feca9767e2014c479706f7eb515dae3d9c94f0935b6c",
   "mega/MIND_FINAL_CLOSURE_01_CLAIM_AND_DEPENDENCY_REGISTERS.md": "c1e39aeeb78cf12611a476c4a314504efd0b8a03a89153b5c89ae7eee1cf3174",
+  "mega/MIND_FINAL_CLOSURE_01_FINDING_REGISTER.md": "f77f483fa0bed64a944985fe4a396f02004bfdc0be944347a1166f5b5a4e1fe3",
   "mega/MIND_FINAL_CLOSURE_01_INVALIDATION_MAP.md": "4bab66099ee8a16fec81adccf4ed010af6496304cfbf38faf3d3fc6381cfc547",
+  "mind_universe/directives/GOVERNANCE-FOUNDER-DECISIONS-2026-09-22.txt": "515974b77abf2ee69bf091d91afb07d87fcedce16bec1a91e3a543bfc6214b87",
   "mind_universe/directives/MIND-FINAL-CLOSURE-01-DIRECTIVE.docx": "9c7321abf042884cbdee04b31e357050ca67759823c2364640f2af71d5f98e9b"
  },
  "battery": {
   "entry": "sh scripts/battery.sh",
   "result": "OK",
-  "tests": 1603
+  "tests": 1609
  },
  "branch": "mind-final-closure-01",
  "canonical_baseline": {
@@ -40,22 +46,26 @@
   "MU-FINAL-01": "2c1acbc0fab6ceec4c081864147f6441fd7ae40f",
   "mind-next-02-candidate": "1f20f82d9a10174e9eebf3c3c3038e964f062ce6"
  },
- "generated_for_commit": "430c7289eff27054f56f9d1c94e8940cff93365b",
+ "generated_for_commit": "a4a683898dd6faeb400815f3fbf691d865ce050e",
  "independent_assurance": "NONE \u2014 builder self-testing only",
- "manifest": "MIND-FINAL-CLOSURE-01 reviewer package",
+ "manifest": "MIND-FINAL-CLOSURE-01 reviewer package (successor candidate)",
  "mutation": {
   "controls_survived": 6,
   "delta_campaign_mutants": 176,
   "killed_by_owning_tests": 165,
-  "records": [
-   "evidence/FINAL-CLOSURE-01-DELTA-CAMPAIGN-62bb88d.json (v1, with the instrument defect)",
-   "\u2026-v2.json (repaired instrument: 10 survivors exposed)",
-   "\u2026-v3.json (9 re-killed)",
-   "\u2026-v4.json (final: 0 survivors)"
-  ],
+  "repair_campaign": {
+   "controls_survived": 2,
+   "killed": 3,
+   "mutants": 3
+  },
   "survivors": 0,
   "verified_directly": 5
  },
- "recorded_at": "2026-09-22T21:07:37Z",
- "tree": "98c39a5ff54ae7b874f7422da4950414f264ee56"
+ "open_findings": 0,
+ "pre_repair_provenance": {
+  "commit": "4270c7e87973ada7cddc7ddc8c9abf3293912d4f",
+  "status": "preserved in history, never tagged, never frozen"
+ },
+ "recorded_at": "2026-09-22T21:43:30Z",
+ "tree": "84d665ecd08081211b0dde5384fc7b01a702b38e"
 }

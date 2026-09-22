@@ -25,7 +25,7 @@ Founder directives. Builder self-testing is not assurance.
 ```
 git clone MIND-FINAL-CLOSURE-<sha>.bundle mind && cd mind
 git checkout mind-final-closure-01
-sh scripts/battery.sh                      # expect: Ran 1603 tests ... OK  (exit 0 AND the completion markers)
+sh scripts/battery.sh                      # expect: Ran 1609 tests ... OK  (exit 0 AND the completion markers)
 python3 scripts/mind_brain_passport.py --check     # expect: PASSPORT MATCHES a fresh derivation
 python3 scripts/mind_semantic_fingerprint.py /tmp/fp.json   # expect: routes 30, bound 27, skipped 3
 ```
@@ -58,7 +58,7 @@ hashes every closure artefact against this commit and tree.
 
 | | |
 |---|---|
-| Battery | **1603 / 1603** through `scripts/battery.sh`, source hash stable before and after |
+| Battery | **1609 / 1609** through `scripts/battery.sh`, source hash stable before and after |
 | Mutation (delta, 176 targets) | **165 killed by owning tests · 5 verified directly · 0 survivors · 6 controls untouched · 0 controls killed** |
 | Attacks | contract hardening (§5.1–5.4), hostile-input sweep (5 classes), composition and epistemic attacks, corrupt-store and malformed-record attacks, runner-death and disk-saturation attacks |
 | Recovery | two hops, both green; recovered product journey including two degraded cases |
@@ -67,7 +67,10 @@ hashes every closure artefact against this commit and tree.
 
 ## 5. Open findings and known limitations
 
-- **Open findings: none.** Every finding this programme made was repaired and proven, or classified and pinned.
+- **Open findings: none.** Every finding this programme made was repaired and proven, or classified and pinned. The
+  tenth — a scene-lookup failure answered as absence — was found by the closing census AFTER the first freeze report,
+  disclosed before any tag existed, and the Founder refused to freeze over it; it is repaired on this successor line and
+  `4270c7e` is preserved unfrozen as pre-repair provenance. See `mega/MIND_FINAL_CLOSURE_01_FINDING_REGISTER.md`.
 - **Pinned limitations** (each with an owning test): 10 of 15 catalogued introduction forms supported; a
   never-introduced all-caps-only speaker stays unparsed; a later-identified generic role is not linked; a parenthetical
   is not an alias convention; ingest is ~quadratic (per-line durable writes, Founder decision); internal ids are opaque
@@ -89,7 +92,7 @@ hashes every closure artefact against this commit and tree.
 ## 7. First message for the next session or reviewer
 
 > Resume MIND from the FINAL CLOSURE package. Restore the bundle, verify the checksum, check out
-> `mind-final-closure-01`, and run `sh scripts/battery.sh` (expect 1603 OK) and
+> `mind-final-closure-01`, and run `sh scripts/battery.sh` (expect 1609 OK) and
 > `python3 scripts/mind_brain_passport.py --check` before anything else. The candidate is `86e7d8a`; **no review tag
 > exists and none may be created without explicit Founder authorization of that exact candidate.** Canonical is still
 > `47f41a4`; `1f20f82` and `2c1acbc0` are frozen and must not be touched. Read `mega/MIND_CLOSURE_PAGE.md`, then the
