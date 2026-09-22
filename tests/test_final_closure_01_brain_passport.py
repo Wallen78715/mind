@@ -50,3 +50,26 @@ class BrainPassportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PackageManifestTests(unittest.TestCase):
+    """FINAL CLOSURE freeze-gate finding: the committed manifest named the commit it was generated at and three of its
+    thirty-one artefact hashes had gone stale, so the freeze was stopped. The manifest never hashes itself, and this
+    test fails the moment any listed artefact drifts — a stale manifest can no longer ship."""
+
+    def setUp(self):
+        sys.path.insert(0, os.path.join(REPO, "scripts"))
+        import mind_package_manifest as pm
+        self.pm = pm
+
+    def test_no_listed_artefact_has_drifted(self):
+        self.assertEqual(self.pm.drift(), [], "regenerate: python3 scripts/mind_package_manifest.py")
+
+    def test_the_manifest_never_hashes_itself(self):
+        self.assertNotIn(self.pm.SELF, self.pm.build()["artefact_sha256"])
+
+    def test_every_listed_artefact_exists_and_the_list_is_not_empty(self):
+        listed = self.pm.build()["artefact_sha256"]
+        self.assertGreater(len(listed), 20)
+        for rel in listed:
+            self.assertTrue(os.path.exists(os.path.join(REPO, rel)), rel)
