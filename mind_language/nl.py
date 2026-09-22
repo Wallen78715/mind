@@ -22,6 +22,7 @@ from mind_language import phrasing as PH
 from mind_language.provider import NullProvider
 
 # routed via the workstation read-only query layer (pure functions over the platform; no Flask).
+from mind_universe.film_mind import FilmMindError
 from mind_workstation import queries as Q
 
 
@@ -104,8 +105,9 @@ def ask(platform, question, provider=None):
         scene = params.get("scene", "")
         try:
             P.film.scene(scene)
-        except Exception:
+        except FilmMindError:   # FINAL CLOSURE closing census: 'there is no scene X' is the answer for a MISSING scene
             return _fail(question, provider, "There is no scene %s in this project." % scene)
+        # anything else (an unreadable store, for instance) is not absence and must not be answered as absence
         res = Q.who_knows_what(P, scene)
         return _ok(question, intent, A.render_who_knows(scene, res), res, provider, model_routed)
 
@@ -129,8 +131,9 @@ def ask(platform, question, provider=None):
         scene = params.get("scene", "")
         try:
             P.film.scene(scene)
-        except Exception:
+        except FilmMindError:   # FINAL CLOSURE closing census: 'there is no scene X' is the answer for a MISSING scene
             return _fail(question, provider, "There is no scene %s in this project." % scene)
+        # anything else (an unreadable store, for instance) is not absence and must not be answered as absence
         # reuse the engine's what-breaks-if-removed via the story-thread consequence count is not scene-based;
         # use the causality engine's own scene-removal impact (read-only, no branch created here).
         breaks = P.film.what_breaks_if_removed("SCENE:" + scene, max_hops=3)["breaks"]

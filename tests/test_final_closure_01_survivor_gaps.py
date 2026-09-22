@@ -164,3 +164,87 @@ class ShotlistColumnTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NaturalLanguageAbsenceTests(_P):
+    """FINAL CLOSURE closing census — the last wrong-reason catch-alls: the natural-language answers turned ANY failure
+    of the scene lookup into 'There is no scene X in this project.' An unreadable store is not an absence."""
+
+    def ask(self, question):
+        from mind_language import nl
+        return nl.answer(self.P, question) if hasattr(nl, "answer") else nl.ask(self.P, question)
+
+    def test_a_missing_scene_is_still_answered_as_absent(self):
+        self.P.ingest(DRAFT1, fmt="fountain", name="d.fountain")
+        out = str(self.ask("who knows what at scene S9"))
+        self.assertIn("no scene", out.lower())
+
+    def test_an_unreadable_store_is_not_answered_as_a_missing_scene(self):
+        import glob
+        from mind_universe.ownership import CorruptStore
+        self.P.ingest(DRAFT1, fmt="fountain", name="d.fountain")
+        path = glob.glob(os.path.join(self.tmp, "**", "scenes.json"), recursive=True)[0]
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("{ corrupt")
+        with self.assertRaises(CorruptStore):
+            self.ask("who knows what at scene S1")
+
+
+class AskBoundaryLaunderingTests(unittest.TestCase):
+    """FINAL CLOSURE closing census, Founder-confirmed as closure-blocking:
+        STORE/LOOKUP FAILURE != SCENE ABSENCE.  UNREADABLE/CORRUPT STATE != NOT FOUND.
+    The whole ask boundary is checked, not only the repaired line: a corrupt store behind a character question or a
+    scene question must reach the operator as the unreadable-store refusal, never as 'I couldn't identify that
+    character' and never as 'There is no scene X'."""
+    LOCAL = {"Host": "127.0.0.1", "Origin": "http://127.0.0.1"}
+    SCRIPT = b"INT. ROOM - DAY\n\nNIA, 11, watches.\n\nNIA\nGo.\n"
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="fc1-ask-")
+        self.app = create_app(workstation_home=self.tmp); self.app.logger.disabled = True
+        self.c = self.app.test_client()
+        self.pid = self.c.post("/projects/new", data={"name": "p", "screenplay": (io.BytesIO(self.SCRIPT), "p.fountain")},
+                               content_type="multipart/form-data").headers["Location"].rsplit("/", 1)[-1]
+        self.root = ProjectRegistry().get(self.pid)["runtime_root"]
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def corrupt(self, store):
+        import glob
+        path = [p for p in glob.glob(os.path.join(self.root, "**", store), recursive=True)][0]
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("{ corrupt")
+
+    def ask(self, question):
+        return self.c.post("/projects/%s/ask" % self.pid, data={"question": question}, headers=self.LOCAL)
+
+    def test_a_healthy_question_is_answered(self):
+        self.assertEqual(self.ask("what does NIA know").status_code, 200)
+
+    def test_a_corrupt_entity_store_is_not_answered_as_an_unidentifiable_character(self):
+        self.corrupt("entities.json")
+        r = self.ask("what does NIA know")
+        body = r.data.decode()
+        self.assertEqual(r.status_code, 500)
+        self.assertIn("store is unreadable", body)
+        self.assertNotIn("couldn't identify", body)
+
+    def test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene(self):
+        # BOTH answers that look a scene up must behave this way — the first campaign run showed the second site
+        # (scene impact) was unguarded because only the who-knows question was asked.
+        for question in ("who knows what at scene S1", "what breaks if I remove scene S1"):
+            self.setUp() if question != "who knows what at scene S1" else None
+            self.corrupt("scenes.json")
+            r = self.ask(question)
+            body = r.data.decode()
+            self.assertEqual(r.status_code, 500, question)
+            self.assertIn("store is unreadable", body, question)
+            self.assertNotIn("There is no scene", body, question)
+
+    def test_a_genuinely_missing_scene_is_still_answered_as_absent_on_both_paths(self):
+        from mind_language import nl
+        from mind_universe.platform import MindPlatform
+        P = MindPlatform(ProjectRegistry().get(self.pid)["runtime_root"], self.pid)
+        for question in ("who knows what at scene S9", "what breaks if I remove scene S9"):
+            self.assertIn("no scene", str(nl.ask(P, question)).lower(), question)

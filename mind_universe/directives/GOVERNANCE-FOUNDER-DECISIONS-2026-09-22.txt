@@ -1,0 +1,17 @@
+FOUNDER DECISIONS — recorded 2026-09-22 (governance, not code)
+
+1. PERSISTENCE. Durability stays as it is. No performance optimisation before the freeze. The measured cost
+   (ingest is roughly quadratic because every dialogue line is written durably) remains a pinned residual, and any
+   bounded-batch design is a later, separately authorised programme.
+
+2. PREFERENCE AS A DECISION. A Founder PREFERENCE may constitute a decision WITHIN MIND's explicitly bounded product
+   context. It must never be generalised into corporate, legal, external-system, WHITEBOXX, Captain Commander or any
+   other authority. Recorded as governance; MIND's code is unchanged by this note and its authority is not widened.
+
+3. CANONICAL LINEAGE. 4270c7e is NOT promoted. If the repaired successor clears the complete closure gate and is then
+   Founder-authorised and frozen, that repaired candidate becomes the new canonical MIND lineage. 47f41a4 is preserved
+   as the historical canonical and 4270c7e as pre-repair provenance. Nothing is rewritten.
+
+4. FREEZE OF 4270c7e. Refused by the Founder after the builder disclosed finding 10 (a lookup failure answered as
+   absence). Law restated: STORE/LOOKUP FAILURE != SCENE ABSENCE; UNREADABLE/CORRUPT STATE != NOT FOUND.
+   No tag was created. The successor candidate must be re-presented for authorisation by name.

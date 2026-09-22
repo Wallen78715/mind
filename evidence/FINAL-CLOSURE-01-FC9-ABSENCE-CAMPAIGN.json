@@ -1,0 +1,165 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1609
+ },
+ "generated_at": 1790113300.313296,
+ "head": "4270c7e87973ada7cddc7ddc8c9abf3293912d4f",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "f50498c17ce8a60d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_final_closure_01_survivor_gaps.AskBoundaryLaunderingTests.test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene.test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene",
+     "test_final_closure_01_survivor_gaps.NaturalLanguageAbsenceTests.test_an_unreadable_store_is_not_answered_as_a_missing_scene.test_an_unreadable_store_is_not_answered_as_a_missing_scene"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1609
+   },
+   "battery_executed": true,
+   "bytes_changed": 3867,
+   "duration_s": 73.26,
+   "family": "STORE_FAILURE_ANSWERED_AS_ABSENCE[test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene]",
+   "file": "mind_language/nl.py",
+   "import_crash": false,
+   "mutated_sha": "0cd615362c946832",
+   "name": "fc9_nl_who_knows_at_scene_failure_laundered_as_absence",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "c6831cca7e6fa86d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_final_closure_01_survivor_gaps.AskBoundaryLaunderingTests.test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene.test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene"
+    ],
+    "failures": 1,
+    "ok": false,
+    "ran": 1609
+   },
+   "battery_executed": true,
+   "bytes_changed": 2691,
+   "duration_s": 72.12,
+   "family": "STORE_FAILURE_ANSWERED_AS_ABSENCE[test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene]",
+   "file": "mind_language/nl.py",
+   "import_crash": false,
+   "mutated_sha": "501d9f0571b25497",
+   "name": "fc9_nl_scene_impact_failure_laundered_as_absence",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ad7edd0d60822192",
+   "battery": {
+    "errors": 0,
+    "failing": [],
+    "failures": 0,
+    "ok": true,
+    "ran": 1609
+   },
+   "battery_executed": true,
+   "bytes_changed": 3681,
+   "duration_s": 72.1,
+   "family": "CONTROL_MUST_SURVIVE[]",
+   "file": "mind_language/nl.py",
+   "import_crash": false,
+   "mutated_sha": "00a44df5912a0dc2",
+   "name": "fc9_CONTROL_comment_only",
+   "reason": "battery stayed green",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "SURVIVED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "a31a1105f769819d",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_final_closure_01_survivor_gaps.AskBoundaryLaunderingTests.test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene.test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene",
+     "test_final_closure_01_survivor_gaps.NaturalLanguageAbsenceTests.test_an_unreadable_store_is_not_answered_as_a_missing_scene.test_an_unreadable_store_is_not_answered_as_a_missing_scene"
+    ],
+    "failures": 2,
+    "ok": false,
+    "ran": 1609
+   },
+   "battery_executed": true,
+   "bytes_changed": 3945,
+   "duration_s": 72.6,
+   "family": "UNREADABLE_ANSWERED_AS_ABSENT[test_an_unreadable_store_is_not_answered_as_a_missing_scene]",
+   "file": "mind_language/nl.py",
+   "import_crash": false,
+   "mutated_sha": "a08ad1f52e9e552e",
+   "name": "fc9_nl_absence_swallows_any_failure",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ad7edd0d60822192",
+   "battery": {
+    "errors": 0,
+    "failing": [],
+    "failures": 0,
+    "ok": true,
+    "ran": 1609
+   },
+   "battery_executed": true,
+   "bytes_changed": 3681,
+   "duration_s": 72.1,
+   "family": "CONTROL_MUST_SURVIVE[]",
+   "file": "mind_language/nl.py",
+   "import_crash": false,
+   "mutated_sha": "00a44df5912a0dc2",
+   "name": "fc9_CONTROL_comment_only",
+   "reason": "battery stayed green",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "SURVIVED"
+  }
+ ],
+ "repo": "/home/claude/mind-unified",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": false,
+  "worktree_restored": true
+ },
+ "summary": {
+  "CONTROL_KILLED": 0,
+  "CONTROL_NOT_APPLIED": 0,
+  "CONTROL_SURVIVED": 2,
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 3,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0,
+  "WRONG_GUARD": 0
+ },
+ "total": 5
+}

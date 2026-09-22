@@ -2358,5 +2358,37 @@ FINAL_CLOSURE_01_DEMO_MUTATIONS = [
 ]
 
 
+
+# FINAL CLOSURE closing census — natural-language answers never report an unreadable store as an absent scene.
+FINAL_CLOSURE_01_NL_MUTATIONS = [
+    ('fc9_nl_absence_swallows_any_failure', 'mind_language/nl.py',
+     '        except FilmMindError:   # FINAL CLOSURE closing census: \'there is no scene X\' is the answer for a MISSING scene\n            return _fail(question, provider, "There is no scene %s in this project." % scene)\n        # anything else (an unreadable store, for instance) is not absence and must not be answered as absence\n        res = Q.who_knows_what(P, scene)',
+     '        except Exception:\n            return _fail(question, provider, "There is no scene %s in this project." % scene)\n        res = Q.who_knows_what(P, scene)',
+     'UNREADABLE_ANSWERED_AS_ABSENT[test_an_unreadable_store_is_not_answered_as_a_missing_scene]'),
+    ('fc9_CONTROL_comment_only', 'mind_language/nl.py',
+     '        # anything else (an unreadable store, for instance) is not absence and must not be answered as absence\n        res = Q.who_knows_what(P, scene)',
+     '        # anything else (an unreadable store, for instance) is not absence and must not be answered as absence (control)\n        res = Q.who_knows_what(P, scene)',
+     'CONTROL_MUST_SURVIVE[]'),
+]
+
+
+
+# FINAL CLOSURE closing census — a lookup failure is never answered as absence (Founder-confirmed closure-blocking).
+FINAL_CLOSURE_01_ABSENCE_MUTATIONS = [
+    ('fc9_nl_who_knows_at_scene_failure_laundered_as_absence', 'mind_language/nl.py',
+     'if intent == "who_knows_at_scene":\n        scene = params.get("scene", "")\n        try:\n            P.film.scene(scene)\n        except FilmMindError:   # FINAL CLOSURE closing census: \'there is no scene X\' is the answer for a MISSING scene\n            return _fail(question, provider, "There is no scene %s in this project." % scene)',
+     'if intent == "who_knows_at_scene":\n        scene = params.get("scene", "")\n        try:\n            P.film.scene(scene)\n        except Exception:   # FINAL CLOSURE closing census: \'there is no scene X\' is the answer for a MISSING scene\n            return _fail(question, provider, "There is no scene %s in this project." % scene)',
+     'STORE_FAILURE_ANSWERED_AS_ABSENCE[test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene]'),
+    ('fc9_nl_scene_impact_failure_laundered_as_absence', 'mind_language/nl.py',
+     'if intent == "scene_impact":\n        scene = params.get("scene", "")\n        try:\n            P.film.scene(scene)\n        except FilmMindError:   # FINAL CLOSURE closing census: \'there is no scene X\' is the answer for a MISSING scene\n            return _fail(question, provider, "There is no scene %s in this project." % scene)',
+     'if intent == "scene_impact":\n        scene = params.get("scene", "")\n        try:\n            P.film.scene(scene)\n        except Exception:   # FINAL CLOSURE closing census: \'there is no scene X\' is the answer for a MISSING scene\n            return _fail(question, provider, "There is no scene %s in this project." % scene)',
+     'STORE_FAILURE_ANSWERED_AS_ABSENCE[test_a_corrupt_scene_store_is_not_answered_as_a_missing_scene]'),
+    ('fc9_CONTROL_comment_only', 'mind_language/nl.py',
+     '        # anything else (an unreadable store, for instance) is not absence and must not be answered as absence\n        res = Q.who_knows_what(P, scene)',
+     '        # anything else (an unreadable store, for instance) is not absence and must not be answered as absence (control)\n        res = Q.who_knows_what(P, scene)',
+     'CONTROL_MUST_SURVIVE[]'),
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())
