@@ -2293,5 +2293,30 @@ FINAL_CLOSURE_01_DECISION_AUTHORITY_MUTATIONS = [
 ]
 
 
+
+# FINAL CLOSURE row 15 — hostile-input sweep: guards the sweep found already correct, now owned by direct checks.
+FINAL_CLOSURE_01_HOSTILE_MUTATIONS = [
+    ('fc5_cross_project_id_not_404', 'mind_workstation/app.py',
+     "        except (FilmMindError, UnknownEntity):   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason\n            abort(404)\n        profile = q.character_profile(P, character_id)",
+     "        except FilmMindError:   # MIND-NEXT-02: 'not found' only for a missing scene/entity; a corrupt store refuses with its own reason\n            abort(404)\n        profile = q.character_profile(P, character_id)",
+     'FOREIGN_ID_NOT_REFUSED_AS_ABSENT[test_another_projects_entity_id_resolves_to_nothing_here]'),
+    ('fc5_identical_draft_accepted', 'mind_workstation/app.py',
+     '        if report.get("already_ingested"):',
+     '        if False:',
+     'REPLAYED_DRAFT_ACCEPTED[test_identical_bytes_reimported_create_no_duplicate_cast]'),
+    ('fc5_CONTROL_comment_only', 'mind_workstation/app.py',
+     "        except Exception as e:    # the ingestor's own refusal, shown truthfully",
+     "        except Exception as e:    # the ingestor's own refusal, shown truthfully (control)",
+     'CONTROL_MUST_SURVIVE[]'),
+]
+# Template target: not a Python module, so the harness cannot mark it reachable (NOT_APPLIED) — verified directly.
+FINAL_CLOSURE_01_TEMPLATE_MUTATIONS = [
+    ('fc5t_dialogue_rendered_raw', 'mind_workstation/templates/scene_desk.html',
+     '<br>{{ l.text }}</p>',
+     '<br>{{ l.text|safe }}</p>',
+     'SCREENPLAY_MARKUP_RENDERED[test_no_raw_markup_from_the_screenplay_reaches_any_page]'),
+]
+
+
 if __name__ == "__main__":
     sys.exit(main())

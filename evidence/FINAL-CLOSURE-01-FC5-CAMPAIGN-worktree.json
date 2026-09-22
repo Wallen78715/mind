@@ -1,0 +1,115 @@
+{
+ "baseline": {
+  "errors": 0,
+  "failing": [],
+  "failures": 0,
+  "green": true,
+  "ran": 1569
+ },
+ "generated_at": 1790071288.5600717,
+ "head": "505f047d261c718f204b20f7c71b519c6944638c",
+ "label": "MU",
+ "mutants": [
+  {
+   "anchor_found": true,
+   "anchor_sha": "03f148e7aeef3e80",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_final_closure_01_hostile_sweep.CrossProjectIdTests.test_another_projects_entity_id_resolves_to_nothing_here.test_another_projects_entity_id_resolves_to_nothing_here",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.CharacterKnowledgeSurfaceTests.test_unknown_character_404s.test_unknown_character_404s"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1569
+   },
+   "battery_executed": true,
+   "bytes_changed": 30603,
+   "duration_s": 72.72,
+   "family": "FOREIGN_ID_NOT_REFUSED_AS_ABSENT[test_another_projects_entity_id_resolves_to_nothing_here]",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "845f643c0ea2b13b",
+   "name": "fc5_cross_project_id_not_404",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "f064f78849056436",
+   "battery": {
+    "errors": 0,
+    "failing": [
+     "test_final_closure_01_hostile_sweep.ReplayedImportTests.test_identical_bytes_reimported_create_no_duplicate_cast.test_identical_bytes_reimported_create_no_duplicate_cast",
+     "test_mu_m0_firewall.MutationHarnessTests.test_all_mu_mutant_anchors_exist_in_source.test_all_mu_mutant_anchors_exist_in_source",
+     "test_mu_workstation_app.DraftSurfaceTests.test_identical_draft_is_refused_with_a_clear_reason.test_identical_draft_is_refused_with_a_clear_reason"
+    ],
+    "failures": 3,
+    "ok": false,
+    "ran": 1569
+   },
+   "battery_executed": true,
+   "bytes_changed": 27785,
+   "duration_s": 77.63,
+   "family": "REPLAYED_DRAFT_ACCEPTED[test_identical_bytes_reimported_create_no_duplicate_cast]",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "29ce70382d29bc41",
+   "name": "fc5_identical_draft_accepted",
+   "reason": "battery failed as required",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "KILLED"
+  },
+  {
+   "anchor_found": true,
+   "anchor_sha": "ec7e2e75480ec329",
+   "battery": {
+    "errors": 0,
+    "failing": [],
+    "failures": 0,
+    "ok": true,
+    "ran": 1569
+   },
+   "battery_executed": true,
+   "bytes_changed": 26813,
+   "duration_s": 92.05,
+   "family": "CONTROL_MUST_SURVIVE[]",
+   "file": "mind_workstation/app.py",
+   "import_crash": false,
+   "mutated_sha": "2ec3ff138db7c947",
+   "name": "fc5_CONTROL_comment_only",
+   "reason": "battery stayed green",
+   "syntax_valid": true,
+   "target_reachable": true,
+   "timeout": false,
+   "verdict": "SURVIVED"
+  }
+ ],
+ "repo": "/home/claude/mind-unified",
+ "restoration": {
+  "head_unchanged": true,
+  "index_clean": true,
+  "index_restored": true,
+  "tags_unchanged": true,
+  "worktree_clean": false,
+  "worktree_restored": true
+ },
+ "summary": {
+  "CONTROL_KILLED": 0,
+  "CONTROL_SURVIVED": 1,
+  "HARNESS_ERROR": 0,
+  "INFRA_ERROR": 0,
+  "KILLED": 2,
+  "MALFORMED_MUTANT": 0,
+  "NOT_APPLIED": 0,
+  "SURVIVED": 0,
+  "TIMEOUT": 0
+ },
+ "total": 3
+}
