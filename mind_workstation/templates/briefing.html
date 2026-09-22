@@ -19,7 +19,7 @@ detail — MIND never asks you to read the whole database.</p>
   {% if founder.empty.decisions %}<p class="muted">No open or blocked decisions recorded.</p>{% else %}
   <ul style="margin:4px 0 0 18px">
   {% for d in founder.open_decisions %}
-    <li><strong>{{ d.title }}</strong> <span class="pill">{{ d.state }}</span>{% if d.overdue %} <span class="pill" style="background:#7a1f1f;color:#fff">OVERDUE</span>{% endif %}{% if d.deadline is not none %} <span class="muted">deadline {{ d.deadline }}</span>{% endif %}{% if d.depends_on %} <span class="muted">depends on {{ d.depends_on|join(', ') }}</span>{% endif %}</li>
+    <li><strong>{{ d.title }}</strong> <span class="pill">{{ d.state }}</span>{% if d.overdue %} <span class="pill danger">OVERDUE</span>{% endif %}{% if d.deadline is not none %} <span class="muted">deadline {{ d.deadline }}</span>{% endif %}{% if d.depends_on %} <span class="muted">depends on {{ d.depends_on|join(', ') }}</span>{% endif %}</li>
   {% endfor %}
   </ul>{% endif %}
   <p class="muted" style="margin-top:8px">Unknowns that would change an open decision (MATERIAL):</p>

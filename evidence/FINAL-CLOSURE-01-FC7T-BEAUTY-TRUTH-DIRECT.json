@@ -1,0 +1,75 @@
+{
+ "programme": "MIND-FINAL-CLOSURE-01",
+ "campaign": "fc7t_ beauty-truth (templates; verified directly \u2014 the harness cannot mark templates reachable)",
+ "recorded_at": "2026-09-22T10:28:27Z",
+ "mutants": [
+  {
+   "name": "fc7t_what_if_label_removed",
+   "file": "mind_workstation/templates/what_if.html",
+   "owning_check": "test_what_if_is_unmistakable_on_every_what_if_surface",
+   "verdict": "KILLED",
+   "as_expected": true,
+   "old_sha256": "64bb88af42f5d19278815fb98e55b1603bd88a3d6c5f8727f00881ea4aeb59df",
+   "mutant_sha256": "d790016da693c0e9760652cf9a0de6db8b594eee741d8bdda8916006929a6ae7"
+  },
+  {
+   "name": "fc7t_counterfactual_banner_unmarked",
+   "file": "mind_workstation/templates/counterfactual.html",
+   "owning_check": "test_what_if_is_unmistakable_on_every_what_if_surface",
+   "verdict": "KILLED",
+   "as_expected": true,
+   "old_sha256": "97c7f41652dcd7ad7f8d57e49e4ba67828d76285aa59d510fac9397a611068b9",
+   "mutant_sha256": "68387ae6568ed2cd668a8394f40a49358640ecc8f0a363147317940ad2c26f8d"
+  },
+  {
+   "name": "fc7t_what_if_marking_leaks_onto_canon",
+   "file": "mind_workstation/templates/base.html",
+   "owning_check": "test_canon_pages_never_carry_the_what_if_marking",
+   "verdict": "KILLED",
+   "as_expected": true,
+   "old_sha256": "bf060c28e0c13ec38584ea427559683b155505086d6d89a59ebbad91ab600d87",
+   "mutant_sha256": "757045df69858aef667ee869451e7951c14a8d86a60ad3691c25eb09321b2118"
+  },
+  {
+   "name": "fc7t_skip_link_removed",
+   "file": "mind_workstation/templates/base.html",
+   "owning_check": "test_keyboard_and_reduced_motion_affordances_are_rendered",
+   "verdict": "KILLED",
+   "as_expected": true,
+   "old_sha256": "bf060c28e0c13ec38584ea427559683b155505086d6d89a59ebbad91ab600d87",
+   "mutant_sha256": "44c28937f9b6928dce52f6012646ca0c39b7d0356dd17534a066ed8db1e7a306"
+  },
+  {
+   "name": "fc7t_reduced_motion_removed",
+   "file": "mind_workstation/templates/base.html",
+   "owning_check": "test_keyboard_and_reduced_motion_affordances_are_rendered",
+   "verdict": "KILLED",
+   "as_expected": true,
+   "old_sha256": "bf060c28e0c13ec38584ea427559683b155505086d6d89a59ebbad91ab600d87",
+   "mutant_sha256": "4b7bef48baf70494f7dc52d3318478e14565ef5dfcc4dc0817d46f1310d11b36"
+  },
+  {
+   "name": "fc7t_readiness_claim_added",
+   "file": "mind_workstation/templates/base.html",
+   "owning_check": "test_no_page_signals_readiness_it_does_not_have",
+   "verdict": "KILLED",
+   "as_expected": true,
+   "old_sha256": "bf060c28e0c13ec38584ea427559683b155505086d6d89a59ebbad91ab600d87",
+   "mutant_sha256": "aabc428a3bde3318c386b7a987ccabf41edb9aa9d792d54119f556eb16da3b65"
+  },
+  {
+   "name": "fc7t_CONTROL_css_comment",
+   "file": "mind_workstation/templates/base.html",
+   "owning_check": "(control: whole beauty-truth file)",
+   "verdict": "SURVIVED",
+   "as_expected": true,
+   "old_sha256": "bf060c28e0c13ec38584ea427559683b155505086d6d89a59ebbad91ab600d87",
+   "mutant_sha256": "e46ee88a86b1a9daf41977055cf3de0f656c99579052bd94c63cf560ab686cde"
+  }
+ ],
+ "summary": {
+  "killed_by_owning_check": 6,
+  "controls_survived": 1,
+  "not_as_expected": 0
+ }
+}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}What-if branch{% endblock %}
 {% block content %}
-<div class="card" style="border-color:var(--warn);background:#241f16">
+<div class="card mode-banner" role="note" aria-label="What-if mode: not canon">
   <p style="margin:0"><span class="pill warn">COUNTERFACTUAL BRANCH</span> You are looking at a what-if, not
   your canonical story. Nothing here has changed your project.</p>
   <p style="margin:8px 0 0"><a href="{{ url_for('what_if', project_id=project.project_id) }}">&larr; Return to canon</a></p>
