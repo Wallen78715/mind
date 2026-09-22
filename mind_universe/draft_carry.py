@@ -46,7 +46,7 @@ def current_source_version(P):
     from the most recently recorded DIALOGUE line. A new draft with no dialogue left that inference on the OLD draft,
     so every scene's signature was built from the old lines and the carry-forward plan called scenes whose dialogue had
     been removed 'unchanged' (reproduced). Currency now comes from the ONE authority for it — MetaMind's source
-    register, advanced with evidence on every platform ingest — for the source the live scenes cite."""
+    register, advanced with evidence on every draft supersession — for the source the live scenes cite."""
     scenes = P.report("scenes")["scenes"]
     sources = {(s.get("provenance") or {}).get("source_id") for s in scenes} - {None}
     if len(sources) != 1:
