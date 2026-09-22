@@ -104,3 +104,48 @@ class AuthorityByTextTests(unittest.TestCase):             # §5.4
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------------------------------------------
+# §020/§041 — the assurance instrument itself: a no-op control must survive and the campaign must say so
+# ---------------------------------------------------------------------------------------------------
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "scripts"))
+import mu_mutation as _mm
+
+
+class HarnessControlAwarenessTests(unittest.TestCase):
+    RESTORED = {"worktree_restored": True, "index_restored": True, "head_unchanged": True, "tags_unchanged": True}
+
+    def _ev(self, **counts):
+        s = {k: 0 for k in _mm.VERDICTS}; s.update({"CONTROL_SURVIVED": 0, "CONTROL_KILLED": 0}); s.update(counts)
+        return {"summary": s, "restoration": dict(self.RESTORED), "total": sum(counts.values())}
+
+    def test_a_surviving_control_is_a_pass_not_a_survivor(self):
+        ok, why = _mm.evaluate_campaign(self._ev(KILLED=7, CONTROL_SURVIVED=1))
+        self.assertTrue(ok, why)
+
+    def test_a_killed_control_fails_the_campaign_for_the_right_reason(self):
+        ok, why = _mm.evaluate_campaign(self._ev(KILLED=7, CONTROL_KILLED=1))
+        self.assertFalse(ok); self.assertIn("does not discriminate", why)
+
+    def test_a_surviving_defect_still_fails(self):
+        ok, why = _mm.evaluate_campaign(self._ev(KILLED=6, SURVIVED=1, CONTROL_SURVIVED=1))
+        self.assertFalse(ok); self.assertIn("non-control", why)
+
+    def test_an_unrestored_tree_fails(self):
+        ev = self._ev(KILLED=1); ev["restoration"]["head_unchanged"] = False
+        self.assertFalse(_mm.evaluate_campaign(ev)[0])
+
+    def test_controls_are_recognised_by_family_not_by_name(self):
+        self.assertTrue(_mm.is_control({"family": "CONTROL_MUST_SURVIVE[]"}))
+        self.assertFalse(_mm.is_control({"family": "MISSING_VERSION_ASSUMED_COMPATIBLE[test_x]"}))
+        self.assertFalse(_mm.is_control({"name": "fc1_CONTROL_comment_only", "family": "DEFECT[test_x]"}))
+
+    def test_the_registered_control_is_a_real_no_op(self):
+        ctl = [m for m in _mm.FINAL_CLOSURE_01_MUTATIONS if _mm.is_control(m)]
+        self.assertEqual(len(ctl), 1)
+        old, new = ctl[0][2], ctl[0][3]
+        self.assertTrue(old.lstrip().startswith("#") and new.lstrip().startswith("#"), "the control must edit a comment only")
+        self.assertNotEqual(old, new)

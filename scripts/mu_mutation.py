@@ -2023,6 +2023,27 @@ def baseline_green(timeout=600, repo=REPO):
             "errors": b["errors"], "failing": b["failing"]}
 
 
+def is_control(record_or_mutant):
+    """A registered no-op control: its family string begins with CONTROL. Expected verdict: SURVIVED."""
+    fam = record_or_mutant.get("family", "") if isinstance(record_or_mutant, dict) else (record_or_mutant[4] if len(record_or_mutant) > 4 else "")
+    return str(fam).startswith("CONTROL")
+
+
+def evaluate_campaign(ev):
+    """PASS iff every non-control mutant is KILLED, every control SURVIVED, nothing malformed/errored/timed out/
+    unapplied, and the tree was restored. Returns (ok, reason)."""
+    s = ev["summary"]
+    bad = s["SURVIVED"] + s["HARNESS_ERROR"] + s["INFRA_ERROR"] + s["MALFORMED_MUTANT"] + s["TIMEOUT"] + s["NOT_APPLIED"]
+    restored_ok = all(ev["restoration"][k] for k in ("worktree_restored", "index_restored", "head_unchanged", "tags_unchanged"))
+    if bad:
+        return False, "%d non-control mutant(s) not KILLED (survived/malformed/error/timeout/not-applied)" % bad
+    if s.get("CONTROL_KILLED", 0):
+        return False, "%d no-op control(s) were KILLED: the battery does not discriminate" % s["CONTROL_KILLED"]
+    if not restored_ok:
+        return False, "worktree/index/head/tags not restored"
+    return True, ""
+
+
 def campaign(mutants, timeout, evidence_path=None, label="MU", resume_path=None, skip_baseline=False):
     before = tree_state()
     base = {"green": None, "skipped": True} if skip_baseline else baseline_green(timeout=max(timeout, 300))
@@ -2052,6 +2073,13 @@ def campaign(mutants, timeout, evidence_path=None, label="MU", resume_path=None,
         print("%-17s %-52s %s" % (r["verdict"], r["name"], r["reason"]), flush=True)
     after = tree_state()
     summary = {k: sum(1 for r in results if r["verdict"] == k) for k in VERDICTS}
+    # FINAL CLOSURE §020/§041: a registered no-op CONTROL (family begins with "CONTROL") is expected to SURVIVE — it proves
+    # the battery discriminates defects from harmless edits. Controls are counted apart so a surviving control is not a
+    # failure and a killed control is.
+    summary["CONTROL_SURVIVED"] = sum(1 for r in results if is_control(r) and r["verdict"] == "SURVIVED")
+    summary["CONTROL_KILLED"] = sum(1 for r in results if is_control(r) and r["verdict"] != "SURVIVED")
+    summary["SURVIVED"] -= summary["CONTROL_SURVIVED"]
+    summary["KILLED"] -= sum(1 for r in results if is_control(r) and r["verdict"] == "KILLED")
     restored = {"worktree_restored": before["worktree"] == after["worktree"],
                 "index_restored": before["index"] == after["index"],
                 "worktree_clean": after["worktree"] == "",
@@ -2140,15 +2168,12 @@ def main(argv=None):
     if ev.get("refused"):
         print("MUTATION CAMPAIGN: REFUSED (%s)" % ev["refused"])
         return 4
-    bad = ev["summary"]["SURVIVED"] + ev["summary"]["HARNESS_ERROR"] + \
-        ev["summary"]["INFRA_ERROR"] + ev["summary"]["MALFORMED_MUTANT"] + \
-        ev["summary"]["TIMEOUT"] + ev["summary"]["NOT_APPLIED"]
-    restored_ok = all(ev["restoration"][k] for k in ("worktree_restored", "index_restored",
-                                                       "head_unchanged", "tags_unchanged"))
-    if bad or not restored_ok:
-        print("MUTATION CAMPAIGN: FAIL")
+    ok, why = evaluate_campaign(ev)
+    if not ok:
+        print("MUTATION CAMPAIGN: FAIL (%s)" % why)
         return 1
-    print("MUTATION CAMPAIGN: PASS (%d/%d KILLED)" % (ev["summary"]["KILLED"], ev["total"]))
+    print("MUTATION CAMPAIGN: PASS (%d/%d KILLED%s)" % (ev["summary"]["KILLED"], ev["total"] - ev["summary"].get("CONTROL_SURVIVED", 0),
+                                                       "; %d/%d controls survived" % (ev["summary"]["CONTROL_SURVIVED"], ev["summary"]["CONTROL_SURVIVED"] + ev["summary"]["CONTROL_KILLED"]) if ev["summary"].get("CONTROL_SURVIVED", 0) + ev["summary"].get("CONTROL_KILLED", 0) else ""))
     return 0
 
 
