@@ -14,4 +14,20 @@ if [ -z "$MU_EXPECTED_HEAD" ] && git rev-parse HEAD >/dev/null 2>&1; then
   MU_EXPECTED_ROOT="$(git rev-parse --show-toplevel)"; export MU_EXPECTED_ROOT
 fi
 python3 -m mind_universe.target_identity || { echo "BATTERY REFUSED: target identity not proven" >&2; exit 2; }
-exec python3 -m unittest discover -s tests "$@"
+# FINAL CLOSURE §017/§018: every run gets its own TMPDIR, reclaimed on exit (the battery leaked ~195 disposable dirs per
+# run; repeated validation filled the disk once), and exit status 0 is NOT enough: a runner that dies with status 0
+# (os._exit(0) inside a test) prints no summary. Green requires 'Ran N tests' with N > 0 AND the 'OK' line.
+MU_BATTERY_LOG="$(mktemp "${TMPDIR:-/tmp}/mu-battery-log-XXXXXX")" || { echo "BATTERY REFUSED: cannot create run log" >&2; exit 3; }
+MU_BATTERY_TMP="$(mktemp -d "${TMPDIR:-/tmp}/mu-battery-tmp-XXXXXX")" || { rm -f "$MU_BATTERY_LOG"; echo "BATTERY REFUSED: cannot create run scratch" >&2; exit 3; }
+trap 'rm -rf "$MU_BATTERY_TMP" "$MU_BATTERY_LOG"' EXIT
+trap 'exit 130' INT TERM
+TMPDIR="$MU_BATTERY_TMP" TMP="$MU_BATTERY_TMP" TEMP="$MU_BATTERY_TMP" python3 -m unittest discover -s tests "$@" 2>"$MU_BATTERY_LOG"
+rc=$?
+cat "$MU_BATTERY_LOG" >&2
+if [ "$rc" -eq 0 ]; then
+  if ! grep -Eq '^Ran [1-9][0-9]* tests? in ' "$MU_BATTERY_LOG" || ! grep -Eq '^OK( \(|$)' "$MU_BATTERY_LOG"; then
+    echo "BATTERY INVALID: exit status 0 without the completion markers ('Ran N tests' with N > 0 and 'OK'): the runner did not finish (exit zero is not a complete run)" >&2
+    exit 6
+  fi
+fi
+exit "$rc"

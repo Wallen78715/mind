@@ -1864,16 +1864,29 @@ BATTERY_CMD = [sys.executable, "-c",
                "unittest.main(module=None, argv=['battery', 'discover', '-s', 'tests'])"]
 
 
-def run_battery(path, module, timeout):
+def run_contained(cmd, cwd, timeout, env=None):
+    """FINAL CLOSURE §017: run `cmd` with TMPDIR/TMP/TEMP pointing at a fresh scratch directory that is reclaimed
+    afterwards, whatever the outcome. Returns the subprocess result fields plus scratch_reclaimed (entries removed)."""
+    scratch = tempfile.mkdtemp(prefix="mu-battery-tmp-")
+    env = dict(env if env is not None else _scrubbed_env())
+    for k in ("TMPDIR", "TMP", "TEMP"):
+        env[k] = scratch
     try:
-        r = subprocess.run(BATTERY_CMD + [module or "-"], cwd=path,
-                           capture_output=True, text=True, timeout=timeout,
-                           env=_scrubbed_env())
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
+        out = {"timeout": False, "rc": r.returncode, "out": r.stdout, "err": r.stderr}
     except subprocess.TimeoutExpired:
-        return {"timeout": True}
+        out = {"timeout": True}
     except OSError as e:
-        return {"infra_error": str(e)}
-    return {"timeout": False, "rc": r.returncode, "out": r.stdout, "err": r.stderr}
+        out = {"infra_error": str(e)}
+    finally:
+        reclaimed = len(os.listdir(scratch)) if os.path.isdir(scratch) else 0
+        shutil.rmtree(scratch, ignore_errors=True)
+    out["scratch_reclaimed"] = reclaimed
+    return out
+
+
+def run_battery(path, module, timeout):
+    return run_contained(BATTERY_CMD + [module or "-"], path, timeout)
 
 
 def parse_battery(text):
@@ -2228,6 +2241,32 @@ FINAL_CLOSURE_01_EPISTEMIC_MUTATIONS = [
     ('fc2_CONTROL_comment_only', 'mind_universe/knowledge.py',
      '    # -- audience & system ledgers (separate, never merged) --------------------',
      '    # -- audience & system ledgers (separate, never merged) -------------------- (control)',
+     'CONTROL_MUST_SURVIVE[]'),
+]
+
+
+
+# FINAL CLOSURE row 24 / §017-§018 — run integrity and temp-dir containment (test infrastructure only).
+FINAL_CLOSURE_01_RUN_INTEGRITY_MUTATIONS = [
+    ('fc3_exit_zero_trusted', 'scripts/battery.sh',
+     'if [ "$rc" -eq 0 ]; then',
+     'if false; then',
+     'EXIT_ZERO_CALLED_COMPLETE[test_an_exit_zero_runner_death_is_invalid_not_green]'),
+    ('fc3_battery_tmp_not_contained', 'scripts/battery.sh',
+     'TMPDIR="$MU_BATTERY_TMP" TMP="$MU_BATTERY_TMP" TEMP="$MU_BATTERY_TMP" python3',
+     'python3',
+     'BATTERY_LEAKS_INTO_SHARED_TMP[test_a_healthy_run_is_green_and_leaves_nothing_behind]'),
+    ('fc3_harness_scratch_not_used', 'scripts/mu_mutation.py',
+     '    for k in ("TMPDIR", "TMP", "TEMP"):\n        env[k] = scratch',
+     '    for k in ():\n        env[k] = scratch',
+     'HARNESS_RUN_LEAKS[test_every_temp_dir_a_run_leaks_is_reclaimed]'),
+    ('fc3_harness_scratch_not_reclaimed', 'scripts/mu_mutation.py',
+     '        shutil.rmtree(scratch, ignore_errors=True)\n    out["scratch_reclaimed"] = reclaimed',
+     '        pass\n    out["scratch_reclaimed"] = reclaimed',
+     'HARNESS_SCRATCH_SURVIVES[test_every_temp_dir_a_run_leaks_is_reclaimed]'),
+    ('fc3_CONTROL_comment_only', 'scripts/battery.sh',
+     '# FINAL CLOSURE §017/§018: every run gets its own TMPDIR, reclaimed on exit',
+     '# FINAL CLOSURE §017/§018 (control): every run gets its own TMPDIR, reclaimed on exit',
      'CONTROL_MUST_SURVIVE[]'),
 ]
 

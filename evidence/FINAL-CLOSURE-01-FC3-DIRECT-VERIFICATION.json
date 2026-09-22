@@ -1,0 +1,88 @@
+{
+ "programme": "MIND-FINAL-CLOSURE-01",
+ "campaign": "fc3_ run integrity (direct verification)",
+ "base_head": "2e48c9cffb58595b5a85f2e6c5659bcc1fcb8572",
+ "worktree_uncommitted_changes": "scripts/battery.sh, scripts/mu_mutation.py, tests/test_final_closure_01_run_integrity.py",
+ "why_direct": "the harness classified these mutants NOT_APPLIED: battery.sh is not a Python module and scripts/mu_mutation.py is imported by tests under the top-level name 'mu_mutation', which the harness's reachability marker does not recognise. Reachability here is shown by the owning checks themselves: they execute battery.sh / run_contained from the mutated copy.",
+ "recorded_at": "2026-09-22T09:22:31Z",
+ "mutants": [
+  {
+   "name": "fc3_exit_zero_trusted",
+   "file": "scripts/battery.sh",
+   "family": "EXIT_ZERO_CALLED_COMPLETE[test_an_exit_zero_runner_death_is_invalid_not_green]",
+   "bytes_changed": true,
+   "old_sha256": "a7d4b0ef986143d8a2331357b45dc92a623b46c9a2a87f4b36d1e363ca913f22",
+   "mutant_sha256": "62ce60b9be38b30696cbd2499fa8c13365078c7642022a187bbd2a348da2994b",
+   "owning_check": "test_an_exit_zero_runner_death_is_invalid_not_green",
+   "verdict": "KILLED",
+   "expected": "KILLED by owning check",
+   "as_expected": true,
+   "evidence": [
+    "AssertionError: 0 != 6 : ."
+   ]
+  },
+  {
+   "name": "fc3_battery_tmp_not_contained",
+   "file": "scripts/battery.sh",
+   "family": "BATTERY_LEAKS_INTO_SHARED_TMP[test_a_healthy_run_is_green_and_leaves_nothing_behind]",
+   "bytes_changed": true,
+   "old_sha256": "a7d4b0ef986143d8a2331357b45dc92a623b46c9a2a87f4b36d1e363ca913f22",
+   "mutant_sha256": "c3d1b98d8f5c34714208d9021170dd5f744430a3c75590959f4a835a0e22aac5",
+   "owning_check": "test_a_healthy_run_is_green_and_leaves_nothing_behind",
+   "verdict": "KILLED",
+   "expected": "KILLED by owning check",
+   "as_expected": true,
+   "evidence": [
+    "AssertionError: Lists differ: ['fc1-shell-leak-hv6824u5'] != []"
+   ]
+  },
+  {
+   "name": "fc3_harness_scratch_not_used",
+   "file": "scripts/mu_mutation.py",
+   "family": "HARNESS_RUN_LEAKS[test_every_temp_dir_a_run_leaks_is_reclaimed]",
+   "bytes_changed": true,
+   "old_sha256": "d9d4809f6917f2a4877cb44a3f81b3b7a7e1c80a993a328612664ba145190fa1",
+   "mutant_sha256": "fde65ab1ae4b889ce66281356b1e8134a79f6b9c7d651f0e4bc4eb1be3c9cc4f",
+   "owning_check": "test_every_temp_dir_a_run_leaks_is_reclaimed",
+   "verdict": "KILLED",
+   "expected": "KILLED by owning check",
+   "as_expected": true,
+   "evidence": [
+    "AssertionError: 0 != 4"
+   ]
+  },
+  {
+   "name": "fc3_harness_scratch_not_reclaimed",
+   "file": "scripts/mu_mutation.py",
+   "family": "HARNESS_SCRATCH_SURVIVES[test_every_temp_dir_a_run_leaks_is_reclaimed]",
+   "bytes_changed": true,
+   "old_sha256": "d9d4809f6917f2a4877cb44a3f81b3b7a7e1c80a993a328612664ba145190fa1",
+   "mutant_sha256": "051c1c06de131050a73cccd28d274bc7a77f7e83194e636def39aed16b4d0ad3",
+   "owning_check": "test_every_temp_dir_a_run_leaks_is_reclaimed",
+   "verdict": "KILLED",
+   "expected": "KILLED by owning check",
+   "as_expected": true,
+   "evidence": [
+    "AssertionError: Items in the first set but not the second:"
+   ]
+  },
+  {
+   "name": "fc3_CONTROL_comment_only",
+   "file": "scripts/battery.sh",
+   "family": "CONTROL_MUST_SURVIVE[]",
+   "bytes_changed": true,
+   "old_sha256": "a7d4b0ef986143d8a2331357b45dc92a623b46c9a2a87f4b36d1e363ca913f22",
+   "mutant_sha256": "19607bd3d3459ec21359bbefa860b769ad9043212bb311a8f3e8eda8e22640f7",
+   "owning_check": "(control: whole run-integrity file)",
+   "verdict": "SURVIVED",
+   "expected": "SURVIVED",
+   "as_expected": true,
+   "evidence": []
+  }
+ ],
+ "summary": {
+  "killed_by_owning_check": 4,
+  "controls_survived": 1,
+  "not_as_expected": 0
+ }
+}
