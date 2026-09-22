@@ -176,7 +176,7 @@ def create_app(workstation_home=None):
         scenes = P.report("scenes")["scenes"]
         rows = []
         for s in scenes:
-            chars = [P.universe.entity(c)["display_name"] for c in s["characters"]]
+            chars = sorted(P.universe.entity(c)["display_name"] for c in s["characters"])   # FINAL CLOSURE: stored order is by random id; show names alphabetically, deterministically
             rows.append({"scene_ref": s["scene_ref"], "screen_order": s["screen_order"], "heading": s["heading"],
                         "story_time": s["story_time"], "characters": chars})
         return render_template("screenplay.html", project=rec, scenes=rows)
