@@ -59,8 +59,11 @@ def fingerprint():
                   "entity_id": chars[0]["entity_id"] if chars else None}
         captured = []
 
+        drop = set(filter(None, os.environ.get("MIND_FP_EXCLUDE", "").split(",")))   # e.g. MIND_FP_EXCLUDE=project
+
         def _record(sender, template, context, **extra):
-            captured.append((template.name, {k: v for k, v in context.items() if k not in ("request", "session", "g", "config")
+            captured.append((template.name, {k: v for k, v in context.items()
+                                              if k not in ("request", "session", "g", "config") and k not in drop
                                               and not callable(v)}))
 
         routes, out, ids = [], {}, {}
