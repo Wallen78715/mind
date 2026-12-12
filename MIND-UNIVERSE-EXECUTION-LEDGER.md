@@ -2689,3 +2689,26 @@ direct tests of the property itself: the helper, the profile, the timeline, and 
 is now KILLED.
 
 The lesson is kept with the test: **a property covered by a side effect is not a property that is tested.**
+
+## MIND-ULTRA-01 / S1 — journaled record persistence (branch `mind-ultra-01`, descendant of `d54de94`; frozen commits untouched)
+
+Founder decision (12 Dec 2026): build MIND forward on a new descendant line — more capabilities, bigger scale, harder proof, a usable
+product surface. S1 takes the scale item that every earlier pass recorded and left alone: ingest was O(n^2) because every record
+rewrote its whole JSON document (MU-INGEST-CHARACTERISATION; MIND-NEXT-01 §016).
+
+- **What changed.** `mind_universe/journal.py` (new): inside a bulk session a record is ONE checksummed, fsync'd line appended to a
+  journal beside its document; the document is rewritten once when the session ends. `GovernedStore` gained `put_record`, `get_record`,
+  `has_record`, `derived_index`, `bulk`, `compact`; `read_json` reads through a journal; `write_json` announces the replacement in the
+  journal before replacing the document. Platform ingest is a bulk session; the four measured hot paths use it (dialogue lines, scene
+  registration, scene lookup, entity lookup). Outside a bulk session every path is the pre-existing one, unchanged.
+- **Why the durability decision still stands.** That decision kept per-record durable, atomic writes and refused to trade them for
+  speed. Nothing was traded: each record is still one durable write, a torn append is never applied, and every crash point of a
+  whole-document write resolves to exactly the old or exactly the new state. The two characterisation pins were updated deliberately,
+  as their own text required.
+- **Proof.** 13 new tests (`tests/test_mind_ultra_01_journaled_store.py`); 28 planted faults + 1 control registered in
+  `scripts/mu_mutation.py` (`MIND_ULTRA_01_MUTATIONS`), each killed by an assertion in its named owner test, control survives
+  (`evidence/MIND-ULTRA-01-S1-OWNER-AUDIT.json`). Measurements: `evidence/MIND-ULTRA-01-S1-SCALE-MEASUREMENT.json`.
+- **Limits (open).** Creating a NEW entity is still one whole-document write. Records are set-only. A store holding journals (only
+  possible after a crash mid-ingest) must be opened or compacted by this version before a pre-ULTRA build reads it. The full-battery
+  mutation campaign (`mu_mutation.py --prefix ultra1_`) has not been run for these faults; only the owner audit has.
+- **Assurance.** Builder-tested only. Not independently reviewed. No real screenplay ingested. Nothing here upgrades any earlier state.

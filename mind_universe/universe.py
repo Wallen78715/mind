@@ -179,6 +179,11 @@ class Universe:
         return dict(ents[eid])
 
     def entity(self, entity_id):
+        if self.store.bulk_active():                        # MIND-ULTRA-01: one record, not the whole document
+            e = self.store.get_record(self.FILES["entities"], entity_id)
+            if e is None:
+                raise UnknownEntity(entity_id)
+            return e
         e = self._load("entities").get(entity_id)
         if e is None:
             raise UnknownEntity(entity_id)

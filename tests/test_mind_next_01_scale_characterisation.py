@@ -93,9 +93,12 @@ class ScaleCharacterisationTests(unittest.TestCase):
         self.assertLess(b / max(a, 1e-6), ratio_text * 2.0, "parser passes are no longer ~linear: %.3fs -> %.3fs for x%.2f text" % (a, b, ratio_text))
 
     def test_persistence_writes_the_character_store_once_per_dialogue_line_RESIDUAL(self):
-        """Pinned, not fixed: character_mind.record_line durably rewrites its whole store per line, which is what makes
-        ingestion ~quadratic. Changing it is a durability-architecture decision (§029.3) recorded for the Founder in
-        the programme report. If this pin fires, the persistence granularity changed — make that a recorded act."""
+        """UPDATED DELIBERATELY by MIND-ULTRA-01 / S1 -- the recorded act this pin asked for. The persistence GRANULARITY
+        is unchanged: every dialogue line is still one durable write. What changed is its size: inside an ingest the
+        write is one fsync'd journal line (mind_universe/journal.py), not a rewrite of the whole store, so the quadratic
+        cost this pin used to explain is gone (tests/test_mind_ultra_01_journaled_store.py). The pin therefore counts
+        durable writes of BOTH kinds. Original wording: 'character_mind.record_line durably rewrites its whole store
+        per line ... If this pin fires, the persistence granularity changed — make that a recorded act.'"""
         text = synthetic_feature(30)
         root = tempfile.mkdtemp(prefix="mu-scale-")
         P = MindPlatform(os.path.join(root, "rt"), "f")
@@ -105,7 +108,13 @@ class ScaleCharacterisationTests(unittest.TestCase):
         def counting(self_, *a, **k):
             calls["n"] += 1
             return real(self_, *a, **k)
-        with mock.patch.object(ownership.GovernedStore, "write_json", counting):
+        from mind_universe import journal
+        real_append = journal._append
+
+        def counting_append(*a, **k):
+            calls["n"] += 1
+            return real_append(*a, **k)
+        with mock.patch.object(ownership.GovernedStore, "write_json", counting), mock.patch.object(journal, "_append", counting_append):
             rep = P.ingest(text, fmt="fountain", name="synthetic.fountain")
         self.assertGreaterEqual(calls["n"], rep["lines"], "fewer durable writes than dialogue lines: persistence granularity changed")
 

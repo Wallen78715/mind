@@ -45,6 +45,13 @@ def _id(prefix):
     return "%s_%s" % (prefix, uuid.uuid4().hex[:12])
 
 
+def _live_order_key(sc):
+    """MIND-ULTRA-01: what register_scene's uniqueness rule compares -- (branch, screen order) of a LIVE scene."""
+    if sc.get("retired") or not isinstance(sc.get("branch"), str) or not isinstance(sc.get("screen_order"), (int, float)):
+        return None
+    return (sc["branch"], sc["screen_order"])
+
+
 def _now():
     return time.time()
 
@@ -95,6 +102,19 @@ class FilmMind:
                "heading": heading, "branch": branch, "truth": "OBSERVATION", "ownership": self.CANONICAL_OWNER_NOTE,
                "recorded_at": _now()}
 
+        if self.store.bulk_active() and isinstance(branch, str) and isinstance(screen_order, (int, float)):
+            # MIND-ULTRA-01: the same two checks, in the same order, with the same messages, under the same lock --
+            # answered from a derived index and written as two durable appends instead of two whole-document rewrites
+            with self.store.locked():
+                if (branch, screen_order) in self.store.derived_index(self.FILES["scenes"], "live-order", _live_order_key):
+                    raise FilmMindError("screen_order %s already used on branch %s" % (screen_order, branch))
+                if self.store.has_record(self.FILES["scenes"], scene_ref):
+                    raise FilmMindError("scene ref %s already exists" % scene_ref)
+                self.store.put_record(self.FILES["scenes"], scene_ref, rec)
+                self.store.put_record(self.FILES["nodes"], "SCENE:" + scene_ref,
+                                      {"node_id": "SCENE:" + scene_ref, "kind": "SCENE", "ref": scene_ref, "truth": "OBSERVATION"})
+            return dict(rec)
+
         def _register(scenes):
             live = {ref: sc for ref, sc in scenes.items() if not sc.get("retired")}
             if any(s["screen_order"] == screen_order and s["branch"] == branch for s in live.values()):
@@ -112,6 +132,13 @@ class FilmMind:
         return out
 
     def scene(self, scene_ref):
+        if self.store.bulk_active():                        # MIND-ULTRA-01: one record, not the whole document
+            s = self.store.get_record(self.FILES["scenes"], scene_ref)
+            if s is None:
+                raise FilmMindError("unknown scene %s" % scene_ref)
+            if s.get("retired"):
+                raise FilmMindError("scene %s is RETIRED (superseded draft); derived records that cite it are stale" % scene_ref)
+            return s
         s = self._load("scenes").get(scene_ref)
         if s is None:
             if scene_ref in self._load_all_scenes():

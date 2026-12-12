@@ -26,6 +26,8 @@ import os
 import re
 
 OWNERS = ("CAPTAIN", "UNIVERSE", "MIND", "AUDIT")
+from . import journal as jr   # MIND-ULTRA-01: journaled record persistence
+
 OWNER_DIR = {"CAPTAIN": "captain", "UNIVERSE": "universe", "MIND": "mind", "AUDIT": "_audit"}
 MU_WRITABLE_OWNERS = ("UNIVERSE", "MIND")
 _UID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
@@ -101,6 +103,9 @@ class GovernedStore:
     # -- api ----------------------------------------------------------------
     def read_json(self, name, default=None):
         p = self._target(name)
+        if os.path.exists(p + jr.JOURNAL_SUFFIX):           # MIND-ULTRA-01: records pending in a journal are part of the document
+            self._target(name + jr.JOURNAL_SUFFIX)          # ...and the journal is held to the same namespace boundary
+            return self._journaled(name, p, lambda: jr.materialize(p, default))
         if not os.path.exists(p):
             return default
         try:
@@ -114,6 +119,13 @@ class GovernedStore:
         A crash at any point leaves either the old document or the new one —
         never a partial one (TEFLON: nothing half-written sticks)."""
         p = self._target(name)
+        journaled = os.path.exists(p + jr.JOURNAL_SUFFIX)
+        if journaled:
+            self._target(name + jr.JOURNAL_SUFFIX)
+            # MIND-ULTRA-01: a journal extends the OLD document. Name the new document durably first, so that every
+            # crash point resolves to exactly the old state (document + journal) or exactly the new one (this data).
+            new_bytes = json.dumps(data, indent=2, sort_keys=True).encode("utf-8")
+            self._journaled(name, p, lambda: jr.announce_replacement(p, new_bytes))
         tmp = p + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, sort_keys=True)
@@ -125,8 +137,95 @@ class GovernedStore:
             os.fsync(dfd)
         finally:
             os.close(dfd)
+        if journaled:
+            jr.finish_replacement(p)
+        else:
+            jr.forget(p)
         return {"owner": self.owner, "universe_id": self.universe_id,
                 "name": name}
+
+    # -- MIND-ULTRA-01: journaled records (durable per record, linear in total) ------
+    def _journaled(self, name, p, fn):
+        try:
+            return fn()
+        except jr.JournalCorrupt as e:
+            raise CorruptStore(name, p + jr.JOURNAL_SUFFIX, e) from e
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
+            raise CorruptStore(name, p, e) from e
+
+    def _record_target(self, name):
+        p = self._target(name)
+        self._target(name + jr.JOURNAL_SUFFIX)              # the journal is held to the same namespace boundary
+        return p
+
+    def put_record(self, name, key, value):
+        """Set ONE record of a JSON-object document: one checksummed line appended and fsync'd to the document's
+        journal. Durable when it returns; a crash mid-append leaves the old state. Cost does not depend on how many
+        records the document already holds."""
+        p = self._record_target(name)
+        self._journaled(name, p, lambda: jr.put(p, key, value))
+        return {"owner": self.owner, "universe_id": self.universe_id, "name": name, "key": key}
+
+    def get_record(self, name, key, default=None):
+        """One record, as a private copy (the caller may change it freely); `default` when absent."""
+        p = self._record_target(name)
+        doc = self._journaled(name, p, lambda: jr.state(p).doc)
+        if not isinstance(doc, dict) or key not in doc:
+            return default
+        return copy.deepcopy(doc[key])
+
+    def has_record(self, name, key):
+        p = self._record_target(name)
+        doc = self._journaled(name, p, lambda: jr.state(p).doc)
+        return isinstance(doc, dict) and key in doc
+
+    def derived_index(self, name, index_name, keyfn):
+        """Read-only membership view {keyfn(record): count} over one document; `index_name` identifies `keyfn`."""
+        p = self._record_target(name)
+        return self._journaled(name, p, lambda: jr.index(p, index_name, keyfn))
+
+    def bulk_active(self):
+        return jr.bulk_active(self._real_base)
+
+    @contextlib.contextmanager
+    def bulk(self):
+        """A bulk session: hot per-record paths append to journals; when the outermost session ends every journal in
+        this namespace is folded back into its document, so the store at rest is in the plain document form."""
+        jr.bulk_enter(self._real_base)
+        failed = False
+        try:
+            yield self
+        except BaseException:
+            failed = True
+            raise
+        finally:
+            if jr.bulk_exit(self._real_base) == 0:
+                try:
+                    self.compact_all()
+                except Exception:
+                    if not failed:                          # never mask the original error; journals stay valid and readable
+                        raise
+
+    def compact(self, name):
+        """Fold a document's journal into the document (crash-safe: it is an ordinary whole-document write)."""
+        p = self._record_target(name)
+        with self.locked():
+            if not os.path.exists(p + jr.JOURNAL_SUFFIX):
+                return False
+            doc = self.read_json(name, None)
+            if doc is None:                                 # no document and nothing in force: the journal is void
+                jr.finish_replacement(p)
+            else:
+                self.write_json(name, doc)
+            return True
+
+    def compact_all(self):
+        done = []
+        for fn in sorted(os.listdir(self.base)):
+            if fn.endswith(jr.JOURNAL_SUFFIX) and os.path.isfile(os.path.join(self.base, fn)):
+                if self.compact(fn[:-len(jr.JOURNAL_SUFFIX)]):
+                    done.append(fn[:-len(jr.JOURNAL_SUFFIX)])
+        return done
 
     @contextlib.contextmanager
     def locked(self):
@@ -152,9 +251,10 @@ class GovernedStore:
             return result
 
     def list_names(self):
-        return sorted(n for n in os.listdir(self.base)
+        names = sorted(n for n in os.listdir(self.base)
                       if os.path.isfile(os.path.join(self.base, n))
                       and not n.endswith(".tmp") and not n.startswith("."))
+        return [n for n in names if not n.endswith(jr.JOURNAL_SUFFIX)]     # MIND-ULTRA-01: a journal is part of its document, not a document
 
 
 # -- fingerprinting ---------------------------------------------------------

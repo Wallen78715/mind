@@ -1,0 +1,267 @@
+{
+ "what": "MIND-ULTRA-01 / S1 owner audit: each planted fault applied alone to a copy of the tree; ONLY its named owner test is run; credit only for an assertion failure in that test",
+ "at": "2026-12-12T23:31:12Z",
+ "rows": [
+  {
+   "mutant": "ultra1_record_not_fsynced",
+   "file": "mind_universe/journal.py",
+   "family": "RECORD_NOT_DURABLE[test_a_record_is_fsynced_before_put_returns_and_a_new_journal_is_fsynced_into_its_directory]",
+   "owner": "test_a_record_is_fsynced_before_put_returns_and_a_new_journal_is_fsynced_into_its_directory",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "(1205419, 82) not found in [(1205419, 30), (1205418, 4096)] : the record line was not fsync'd after it was wri"
+  },
+  {
+   "mutant": "ultra1_new_journal_not_fsynced_into_directory",
+   "file": "mind_universe/journal.py",
+   "family": "JOURNAL_CREATION_NOT_DURABLE[test_a_record_is_fsynced_before_put_returns_and_a_new_journal_is_fsynced_into_its_directory]",
+   "owner": "test_a_record_is_fsynced_before_put_returns_and_a_new_journal_is_fsynced_into_its_directory",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "1205422 not found in [1205423, 1205423] : a newly created journal was not fsync'd into its directory"
+  },
+  {
+   "mutant": "ultra1_cache_not_updated_on_put",
+   "file": "mind_universe/journal.py",
+   "family": "RECORD_READ_STALE[test_a_journaled_document_always_reads_as_the_plain_document_it_stands_for]",
+   "owner": "test_a_journaled_document_always_reads_as_the_plain_document_it_stands_for",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "None != {} : record read differs from the model, seed 1 step 0"
+  },
+  {
+   "mutant": "ultra1_compaction_leaves_the_journal",
+   "file": "mind_universe/journal.py",
+   "family": "JOURNAL_LEFT_AT_REST[test_a_journaled_document_always_reads_as_the_plain_document_it_stands_for]",
+   "owner": "test_a_journaled_document_always_reads_as_the_plain_document_it_stands_for",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "True is not false : compaction left a journal behind"
+  },
+  {
+   "mutant": "ultra1_torn_tail_not_truncated",
+   "file": "mind_universe/journal.py",
+   "family": "TORN_TAIL_CORRUPTS_NEXT_WRITE[test_a_torn_append_is_never_applied_and_the_next_writer_repairs_it]",
+   "owner": "test_a_torn_append_is_never_applied_and_the_next_writer_repairs_it",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "the store became unreadable: store 'd.json' is unreadable (/tmp/mu-ultra-a2ys6ylu/mind/u1/d.json.journal): Jou"
+  },
+  {
+   "mutant": "ultra1_unterminated_tail_not_recognised_as_torn",
+   "file": "mind_universe/journal.py",
+   "family": "TORN_APPEND_NOT_TOLERATED[test_a_torn_append_is_never_applied_and_the_next_writer_repairs_it]",
+   "owner": "test_a_torn_append_is_never_applied_and_the_next_writer_repairs_it",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "the store became unreadable: store 'd.json' is unreadable (/tmp/mu-ultra-3occi1sy/mind/u1/d.json.journal): Jou"
+  },
+  {
+   "mutant": "ultra1_record_checksum_not_verified",
+   "file": "mind_universe/journal.py",
+   "family": "DAMAGED_RECORD_ACCEPTED[test_a_damaged_reordered_or_foreign_journal_fails_closed]",
+   "owner": "test_a_damaged_reordered_or_foreign_journal_fails_closed",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "CorruptStore not raised : read_json accepted a complete line whose content changed"
+  },
+  {
+   "mutant": "ultra1_sequence_not_verified",
+   "file": "mind_universe/journal.py",
+   "family": "MISSING_RECORD_ACCEPTED[test_a_damaged_reordered_or_foreign_journal_fails_closed]",
+   "owner": "test_a_damaged_reordered_or_foreign_journal_fails_closed",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "CorruptStore not raised : read_json accepted a line removed from the middle"
+  },
+  {
+   "mutant": "ultra1_journal_for_another_document_accepted",
+   "file": "mind_universe/journal.py",
+   "family": "FOREIGN_JOURNAL_REPLAYED[test_a_damaged_reordered_or_foreign_journal_fails_closed]",
+   "owner": "test_a_damaged_reordered_or_foreign_journal_fails_closed",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "CorruptStore not raised : read_json accepted a journal that extends a different document"
+  },
+  {
+   "mutant": "ultra1_records_after_marker_accepted",
+   "file": "mind_universe/journal.py",
+   "family": "RECORD_AFTER_MARKER_ACCEPTED[test_a_damaged_reordered_or_foreign_journal_fails_closed]",
+   "owner": "test_a_damaged_reordered_or_foreign_journal_fails_closed",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "CorruptStore not raised : read_json accepted a record after the supersede marker"
+  },
+  {
+   "mutant": "ultra1_replacement_not_announced",
+   "file": "mind_universe/journal.py",
+   "family": "REPLACEMENT_NOT_CRASH_SAFE[test_every_crash_point_of_a_whole_document_write_resolves_to_exactly_old_or_exactly_new]",
+   "owner": "test_every_crash_point_of_a_whole_document_write_resolves_to_exactly_old_or_exactly_new",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "the store became unreadable: store 'd.json' is unreadable (/tmp/mu-ultra-uctce04p/mind/u1/d.json.journal): Jou"
+  },
+  {
+   "mutant": "ultra1_superseded_journal_replayed",
+   "file": "mind_universe/journal.py",
+   "family": "OLD_JOURNAL_REPLAYED_OVER_NEW_DOCUMENT[test_every_crash_point_of_a_whole_document_write_resolves_to_exactly_old_or_exactly_new]",
+   "owner": "test_every_crash_point_of_a_whole_document_write_resolves_to_exactly_old_or_exactly_new",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "the store became unreadable: store 'd.json' is unreadable (/tmp/mu-ultra-p60labub/mind/u1/d.json.journal): Jou"
+  },
+  {
+   "mutant": "ultra1_replaced_document_not_noticed",
+   "file": "mind_universe/journal.py",
+   "family": "CACHE_STALE_AFTER_REPLACEMENT[test_record_reads_notice_every_change_made_behind_the_cache]",
+   "owner": "test_record_reads_notice_every_change_made_behind_the_cache",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "{'v': 3} != {'v': 4}"
+  },
+  {
+   "mutant": "ultra1_stat_match_trusted_inside_granularity_window",
+   "file": "mind_universe/journal.py",
+   "family": "RACY_STAT_TRUSTED[test_record_reads_notice_every_change_made_behind_the_cache]",
+   "owner": "test_record_reads_notice_every_change_made_behind_the_cache",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "{'v': 2} != {'v': 3}"
+  },
+  {
+   "mutant": "ultra1_foreign_append_not_noticed",
+   "file": "mind_universe/journal.py",
+   "family": "CACHE_STALE_AFTER_APPEND[test_record_reads_notice_every_change_made_behind_the_cache]",
+   "owner": "test_record_reads_notice_every_change_made_behind_the_cache",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "None != {'z': 9} : a record appended behind the cache was not noticed"
+  },
+  {
+   "mutant": "ultra1_record_handed_out_shared",
+   "file": "mind_universe/ownership.py",
+   "family": "CALLER_CAN_CORRUPT_CACHE[test_a_record_is_handed_out_as_a_private_copy]",
+   "owner": "test_a_record_is_handed_out_as_a_private_copy",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "{'list': [1, 2], 'extra': True} != {'list': [1]}"
+  },
+  {
+   "mutant": "ultra1_bulk_exit_leaves_journals",
+   "file": "mind_universe/ownership.py",
+   "family": "JOURNALS_LEFT_AFTER_BULK[test_a_bulk_ingest_leaves_plain_documents_and_the_same_result_as_the_per_record_path]",
+   "owner": "test_a_bulk_ingest_leaves_plain_documents_and_the_same_result_as_the_per_record_path",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "Lists differ: ['/tmp/mu-ultra-ke2ngo3z/bulk/mind/f/graph[140 chars]nal'] != []"
+  },
+  {
+   "mutant": "ultra1_dialogue_rewrites_the_document",
+   "file": "mind_universe/character_mind.py",
+   "family": "QUADRATIC_INGEST[test_ingest_cost_grows_with_the_screenplay_and_not_with_its_square]",
+   "owner": "test_ingest_cost_grows_with_the_screenplay_and_not_with_its_square",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "3.9478965601716483 not less than 2.6 : doubling the screenplay multiplied the bytes durably written by 3.95 (l"
+  },
+  {
+   "mutant": "ultra1_ingest_is_not_a_bulk_session",
+   "file": "mind_universe/platform.py",
+   "family": "QUADRATIC_INGEST[test_ingest_cost_grows_with_the_screenplay_and_not_with_its_square]",
+   "owner": "test_ingest_cost_grows_with_the_screenplay_and_not_with_its_square",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "3.970485795679743 not less than 2.6 : doubling the screenplay multiplied the bytes durably written by 3.97 (li"
+  },
+  {
+   "mutant": "ultra1_index_not_maintained_on_put",
+   "file": "mind_universe/journal.py",
+   "family": "DUPLICATE_SCREEN_ORDER_ACCEPTED[test_scene_rules_are_unchanged_inside_a_bulk_session]",
+   "owner": "test_scene_rules_are_unchanged_inside_a_bulk_session",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "FilmMindError not raised : S2/1 was accepted"
+  },
+  {
+   "mutant": "ultra1_index_ignores_existing_scenes",
+   "file": "mind_universe/journal.py",
+   "family": "DUPLICATE_SCREEN_ORDER_ACCEPTED[test_scene_rules_are_unchanged_inside_a_bulk_session]",
+   "owner": "test_scene_rules_are_unchanged_inside_a_bulk_session",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "FilmMindError not raised : S3/5 was accepted"
+  },
+  {
+   "mutant": "ultra1_retired_scene_holds_its_order",
+   "file": "mind_universe/film_mind.py",
+   "family": "RETIRED_SCENE_BLOCKS_ORDER[test_scene_rules_are_unchanged_inside_a_bulk_session]",
+   "owner": "test_scene_rules_are_unchanged_inside_a_bulk_session",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "a retired scene still held its screen order: screen_order 9 already used on branch main"
+  },
+  {
+   "mutant": "ultra1_retired_scene_returned_as_live",
+   "file": "mind_universe/film_mind.py",
+   "family": "RETIRED_SCENE_SERVED[test_scene_rules_are_unchanged_inside_a_bulk_session]",
+   "owner": "test_scene_rules_are_unchanged_inside_a_bulk_session",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "FilmMindError not raised"
+  },
+  {
+   "mutant": "ultra1_journal_listed_as_a_document",
+   "file": "mind_universe/ownership.py",
+   "family": "JOURNAL_LISTED_AS_DOCUMENT[test_a_journal_is_part_of_its_document_not_a_document_and_not_an_orphan]",
+   "owner": "test_a_journal_is_part_of_its_document_not_a_document_and_not_an_orphan",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "Lists differ: ['d.json', 'd.json.journal'] != ['d.json']"
+  },
+  {
+   "mutant": "ultra1_non_string_key_accepted",
+   "file": "mind_universe/journal.py",
+   "family": "BAD_RECORD_KEY_WRITTEN[test_bad_data_changes_nothing]",
+   "owner": "test_bad_data_changes_nothing",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "TypeError not raised"
+  },
+  {
+   "mutant": "ultra1_journal_not_held_to_the_namespace",
+   "file": "mind_universe/ownership.py",
+   "family": "JOURNAL_ESCAPES_NAMESPACE[test_a_journal_cannot_lead_outside_its_namespace]",
+   "owner": "test_a_journal_cannot_lead_outside_its_namespace",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "OwnershipViolation not raised : put_record followed a journal out of the namespace"
+  },
+  {
+   "mutant": "ultra1_read_follows_a_journal_out_of_the_namespace",
+   "file": "mind_universe/ownership.py",
+   "family": "JOURNAL_ESCAPES_NAMESPACE[test_a_journal_cannot_lead_outside_its_namespace]",
+   "owner": "test_a_journal_cannot_lead_outside_its_namespace",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "OwnershipViolation not raised : read_json followed a journal out of the namespace"
+  },
+  {
+   "mutant": "ultra1_write_follows_a_journal_out_of_the_namespace",
+   "file": "mind_universe/ownership.py",
+   "family": "JOURNAL_ESCAPES_NAMESPACE[test_a_journal_cannot_lead_outside_its_namespace]",
+   "owner": "test_a_journal_cannot_lead_outside_its_namespace",
+   "reached": true,
+   "verdict": "KILLED_BY_OWNER",
+   "assertion": "OwnershipViolation not raised : write_json followed a journal out of the namespace"
+  },
+  {
+   "mutant": "ultra1_CONTROL_comment_only",
+   "file": "mind_universe/journal.py",
+   "family": "CONTROL_MUST_SURVIVE[]",
+   "owner": null,
+   "reached": true,
+   "verdict": "CONTROL_SURVIVED",
+   "assertion": ""
+  }
+ ]
+}

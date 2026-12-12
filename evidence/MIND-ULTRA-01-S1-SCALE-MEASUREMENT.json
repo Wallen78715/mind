@@ -1,0 +1,64 @@
+{
+ "what": "MIND-ULTRA-01 / S1 -- ingest scaling before and after journaled record persistence. SYNTHETIC input (tests/test_mind_next_01_scale_characterisation.synthetic_feature); wall-clock on a 2-CPU sandbox, so timings are indicative only -- the deterministic proof is tests/test_mind_ultra_01_journaled_store.py (bytes durably written, whole-document write counts).",
+ "measured_at": "2026-12-12T23:31:51Z",
+ "before": {
+  "commit": "d54de9425b7334177eeb4e7c957d0c41d809db09",
+  "rows": [
+   {
+    "scenes": 60,
+    "ingest_seconds": 1.2,
+    "whole_document_writes": 455
+   },
+   {
+    "scenes": 120,
+    "ingest_seconds": 3.63,
+    "whole_document_writes": 815
+   },
+   {
+    "scenes": 240,
+    "ingest_seconds": 14.32,
+    "whole_document_writes": 1535
+   }
+  ]
+ },
+ "after": {
+  "branch": "mind-ultra-01",
+  "rows": [
+   {
+    "scenes": 60,
+    "ingest_seconds": 0.31,
+    "whole_document_writes": 98
+   },
+   {
+    "scenes": 120,
+    "ingest_seconds": 0.45,
+    "whole_document_writes": 98
+   },
+   {
+    "scenes": 240,
+    "ingest_seconds": 0.68,
+    "whole_document_writes": 98
+   },
+   {
+    "scenes": 480,
+    "ingest_seconds": 1.15,
+    "whole_document_writes": 98
+   },
+   {
+    "scenes": 960,
+    "ingest_seconds": 2.32,
+    "whole_document_writes": 98
+   },
+   {
+    "scenes": 1920,
+    "ingest_seconds": 4.26,
+    "whole_document_writes": 98
+   }
+  ]
+ },
+ "limits": [
+  "creating a NEW entity (one per new character or location) is still one whole-document write",
+  "timings are not a performance guarantee",
+  "builder-measured; not independently reviewed"
+ ]
+}

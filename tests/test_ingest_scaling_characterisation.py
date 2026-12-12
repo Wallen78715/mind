@@ -1,5 +1,11 @@
 """MU-INGEST-CHARACTERISATION — pin the measured ingest scaling and its cause.
 
+SUPERSEDED IN PART by MIND-ULTRA-01 / S1 (branch mind-ultra-01): platform ingest is now a bulk session whose
+per-record writes are durable journal appends, so dialogue and scene records no longer rewrite their documents and
+ingest is no longer quadratic in them (tests/test_mind_ultra_01_journaled_store.py). The text below is kept as the
+historical finding. What these tests still pin today: the durability property of whole-document writes, and that
+creating a NEW entity (one per new location or character) is still one whole-document write -- an open limit.
+
 A confirmed finding (MU-ADVERSARIAL-PASS 2): ingest is O(n^2) in scene count. Measured:
     100 scenes 0.64s | 200 2.16s | 400 7.82s | 800 29.29s   (ratio ~3.7x per doubling; linear would be 2.0x)
 

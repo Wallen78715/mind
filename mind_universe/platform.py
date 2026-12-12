@@ -155,7 +155,10 @@ class MindPlatform:
         f = self._ingestors.get(fmt.lower())
         if f is None:
             raise SourceFormatNotRegistered("no ingestor registered for %r; nothing is guessed about unknown formats" % (fmt,))
-        rep = f().ingest(text, name=name or ("source.%s" % fmt.lower()), **options)
+        # MIND-ULTRA-01: ingestion is a bulk session -- per-record writes are durable journal appends, folded back into
+        # their documents when the session ends, so cost grows with the screenplay and not with its square
+        with self.film.store.bulk(), self.universe.store.bulk():
+            rep = f().ingest(text, name=name or ("source.%s" % fmt.lower()), **options)
         return _jsonable(rep)
 
     def register_source(self, source_id, kind, version, supplied_by, description="", family_prefix=False):

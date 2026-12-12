@@ -311,11 +311,15 @@ class CharacterMind:
         self._need(evidence_id, provenance, "LINE_SOURCE_REQUIRED", character=character_id)
         if addressed_to is not None:
             self._character(addressed_to)
-        ls = self._load("dialogue")
         lid = _id("lin")
-        ls[lid] = {"line_id": lid, "character": character_id, "scene_ref": scene_ref, "screen_order": s["screen_order"],
-                   "story_time": s["story_time"], "text": text, "addressed_to": addressed_to, "claims": list(claims),
-                   "evidence_ids": [evidence_id], "provenance": provenance, "truth": "OBSERVATION", "recorded_at": _now()}
+        rec = {"line_id": lid, "character": character_id, "scene_ref": scene_ref, "screen_order": s["screen_order"],
+               "story_time": s["story_time"], "text": text, "addressed_to": addressed_to, "claims": list(claims),
+               "evidence_ids": [evidence_id], "provenance": provenance, "truth": "OBSERVATION", "recorded_at": _now()}
+        if self.store.bulk_active():
+            self.store.put_record(self.FILES["dialogue"], lid, rec)    # MIND-ULTRA-01: one durable append, no whole-document rewrite
+            return dict(rec)
+        ls = self._load("dialogue")
+        ls[lid] = rec
         self._save("dialogue", ls)
         return dict(ls[lid])
 
