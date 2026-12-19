@@ -21,9 +21,11 @@ AUTHORITY: a fact that was true is not automatically true now.
 """
 import contextlib
 import fcntl
+import functools
 import json
 import os
 import re
+import threading
 import time
 import uuid
 
@@ -80,6 +82,16 @@ def _num(x, name):
     return float(x)
 
 
+def _serialised(fn):
+    """MIND-DEV-001 (EXP-MIND-005): run a mutating method under the universe's
+    read-modify-write lock so no concurrent writer's update is lost."""
+    @functools.wraps(fn)
+    def wrapper(self, *a, **kw):
+        with self._rmw_lock():
+            return fn(self, *a, **kw)
+    return wrapper
+
+
 class Universe:
     """One universe. All state lives in UNIVERSE/<universe_id>/ governed storage."""
 
@@ -102,6 +114,10 @@ class Universe:
                 MAIN: {"branch_id": MAIN, "kind": "MAIN_CANON", "parent": None, "created_at": _now(),
                        "merged": False, "status": "ACTIVE"}})
         self.meta = meta
+        # MIND-DEV-001: the lock file exists from construction, so taking the lock
+        # later never adds a file to the store (canon-fingerprint firewall).
+        with open(os.path.join(self.store.base, ".rmw.lock"), "a", encoding="utf-8"):
+            pass
 
     # -- persistence helpers ------------------------------------------------
     def _load(self, key):
@@ -112,6 +128,14 @@ class Universe:
 
     @contextlib.contextmanager
     def _canon_lock(self):
+        """Canon operations hold the canon file lock, then the read-modify-write
+        lock (MIND-DEV-001; order is always CANON -> RMW)."""
+        with self._canon_file_lock():
+            with self._rmw_lock():
+                yield
+
+    @contextlib.contextmanager
+    def _canon_file_lock(self):
         """Exclusive per-universe lock for every canon-affecting operation.
         Correct-sequentially-but-wrong-under-contention is wrong (§117)."""
         path = os.path.join(self.store.base, "CANON.lock")
@@ -120,6 +144,29 @@ class Universe:
             try:
                 yield
             finally:
+                fcntl.flock(fh, fcntl.LOCK_UN)
+
+    @contextlib.contextmanager
+    def _rmw_lock(self):
+        """MIND-DEV-001 (EXP-MIND-005): exclusive per-universe lock for every
+        read-modify-write of a universe document, across processes and threads.
+        Re-entrant per instance and thread (a canon operation may call a mutator)."""
+        held = self.__dict__.setdefault("_rmw_held", threading.local())
+        if getattr(held, "depth", 0):
+            held.depth += 1
+            try:
+                yield
+            finally:
+                held.depth -= 1
+            return
+        path = os.path.join(self.store.base, ".rmw.lock")
+        with open(path, "a+", encoding="utf-8") as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX)
+            held.depth = 1
+            try:
+                yield
+            finally:
+                held.depth = 0
                 fcntl.flock(fh, fcntl.LOCK_UN)
 
     def _check_version(self, expected_version, target_id):
@@ -163,6 +210,7 @@ class Universe:
         return founder_statement_id
 
     # -- entities -----------------------------------------------------------
+    @_serialised
     def create_entity(self, kind, display_name, provenance, aliases=(), branch=MAIN, attributes=None):
         if kind not in ENTITY_KINDS:
             raise UniverseError("unknown entity kind %r" % (kind,))
@@ -184,6 +232,7 @@ class Universe:
             raise UnknownEntity(entity_id)
         return dict(e)
 
+    @_serialised
     def rename_entity(self, entity_id, new_display_name, reason):
         """Identity survives renaming: the id is untouched, the old name becomes an alias."""
         ents = self._load("entities")
@@ -199,6 +248,7 @@ class Universe:
                            "to": new_display_name, "reason": reason})
         return dict(e)
 
+    @_serialised
     def add_alias(self, entity_id, alias, kind="ALIAS"):
         ents = self._load("entities")
         e = ents.get(entity_id)
@@ -218,6 +268,7 @@ class Universe:
                 "resolution": "UNIQUE" if len(hits) == 1 else ("NONE" if not hits else "AMBIGUOUS")}
 
     # -- relationships ------------------------------------------------------
+    @_serialised
     def relate(self, src, dst, kind, provenance, truth="OBSERVATION", branch=MAIN, valid_from=None,
                valid_to=None):
         if kind not in RELATION_KINDS:
@@ -244,6 +295,7 @@ class Universe:
                 and (kind is None or r["kind"] == kind) and r["branch"] == branch]
 
     # -- events -------------------------------------------------------------
+    @_serialised
     def record_event(self, description, event_time, provenance, participants=(), branch=MAIN,
                      truth="OBSERVATION"):
         self._require_branch_writable(branch)
@@ -261,6 +313,7 @@ class Universe:
         return dict(evs[vid])
 
     # -- temporal facts -----------------------------------------------------
+    @_serialised
     def assert_fact(self, subject, predicate, value, provenance, truth="OBSERVATION", branch=MAIN,
                     valid_from=None, valid_to=None, event_time=None, known_from=None, believed_from=None,
                     conf=None):
@@ -391,6 +444,7 @@ class Universe:
         return fact["recorded_at"] <= b["created_at"] and fact["item_id"] not in b.get("shadowed", [])
 
     # -- branches -------------------------------------------------------------
+    @_serialised
     def create_branch(self, kind, reason, parent=MAIN, shadow_facts=()):
         if kind not in BRANCH_KINDS or kind == "MAIN_CANON":
             raise BranchViolation("branch kind must be ALTERNATE/COUNTERFACTUAL/EXPERIMENTAL")

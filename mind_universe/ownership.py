@@ -101,12 +101,21 @@ class GovernedStore:
         A crash at any point leaves either the old document or the new one —
         never a partial one (TEFLON: nothing half-written sticks)."""
         p = self._target(name)
-        tmp = p + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, sort_keys=True)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, p)
+        # MIND-DEV-001 (EXP-MIND-005): one temp file per writer. A shared "<file>.tmp"
+        # let concurrent writers interleave bytes and rename each other's file away.
+        tmp = "%s.%d.%s.tmp" % (p, os.getpid(), os.urandom(6).hex())
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2, sort_keys=True)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, p)
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            raise
         dfd = os.open(os.path.dirname(p), os.O_RDONLY)
         try:
             os.fsync(dfd)
